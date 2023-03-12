@@ -1,3 +1,4 @@
+/* eslint-disable no-undef */
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   // Global page headers: https://go.nuxtjs.dev/config-head
@@ -25,9 +26,9 @@ export default defineNuxtConfig({
     '@/assets/css/main.css',
     '@fortawesome/fontawesome-svg-core/styles.css'
   ],
-  pwa: {
-    workbox: {
-      enabled: false
+  runtimeConfig: {
+    public: {
+      BASE_URL: process.env.BASE_URL || 'http://localhost:3001/api/v1'
     }
   },
   modules: ['nuxt-highcharts', '@nuxtjs/eslint-module', '@nuxtjs/tailwindcss'],

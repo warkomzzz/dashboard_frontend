@@ -15,6 +15,15 @@
         class="text-lg w-9"
       />
     </sidenav-item>
+    <sidenav-item title="Templates" to="/templates">
+      <font-awesome-icon icon="fa-solid fa-file-alt" class="text-lg w-9" />
+    </sidenav-item>
+    <sidenav-item title="Clientes" to="/clients">
+      <font-awesome-icon icon="fa-solid fa-user-group" class="text-lg w-9" />
+    </sidenav-item>
+    <sidenav-item title="Usuarios" to="/users">
+      <font-awesome-icon icon="fa-solid fa-id-card" class="text-lg w-9" />
+    </sidenav-item>
   </ul>
 </template>
 

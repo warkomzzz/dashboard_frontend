@@ -4,8 +4,8 @@
   >
     <h1>Dashboard</h1>
     <rtnumberchart />
-    <buttonwidget/>
-    <switchwidget/>
+    <buttonwidget />
+    <switchwidget />
   </div>
 </template>
 

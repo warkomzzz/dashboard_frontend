@@ -9,7 +9,7 @@
     <div class="flex flex-col w-full">
       <div class="relative flex justify-center pt-2 pr-3 pl-3 pb-4 z-40">
         <img
-          src="../../public/static/img/logo_ingelsa_negro_Mesa_de_trabajo_1_copia_2_pgrppw.svg"
+          src="../../static/img/logo_ingelsa_negro_Mesa_de_trabajo_1_copia_2_pgrppw.svg"
           alt="app-logo"
           class="max-w-full rounded-md h-20"
         />
