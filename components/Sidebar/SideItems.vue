@@ -1,40 +1,40 @@
 <template>
   <ul>
     <sidenav-item title="Dashboard" to="/dashboard">
-      <font-awesome-icon icon="fas fa-chart-line" class="text-lg w-9" />
+      <IconDashboard />
     </sidenav-item>
     <sidenav-item title="Datos" to="/data">
-      <font-awesome-icon icon="fas fa-table" class="text-lg w-9" />
+      <IconDatabase />
     </sidenav-item>
     <sidenav-item title="Dispositivos" to="/devices">
-      <font-awesome-icon icon="fas fa-microchip" class="text-lg w-9" />
+      <IconCpu />
     </sidenav-item>
     <sidenav-item title="Alarmas" to="/alarms">
-      <font-awesome-icon
-        icon="fa-solid fa-triangle-exclamation"
-        class="text-lg w-9"
-      />
+      <IconAlertTriangleFilled />
     </sidenav-item>
     <sidenav-item title="Templates" to="/templates">
-      <font-awesome-icon icon="fa-solid fa-file-alt" class="text-lg w-9" />
+      <IconFile />
     </sidenav-item>
     <sidenav-item title="Clientes" to="/clients">
-      <font-awesome-icon icon="fa-solid fa-user-group" class="text-lg w-9" />
+      <IconUsers />
     </sidenav-item>
     <sidenav-item title="Usuarios" to="/users">
-      <font-awesome-icon icon="fa-solid fa-id-card" class="text-lg w-9" />
+      <IconId />
     </sidenav-item>
   </ul>
 </template>
 
-<script>
+<script setup>
+import {
+  IconDashboard,
+  IconDatabase,
+  IconCpu,
+  IconAlertTriangleFilled,
+  IconFile,
+  IconUsers,
+  IconId
+} from '@tabler/icons-vue'
 import sidenavItem from '~/components/Sidebar/Sideitem.vue'
-export default {
-  name: 'SidenavItems',
-  components: {
-    sidenavItem
-  }
-}
 </script>
 
 <style>

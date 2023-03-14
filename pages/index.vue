@@ -4,11 +4,9 @@
   </div>
 </template>
 
-<script>
-export default {
-  layout: 'default',
-  mounted () {
-    this.$router.push('/dashboard')
-  }
-}
+<script setup>
+import { useRouter } from 'vue-router'
+const router = useRouter()
+router.push('/dashboard')
+
 </script>

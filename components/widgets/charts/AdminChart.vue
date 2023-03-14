@@ -10,7 +10,7 @@
       <h5 class="card-category pull-right">Hace 30 días</h5>
     </div>
     <div class="chart-area" style="height: 300px">
-      <highchart style="height: 100%" :options="chartOptions" />
+      <Bar :data="data" :options="options" class="h-full" />
     </div>
     <div class="card">
       <div class="d-flex justify-content-between align-items-center py-2 px-4">
@@ -21,8 +21,34 @@
 </template>
 
 <script>
+import {
+  Chart as ChartJS,
+  Title,
+  Tooltip,
+  Legend,
+  BarElement,
+  CategoryScale,
+  LinearScale
+} from 'chart.js'
+import { Bar } from 'vue-chartjs'
+
+ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend)
+
 export default {
-  name: 'RtnumberChart'
+  name: 'RtnumberChart',
+  components: {
+    Bar
+  },
+  data () {
+    return {
+      data: {
+        labels: ['January', 'February', 'March'],
+        datasets: [{ data: [40, 20, 12] }]
+      },
+      options: {
+        responsive: true
+      }
+    }
+  }
 }
 </script>
-<style></style>

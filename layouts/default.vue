@@ -4,11 +4,6 @@
   </DashboardLayout>
 </template>
 
-<script>
+<script setup>
 import DashboardLayout from '~/components/Layout.vue'
-export default {
-  components: {
-    DashboardLayout
-  }
-}
 </script>

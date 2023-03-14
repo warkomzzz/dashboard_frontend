@@ -5,32 +5,26 @@
   >
     <h1>Home - Pump</h1>
     <div class="flex justify-between">
-      <font-awesome-icon
-        icon="chart-line"
-        size="2xl"
+      <IconChartLine
         class="text-gray-400"
         :class="[send ? 'text-pink-400' : 'text-gray-400']"
       />
-      <baseswitch @switch="toggle()" />
+      <baseswitch @switch="toggle" />
     </div>
   </div>
 </template>
 
-<script>
-import baseswitch from '~~/components/baseswitch.vue'
-export default {
-  components: {
-    baseswitch
-  },
-  data () {
-    return {
-      send: false
-    }
-  },
-  methods: {
-    toggle () {
-      this.send = !this.send
-    }
+<script setup>
+import { IconChartLine } from '@tabler/icons-vue'
+import baseswitch from '~~/components/BaseSwitch.vue'
+
+const send = ref(true)
+const toggle = (enabled) => {
+  console.log('enabled: ', enabled)
+  if (enabled) {
+    send.value = true
+  } else {
+    send.value = false
   }
 }
 </script>

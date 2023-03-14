@@ -12,17 +12,14 @@
               data-popover-target="notifications-menu"
               @click="toggle"
             >
-              <font-awesome-icon
-                icon="fas fa-bars"
-                class="text-lg leading-none w-9"
-              ></font-awesome-icon>
+              <IconMenu2 />
             </button>
           </div>
           <div
             class="flex items-center lg:justify-between justify-end mt-2 w-3/4"
           >
             <img
-              class="hidden lg:inline-block rounded-lg"
+              class="hidden lg:inline-block rounded-lg w-56 h-14 object-cover"
               src="https://res.cloudinary.com/dwnzoup02/image/upload/c_thumb,h_56,w_230/v1677087397/assets_project/logo_skgykf.jpg"
               alt=""
             />
@@ -33,27 +30,13 @@
         </div>
         <div class="hidden gap-1 justify-end items-center lg:flex">
           <div class="relative h-10 w-72 min-w-[200px]">
-            <select
-              data-te-select-init
-              class="peer h-full w-full rounded-[7px] border border-blue-gray-200 border-t-transparent bg-transparent px-3 py-2.5 font-sans text-sm font-normal text-blue-gray-700 outline outline-0 transition-all placeholder-shown:border placeholder-shown:border-blue-gray-200 placeholder-shown:border-t-blue-gray-200 empty:!bg-red-500 focus:border-2 focus:border-pink-500 focus:border-t-transparent focus:outline-0 disabled:border-0 disabled:bg-blue-gray-50"
-            >
-              <option class="" value="brazil">Brazil</option>
-              <option value="bucharest">Bucharest</option>
-              <option value="london">London</option>
-              <option value="washington">Washington</option>
-            </select>
-            <label
-              class="before:content[' '] after:content[' '] pointer-events-none absolute left-0 -top-1.5 flex h-full w-full select-none text-[11px] font-normal leading-tight text-blue-gray-400 transition-all before:pointer-events-none before:mt-[6.5px] before:mr-1 before:box-border before:block before:h-1.5 before:w-2.5 before:rounded-tl-md before:border-t before:border-l before:border-blue-gray-200 before:transition-all after:pointer-events-none after:mt-[6.5px] after:ml-1 after:box-border after:block after:h-1.5 after:w-2.5 after:flex-grow after:rounded-tr-md after:border-t after:border-r after:border-blue-gray-200 after:transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:leading-[3.75] peer-placeholder-shown:text-blue-gray-500 peer-placeholder-shown:before:border-transparent peer-placeholder-shown:after:border-transparent peer-focus:text-[11px] peer-focus:leading-tight peer-focus:text-pink-500 peer-focus:before:border-t-2 peer-focus:before:border-l-2 peer-focus:before:border-pink-500 peer-focus:after:border-t-2 peer-focus:after:border-r-2 peer-focus:after:border-pink-500 peer-disabled:text-transparent peer-disabled:before:border-transparent peer-disabled:after:border-transparent peer-disabled:peer-placeholder-shown:text-blue-gray-500"
-            >
-              Select a City
-            </label>
+            <BaseSelect :data="people"/>
           </div>
-          <button
-            class="rounded-lg bg-gradient-to-tr from-pink-600 to-pink-400 py-2 px-4 font-sans text-xs font-bold uppercase text-white shadow-md shadow-pink-500/20 transition-all hover:shadow-lg hover:shadow-pink-500/40 active:opacity-[0.85] disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none lg:inline-block"
-            type="button"
-          >
-            <span>Cerrar Sesión</span>
-          </button>
+          <BaseButton>
+            <template #name>
+                <IconLogout class="w-5 h-5" />
+            </template>
+          </BaseButton>
           <div>
             <button
               class="middle none center flex items-center justify-center rounded-lg p-3 font-sans text-xs font-bold uppercase text-pink-500 transition-all hover:bg-pink-500/10 active:bg-pink-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
@@ -61,10 +44,7 @@
               data-popover-target="notifications-menu"
               @click="showNotifications = !showNotifications"
             >
-              <font-awesome-icon
-                icon="fas fa-bell "
-                class="text-lg w-9 leading-none"
-              />
+              <IconBellExclamation />
             </button>
             <ul
               v-if="showNotifications"
@@ -118,25 +98,31 @@
           class="middle none center lg:hidden items-center justify-center rounded-lg p-3 font-sans text-xs font-bold uppercase text-pink-500 transition-all hover:bg-pink-500/10 active:bg-pink-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none flex"
           @click="shownavbar = !shownavbar"
         >
-          <font-awesome-icon
-            icon="fas fa-ellipsis-vertical "
-            class="text-lg w-9 leading-none hidden lg:inline"
-          />
+          <IconDotsVertical class="text-lg w-9 leading-none hidden lg:inline" />
         </button>
       </div>
     </div>
   </header>
 </template>
 
-<script>
-export default {
-  name: 'TopNavigation',
-  inject: ['toggle'],
-  data () {
-    return {
-      showNotifications: false,
-      shownavbar: false
-    }
-  }
-}
+<script setup>
+import {
+  IconMenu2,
+  IconBellExclamation,
+  IconDotsVertical,
+  IconLogout
+} from '@tabler/icons-vue'
+
+const people = [
+  { name: 'Wade Cooper' },
+  { name: 'Arlene Mccoy' },
+  { name: 'Devon Webb' },
+  { name: 'Tom Cook' },
+  { name: 'Tanya Fox' },
+  { name: 'Hellen Schmidt' }
+]
+const showNotifications = ref(false)
+const shownavbar = ref(false)
+const toggle = inject('toggle')
+
 </script>

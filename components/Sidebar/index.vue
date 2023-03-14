@@ -11,7 +11,7 @@
         <img
           src="../../static/img/logo_ingelsa_negro_Mesa_de_trabajo_1_copia_2_pgrppw.svg"
           alt="app-logo"
-          class="max-w-full rounded-md h-20"
+          class="w-48 rounded-md h-20"
         />
       </div>
       <div class="ml-3 mr-3 border-b-2"></div>

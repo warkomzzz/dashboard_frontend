@@ -5,7 +5,7 @@ export default defineNuxtConfig({
   head: {
     title: 'dashboard',
     htmlAttrs: {
-      lang: 'es'
+      lang: 'es-MX'
     },
     meta: [
       { charset: 'utf-8' },
@@ -13,29 +13,17 @@ export default defineNuxtConfig({
       { hid: 'description', name: 'description', content: '' },
       { name: 'format-detection', content: 'telephone=no' }
     ],
-    link: [
-      { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
-      {
-        rel: 'stylesheet',
-        href: 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css'
-      }
-    ]
+    link: [{ rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }]
+  },
+  build: {
+    analyze: true
   },
   // Global CSS: https://go.nuxtjs.dev/config-css
-  css: [
-    '@/assets/css/main.css',
-    '@fortawesome/fontawesome-svg-core/styles.css'
-  ],
+  css: ['@/assets/css/main.css'],
   runtimeConfig: {
     public: {
       BASE_URL: process.env.BASE_URL || 'http://localhost:3001/api/v1'
     }
   },
-  modules: ['nuxt-highcharts', '@nuxtjs/eslint-module', '@nuxtjs/tailwindcss'],
-  postcss: {
-    plugins: {
-      tailwindcss: {},
-      autoprefixer: {}
-    }
-  }
+  modules: ['@nuxtjs/eslint-module', '@nuxtjs/tailwindcss', '@pinia/nuxt']
 })
