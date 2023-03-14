@@ -30,11 +30,11 @@
         </div>
         <div class="hidden gap-1 justify-end items-center lg:flex">
           <div class="relative h-10 w-72 min-w-[200px]">
-            <BaseSelect :data="people"/>
+            <BaseSelect :data="people" />
           </div>
           <BaseButton>
             <template #name>
-                <IconLogout class="w-5 h-5" />
+              <IconLogout class="w-5 h-5" />
             </template>
           </BaseButton>
           <div>
@@ -124,5 +124,4 @@ const people = [
 const showNotifications = ref(false)
 const shownavbar = ref(false)
 const toggle = inject('toggle')
-
 </script>

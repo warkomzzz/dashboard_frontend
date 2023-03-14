@@ -7,35 +7,34 @@
       <div class="flex flex-wrap gap-2 mt-4">
         <div class="w-1/4">
           <label for="">Empresa</label>
-          <BaseSelect :data="people"/>
+          <BaseSelect :data="people" />
         </div>
         <div class="w-1/4">
           <label for="">Planta</label>
-          <BaseSelect :data="people"/>
+          <BaseSelect :data="people" />
         </div>
         <div class="w-1/4">
           <label for="">Template</label>
-          <BaseSelect :data="people"/>
+          <BaseSelect :data="people" />
         </div>
         <div class="w-1/4">
           <label for="">Template</label>
-          <BaseSelect :data="people"/>
+          <BaseSelect :data="people" />
         </div>
         <div class="w-1/4">
           <label for="">Template</label>
-          <BaseSelect :data="people"/>
+          <BaseSelect :data="people" />
         </div>
-
       </div>
       <div class="flex justify-end">
         <BaseButton>
-            <template #name>
-              <div class="flex items-center">
-                <IconPlus class="w-5 h-5" />
-                <span class="ml-2 text-xs">Nuevo Dispositivo</span>
-              </div>
-            </template>
-          </BaseButton>
+          <template #name>
+            <div class="flex items-center">
+              <IconPlus class="w-5 h-5" />
+              <span class="ml-2 text-xs">Nuevo Dispositivo</span>
+            </div>
+          </template>
+        </BaseButton>
       </div>
     </section>
     <div>
@@ -62,7 +61,12 @@ const people = [
   { name: 'Tanya Fox' },
   { name: 'Hellen Schmidt' }
 ]
-const header = ['Nombre', 'Id de Dispositivo', 'Contraseña', 'Template', 'Planta']
+const header = [
+  'Nombre',
+  'Id de Dispositivo',
+  'Contraseña',
+  'Template',
+  'Planta'
+]
 const columns = ['name', 'dId', 'password', 'templateName', 'plantName']
-
 </script>

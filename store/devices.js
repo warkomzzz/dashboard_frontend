@@ -16,5 +16,4 @@ export const useDevicesStore = defineStore('devices', {
       }
     }
   }
-
 })

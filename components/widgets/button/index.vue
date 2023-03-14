@@ -11,7 +11,7 @@
       />
       <BaseButton @click="sendData">
         <template #name>
-            <span class="text-xs">OFF</span>
+          <span class="text-xs">OFF</span>
         </template>
       </BaseButton>
     </div>
