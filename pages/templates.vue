@@ -22,6 +22,11 @@
 import { IconPlus } from '@tabler/icons-vue'
 import BaseTable from '@/components/BaseTable.vue'
 import { useTemplateStore } from '@/store/templates'
+definePageMeta({
+  title: 'Templates',
+  description: 'Templates page',
+  middleware: ['authentication']
+})
 
 const templates = useTemplateStore().templates
 const header = ['Nombre', 'Descripción', 'Widgets']

@@ -10,7 +10,7 @@ export const useTemplateStore = defineStore('templates', {
       try {
         const { data, error } = await useFetch(`${config.BASE_URL}/templates`)
         if (error.value) throw new Error(error.value)
-        this.templates = data
+        this.templates = data.value.data
       } catch (error) {
         console.error('Error getting templates', error)
       }

@@ -9,16 +9,14 @@
   </div>
 </template>
 
-<script>
+<script setup>
 import rtnumberchart from '../components/widgets/charts/AdminChart.vue'
 import buttonwidget from '../components/widgets/button/index.vue'
 import switchwidget from '../components/widgets/switch/index.vue'
 
-export default {
-  components: {
-    rtnumberchart,
-    buttonwidget,
-    switchwidget
-  }
-}
+definePageMeta({
+  title: 'Dashboard',
+  description: 'Dashboard page',
+  middleware: ['authentication']
+})
 </script>

@@ -9,7 +9,7 @@ export const useClientsStore = defineStore('clients', {
       try {
         const { data, error } = await useFetch(`${config.BASE_URL}/clients`)
         if (error.value) throw new Error(error.value)
-        this.clients = data
+        this.clients = data.value.clients
       } catch (error) {
         console.error('Error getting clients', error)
       }

@@ -3,7 +3,7 @@
     <Card title="Lista de Clientes">
       <template #main>
         <div class="flex justify-end">
-          <BaseButton>
+          <BaseButton @click="router.push('/users/register')">
             <template #name>
               <div class="flex items-center">
                 <IconPlus class="w-5 h-5" />
@@ -20,9 +20,15 @@
 
 <script setup>
 import { IconPlus } from '@tabler/icons-vue'
+import { useRouter } from 'vue-router'
 import BaseTable from '@/components/BaseTable.vue'
 import { useUsersStore } from '@/store/users'
-
+definePageMeta({
+  title: 'Usuarios',
+  description: 'Usuarios page',
+  middleware: ['authentication']
+})
+const router = useRouter()
 const users = useUsersStore().users
 
 const header = ['Nombre', 'Email', 'Telefono', 'Rol', 'Cliente']

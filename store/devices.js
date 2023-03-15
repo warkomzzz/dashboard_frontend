@@ -8,9 +8,9 @@ export const useDevicesStore = defineStore('devices', {
   actions: {
     async getDevices () {
       try {
-        const { data, error } = await useFetch(`${config.BASE_URL}/devices`)
+        const { data, error } = await useFetch(`${config.BASE_URL}/admin-device`)
         if (error.value) throw new Error(error.value)
-        this.devices = data
+        this.devices = data.value.data
       } catch (error) {
         console.error('Error getting devices', error)
       }

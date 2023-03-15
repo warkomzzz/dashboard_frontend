@@ -6,24 +6,21 @@
       <h1>Agregar Dispositivos</h1>
       <div class="flex flex-wrap gap-2 mt-4">
         <div class="w-1/4">
-          <label for="">Empresa</label>
-          <BaseSelect :data="people" />
+          <BaseSelect :data="clients" title="Empresa" />
         </div>
         <div class="w-1/4">
-          <label for="">Planta</label>
-          <BaseSelect :data="people" />
+          <BaseSelect :data="people" title="Planta"/>
         </div>
         <div class="w-1/4">
-          <label for="">Template</label>
-          <BaseSelect :data="people" />
+          <label for="" class="text-gray-700 font-medium text-sm">Nombre de Dispositivo</label>
+          <BaseInput size="" placeholder="Nombre de dispositivo" />
         </div>
         <div class="w-1/4">
-          <label for="">Template</label>
-          <BaseSelect :data="people" />
+          <label for="" class="text-gray-700 font-medium text-sm">Id de Dipositivo</label>
+          <BaseInput size="" placeholder="Id de dispositivo" />
         </div>
         <div class="w-1/4">
-          <label for="">Template</label>
-          <BaseSelect :data="people" />
+          <BaseSelect :data="templates" title="Template"/>
         </div>
       </div>
       <div class="flex justify-end">
@@ -51,8 +48,18 @@
 import { IconPlus } from '@tabler/icons-vue'
 import BaseTable from '@/components/BaseTable.vue'
 import { useDevicesStore } from '@/store/devices'
-const devices = useDevicesStore().devices
+import { useTemplateStore } from '@/store/templates'
+import { useClientsStore } from '@/store/clients'
 
+definePageMeta({
+  title: 'Dispositivos',
+  description: 'Dispositivos page',
+  middleware: ['authentication']
+})
+
+const devices = useDevicesStore().devices
+const templates = useTemplateStore().templates
+const clients = useClientsStore().clients
 const people = [
   { name: 'Wade Cooper' },
   { name: 'Arlene Mccoy' },

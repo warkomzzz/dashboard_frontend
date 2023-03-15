@@ -23,6 +23,12 @@ import { IconPlus } from '@tabler/icons-vue'
 import BaseTable from '@/components/BaseTable.vue'
 import { useClientsStore } from '@/store/clients'
 
+definePageMeta({
+  title: 'Clientes',
+  description: 'Clientes page',
+  middleware: ['authentication']
+})
+
 const clients = useClientsStore().clients
 
 const header = ['Nombre', 'Direccion', 'Telefono']

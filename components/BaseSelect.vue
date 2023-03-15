@@ -1,7 +1,11 @@
 <template>
-  <div class="w-72">
+  <div class="">
+    <label v-if="label"> {{ label }} </label>
     <Listbox v-model="selectedData">
       <div class="relative mt-1">
+        <ListboxLabel class="block text-sm font-medium text-gray-700">
+          {{ title }}
+        </ListboxLabel>
         <ListboxButton
           class="relative w-full cursor-default rounded-lg bg-white py-2 pl-3 pr-10 text-left shadow-md focus:outline-none focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-300 sm:text-sm"
         >
@@ -24,9 +28,12 @@
             <ListboxOption
               v-for="item in data"
               v-slot="{ active, selected }"
-              :key="item.name"
+              :key="item.item"
               :value="item"
               as="template"
+              @click="() => {
+                $emit('selected', item)
+              }"
             >
               <li
                 :class="[
@@ -70,9 +77,19 @@ const props = defineProps({
   data: {
     type: Array,
     default: () => []
+  },
+  title: {
+    type: String,
+    default: ''
+  },
+  label: {
+    type: String,
+    default: ''
   }
 })
-const { data } = toRefs(props)
+const { data, title } = toRefs(props)
+
+defineEmits(['selected'])
 
 const selectedData = ref(data.value[0])
 </script>

@@ -30,7 +30,7 @@
         </div>
         <div class="hidden gap-1 justify-end items-center lg:flex">
           <div class="relative h-10 w-72 min-w-[200px]">
-            <BaseSelect :data="people" />
+            <BaseSelect :data="useDevicesStore().devices" />
           </div>
           <BaseButton>
             <template #name>
@@ -112,15 +112,8 @@ import {
   IconDotsVertical,
   IconLogout
 } from '@tabler/icons-vue'
+import { useDevicesStore } from '~~/store/devices'
 
-const people = [
-  { name: 'Wade Cooper' },
-  { name: 'Arlene Mccoy' },
-  { name: 'Devon Webb' },
-  { name: 'Tom Cook' },
-  { name: 'Tanya Fox' },
-  { name: 'Hellen Schmidt' }
-]
 const showNotifications = ref(false)
 const shownavbar = ref(false)
 const toggle = inject('toggle')
