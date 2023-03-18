@@ -10,5 +10,4 @@ definePageMeta({
   description: 'Alarmas page',
   middleware: ['authentication']
 })
-
 </script>

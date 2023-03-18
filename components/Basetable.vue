@@ -11,6 +11,12 @@
         >
           {{ header }}
         </th>
+        <th
+          v-if="actions"
+          class="px-6 py-3 font-bold text-left uppercase align-middle bg-transparent border-b border-gray-200 shadow-none text-xs border-b-solid tracking-none whitespace-nowrap text-slate-400 opacity-70"
+        >
+          Acción
+        </th>
       </tr>
     </thead>
     <tbody>
@@ -27,33 +33,48 @@
               </h6>
             </div>
           </td>
+          <td
+            v-if="actions"
+            class="p-2 align-middle bg-transparent border-b whitespace-nowrap shadow-transparent"
+            @click="
+              () => {
+                $emit('selected', item)
+              }
+            "
+          >
+            <slot name="actions" />
+          </td>
         </slot>
       </tr>
     </tbody>
   </table>
 </template>
 
-<script>
-export default {
-  name: 'BaseTable',
-  props: {
-    data: {
-      type: Array,
-      default: () => []
-    },
-    headers: {
-      type: Array,
-      default: () => []
-    },
-    columns: {
-      type: Array,
-      default: () => []
-    }
+<script setup>
+const props = defineProps({
+  data: {
+    type: Array,
+    default: () => []
   },
-  methods: {
-    itemValue (item, column) {
-      return column.split('.').reduce((o, i) => o[i], item)
-    }
+  headers: {
+    type: Array,
+    default: () => []
+  },
+  columns: {
+    type: Array,
+    default: () => []
+  },
+  actions: {
+    type: Boolean,
+    default: false
   }
+})
+
+const { data, headers, columns, actions } = toRefs(props)
+
+const itemValue = (item, column) => {
+  return column.split('.').reduce((o, i) => o[i], item)
 }
+
+defineEmits(['selected'])
 </script>

@@ -20,7 +20,7 @@
 
 <script setup>
 import { IconPlus } from '@tabler/icons-vue'
-import BaseTable from '@/components/BaseTable.vue'
+import BaseTable from '~~/components/BaseTable.vue'
 import { useTemplateStore } from '@/store/templates'
 definePageMeta({
   title: 'Templates',

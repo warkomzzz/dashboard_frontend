@@ -30,7 +30,7 @@
         </div>
         <div class="hidden gap-1 justify-end items-center lg:flex">
           <div class="relative h-10 w-72 min-w-[200px]">
-            <BaseSelect :data="useDevicesStore().devices" />
+            <BaseSelect :data="devices" />
           </div>
           <BaseButton>
             <template #name>
@@ -114,6 +114,11 @@ import {
 } from '@tabler/icons-vue'
 import { useDevicesStore } from '~~/store/devices'
 
+const devicesStore = useDevicesStore()
+const devices = ref([
+  { name: 'Seleccione un dispositivo', id: 0 },
+  ...devicesStore.devices
+])
 const showNotifications = ref(false)
 const shownavbar = ref(false)
 const toggle = inject('toggle')

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <Card title="Lista de Clientes">
+    <Card title="Lista de Usuarios">
       <template #main>
         <div class="flex justify-end">
           <BaseButton @click="router.push('/users/register')">
@@ -12,16 +12,32 @@
             </template>
           </BaseButton>
         </div>
-        <BaseTable :data="users" :headers="header" :columns="columns" />
+        <BaseTable
+          :data="users"
+          :headers="header"
+          :columns="columns"
+          :actions="true"
+          @selected="rowSelected"
+        >
+          <template #actions>
+            <BaseButtonIcon @click="editUser()">
+              <IconEdit class="w-4 h-4" />
+            </BaseButtonIcon>
+            <BaseButtonIcon @click="deleteUser">
+              <IconTrash class="w-4 h-4" />
+            </BaseButtonIcon>
+          </template>
+        </BaseTable>
       </template>
     </Card>
   </div>
 </template>
 
 <script setup>
-import { IconPlus } from '@tabler/icons-vue'
+import { IconPlus, IconEdit, IconTrash } from '@tabler/icons-vue'
 import { useRouter } from 'vue-router'
-import BaseTable from '@/components/BaseTable.vue'
+import Swal from 'sweetalert2'
+import BaseTable from '~~/components/BaseTable.vue'
 import { useUsersStore } from '@/store/users'
 definePageMeta({
   title: 'Usuarios',
@@ -30,7 +46,50 @@ definePageMeta({
 })
 const router = useRouter()
 const users = useUsersStore().users
-
 const header = ['Nombre', 'Email', 'Telefono', 'Rol', 'Cliente']
 const columns = ['name', 'email', 'cellphone', 'role', 'clientName']
+const userId = ref('')
+
+const rowSelected = (row) => {
+  userId.value = row._id
+}
+const deleteUser = () => {
+  Swal.fire({
+    title: '¿Estas seguro?',
+    text: 'El usuario sera eliminado permanentemente',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#3085d6',
+    cancelButtonColor: '#d33',
+    confirmButtonText: 'Si, eliminar',
+    cancelButtonText: 'Cancelar'
+  }).then((result) => {
+    if (result.isConfirmed) {
+      useUsersStore()
+        .deleteUser(userId.value)
+        .then(() => {
+          Swal.fire('Eliminado', 'El usuario ha sido eliminado.', 'success')
+        })
+        .catch(() => {
+          Swal.fire('Error!', 'El usuario no ha sido eliminado.', 'error')
+        })
+    }
+  })
+}
+const editUser = () => {
+  Swal.fire({
+    title: '¿Estas seguro?',
+    text: 'El usuario sera editado',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#3085d6',
+    cancelButtonColor: '#d33',
+    confirmButtonText: 'Si, editar',
+    cancelButtonText: 'Cancelar'
+  }).then((result) => {
+    if (result.isConfirmed) {
+      router.push(`/users/${userId.value}`)
+    }
+  })
+}
 </script>

@@ -3,12 +3,34 @@
     <Card class="px-6 mx-auto xl:w-1/4 lg:w-1/3 md:w-2/4 sm:w-[80%] w-[90%]">
       <template #main>
         <div class="w-full px-4">
-          <img class="w-full" src="https://res.cloudinary.com/dwnzoup02/image/upload/c_scale,q_auto:eco,w_590/v1678890417/assets_project/logo_ingelsa_Mesa_de_trabajo_1_copia_2_td7wui.png" alt="Logo Ingelsa">
+          <img
+            class="w-full"
+            src="https://res.cloudinary.com/dwnzoup02/image/upload/c_scale,q_auto:eco,w_590/v1678890417/assets_project/logo_ingelsa_Mesa_de_trabajo_1_copia_2_td7wui.png"
+            alt="Logo Ingelsa"
+          />
         </div>
         <form @submit="onSubmit" @submit.prevent>
-          <div class="flex flex-col justify-center items-center gap-4 px-12 py-6">
-            <BaseInput :id="'email'" v-model="email" :error="errorEmail" size="default" class="w-full" placeholder="Correo" @blur="handleBlurEmail" />
-            <BaseInput v-model="password" input-type="password" :error="errorPassword" size="default" class="w-full" placeholder="Contraseña" @blur="handleBlurPassword" />
+          <div
+            class="flex flex-col justify-center items-center gap-4 px-12 py-6"
+          >
+            <BaseInput
+              :id="'email'"
+              v-model="email"
+              :error="errorEmail"
+              size="default"
+              class="w-full"
+              placeholder="Correo"
+              @blur="handleBlurEmail"
+            />
+            <BaseInput
+              v-model="password"
+              input-type="password"
+              :error="errorPassword"
+              size="default"
+              class="w-full"
+              placeholder="Contraseña"
+              @blur="handleBlurPassword"
+            />
             <BaseButton class="w-full" type="submit" @click="login()">
               <template #name>
                 <div class="flex items-center justify-center">
@@ -20,7 +42,10 @@
           </div>
         </form>
         <div>
-          <p class="text-center text-gray-500 text-sm">¿Olvidaste tu contraseña? <a href="#" class="text-blue-500">Recuperala</a></p>
+          <p class="text-center text-gray-500 text-sm">
+            ¿Olvidaste tu contraseña?
+            <a href="#" class="text-blue-500">Recuperala</a>
+          </p>
         </div>
       </template>
     </Card>
@@ -47,18 +72,29 @@ const schema = {
   password: Yup.string().required().min(6)
 }
 
-const { value: email, errorMessage: errorEmail, handleBlur: handleBlurEmail } = useField('email', schema.email)
-const { value: password, errorMessage: errorPassword, handleBlur: handleBlurPassword } = useField('password', schema.password)
+const {
+  value: email,
+  errorMessage: errorEmail,
+  handleBlur: handleBlurEmail
+} = useField('email', schema.email)
+const {
+  value: password,
+  errorMessage: errorPassword,
+  handleBlur: handleBlurPassword
+} = useField('password', schema.password)
 
 const login = async () => {
   try {
-    const { data, error } = await useFetch('http://localhost:3001/api/v1/login', {
-      method: 'POST',
-      body: {
-        email: email.value,
-        password: password.value
+    const { data, error } = await useFetch(
+      'http://localhost:3001/api/v1/login',
+      {
+        method: 'POST',
+        body: {
+          email: email.value,
+          password: password.value
+        }
       }
-    })
+    )
 
     if (error.value) {
       throw new Error(error.value)

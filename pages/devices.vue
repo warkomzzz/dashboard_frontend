@@ -9,18 +9,22 @@
           <BaseSelect :data="clients" title="Empresa" />
         </div>
         <div class="w-1/4">
-          <BaseSelect :data="people" title="Planta"/>
+          <BaseSelect :data="people" title="Planta" />
         </div>
         <div class="w-1/4">
-          <label for="" class="text-gray-700 font-medium text-sm">Nombre de Dispositivo</label>
+          <label for="" class="text-gray-700 font-medium text-sm"
+            >Nombre de Dispositivo</label
+          >
           <BaseInput size="" placeholder="Nombre de dispositivo" />
         </div>
         <div class="w-1/4">
-          <label for="" class="text-gray-700 font-medium text-sm">Id de Dipositivo</label>
+          <label for="" class="text-gray-700 font-medium text-sm"
+            >Id de Dipositivo</label
+          >
           <BaseInput size="" placeholder="Id de dispositivo" />
         </div>
         <div class="w-1/4">
-          <BaseSelect :data="templates" title="Template"/>
+          <BaseSelect :data="templates" title="Template" />
         </div>
       </div>
       <div class="flex justify-end">
@@ -37,7 +41,7 @@
     <div>
       <Card title="Lista de Clientes">
         <template #main>
-          <BaseTable :data="devices" :headers="header" :columns="columns" />
+          <BaseTable :data="useDevicesStore().devices" :headers="header" :columns="columns" />
         </template>
       </Card>
     </div>
@@ -46,7 +50,7 @@
 
 <script setup>
 import { IconPlus } from '@tabler/icons-vue'
-import BaseTable from '@/components/BaseTable.vue'
+import BaseTable from '~~/components/BaseTable.vue'
 import { useDevicesStore } from '@/store/devices'
 import { useTemplateStore } from '@/store/templates'
 import { useClientsStore } from '@/store/clients'
@@ -57,9 +61,14 @@ definePageMeta({
   middleware: ['authentication']
 })
 
-const devices = useDevicesStore().devices
-const templates = useTemplateStore().templates
-const clients = useClientsStore().clients
+const templates = ref([{ name: 'Seleccione un template', id: '' },
+  ...useTemplateStore().templates
+])
+const clients = ref([
+  { name: 'Seleccione un cliente', id: '' },
+  ...useClientsStore().clients
+])
+
 const people = [
   { name: 'Wade Cooper' },
   { name: 'Arlene Mccoy' },

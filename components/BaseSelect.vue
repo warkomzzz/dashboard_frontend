@@ -31,9 +31,11 @@
               :key="item.item"
               :value="item"
               as="template"
-              @click="() => {
-                $emit('selected', item)
-              }"
+              @click="
+                () => {
+                  $emit('selected', item)
+                }
+              "
             >
               <li
                 :class="[
@@ -85,11 +87,15 @@ const props = defineProps({
   label: {
     type: String,
     default: ''
+  },
+  index: {
+    type: Number,
+    default: 0
   }
 })
-const { data, title } = toRefs(props)
+const { data, title, label, index } = toRefs(props)
 
 defineEmits(['selected'])
 
-const selectedData = ref(data.value[0])
+const selectedData = ref(data.value[index.value])
 </script>
