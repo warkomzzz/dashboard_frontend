@@ -8,6 +8,9 @@ export const useUsersStore = defineStore('users', {
   getters: {
     getUserById: (state) => (id) => {
       return state.users.find((user) => user._id === id)
+    },
+    getUsersByPlantId: (state) => (id) => {
+      return state.users.filter((user) => user.plantId === id)
     }
   },
   actions: {
@@ -22,28 +25,30 @@ export const useUsersStore = defineStore('users', {
       this.users = data.value.data
     },
     async registerUser (user) {
-      const { error } = await useFetch(`${config.BASE_URL}/users`, {
+      const { data, error } = await useFetch(`${config.BASE_URL}/users`, {
         headers: {
           token: useAuthStore().user.token
         },
         method: 'POST',
         body: user
       })
-      this.getUsers()
+      await this.getUsers()
       if (error.value) throw new Error(error.value)
+      return data
     },
     async deleteUser (id) {
-      const { error } = await useFetch(`${config.BASE_URL}/users/${id}`, {
+      const { data, error } = await useFetch(`${config.BASE_URL}/users/${id}`, {
         headers: {
           token: useAuthStore().user.token
         },
         method: 'DELETE'
       })
-      this.getUsers()
+      await this.getUsers()
       if (error.value) throw new Error(error.value)
+      return data
     },
     async updateUser (id, user) {
-      const { error } = await useFetch(`${config.BASE_URL}/users/${id}`, {
+      const { data, error } = await useFetch(`${config.BASE_URL}/users/${id}`, {
         headers: {
           token: useAuthStore().user.token
         },
@@ -52,6 +57,7 @@ export const useUsersStore = defineStore('users', {
       })
       this.getUsers()
       if (error.value) throw new Error(error.value)
+      return data
     }
   }
 })

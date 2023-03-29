@@ -1,54 +1,66 @@
 <template>
-  <div
-    class="relative flex flex-col min-w-0 break-words bg-white shadow-xl dark:bg-slate-850 dark:shadow-dark-xl rounded-2xl bg-clip-border p-4"
-  >
-    <div class="flex justify-between">
-      <h3 class="">
-        <i class="fa" aria-hidden="true" style="font-size: 30px"></i>
-        <span> Hola </span>
-      </h3>
-      <h5 class="card-category pull-right">Hace 30 días</h5>
-    </div>
-    <div class="chart-area" style="height: 300px">
-      <Bar :data="data" :options="options" class="h-full" />
-    </div>
-    <div class="card">
-      <div class="d-flex justify-content-between align-items-center py-2 px-4">
-        <h4 class="m-0 text-yellow-200">Totalizador</h4>
+  <Card class="px-0 bg-slate-500 h-min flex flex-col items-center justify-center">
+    <template #main>
+      <div class="flex w-full justify-between px-4 items-center">
+        <div class="flex items-center">
+          <IconTemperature v-if="config.icon === 'temperature'" :color="config.fontColor" size="40"/>
+          <IconSunHigh v-if="config.icon === 'sun'" :color="config.fontColor" size="40"/>
+          <IconWindmillFilled v-if="config.icon === 'windmill'" :color="config.fontColor" size="40"/>
+          <IconRipple v-if="config.icon === 'ripple'" :color="config.fontColor" size="40"/>
+          <IconDropletFilled v-if="config.icon === 'droplet'" :color="config.fontColor" size="40"/>
+          <IconCloudRain v-if="config.icon === 'cloudrain'" :color="config.fontColor" size="40"/>
+            <span class="text-[#67748E]" :class="config.font">
+              {{ value.toFixed(config.decimalPlaces) }} {{ config.unit }}
+            </span>
+        </div>
+        <span class="text-[12px] text-[#67748E]">
+        Hace {{ getTimeAgo((Date.now() - Date.now()) / 1000) }}
+        </span>
       </div>
-    </div>
-  </div>
+      <LineChart :ncconfig="config" />
+          <div class="flex justify-between items-center w-full text-[#67748E] px-4 py-2">
+            <span>Totalizador</span>
+            <span class="text-lg text-[#67748E]">99999m<sup>3</sup></span>
+          </div>
+    </template>
+  </Card>
 </template>
 
-<script>
-import {
-  Chart as ChartJS,
-  Title,
-  Tooltip,
-  Legend,
-  BarElement,
-  CategoryScale,
-  LinearScale
-} from 'chart.js'
-import { Bar } from 'vue-chartjs'
+<script setup>
+import { IconTemperature, IconSunHigh, IconWindmillFilled, IconRipple, IconDropletFilled, IconCloudRain } from '@tabler/icons-vue'
+import LineChart from '@/components/Chart/LineChart.vue'
 
-ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend)
+const props = defineProps({
+  config: {
+    type: Object,
+    default: () => {}
+  }
+})
+const value = ref(0)
+const { config } = toRefs(props)
 
-export default {
-  name: 'RtnumberChart',
-  components: {
-    Bar
-  },
-  data () {
-    return {
-      data: {
-        labels: ['January', 'February', 'March'],
-        datasets: [{ data: [40, 20, 12] }]
-      },
-      options: {
-        responsive: true
-      }
-    }
+const getTimeAgo = (seconds) => {
+  if (seconds < 0) {
+    seconds = 0
+  }
+
+  if (seconds < 59) {
+    return seconds.toFixed() + ' segundos'
+  }
+
+  if (seconds > 59 && seconds <= 3600) {
+    seconds = seconds / 60
+    return seconds.toFixed() + ' minutos'
+  }
+
+  if (seconds > 3600 && seconds <= 86400) {
+    seconds = seconds / 3600
+    return seconds.toFixed() + ' horas'
+  }
+
+  if (seconds > 86400) {
+    seconds = seconds / 86400
+    return seconds.toFixed() + ' dias'
   }
 }
 </script>

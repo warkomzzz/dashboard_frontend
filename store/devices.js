@@ -5,6 +5,11 @@ export const useDevicesStore = defineStore('devices', {
   state: () => ({
     devices: null
   }),
+  getters: {
+    getDevicesByPlantId: (state) => (id) => {
+      return state.devices.filter((device) => device.plantId === id)
+    }
+  },
   actions: {
     async getDevices () {
       const { data, error } = await useFetch(

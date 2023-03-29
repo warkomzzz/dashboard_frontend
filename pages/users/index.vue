@@ -3,7 +3,7 @@
     <Card title="Lista de Usuarios">
       <template #main>
         <div class="flex justify-end">
-          <BaseButton @click="router.push('/users/register')">
+          <BaseButton class="py-2 px-3" @click="router.push('/users/register')">
             <template #name>
               <div class="flex items-center">
                 <IconPlus class="w-5 h-5" />
@@ -44,8 +44,9 @@ definePageMeta({
   description: 'Usuarios page',
   middleware: ['authentication']
 })
+const userState = useUsersStore()
 const router = useRouter()
-const users = useUsersStore().users
+const users = userState.users
 const header = ['Nombre', 'Email', 'Telefono', 'Rol', 'Cliente']
 const columns = ['name', 'email', 'cellphone', 'role', 'clientName']
 const userId = ref('')
@@ -63,16 +64,14 @@ const deleteUser = () => {
     cancelButtonColor: '#d33',
     confirmButtonText: 'Si, eliminar',
     cancelButtonText: 'Cancelar'
-  }).then((result) => {
+  }).then(async (result) => {
     if (result.isConfirmed) {
-      useUsersStore()
-        .deleteUser(userId.value)
-        .then(() => {
-          Swal.fire('Eliminado', 'El usuario ha sido eliminado.', 'success')
-        })
-        .catch(() => {
-          Swal.fire('Error!', 'El usuario no ha sido eliminado.', 'error')
-        })
+      try {
+        await userState.deleteUser(userId.value)
+        Swal.fire('Eliminado', 'El usuario ha sido eliminado.', 'success')
+      } catch (error) {
+        Swal.fire('Error!', 'El usuario no ha sido eliminado.', 'error')
+      }
     }
   })
 }

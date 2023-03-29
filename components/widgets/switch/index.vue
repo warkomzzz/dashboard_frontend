@@ -1,22 +1,49 @@
 <!-- eslint-disable vue/multi-word-component-names -->
 <template>
-  <div
-    class="relative flex flex-col min-w-0 break-words bg-white shadow-xl dark:bg-slate-850 dark:shadow-dark-xl rounded-2xl bg-clip-border p-4"
-  >
-    <h1>Home - Pump</h1>
-    <div class="flex justify-between">
-      <IconChartLine
-        class="text-gray-400"
-        :class="[send ? 'text-pink-400' : 'text-gray-400']"
-      />
-      <baseswitch @switch="toggle" />
-    </div>
-  </div>
+  <Card :title="`${config.selectedDevice.name} - ${config.variableFullName}`" class="h-min">
+    <template #main>
+      <div class="flex justify-between">
+        <IconTemperature v-if="config.icon === 'temperature'"
+          class="w-8 h-8"
+          :color="[send ? config.fontColor : '#67748E']"
+        />
+        <IconSunHigh v-if="config.icon === 'sun'"
+          class="w-8 h-8"
+          :color="[send ? config.fontColor : '#67748E']"
+        />
+        <IconWindmillFilled v-if="config.icon === 'windmill'"
+          class="w-8 h-8"
+          :color="[send ? config.fontColor : '#67748E']"
+        />
+        <IconRipple v-if="config.icon === 'ripple'"
+          class="w-8 h-8"
+          :color="[send ? config.fontColor : '#67748E']"
+        />
+        <IconDropletFilled v-if="config.icon === 'droplet'"
+          class="w-8 h-8"
+          :color="[send ? config.fontColor : '#67748E']"
+        />
+        <IconCloudRain v-if="config.icon === 'cloudrain'"
+          class="w-8 h-8"
+          :color="[send ? config.fontColor : '#67748E']"
+        />
+        <baseswitch @switch="toggle" />
+      </div>
+    </template>
+  </Card>
 </template>
 
 <script setup>
-import { IconChartLine } from '@tabler/icons-vue'
+import { IconTemperature, IconSunHigh, IconWindmillFilled, IconRipple, IconDropletFilled, IconCloudRain } from '@tabler/icons-vue'
 import baseswitch from '~~/components/BaseSwitch.vue'
+
+const props = defineProps({
+  config: {
+    type: Object,
+    default: () => {}
+  }
+})
+const { config } = toRefs(props)
 
 const send = ref(true)
 const toggle = (enabled) => {

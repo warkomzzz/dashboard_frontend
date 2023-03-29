@@ -40,3 +40,6 @@ npm run preview
 ```
 
 Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+
+- [] Crear Template
+- [] Crear formulario para la creacion de los templates.

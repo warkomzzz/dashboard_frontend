@@ -31,7 +31,7 @@
               placeholder="Contraseña"
               @blur="handleBlurPassword"
             />
-            <BaseButton class="w-full" type="submit" @click="login()">
+            <BaseButton class="w-full py-3" type="submit" @click="login()">
               <template #name>
                 <div class="flex items-center justify-center">
                   <IconLock class="w-5 h-5" />

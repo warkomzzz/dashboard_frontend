@@ -2,10 +2,6 @@
   <div
     class="relative flex flex-col min-w-0 break-words bg-white shadow-xl dark:bg-slate-850 dark:shadow-dark-xl rounded-2xl bg-clip-border"
   >
-    <h1>Dashboard</h1>
-    <rtnumberchart />
-    <buttonwidget />
-    <switchwidget />
   </div>
 </template>
 
@@ -18,5 +14,11 @@ definePageMeta({
   title: 'Dashboard',
   description: 'Dashboard page',
   middleware: ['authentication']
+})
+
+const config = ref({
+  font: 'text-2xl',
+  decimalPlaces: 2,
+  unit: '°C'
 })
 </script>

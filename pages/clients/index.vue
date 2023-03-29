@@ -3,7 +3,7 @@
     <Card title="Lista de Clientes">
       <template #main>
         <div class="flex justify-end">
-          <BaseButton @click="$router.push('/clients/createclient')">
+          <BaseButton class="py-2 px-3" @click="$router.push('/clients/create')">
             <template #name>
               <div class="flex items-center">
                 <IconPlus class="w-5 h-5" />
@@ -17,7 +17,7 @@
             <BaseButtonIcon @click="editClient()">
               <IconEdit class="w-5 h-5" />
             </BaseButtonIcon>
-            <BaseButtonIcon @click="() => $router.push('/clients/1')">
+            <BaseButtonIcon @click="deleteClient()">
               <IconTrash class="w-5 h-5" />
             </BaseButtonIcon>
           </template>
@@ -41,13 +41,32 @@ definePageMeta({
   middleware: ['authentication']
 })
 const router = useRouter()
-
-const clients = useClientsStore().clients
+const clientsState = useClientsStore()
+const clients = clientsState.clients
 const clientId = ref('')
 
 const selectRow = (row) => {
-  console.log(row)
   clientId.value = row._id
+}
+
+const deleteClient = () => {
+  Swal.fire({
+    title: '¿Estas seguro?',
+    text: 'El cliente sera eliminado permanentemente',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonText: 'Si, eliminar',
+    cancelButtonText: 'No, cancelar'
+  }).then(async (result) => {
+    if (result.isConfirmed) {
+      try {
+        await clientsState.deleteClient(clientId.value)
+        Swal.fire('Eliminado!', 'El cliente ha sido eliminado.', 'success')
+      } catch (error) {
+        Swal.fire('Error!', 'El cliente no ha sido eliminado.', 'error')
+      }
+    }
+  })
 }
 const editClient = () => {
   Swal.fire({
@@ -65,5 +84,5 @@ const editClient = () => {
 }
 
 const header = ['Nombre', 'Direccion', 'Telefono']
-const columns = ['name', 'address', 'cellphone']
+const columns = ['name', 'address', 'phone']
 </script>

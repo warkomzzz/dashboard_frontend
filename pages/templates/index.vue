@@ -3,7 +3,7 @@
     <Card title="Lista de Clientes">
       <template #main>
         <div class="flex justify-end">
-          <BaseButton>
+          <BaseButton class="py-2 px-3" @click="$router.push('/templates/create')">
             <template #name>
               <div class="flex items-center">
                 <IconPlus class="w-5 h-5" />

@@ -61,7 +61,7 @@
               @selected="selectedRol"
             />
           </div>
-          <BaseButton class="max-w-md" @click="editUser()">
+          <BaseButton class="max-w-md py-2 px-3" @click="editUser()">
             <template #name> Editar Usuario </template>
           </BaseButton>
         </form>
@@ -82,7 +82,8 @@ definePageMeta({
   middleware: ['authentication']
 })
 const router = useRouter()
-const user = useUsersStore().getUserById(router.currentRoute.value.params.id)
+const userState = useUsersStore()
+const user = userState.getUserById(router.currentRoute.value.params.id)
 
 const clients = ref([
   { name: 'Seleccione un cliente', id: 0 },
@@ -132,9 +133,9 @@ const selectedRol = (item) => {
   rolValue.value = item.value
 }
 
-const editUser = () => {
-  useUsersStore()
-    .updateUser(router.currentRoute.value.params.id, {
+const editUser = async () => {
+  try {
+    await userState.updateUser(router.currentRoute.value.params.id, {
       name: name.value,
       email: email.value,
       cellphone: phone.value,
@@ -143,25 +144,24 @@ const editUser = () => {
       plantId: plantId.value,
       role: rolValue.value
     })
-    .then(() => {
-      Swal.fire({
-        title: 'Usuario editado',
-        text: 'El usuario se edito correctamente',
-        icon: 'success',
-        showConfirmButton: false,
-        timer: 1500
-      }).then(() => {
-        router.push('/users')
-      })
+
+    Swal.fire({
+      title: 'Usuario editado',
+      text: 'El usuario se edito correctamente',
+      icon: 'success',
+      showConfirmButton: false,
+      timer: 1500
+    }).then(() => {
+      router.push('/users')
     })
-    .catch((err) => {
-      Swal.fire({
-        title: 'Error al editar usuario',
-        text: err,
-        icon: 'error',
-        showConfirmButton: false,
-        timer: 1500
-      })
+  } catch (error) {
+    Swal.fire({
+      title: 'Error al editar usuario',
+      text: error,
+      icon: 'error',
+      showConfirmButton: false,
+      timer: 1500
     })
+  }
 }
 </script>

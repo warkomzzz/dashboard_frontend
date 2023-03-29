@@ -58,7 +58,7 @@
               @selected="selectedRol"
             />
           </div>
-          <BaseButton class="max-w-md" @click="registerUser()">
+          <BaseButton class="max-w-md py-2 px-3" @click="registerUser()">
             <template #name> Registrar Usuario </template>
           </BaseButton>
         </form>
@@ -72,7 +72,6 @@ import Swal from 'sweetalert2'
 import { useRouter } from 'vue-router'
 import { useUsersStore } from '~~/store/users'
 import { useClientsStore } from '~~/store/clients'
-import { useTemplateStore } from '~~/store/templates'
 
 definePageMeta({
   title: 'Registrar Usuario',
@@ -80,6 +79,7 @@ definePageMeta({
   middleware: ['authentication']
 })
 const router = useRouter()
+const userState = useUsersStore()
 const rol = [
   { name: 'Seleccione un rol', id: 0 },
   { name: 'Administrador', value: 'admin' },
@@ -110,10 +110,8 @@ const selectedPlant = (item) => {
 const selectedRol = (item) => {
   rolValue.value = item.value
 }
-const templates = useTemplateStore().templates
 
-const registerUser = () => {
-  console.log(templates)
+const registerUser = async () => {
   const data = {
     name: name.value,
     email: email.value,
@@ -124,26 +122,24 @@ const registerUser = () => {
     cellphone: phone.value,
     clientName: clientName.value
   }
-  useUsersStore()
-    .registerUser(data)
-    .then(() => {
-      Swal.fire({
-        title: 'Usuario registrado',
-        text: 'El usuario se ha registrado correctamente',
-        icon: 'success',
-        showConfirmButton: false,
-        timer: 2000
-      }).then(() => {
-        router.push({ path: '/users' })
-      })
+  try {
+    await userState.registerUser(data)
+    Swal.fire({
+      title: 'Usuario registrado',
+      text: 'El usuario se ha registrado correctamente',
+      icon: 'success',
+      showConfirmButton: false,
+      timer: 2000
+    }).then(() => {
+      router.push({ path: '/users' })
     })
-    .catch(() => {
-      Swal.fire({
-        title: 'Error al registrar usuario',
-        text: 'Ha ocurrido un error al registrar el usuario',
-        icon: 'error',
-        confirmButtonText: 'Aceptar'
-      })
+  } catch (error) {
+    Swal.fire({
+      title: 'Error al registrar usuario',
+      text: 'Ha ocurrido un error al registrar el usuario',
+      icon: 'error',
+      confirmButtonText: 'Aceptar'
     })
+  }
 }
 </script>

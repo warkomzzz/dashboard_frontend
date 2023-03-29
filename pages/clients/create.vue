@@ -49,19 +49,22 @@
               placeholder="Ingrese las plantas de la compañia"
               class="w-full min-w-[140px]"
             />
-            <BaseButtonIcon @click="addPlant()" class=" rounded-full">
+            <BaseButtonIcon class=" rounded-full" @click="addPlant()">
               <IconPlus class="" />
             </BaseButtonIcon>
 
           </div>
           <BaseTable :data="plants" :headers="['Id', 'Nombre']" :columns="['id', 'name']" :actions="true" @selected="selectRow">
             <template #actions>
+              <BaseButtonIcon class="rounded-full" @click="editPlant()">
+                <IconEdit class="w-5 h-5" />
+              </BaseButtonIcon>
               <BaseButtonIcon class="rounded-full" @click="deletePlant()">
                 <IconTrash class="w-5 h-5" />
               </BaseButtonIcon>
             </template>
           </BaseTable>
-          <BaseButton class="" @click="registerClient()">
+          <BaseButton class="py-3" @click="registerClient()">
             <template #name> Registrar cliente </template>
           </BaseButton>
         </form>
@@ -83,6 +86,7 @@ definePageMeta({
   middleware: ['authentication']
 })
 const router = useRouter()
+const clientsStore = useClientsStore()
 
 const name = ref('')
 const address = ref('')
@@ -90,6 +94,18 @@ const phone = ref('')
 const logo = ref('')
 const plants = ref([])
 const plantName = ref('')
+
+const editPlant = () => {
+  if (validateAddPant()) {
+    plants.value = plants.value.map((plant) => {
+      if (plant.id === plantId.value) {
+        plant.name = plantName.value
+      }
+      return plant
+    })
+    plantName.value = ''
+  }
+}
 
 const addPlant = () => {
   if (validateAddPant()) {
@@ -124,18 +140,19 @@ const deletePlant = () => {
     }
   })
 }
-const registerClient = () => {
-  useClientsStore().createClient({
-    name: name.value,
-    address: address.value,
-    phone: phone.value,
-    logoImageUrl: logo.value,
-    plants: plants.value
-  }).then(() => {
+const registerClient = async () => {
+  try {
+    await clientsStore.createClient({
+      name: name.value,
+      address: address.value,
+      phone: phone.value,
+      logoImageUrl: logo.value,
+      plants: plants.value
+    })
     Swal.fire('Exito', 'El cliente ha sido registrado', 'success')
     router.push('/clients')
-  }).catch((error) => {
+  } catch (error) {
     Swal.fire('Error', error.message, 'error')
-  })
+  }
 }
 </script>

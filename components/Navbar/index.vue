@@ -32,14 +32,14 @@
           <div class="relative h-10 w-72 min-w-[200px]">
             <BaseSelect :data="devices" />
           </div>
-          <BaseButton>
+          <BaseButton class="p-2">
             <template #name>
               <IconLogout class="w-5 h-5" />
             </template>
           </BaseButton>
           <div>
             <button
-              class="middle none center flex items-center justify-center rounded-lg p-3 font-sans text-xs font-bold uppercase text-pink-500 transition-all hover:bg-pink-500/10 active:bg-pink-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
+              class="middle none center flex items-center justify-center rounded-lg p-2 font-sans text-xs font-bold uppercase text-pink-500 transition-all hover:bg-pink-500/10 active:bg-pink-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
               data-ripple-dark="true"
               data-popover-target="notifications-menu"
               @click="showNotifications = !showNotifications"
@@ -95,7 +95,7 @@
           </div>
         </div>
         <button
-          class="middle none center lg:hidden items-center justify-center rounded-lg p-3 font-sans text-xs font-bold uppercase text-pink-500 transition-all hover:bg-pink-500/10 active:bg-pink-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none flex"
+          class="middle none center lg:hidden items-center justify-center rounded-lg p-2 font-sans text-xs font-bold uppercase text-pink-500 transition-all hover:bg-pink-500/10 active:bg-pink-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none flex"
           @click="shownavbar = !shownavbar"
         >
           <IconDotsVertical class="text-lg w-9 leading-none hidden lg:inline" />
