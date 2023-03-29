@@ -5,6 +5,11 @@ export const useTemplateStore = defineStore('templates', {
   state: () => ({
     templates: null
   }),
+  getters: {
+    getTemplateById: (state) => (id) => {
+      return state.templates.find((template) => template._id === id)
+    }
+  },
   actions: {
     async getTemplates () {
       const { data, error } = await useFetch(`${config.BASE_URL}/templates`, {
@@ -22,6 +27,29 @@ export const useTemplateStore = defineStore('templates', {
           token: useAuthStore().user.token
         },
         body: template
+      })
+      if (error.value) throw new Error(error.value)
+      await this.getTemplates()
+      return data
+    },
+    async updateTemplate (id, template) {
+      const { data, error } = await useFetch(`${config.BASE_URL}/templates/${id}`, {
+        method: 'PUT',
+        headers: {
+          token: useAuthStore().user.token
+        },
+        body: template
+      })
+      if (error.value) throw new Error(error.value)
+      await this.getTemplates()
+      return data
+    },
+    async deleteTemplate (id) {
+      const { data, error } = await useFetch(`${config.BASE_URL}/templates/${id}`, {
+        method: 'DELETE',
+        headers: {
+          token: useAuthStore().user.token
+        }
       })
       if (error.value) throw new Error(error.value)
       await this.getTemplates()

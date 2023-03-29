@@ -2,7 +2,7 @@
   <div>
     <Card title="Crear Widgets">
       <template #main>
-        <BaseSelect @selected="selectedWidgetType" :data="widgetsTypes" label="Tipo de Widget" class="w-2/5 mb-2"/>
+        <BaseSelect :data="widgetsTypes" label="Tipo de Widget" class="w-2/5 mb-2" @selected="selectedWidgetType"/>
         <!-- Numberchart Form -->
         <div v-if="selectedWidget === 'rtnumberchart'" class="flex justify-between">
           <div class="flex flex-col gap-4 w-2/5">
@@ -16,10 +16,10 @@
               class="w-full" placeholder="Ingrese la frecuencia de actualización" />
             <BaseInput id="max" v-model="ncconfig.max" input-type="number" label="Valor máximo" class="w-full" placeholder="Ingrese el valor máximo del eje y"/>
             <BaseInput id="min" v-model="ncconfig.min" input-type="number" label="Valor mínimo" class="w-full" placeholder="Ingrese el valor mínimo del eje y"/>
-            <BaseSelect @selected="selectedIconValueNcconfig" label="Icono" :data="icons" />
-            <BaseSelect @selected="selectedFontValueNcconfig" label="Tamaño de fuente" :data="fontSizes" />
-            <BaseSelect @selected="selectedColorValueNcconfig" label="Color de fuente" :data="fontColors" />
-            <BaseSelect @selected="selectedWidgetSizeNcconfig" label="Tamaño de widget" :data="widgetSizes" />
+            <BaseSelect label="Icono" :data="icons" @selected="selectedIconValueNcconfig" />
+            <BaseSelect label="Tamaño de fuente" :data="fontSizes" @selected="selectedFontValueNcconfig" />
+            <BaseSelect label="Color de fuente" :data="fontColors" @selected="selectedColorValueNcconfig" />
+            <BaseSelect label="Tamaño de widget" :data="widgetSizes" @selected="selectedWidgetSizeNcconfig" />
           </div>
           <rtnumberchart class="w-1/2" :config="ncconfig" />
         </div>
@@ -29,10 +29,10 @@
             <BaseInput
             id="name" v-model="indicatorConfig.variableFullName" label="Nombre de Variable" placeholder="Ingrese el nombre de la variable"
               class="w-full" />
-            <BaseSelect @selected="selectedIconValueIndicator" label="Icono" :data="icons" />
-            <BaseSelect @selected="selectedFontValueIndicator" label="Tamaño de fuente" :data="fontSizes" />
-            <BaseSelect @selected="selectedColorValueIndicator" label="Color de fuente" :data="fontColors" />
-            <BaseSelect @selected="selectedWidgetSizeIndicator" label="Tamaño de widget" :data="widgetSizes" />
+            <BaseSelect label="Icono" :data="icons" @selected="selectedIconValueIndicator" />
+            <BaseSelect label="Tamaño de fuente" :data="fontSizes" @selected="selectedFontValueIndicator" />
+            <BaseSelect label="Color de fuente" :data="fontColors" @selected="selectedColorValueIndicator" />
+            <BaseSelect label="Tamaño de widget" :data="widgetSizes" @selected="selectedWidgetSizeIndicator" />
           </div>
           <indicatorWidget class="w-1/2" :config="indicatorConfig" />
         </div>
@@ -42,10 +42,10 @@
             <BaseInput
             id="name" v-model="switchconfig.variableFullName" label="Nombre de Variable" placeholder="Ingrese el nombre de la variable"
               class="w-full" />
-            <BaseSelect @selected="selectedIconValueSwitch" label="Icono" :data="icons" />
-            <BaseSelect @selected="selectedFontValueSwitch" label="Tamaño de fuente" :data="fontSizes" />
-            <BaseSelect @selected="selectedColorValueSwitch" label="Color de fuente" :data="fontColors" />
-            <BaseSelect @selected="selectedWidgetSizeSwitch" label="Tamaño de widget" :data="widgetSizes" />
+            <BaseSelect label="Icono" :data="icons" @selected="selectedIconValueSwitch" />
+            <BaseSelect label="Tamaño de fuente" :data="fontSizes" @selected="selectedFontValueSwitch" />
+            <BaseSelect label="Color de fuente" :data="fontColors" @selected="selectedColorValueSwitch" />
+            <BaseSelect label="Tamaño de widget" :data="widgetSizes" @selected="selectedWidgetSizeSwitch" />
           </div>
           <switchwidget class="w-1/2" :config="switchconfig" />
         </div>
@@ -57,10 +57,10 @@
               class="w-full" />
             <BaseInput id="message" v-model="buttonconfig.message" label="Mensaje" placeholder="Ingrese el mensaje de envio" />
             <BaseInput id="textButton" v-model="buttonconfig.textButton" label="Texto del botón" placeholder="Ingrese el texto del botón"/>
-            <BaseSelect @selected="selectedIconValueButton" label="Icono" :data="icons" />
-            <BaseSelect @selected="selectedFontValueButton" label="Tamaño de fuente" :data="fontSizes" />
-            <BaseSelect @selected="selectedColorValueButton" label="Color de fuente" :data="fontColors" />
-            <BaseSelect @selected="selectedWidgetSizeButton" label="Tamaño de widget" :data="widgetSizes" />
+            <BaseSelect label="Icono" :data="icons" @selected="selectedIconValueButton" />
+            <BaseSelect label="Tamaño de fuente" :data="fontSizes" @selected="selectedFontValueButton" />
+            <BaseSelect label="Color de fuente" :data="fontColors" @selected="selectedColorValueButton" />
+            <BaseSelect label="Tamaño de widget" :data="widgetSizes" @selected="selectedWidgetSizeButton" />
           </div>
           <buttonwidget class="w-1/2" :config="buttonconfig" />
         </div>
@@ -94,8 +94,15 @@
         </div>
       </template>
     </Card>
-    <div class="w-full flex flex-wrap gap-4">
-      <div v-for="widget in widgets" :key="widget" :class="[widget.width]">
+    <div class="w-full flex flex-wrap gap-4 mt-4">
+      <div
+        v-for="(widget, index) in widgets"
+        :key="index" :class="[widget.width]">
+        <BaseButton class="p-1" @click="deleteWidget(index)">
+          <template #name>
+            <IconTrash class="w-6 h-6"/>
+          </template>
+        </BaseButton>
         <rtnumberchart v-if="widget.widget === 'rtnumberchart'" :config="widget"/>
         <indicatorWidget v-if="widget.widget === 'indicator'" :config="widget"/>
         <switchwidget v-if="widget.widget === 'switch'" :config="widget"/>
@@ -106,6 +113,7 @@
   </div>
 </template>
 <script setup>
+import { IconTrash } from '@tabler/icons-vue'
 import Swal from 'sweetalert2'
 import { useRouter } from 'vue-router'
 import rtnumberchart from '../../components/widgets/charts/AdminChart.vue'
@@ -280,6 +288,9 @@ const saveWidget = () => {
     default:
       break
   }
+}
+const deleteWidget = (index) => {
+  widgets.value.splice(index, 1)
 }
 const selectedWidgetType = (item) => {
   selectedWidget.value = item.value
