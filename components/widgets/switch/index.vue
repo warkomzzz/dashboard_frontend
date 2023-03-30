@@ -47,7 +47,6 @@ const { config } = toRefs(props)
 
 const send = ref(true)
 const toggle = (enabled) => {
-  console.log('enabled: ', enabled)
   if (enabled) {
     send.value = true
   } else {
