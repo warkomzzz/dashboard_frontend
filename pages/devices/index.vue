@@ -31,7 +31,7 @@
         </div>
       </div>
       <div class="flex justify-end">
-        <BaseButton @click="addDevice" class="px-3 py-2">
+        <BaseButton class="px-3 py-2" @click="addDevice">
           <template #name>
             <div class="flex items-center">
               <IconPlus class="w-5 h-5" />
@@ -81,7 +81,7 @@
           >
           <IconDatabase size="30px" class=" inline-table" :color="[item.saverRules[0].status ? '#08f0c1' : '#ccc']"/>
               <NSwitch v-model:value="item.saverRules[0].status" size="small" class="mx-1" @click="updateSaverRule(item.saverRules[0])"/>
-              <BaseButton class="p-1 mr-1">
+              <BaseButton class="p-1 mr-1" @click="editDevice(item.dId)">
                 <template #name>
                   <IconEdit class="w-5 h-5" />
                 </template>
@@ -105,6 +105,7 @@
 import { IconPlus, IconTrash, IconEdit, IconDatabase } from '@tabler/icons-vue'
 import { NSwitch, NSelect } from 'naive-ui'
 import Swal from 'sweetalert2'
+import { useRouter } from 'vue-router'
 import { useDevicesStore } from '@/store/devices'
 import { useTemplateStore } from '@/store/templates'
 import { useClientsStore } from '@/store/clients'
@@ -115,6 +116,7 @@ definePageMeta({
   description: 'Dispositivos page',
   middleware: ['authentication']
 })
+const router = useRouter()
 const deviceStore = useDevicesStore()
 const devices = computed(() => deviceStore.devices)
 
@@ -205,5 +207,9 @@ const deleteDevice = async (dId) => {
       text: 'Algo salió mal!'
     })
   }
+}
+
+const editDevice = (dId) => {
+  router.push(`/devices/${dId}`)
 }
 </script>

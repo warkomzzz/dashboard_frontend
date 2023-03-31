@@ -9,6 +9,9 @@ export const useDevicesStore = defineStore('devices', {
   getters: {
     getDevicesByPlantId: (state) => (id) => {
       return state.devices.filter((device) => device.plantId === id)
+    },
+    getDeviceBydId: (state) => (id) => {
+      return state.devices.find((device) => device.dId === id)
     }
   },
   actions: {
@@ -53,6 +56,18 @@ export const useDevicesStore = defineStore('devices', {
             headers: {
               token: useAuthStore().user.token
             }
+          })
+      if (error.value) throw new Error(error.value)
+      await this.getDevices()
+    },
+    async updateDevice (device) {
+      const { data, error } = await useFetch(
+          `${config.BASE_URL}/devices/${device.dId}`, {
+            method: 'PUT',
+            headers: {
+              token: useAuthStore().user.token
+            },
+            body: device
           })
       if (error.value) throw new Error(error.value)
       await this.getDevices()
