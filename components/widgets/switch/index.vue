@@ -27,7 +27,9 @@
           class="w-8 h-8"
           :color="[send ? config.fontColor : '#67748E']"
         />
-        <baseswitch @switch="toggle" />
+        <n-switch
+          v-model:value="send">
+        </n-switch>
       </div>
     </template>
   </Card>
@@ -35,7 +37,7 @@
 
 <script setup>
 import { IconTemperature, IconSunHigh, IconWindmillFilled, IconRipple, IconDropletFilled, IconCloudRain } from '@tabler/icons-vue'
-import baseswitch from '~~/components/BaseSwitch.vue'
+import { NSwitch } from 'naive-ui'
 
 const props = defineProps({
   config: {
@@ -46,11 +48,4 @@ const props = defineProps({
 const { config } = toRefs(props)
 
 const send = ref(true)
-const toggle = (enabled) => {
-  if (enabled) {
-    send.value = true
-  } else {
-    send.value = false
-  }
-}
 </script>

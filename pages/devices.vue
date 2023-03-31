@@ -6,29 +6,32 @@
       <h1>Agregar Dispositivos</h1>
       <div class="flex flex-wrap gap-2 mt-4">
         <div class="w-1/4">
-          <BaseSelect :data="clients" title="Empresa" />
+          <label>Clientes</label>
+          <n-select :options="clients" placeholder="Seleccione la empresa" label-field="name" value-field="name" @update:value="loadPlants" />
         </div>
         <div class="w-1/4">
-          <BaseSelect :data="people" title="Planta" />
+          <label>Plantas</label>
+          <n-select :options="plants" placeholder="Seleccione la planta" label-field="name" value-field="name" @update:value="handlePlants"/>
         </div>
         <div class="w-1/4">
           <label for="" class="text-gray-700 font-medium text-sm"
             >Nombre de Dispositivo</label
           >
-          <BaseInput size="" placeholder="Nombre de dispositivo" />
+          <BaseInput v-model="newDevice.name"  size="small" placeholder="Nombre de dispositivo" />
         </div>
         <div class="w-1/4">
           <label for="" class="text-gray-700 font-medium text-sm"
             >Id de Dipositivo</label
           >
-          <BaseInput size="" placeholder="Id de dispositivo" />
+          <BaseInput v-model="newDevice.dId" size="" placeholder="Id de dispositivo" />
         </div>
         <div class="w-1/4">
-          <BaseSelect :data="templates" title="Template" />
+          <label>Templates</label>
+          <n-select :options="templates" placeholder="Seleccione el template" label-field="name" value-field="name" @update:value="handleTemplates" />
         </div>
       </div>
       <div class="flex justify-end">
-        <BaseButton>
+        <BaseButton @click="addDevice" class="px-3 py-2">
           <template #name>
             <div class="flex items-center">
               <IconPlus class="w-5 h-5" />
@@ -76,14 +79,14 @@
           <td
             class="p-2 align-middle bg-transparent border-b whitespace-nowrap shadow-transparent"
           >
-          <IconDatabase size="30px" class=" inline-table" />
-              <BaseSwitch class=" align-middle mr-1" />
+          <IconDatabase size="30px" class=" inline-table" :color="[item.saverRules[0].status ? '#08f0c1' : '#ccc']"/>
+              <NSwitch v-model:value="item.saverRules[0].status" size="small" class="mx-1" @click="updateSaverRule(item.saverRules[0])"/>
               <BaseButton class="p-1 mr-1">
                 <template #name>
                   <IconEdit class="w-5 h-5" />
                 </template>
               </BaseButton>
-              <BaseButton class="p-1">
+              <BaseButton class="p-1" @click="deleteDevice(item.dId)">
                 <template #name>
                   <IconTrash class="w-5 h-5" />
                 </template>
@@ -100,10 +103,12 @@
 
 <script setup>
 import { IconPlus, IconTrash, IconEdit, IconDatabase } from '@tabler/icons-vue'
-import BaseTable from '~~/components/BaseTable.vue'
+import { NSwitch, NSelect } from 'naive-ui'
+import Swal from 'sweetalert2'
 import { useDevicesStore } from '@/store/devices'
 import { useTemplateStore } from '@/store/templates'
 import { useClientsStore } from '@/store/clients'
+import { randomCharacters } from '@/utils/functions'
 
 definePageMeta({
   title: 'Dispositivos',
@@ -111,24 +116,39 @@ definePageMeta({
   middleware: ['authentication']
 })
 const deviceStore = useDevicesStore()
-const devices = deviceStore.devices
+const devices = computed(() => deviceStore.devices)
 
 const templates = ref([{ name: 'Seleccione un template', id: '' },
   ...useTemplateStore().templates
 ])
 const clients = ref([
-  { name: 'Seleccione un cliente', id: '' },
   ...useClientsStore().clients
 ])
-
-const people = [
-  { name: 'Wade Cooper' },
-  { name: 'Arlene Mccoy' },
-  { name: 'Devon Webb' },
-  { name: 'Tom Cook' },
-  { name: 'Tanya Fox' },
-  { name: 'Hellen Schmidt' }
-]
+const newDevice = ref({
+  name: '',
+  dId: '',
+  password: '',
+  templateId: '',
+  plantId: '',
+  clientId: '',
+  templateName: '',
+  plantName: '',
+  logoImageUrl: ''
+})
+const plants = ref([])
+const loadPlants = (value, option) => {
+  plants.value = option.plants
+  newDevice.value.clientId = option._id
+  newDevice.value.logoImageUrl = option.logoImageUrl
+}
+const handlePlants = (value, option) => {
+  newDevice.value.plantId = option.id
+  newDevice.value.plantName = option.name
+}
+const handleTemplates = (value, option) => {
+  newDevice.value.templateId = option._id
+  newDevice.value.templateName = option.name
+}
 const headers = [
   'Nombre',
   'Id de Dispositivo',
@@ -137,4 +157,53 @@ const headers = [
   'Planta'
 ]
 const columns = ['name', 'dId', 'password', 'templateName', 'plantName']
+
+const addDevice = async () => {
+  try {
+    newDevice.value.password = randomCharacters(10)
+    await deviceStore.addDevice(newDevice.value)
+    Swal.fire({
+      icon: 'success',
+      title: 'Dispositivo agregado',
+      showConfirmButton: false,
+      timer: 1500
+    })
+  } catch (error) {
+    Swal.fire({
+      icon: 'error',
+      title: 'Oops...',
+      text: 'Algo salió mal!'
+    })
+  }
+}
+
+const updateSaverRule = async (rule) => {
+  try {
+    await deviceStore.updateSaverRule(rule)
+  } catch (error) {
+    Swal.fire({
+      icon: 'error',
+      title: 'Oops...',
+      text: 'Algo salió mal!'
+    })
+  }
+}
+
+const deleteDevice = async (dId) => {
+  try {
+    await deviceStore.deleteDevice(dId)
+    Swal.fire({
+      icon: 'success',
+      title: 'Dispositivo eliminado',
+      showConfirmButton: false,
+      timer: 1500
+    })
+  } catch (error) {
+    Swal.fire({
+      icon: 'error',
+      title: 'Oops...',
+      text: 'Algo salió mal!'
+    })
+  }
+}
 </script>

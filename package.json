@@ -24,6 +24,7 @@
     "eslint-config-standard": "^17.0.0",
     "eslint-plugin-nuxt": "^4.0.0",
     "eslint-plugin-vue": "^9.9.0",
+    "naive-ui": "^2.34.3",
     "nuxt": "^3.2.3",
     "prettier": "^2.8.4",
     "standard": "^17.0.0"
@@ -37,7 +38,6 @@
     "chart.js": "^4.2.1",
     "chartjs-adapter-date-fns": "^3.0.0",
     "chartjs-plugin-zoom": "^2.0.0",
-    "flowbite": "^1.6.4",
     "pinia": "^2.0.33",
     "sweetalert2": "^11.7.3",
     "uuid": "^9.0.0",
