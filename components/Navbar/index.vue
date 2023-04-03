@@ -29,8 +29,8 @@
           </div>
         </div>
         <div class="hidden gap-1 justify-end items-center lg:flex">
-          <div class="relative h-10 w-72 min-w-[200px]">
-            <BaseSelect :data="devices" />
+          <div class="relative w-72 min-w-[200px]">
+            <base-select :options="devices" label-field="name" value-field="_id" placeholder="Seleccione un dispositivo" :default-value="deviceSelected.name" @update:value="handleDevices"/>
           </div>
           <BaseButton class="p-2">
             <template #name>
@@ -112,13 +112,24 @@ import {
   IconDotsVertical,
   IconLogout
 } from '@tabler/icons-vue'
+import { NSelect } from 'naive-ui'
+import Swal from 'sweetalert2'
 import { useDevicesStore } from '~~/store/devices'
 
 const devicesStore = useDevicesStore()
-const devices = ref([
-  { name: 'Seleccione un dispositivo', id: 0 },
-  ...devicesStore.devices
-])
+const devices = computed(() => devicesStore.devices)
+const handleDevices = (value, option) => {
+  try {
+    devicesStore.selectDevice(option.dId)
+  } catch (error) {
+    Swal.fire({
+      icon: 'error',
+      title: 'Oops...',
+      text: 'Algo salió mal!'
+    })
+  }
+}
+const deviceSelected = computed(() => devicesStore.getSelectedDevice)
 const showNotifications = ref(false)
 const shownavbar = ref(false)
 const toggle = inject('toggle')

@@ -7,11 +7,11 @@
       <div class="flex flex-wrap gap-2 mt-4">
         <div class="w-1/4">
           <label>Clientes</label>
-          <n-select :options="clients" placeholder="Seleccione la empresa" label-field="name" value-field="name" @update:value="loadPlants" />
+          <base-select :options="clients" placeholder="Seleccione la empresa" label-field="name" value-field="name" @update:value="loadPlants" />
         </div>
         <div class="w-1/4">
           <label>Plantas</label>
-          <n-select :options="plants" placeholder="Seleccione la planta" label-field="name" value-field="name" @update:value="handlePlants"/>
+          <base-select :options="plants" placeholder="Seleccione la planta" label-field="name" value-field="name" @update:value="handlePlants"/>
         </div>
         <div class="w-1/4">
           <label for="" class="text-gray-700 font-medium text-sm"
@@ -27,7 +27,7 @@
         </div>
         <div class="w-1/4">
           <label>Templates</label>
-          <n-select :options="templates" placeholder="Seleccione el template" label-field="name" value-field="name" @update:value="handleTemplates" />
+          <base-select :options="templates" placeholder="Seleccione el template" label-field="name" value-field="name" @update:value="handleTemplates" />
         </div>
       </div>
       <div class="flex justify-end">
@@ -80,7 +80,7 @@
             class="p-2 align-middle bg-transparent border-b whitespace-nowrap shadow-transparent"
           >
           <IconDatabase size="30px" class=" inline-table" :color="[item.saverRules[0].status ? '#08f0c1' : '#ccc']"/>
-              <NSwitch v-model:value="item.saverRules[0].status" size="small" class="mx-1" @click="updateSaverRule(item.saverRules[0])"/>
+              <base-switch v-model:value="item.saverRules[0].status" size="small" class="mx-1" @click="updateSaverRule(item.saverRules[0])"/>
               <BaseButton class="p-1 mr-1" @click="editDevice(item.dId)">
                 <template #name>
                   <IconEdit class="w-5 h-5" />
@@ -103,7 +103,6 @@
 
 <script setup>
 import { IconPlus, IconTrash, IconEdit, IconDatabase } from '@tabler/icons-vue'
-import { NSwitch, NSelect } from 'naive-ui'
 import Swal from 'sweetalert2'
 import { useRouter } from 'vue-router'
 import { useDevicesStore } from '@/store/devices'

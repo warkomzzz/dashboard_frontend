@@ -2,7 +2,8 @@
   <div>
     <Card title="Crear Widgets">
       <template #main>
-        <BaseSelect :data="widgetsTypes" label="Tipo de Widget" class="w-2/5 mb-2" @selected="selectedWidgetType"/>
+        <label>Tipo de Widget</label>
+        <BaseSelect v-model:value="selectedWidget" :options="widgetsTypes" placeholder="Seleccione el tipo de widget" label-field="name" class="w-2/5 mb-2" />
         <!-- Numberchart Form -->
         <div v-if="selectedWidget === 'rtnumberchart'" class="flex justify-between">
           <div class="flex flex-col gap-4 w-2/5">
@@ -13,13 +14,13 @@
             <BaseInput id="decimals" v-model="ncconfig.decimalPlaces" input-type="number" label="Decimales" class="w-full" placeholder="Ingrese el numero de decimales" />
             <BaseInput
             id="frequency" v-model="ncconfig.frequency" input-type="number" label="Frecuencia de actualización"
-              class="w-full" placeholder="Ingrese la frecuencia de actualización" />
+              class="w-full" placeholder="Ingrese la frecuencia de actualización"/>
             <BaseInput id="max" v-model="ncconfig.max" input-type="number" label="Valor máximo" class="w-full" placeholder="Ingrese el valor máximo del eje y"/>
             <BaseInput id="min" v-model="ncconfig.min" input-type="number" label="Valor mínimo" class="w-full" placeholder="Ingrese el valor mínimo del eje y"/>
-            <BaseSelect label="Icono" :data="icons" @selected="selectedIconValueNcconfig" />
-            <BaseSelect label="Tamaño de fuente" :data="fontSizes" @selected="selectedFontValueNcconfig" />
-            <BaseSelect label="Color de fuente" :data="fontColors" @selected="selectedColorValueNcconfig" />
-            <BaseSelect label="Tamaño de widget" :data="widgetSizes" @selected="selectedWidgetSizeNcconfig" />
+            <BaseSelect v-model:value="ncconfig.icon" :options="icons" placeholder="Seleccione un icono" label-field="name"/>
+            <BaseSelect v-model:value="ncconfig.font" :options="fontSizes" placeholder="Seleccione el tamaño de la fuente" label-field="name"/>
+            <BaseSelect v-model:value="ncconfig.fontColor" :options="fontColors" placeholder="Seleccione color" label-field="name"/>
+            <BaseSelect v-model:value="ncconfig.width" :options="widgetSizes" placeholder="Seleccione el tamaño" label-field="name"/>
           </div>
           <rtnumberchart class="w-1/2" :config="ncconfig" />
         </div>
@@ -29,10 +30,10 @@
             <BaseInput
             id="name" v-model="indicatorConfig.variableFullName" label="Nombre de Variable" placeholder="Ingrese el nombre de la variable"
               class="w-full" />
-            <BaseSelect label="Icono" :data="icons" @selected="selectedIconValueIndicator" />
-            <BaseSelect label="Tamaño de fuente" :data="fontSizes" @selected="selectedFontValueIndicator" />
-            <BaseSelect label="Color de fuente" :data="fontColors" @selected="selectedColorValueIndicator" />
-            <BaseSelect label="Tamaño de widget" :data="widgetSizes" @selected="selectedWidgetSizeIndicator" />
+            <BaseSelect v-model:value="indicatorConfig.icon" :options="icons" placeholder="Seleccione un icono" label-field="name"/>
+            <BaseSelect v-model:value="indicatorConfig.font" :options="fontSizes" placeholder="Seleccione el tamaño de la fuente" label-field="name"/>
+            <BaseSelect v-model:value="indicatorConfig.fontColor" :options="fontColors" placeholder="Seleccione color" label-field="name"/>
+            <BaseSelect v-model:value="indicatorConfig.width" :options="widgetSizes" placeholder="Seleccione el tamaño" label-field="name"/>
           </div>
           <indicatorWidget class="w-1/2" :config="indicatorConfig" />
         </div>
@@ -42,10 +43,10 @@
             <BaseInput
             id="name" v-model="switchconfig.variableFullName" label="Nombre de Variable" placeholder="Ingrese el nombre de la variable"
               class="w-full" />
-            <BaseSelect label="Icono" :data="icons" @selected="selectedIconValueSwitch" />
-            <BaseSelect label="Tamaño de fuente" :data="fontSizes" @selected="selectedFontValueSwitch" />
-            <BaseSelect label="Color de fuente" :data="fontColors" @selected="selectedColorValueSwitch" />
-            <BaseSelect label="Tamaño de widget" :data="widgetSizes" @selected="selectedWidgetSizeSwitch" />
+            <BaseSelect v-model:value="switchconfig.icon" :options="icons" placeholder="Seleccione un icono" label-field="name"/>
+            <BaseSelect v-model:value="switchconfig.font" :options="fontSizes" placeholder="Seleccione el tamaño de la fuente" label-field="name"/>
+            <BaseSelect v-model:value="switchconfig.fontColor" :options="fontColors" placeholder="Seleccione color" label-field="name"/>
+            <BaseSelect v-model:value="switchconfig.width" :options="widgetSizes" placeholder="Seleccione el tamaño" label-field="name"/>
           </div>
           <switchwidget class="w-1/2" :config="switchconfig" />
         </div>
@@ -57,10 +58,10 @@
               class="w-full" />
             <BaseInput id="message" v-model="buttonconfig.message" label="Mensaje" placeholder="Ingrese el mensaje de envio" />
             <BaseInput id="textButton" v-model="buttonconfig.textButton" label="Texto del botón" placeholder="Ingrese el texto del botón"/>
-            <BaseSelect label="Icono" :data="icons" @selected="selectedIconValueButton" />
-            <BaseSelect label="Tamaño de fuente" :data="fontSizes" @selected="selectedFontValueButton" />
-            <BaseSelect label="Color de fuente" :data="fontColors" @selected="selectedColorValueButton" />
-            <BaseSelect label="Tamaño de widget" :data="widgetSizes" @selected="selectedWidgetSizeButton" />
+            <BaseSelect v-model:value="buttonconfig.icon" :options="icons" placeholder="Seleccione un icono" label-field="name"/>
+            <BaseSelect v-model:value="buttonconfig.font" :options="fontSizes" placeholder="Seleccione el tamaño de la fuente" label-field="name"/>
+            <BaseSelect v-model:value="buttonconfig.fontColor" :options="fontColors" placeholder="Seleccione color" label-field="name"/>
+            <BaseSelect v-model:value="buttonconfig.width" :options="widgetSizes" placeholder="Seleccione el tamaño" label-field="name"/>
           </div>
           <buttonwidget class="w-1/2" :config="buttonconfig" />
         </div>
@@ -192,10 +193,9 @@ const template = ref({
 })
 
 const widgets = ref([])
-const selectedWidget = ref('')
+const selectedWidget = ref(null)
 
 const widgetsTypes = ref([
-  { name: 'Seleccione el tipo de widget' },
   { id: 1, name: 'Grafico de Linea', value: 'rtnumberchart' },
   { id: 2, name: 'Gauge', value: 'gaugechart' },
   { id: 3, name: 'Indicador', value: 'indicator' },
@@ -203,7 +203,6 @@ const widgetsTypes = ref([
   { id: 3, name: 'Botón', value: 'button' }
 ])
 const icons = ref([
-  { name: 'Seleccione el icono' },
   { id: 1, name: 'Temperatura', value: 'temperature' },
   { id: 3, name: 'Sol', value: 'sun' },
   { id: 2, name: 'Molino', value: 'windmill' },
@@ -211,62 +210,10 @@ const icons = ref([
   { id: 3, name: 'Gota', value: 'droplet' },
   { id: 3, name: 'Lluvia', value: 'cloudrain' }
 ])
-const fontSizes = ref([{ name: 'Seleccione el tamaño de la fuente', value: 'text-lg' }, { id: 1, name: 'Pequeño', value: 'text-sm' }, { id: 2, name: 'Mediano', value: 'text-lg' }, { id: 3, name: 'Grande', value: 'text-2xl' }])
-const fontColors = ref([{ name: 'Seleccione el color de fuente' }, { id: 1, name: 'Rojo', value: '#e14dca' }, { id: 2, name: 'Verde', value: '#08f0c1' }, { id: 3, name: 'Azul', value: '#0a8df0' }])
-const widgetSizes = ref([{ name: 'Seleccione el tamaño del widget' }, { id: 1, name: 'Pequeño', value: 'w-[23.9%]' }, { id: 2, name: 'Mediano', value: 'w-[49%]' }, { id: 3, name: 'Grande', value: 'w-full' }])
+const fontSizes = ref([{ id: 1, name: 'Pequeño', value: 'text-sm' }, { id: 2, name: 'Mediano', value: 'text-lg' }, { id: 3, name: 'Grande', value: 'text-2xl' }])
+const fontColors = ref([{ id: 1, name: 'Rojo', value: '#e14dca' }, { id: 2, name: 'Verde', value: '#08f0c1' }, { id: 3, name: 'Azul', value: '#0a8df0' }])
+const widgetSizes = ref([{ id: 1, name: 'Pequeño', value: 'w-[23.9%]' }, { id: 2, name: 'Mediano', value: 'w-[49%]' }, { id: 3, name: 'Grande', value: 'w-full' }])
 
-/* Selected Ncconfig */
-const selectedIconValueNcconfig = (item) => {
-  ncconfig.value.icon = item.value
-}
-const selectedFontValueNcconfig = (item) => {
-  ncconfig.value.font = item.value
-}
-const selectedColorValueNcconfig = (item) => {
-  ncconfig.value.fontColor = item.value
-}
-const selectedWidgetSizeNcconfig = (item) => {
-  ncconfig.value.width = item.value
-}
-/* Selected Indicator */
-const selectedIconValueIndicator = (item) => {
-  indicatorConfig.value.icon = item.value
-}
-const selectedFontValueIndicator = (item) => {
-  indicatorConfig.value.font = item.value
-}
-const selectedColorValueIndicator = (item) => {
-  indicatorConfig.value.fontColor = item.value
-}
-const selectedWidgetSizeIndicator = (item) => {
-  indicatorConfig.value.width = item.value
-}
-/* Selected Switch */
-const selectedIconValueSwitch = (item) => {
-  switchconfig.value.icon = item.value
-}
-const selectedFontValueSwitch = (item) => {
-  switchconfig.value.font = item.value
-}
-const selectedColorValueSwitch = (item) => {
-  switchconfig.value.fontColor = item.value
-}
-const selectedWidgetSizeSwitch = (item) => {
-  switchconfig.value.width = item.value
-}
-/* Selected Button */
-const selectedIconValueButton = (item) => {
-  buttonconfig.value.icon = item.value
-}
-const selectedFontValueButton = (item) => {
-  buttonconfig.value.font = item.value
-}
-const selectedColorValueButton = (item) => {
-  buttonconfig.value.fontColor = item.value
-}
-const selectedWidgetSizeButton = (item) => {
-  buttonconfig.value.width = item.value
-}
 const saveWidget = () => {
   switch (selectedWidget.value) {
     case 'rtnumberchart':
@@ -291,9 +238,6 @@ const saveWidget = () => {
 }
 const deleteWidget = (index) => {
   widgets.value.splice(index, 1)
-}
-const selectedWidgetType = (item) => {
-  selectedWidget.value = item.value
 }
 
 /* Save Template */

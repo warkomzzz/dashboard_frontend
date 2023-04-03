@@ -12,6 +12,9 @@ export const useDevicesStore = defineStore('devices', {
     },
     getDeviceBydId: (state) => (id) => {
       return state.devices.find((device) => device.dId === id)
+    },
+    getSelectedDevice: (state) => {
+      return state.devices.find((device) => device.selected)
     }
   },
   actions: {
@@ -68,6 +71,17 @@ export const useDevicesStore = defineStore('devices', {
               token: useAuthStore().user.token
             },
             body: device
+          })
+      if (error.value) throw new Error(error.value)
+      await this.getDevices()
+    },
+    async selectDevice (dId) {
+      const { data, error } = await useFetch(
+          `${config.BASE_URL}/devices/select/${dId}`, {
+            method: 'PUT',
+            headers: {
+              token: useAuthStore().user.token
+            }
           })
       if (error.value) throw new Error(error.value)
       await this.getDevices()

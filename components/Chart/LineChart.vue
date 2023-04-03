@@ -11,17 +11,23 @@ import {
   LineElement,
   Title,
   Tooltip,
-  Legend
+  Legend,
+  TimeScale
 } from 'chart.js'
 import { Line } from 'vue-chartjs'
-
+import { format, toDate } from 'date-fns'
+import 'chartjs-adapter-date-fns'
 const props = defineProps({
   ncconfig: {
     type: Object,
     default: () => {}
+  },
+  datas: {
+    type: Array,
+    default: () => []
   }
 })
-const { ncconfig } = toRefs(props)
+const { ncconfig, datas } = toRefs(props)
 
 ChartJS.register(
   CategoryScale,
@@ -30,10 +36,10 @@ ChartJS.register(
   LineElement,
   Title,
   Tooltip,
-  Legend
+  Legend,
+  TimeScale
 )
 const data = computed(() => ({
-  labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
   datasets: [
     {
       label: false,
@@ -42,12 +48,40 @@ const data = computed(() => ({
       borderWidth: 1,
       hoverBackgroundColor: '#cc0000',
       hoverBorderColor: '#cc0000',
-      data: [65, 59, 80, 81, 56, 55, 40]
+      data: datas.value
     }
   ]
 }))
 const options = computed(() => ({
   scales: {
+    x: {
+      type: 'time',
+      time: {
+        unit: 'hour',
+        displayFormats: {
+          hour: 'HH:mm'
+        },
+        tooltipFormat: 'HH:mm',
+        minUnit: 'hour'
+      },
+      ticks: {
+        callback: (value) => {
+          const dateValue = toDate(value)
+          return format(dateValue, dateValue.getHours() === 0 ? 'dd MMMM' : 'HH:mm')
+        },
+        maxRotation: 0,
+        minRotation: 0,
+        autoSkip: true,
+        maxTicksLimit: 10
+      },
+      grid: {
+        display: false
+      },
+      title: {
+        display: false
+      }
+
+    },
     y: {
       min: Number(ncconfig.value.min),
       max: Number(ncconfig.value.max)

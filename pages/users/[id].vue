@@ -40,25 +40,26 @@
               class="w-2/5 min-w-[140px]"
             />
             <BaseSelect
-              label="Compañia"
-              :data="clients"
+              v-model:value="clientId"
+              :options="clientStore.clients"
               class="w-2/5 min-w-[140px]"
-              :index="clientIndex"
-              @selected="selectedClient"
+              label-field="name"
+              value-field="_id"
+              @update:value="handleClient"
             />
             <BaseSelect
-              label="Planta"
-              :data="plants"
+              v-model:value="plantName"
+              :options="plants"
               class="w-2/5 min-w-[140px]"
-              :index="plantIndex"
-              @selected="selectedPlant"
+              label-field="name"
+              value-field="name"
+              @update:value="handlePlant"
             />
             <BaseSelect
-              label="Rol"
-              :data="rol"
+              v-model:value="rolValue"
+              :options="rol"
               class="w-2/5 min-w-[140px]"
-              :index="roleIndex"
-              @selected="selectedRol"
+              label-field="name"
             />
           </div>
           <BaseButton class="max-w-md py-2 px-3" @click="editUser()">
@@ -83,26 +84,14 @@ definePageMeta({
 })
 const router = useRouter()
 const userState = useUsersStore()
+const clientStore = useClientsStore()
 const user = userState.getUserById(router.currentRoute.value.params.id)
 
-const clients = ref([
-  { name: 'Seleccione un cliente', id: 0 },
-  ...useClientsStore().clients
-])
-const clientIndex = clients.value.findIndex(
-  (item) => item._id === user.clientId
-)
-const plants = ref([
-  { name: 'Seleccione una planta', id: 0 },
-  ...clients.value[clientIndex].plants
-])
-const plantIndex = plants.value.findIndex((item) => item.id === user.plantId)
 const rol = [
   { name: 'Seleccione un rol', id: 0 },
   { name: 'Administrador', value: 'admin' },
   { name: 'Usuario', value: 'user' }
 ]
-const roleIndex = rol.findIndex((item) => item.value === user.role)
 
 onMounted(() => {
   name.value = user.name
@@ -116,21 +105,18 @@ const phone = ref('')
 const name = ref('')
 const email = ref('')
 const password = ref('')
-const clientId = ref('')
-const plantId = ref('')
+const clientId = ref(null)
+const plantId = ref(null)
 const clientName = ref('')
-const rolValue = ref('')
+const rolValue = ref(null)
+const plants = computed(() => clientStore.getClientById(clientId.value)?.plants)
+const plantName = computed(() => plants.value?.find((plant) => plant.id === plantId.value)?.name)
 
-const selectedClient = (item) => {
-  plants.value = item.plants
-  clientId.value = item._id
-  clientName.value = item.name
+const handleClient = (value, option) => {
+  clientName.value = option.name
 }
-const selectedPlant = (item) => {
-  plantId.value = item.id
-}
-const selectedRol = (item) => {
-  rolValue.value = item.value
+const handlePlant = (value, option) => {
+  plantId.value = option.id
 }
 
 const editUser = async () => {

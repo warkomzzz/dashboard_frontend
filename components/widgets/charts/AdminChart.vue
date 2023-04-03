@@ -17,7 +17,7 @@
         Hace {{ getTimeAgo((Date.now() - Date.now()) / 1000) }}
         </span>
       </div>
-      <LineChart :ncconfig="config" />
+      <LineChart :ncconfig="config" :datas="data" />
           <div class="flex justify-between items-center w-full text-[#67748E] px-4 py-2">
             <span>Totalizador</span>
             <span class="text-lg text-[#67748E]">99999m<sup>3</sup></span>
@@ -38,6 +38,17 @@ const props = defineProps({
 })
 const value = ref(0)
 const { config } = toRefs(props)
+
+const data = [{
+  x: '2021-11-06 23:39:30',
+  y: 50
+}, {
+  x: '2021-11-07 01:15:28',
+  y: 60
+}, {
+  x: '2021-11-08 09:00:28',
+  y: 20
+}]
 
 const getTimeAgo = (seconds) => {
   if (seconds < 0) {

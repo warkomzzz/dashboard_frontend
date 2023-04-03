@@ -40,22 +40,28 @@
               class="w-2/5 min-w-[140px]"
             />
             <BaseSelect
-              label="Compañia"
-              :data="clients"
+              :options="clientStore.clients"
               class="w-2/5 min-w-[140px]"
-              @selected="selectedClient"
+              label-field="name"
+              value-field="name"
+              placeholder="Seleccione una compañia"
+              @update:value="handleClient"
             />
             <BaseSelect
               label="Planta"
-              :data="plants"
+              :options="plants"
               class="w-2/5 min-w-[140px]"
-              @selected="selectedPlant"
+              label-field="name"
+              value-field="name"
+              placeholder="Seleccione una planta"
+              @update:value="handlePlants"
             />
             <BaseSelect
-              label="Rol"
-              :data="rol"
+              v-model:value="rolValue"
+              :options="rol"
               class="w-2/5 min-w-[140px]"
-              @selected="selectedRol"
+              label-field="name"
+              placeholder="Seleccione un rol"
             />
           </div>
           <BaseButton class="max-w-md py-2 px-3" @click="registerUser()">
@@ -79,36 +85,29 @@ definePageMeta({
   middleware: ['authentication']
 })
 const router = useRouter()
+const clientStore = useClientsStore()
 const userState = useUsersStore()
 const rol = [
-  { name: 'Seleccione un rol', id: 0 },
   { name: 'Administrador', value: 'admin' },
   { name: 'Usuario', value: 'user' }
 ]
-const clients = ref([
-  { name: 'Seleccione un cliente', id: 0 },
-  ...useClientsStore().clients
-])
 const phone = ref('')
-const plants = ref([{ name: 'Seleccione una planta', id: 0 }])
+const plants = ref([])
 const name = ref('')
 const email = ref('')
 const password = ref('')
 const clientId = ref('')
-const plantId = ref('')
+const plantId = ref([null])
 const clientName = ref('')
-const rolValue = ref('')
+const rolValue = ref(null)
 
-const selectedClient = (item) => {
-  plants.value = item.plants
-  clientId.value = item._id
-  clientName.value = item.name
+const handleClient = (value, option) => {
+  plants.value = option.plants
+  clientId.value = option._id
+  clientName.value = option.name
 }
-const selectedPlant = (item) => {
-  plantId.value = item.id
-}
-const selectedRol = (item) => {
-  rolValue.value = item.value
+const handlePlants = (value, option) => {
+  plantId.value = option.id
 }
 
 const registerUser = async () => {
