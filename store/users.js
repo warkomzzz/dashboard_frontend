@@ -3,7 +3,8 @@ import { useAuthStore } from './auth'
 import config from '~~/utils/config'
 export const useUsersStore = defineStore('users', {
   state: () => ({
-    users: null
+    users: null,
+    me: null
   }),
   getters: {
     getUserById: (state) => (id) => {
@@ -23,6 +24,15 @@ export const useUsersStore = defineStore('users', {
       })
       if (error.value) throw new Error(error.value)
       this.users = data.value.data
+    },
+    async getUser () {
+      const { data, error } = await useFetch(`${config.BASE_URL}/users/me`, {
+        headers: {
+          token: useAuthStore().user.token
+        }
+      })
+      if (error.value) throw new Error(error.value)
+      this.me = data.value
     },
     async registerUser (user) {
       const { data, error } = await useFetch(`${config.BASE_URL}/users`, {

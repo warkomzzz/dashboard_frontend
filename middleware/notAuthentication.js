@@ -8,6 +8,6 @@ export default defineNuxtRouteMiddleware((to) => {
     auth = JSON.parse(window.localStorage.getItem('auth'))
   }
   if (auth) {
-    return navigateTo('/dashboard')
+    return navigateTo('/')
   }
 })

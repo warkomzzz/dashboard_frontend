@@ -40,20 +40,10 @@
               class="w-2/5 min-w-[140px]"
             />
             <BaseSelect
-              v-model:value="clientId"
-              :options="clientStore.clients"
-              class="w-2/5 min-w-[140px]"
-              label-field="name"
-              value-field="_id"
-              @update:value="handleClient"
+            :options="clientStore.clients" class="w-2/5 min-w-[140px]" placeholder="Seleccione la empresa" label-field="name" value-field="name" :default-value="client.name" @update:value="loadPlants"
             />
             <BaseSelect
-              v-model:value="plantName"
-              :options="plants"
-              class="w-2/5 min-w-[140px]"
-              label-field="name"
-              value-field="name"
-              @update:value="handlePlant"
+            :options="plants" placeholder="Seleccione la planta" class="w-2/5 min-w-[140px]" label-field="name" value-field="name" :default-value="plant.name" @update:value="handlePlants"
             />
             <BaseSelect
               v-model:value="rolValue"
@@ -86,6 +76,7 @@ const router = useRouter()
 const userState = useUsersStore()
 const clientStore = useClientsStore()
 const user = userState.getUserById(router.currentRoute.value.params.id)
+const client = clientStore.getClientById(user.clientId)
 
 const rol = [
   { name: 'Seleccione un rol', id: 0 },
@@ -107,15 +98,17 @@ const email = ref('')
 const password = ref('')
 const clientId = ref(null)
 const plantId = ref(null)
-const clientName = ref('')
 const rolValue = ref(null)
-const plants = computed(() => clientStore.getClientById(clientId.value)?.plants)
-const plantName = computed(() => plants.value?.find((plant) => plant.id === plantId.value)?.name)
+const plants = ref(
+  client.plants
+)
+const plant = plants.value.filter((plant) => plant.id === user.plantId)[0]
 
-const handleClient = (value, option) => {
-  clientName.value = option.name
+const loadPlants = (value, option) => {
+  plants.value = option.plants
+  clientId.value = option._id
 }
-const handlePlant = (value, option) => {
+const handlePlants = (value, option) => {
   plantId.value = option.id
 }
 

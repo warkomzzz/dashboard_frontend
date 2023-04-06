@@ -5,10 +5,104 @@
 </template>
 
 <script setup>
+import mqtt from 'mqtt-browser'
+import eventBus from '@/utils/eventBus'
 import DashboardLayout from '~/components/Layout.vue'
 import useGlobalStateStore from '@/store/globalState'
+import { useUsersStore } from '@/store/users'
+import { useMqttStore } from '@/store/mqtt'
 
 const globalState = useGlobalStateStore()
 await globalState.init()
+const userStore = useUsersStore()
+const mqttStore = useMqttStore()
+const client = ref(null)
+const options = ref({
 
+  host: '192.168.4.48',
+  port: 8083,
+  username: mqttStore.mqtt.username,
+  password: mqttStore.mqtt.password,
+  clientId: 'web_' +
+  userStore.me.name +
+          '_' +
+          Math.floor(Math.random() * 1000000 + 1),
+  endpoint: '/mqtt',
+  keepalive: 60,
+  reconnectPeriod: 5000,
+  connectTimeout: 5000,
+  clean: true
+
+})
+onMounted(() => {
+  setTimeout(() => {
+    startMqttClient()
+  }, 2000)
+})
+
+const connectUrl =
+        'ws://' +
+        options.value.host +
+        ':' +
+        options.value.port +
+        options.value.endpoint
+
+const startMqttClient = () => {
+  // ex topic: "userid/did/variableId/sdata"
+  const deviceSubscribeTopic =
+  userStore.me.plantId + '/+/+/sdata'
+  const notifSubscribeTopic =
+  userStore.me.plantId + '/+/+/notif'
+
+  try {
+    client.value = mqtt.connect(connectUrl, options.value)
+    console.log('MQTT CONNECTING')
+  } catch (error) {
+    console.log(error)
+  }
+
+  // MQTT CONNECTION SUCCESS
+  client.value.on('connect', () => {
+    // SDATA SUBSCRIBE
+    client.value.subscribe(deviceSubscribeTopic, { qos: 0 }, (err) => {
+      if (err) {
+        console.log('Error in DeviceSubscription')
+      }
+    })
+
+    // NOTIF SUBSCRIBE
+    client.value.subscribe(notifSubscribeTopic, { qos: 0 }, (err) => {
+      if (err) {
+        console.log('Error in NotifSubscription')
+      }
+    })
+  })
+
+  client.value.on('error', (error) => {
+    console.log('Connection failed', error)
+  })
+
+  client.value.on('reconnect', (error) => {
+    console.log('reconnecting:', error)
+    console.log(client.value)
+  })
+
+  client.value.on('disconnect', (error) => {
+    console.log('MQTT disconnect EVENT FIRED:', error)
+  })
+
+  client.value.on('message', (topic, message) => {
+    const topicArray = topic.split('/')
+    const msgType = topicArray[3]
+    if (msgType === 'notif') {
+      console.log('NOTIF MESSAGE RECEIVED')
+    } else if (msgType === 'sdata') {
+      eventBus.emit(topic, JSON.parse(message.toString()))
+      console.log(topic, JSON.parse(message.toString()))
+    }
+  })
+  eventBus.on('mqtt-send', (toSend) => {
+    client.value.publish(toSend.topic, JSON.stringify(toSend.msg))
+  })
+}
 </script>

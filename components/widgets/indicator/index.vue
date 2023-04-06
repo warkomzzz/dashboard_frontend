@@ -2,29 +2,35 @@
   <Card :title="`${config.selectedDevice.name} - ${config.variableFullName}`" class="h-min">
     <template #main>
       <div>
-        <IconTemperature v-if="config.icon === 'temperature'"
+        <IconTemperature
+v-if="config.icon === 'temperature'"
           class="w-8 h-8"
-          :color="[send ? config.fontColor : '#67748E']"
+          :color="[value ? config.fontColor : '#67748E']"
         />
-        <IconSunHigh v-if="config.icon === 'sun'"
+        <IconSunHigh
+v-if="config.icon === 'sun'"
           class="w-8 h-8"
-          :color="[send ? config.fontColor : '#67748E']"
+          :color="[value ? config.fontColor : '#67748E']"
         />
-        <IconWindmillFilled v-if="config.icon === 'windmill'"
+        <IconWindmillFilled
+v-if="config.icon === 'windmill'"
           class="w-8 h-8"
-          :color="[send ? config.fontColor : '#67748E']"
+          :color="[value ? config.fontColor : '#67748E']"
         />
-        <IconRipple v-if="config.icon === 'ripple'"
+        <IconRipple
+v-if="config.icon === 'ripple'"
           class="w-8 h-8"
-          :color="[send ? config.fontColor : '#67748E']"
+          :color="[value ? config.fontColor : '#67748E']"
         />
-        <IconDropletFilled v-if="config.icon === 'droplet'"
+        <IconDropletFilled
+v-if="config.icon === 'droplet'"
           class="w-8 h-8"
-          :color="[send ? config.fontColor : '#67748E']"
+          :color="[value ? config.fontColor : '#67748E']"
         />
-        <IconCloudRain v-if="config.icon === 'cloudrain'"
+        <IconCloudRain
+v-if="config.icon === 'cloudrain'"
           class="w-8 h-8"
-          :color="[send ? config.fontColor : '#67748E']"
+          :color="[value ? config.fontColor : '#67748E']"
         />
       </div>
     </template>
@@ -33,6 +39,7 @@
 
 <script setup>
 import { IconTemperature, IconSunHigh, IconWindmillFilled, IconRipple, IconDropletFilled, IconCloudRain } from '@tabler/icons-vue'
+import eventBus from '~~/utils/eventBus'
 
 const props = defineProps({
   config: {
@@ -41,4 +48,17 @@ const props = defineProps({
   }
 })
 const { config } = toRefs(props)
+const topic = `${config.value.selectedDevice.plantId}/${config.value.selectedDevice.dId}/${config.value.variable}/sdata`
+const value = ref(false)
+const handleEvent = (event) => {
+  value.value = event
+}
+
+onMounted(() => {
+  eventBus.on(topic, handleEvent)
+})
+onUnmounted(() => {
+  eventBus.off(topic, handleEvent)
+})
+
 </script>

@@ -1,6 +1,6 @@
 <template>
   <ul>
-    <sidenav-item title="Dashboard" to="/dashboard">
+    <sidenav-item title="Dashboard" to="/">
       <IconDashboard />
     </sidenav-item>
     <sidenav-item title="Datos" to="/data">

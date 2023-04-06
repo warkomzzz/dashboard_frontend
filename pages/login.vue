@@ -111,7 +111,7 @@ const login = async () => {
         title: 'Bienvenido',
         text: `Hola ${data.value.userData.name}`
       }).then(() => {
-        router.push('/dashboard')
+        router.push('/')
       })
     }
   } catch (error) {

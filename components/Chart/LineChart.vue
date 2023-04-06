@@ -61,7 +61,7 @@ const options = computed(() => ({
         displayFormats: {
           hour: 'HH:mm'
         },
-        tooltipFormat: 'HH:mm',
+        tooltipFormat: 'dd MMMM, HH:mm',
         minUnit: 'hour'
       },
       ticks: {
@@ -72,7 +72,7 @@ const options = computed(() => ({
         maxRotation: 0,
         minRotation: 0,
         autoSkip: true,
-        maxTicksLimit: 10
+        maxTicksLimit: 7
       },
       grid: {
         display: false

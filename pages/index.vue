@@ -1,11 +1,41 @@
 <template>
-  <div>
-    <h1>Home</h1>
-  </div>
+  <div class="w-full flex flex-wrap gap-4 mt-4">
+    <div v-if="!deviceStore.getSelectedDevice">
+    {{ msg }} Seleccione un dispositivo</div>
+      <div
+      v-for="(widget, index) in deviceStore.getSelectedDevice.template[0].widgets"
+      v-else
+        :key="index" :class="[widget.width]">
+        <rtnumberchart v-if="widget.widget === 'rtnumberchart'" :config="widget"/>
+        <indicatorWidget v-if="widget.widget === 'indicator'" :config="fixWidget(widget)"/>
+        <switchwidget v-if="widget.widget === 'switch'" :config="widget"/>
+        <buttonwidget v-if="widget.widget === 'button'" :config="widget"/>
+      </div>
+    </div>
 </template>
 
 <script setup>
-import { useRouter } from 'vue-router'
-const router = useRouter()
-router.push('/dashboard')
+import rtnumberchart from '~/components/widgets/charts/AdminChart.vue'
+import indicatorWidget from '~/components/widgets/indicator/index.vue'
+import switchwidget from '~/components/widgets/switch/index.vue'
+import buttonwidget from '~/components/widgets/button/index.vue'
+import { useDevicesStore } from '~~/store/devices'
+
+const deviceStore = useDevicesStore()
+
+definePageMeta({
+  title: 'Dashboard',
+  description: 'Dashboard page',
+  middleware: ['authentication']
+})
+
+const fixWidget = (widget) => {
+  const widgetCopy = JSON.parse(JSON.stringify(widget))
+  widgetCopy.selectedDevice.dId = deviceStore.getSelectedDevice.dId
+  widgetCopy.selectedDevice.name = deviceStore.getSelectedDevice.name
+  widgetCopy.selectedDevice.plantId = deviceStore.getSelectedDevice.plantId
+
+  return widgetCopy
+}
+
 </script>
