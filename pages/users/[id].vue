@@ -79,7 +79,6 @@ const user = userState.getUserById(router.currentRoute.value.params.id)
 const client = clientStore.getClientById(user.clientId)
 
 const rol = [
-  { name: 'Seleccione un rol', id: 0 },
   { name: 'Administrador', value: 'admin' },
   { name: 'Usuario', value: 'user' }
 ]

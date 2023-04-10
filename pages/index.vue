@@ -6,10 +6,10 @@
       v-for="(widget, index) in deviceStore.getSelectedDevice.template[0].widgets"
       v-else
         :key="index" :class="[widget.width]">
-        <rtnumberchart v-if="widget.widget === 'rtnumberchart'" :config="widget"/>
+        <rtnumberchart v-if="widget.widget === 'rtnumberchart'" :config="fixWidget(widget)"/>
         <indicatorWidget v-if="widget.widget === 'indicator'" :config="fixWidget(widget)"/>
         <switchwidget v-if="widget.widget === 'switch'" :config="widget"/>
-        <buttonwidget v-if="widget.widget === 'button'" :config="widget"/>
+        <buttonwidget v-if="widget.widget === 'button'" :config="fixWidget(widget)"/>
       </div>
     </div>
 </template>
@@ -34,6 +34,10 @@ const fixWidget = (widget) => {
   widgetCopy.selectedDevice.dId = deviceStore.getSelectedDevice.dId
   widgetCopy.selectedDevice.name = deviceStore.getSelectedDevice.name
   widgetCopy.selectedDevice.plantId = deviceStore.getSelectedDevice.plantId
+
+  if (widgetCopy.widget === 'rtnumberchart') {
+    widgetCopy.demo = false
+  }
 
   return widgetCopy
 }

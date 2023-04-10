@@ -30,7 +30,7 @@
         </div>
         <div class="hidden gap-1 justify-end items-center lg:flex">
           <div class="relative w-72 min-w-[200px]">
-            <base-select :options="devices" label-field="name" value-field="_id" placeholder="Seleccione un dispositivo" :default-value="deviceSelected.name" @update:value="handleDevices"/>
+            <base-select v-if="deviceSelected" :options="devices" label-field="name" value-field="_id" placeholder="Seleccione un dispositivo" :default-value="deviceSelected.name" @update:value="handleDevices"/>
           </div>
           <BaseButton class="p-2">
             <template #name>

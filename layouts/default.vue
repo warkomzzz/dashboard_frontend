@@ -1,11 +1,14 @@
 <template>
+  <n-config-provider :theme="darkTheme">
   <DashboardLayout>
     <slot />
   </DashboardLayout>
+</n-config-provider>
 </template>
 
 <script setup>
 import mqtt from 'mqtt-browser'
+import { darkTheme } from 'naive-ui'
 import eventBus from '@/utils/eventBus'
 import DashboardLayout from '~/components/Layout.vue'
 import useGlobalStateStore from '@/store/globalState'
@@ -38,6 +41,10 @@ onMounted(() => {
   setTimeout(() => {
     startMqttClient()
   }, 2000)
+})
+
+onUnmounted(() => {
+  eventBus.off('mqtt-send')
 })
 
 const connectUrl =
@@ -102,7 +109,8 @@ const startMqttClient = () => {
     }
   })
   eventBus.on('mqtt-send', (toSend) => {
-    client.value.publish(toSend.topic, JSON.stringify(toSend.msg))
+    client.value.publish(toSend.topic, JSON.stringify(toSend.payload))
+    console.log('MQTT SEND', toSend)
   })
 }
 </script>

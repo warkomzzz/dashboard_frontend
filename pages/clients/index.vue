@@ -12,16 +12,16 @@
             </template>
           </BaseButton>
         </div>
-        <BaseTable :data="clients" :headers="header" :columns="columns" :actions="true" @selected="selectRow">
-          <template #actions>
-            <BaseButtonIcon @click="editClient()">
-              <IconEdit class="w-5 h-5" />
-            </BaseButtonIcon>
-            <BaseButtonIcon @click="deleteClient()">
-              <IconTrash class="w-5 h-5" />
-            </BaseButtonIcon>
-          </template>
-        </BaseTable>
+        <n-data-table
+        class="mt-4"
+        :virtual-scroll="true"
+      :max-height="600"
+      :scroll-x="800"
+        :columns="columns"
+        :data="clients"
+        :pagination="false"
+        :bordered="false"
+      />
       </template>
     </Card>
   </div>
@@ -31,8 +31,8 @@
 import { IconPlus, IconEdit, IconTrash } from '@tabler/icons-vue'
 import Swal from 'sweetalert2'
 import { useRouter } from 'vue-router'
+import { NDataTable } from 'naive-ui'
 import BaseButtonIcon from '../../components/BaseButtonIcon.vue'
-import BaseTable from '~~/components/BaseTable.vue'
 import { useClientsStore } from '@/store/clients'
 
 definePageMeta({
@@ -43,13 +43,44 @@ definePageMeta({
 const router = useRouter()
 const clientsState = useClientsStore()
 const clients = clientsState.clients
-const clientId = ref('')
 
-const selectRow = (row) => {
-  clientId.value = row._id
-}
+const columns = [{
+  title: 'Nombre',
+  key: 'name'
+},
+{
+  title: 'Direccion',
+  key: 'address'
+},
+{
+  title: 'Telefono',
+  key: 'phone'
+},
+{
+  title: 'Acciones',
+  key: 'actions',
+  render (row) {
+    return [h(
+      BaseButtonIcon,
+      {
+        onClick: () => editClient(row)
+      },
+      {
+        default: () => h(IconEdit, { class: 'w-4 h-4' })
+      }
+    ),
+    h(
+      BaseButtonIcon,
+      {
+        onClick: () => deleteClient(row)
+      },
+      {
+        default: () => h(IconTrash, { class: 'w-4 h-4' })
+      })]
+  }
+}]
 
-const deleteClient = () => {
+const deleteClient = (row) => {
   Swal.fire({
     title: '¿Estas seguro?',
     text: 'El cliente sera eliminado permanentemente',
@@ -60,7 +91,7 @@ const deleteClient = () => {
   }).then(async (result) => {
     if (result.isConfirmed) {
       try {
-        await clientsState.deleteClient(clientId.value)
+        await clientsState.deleteClient(row._id)
         Swal.fire('Eliminado!', 'El cliente ha sido eliminado.', 'success')
       } catch (error) {
         Swal.fire('Error!', 'El cliente no ha sido eliminado.', 'error')
@@ -68,7 +99,7 @@ const deleteClient = () => {
     }
   })
 }
-const editClient = () => {
+const editClient = (row) => {
   Swal.fire({
     title: '¿Estas seguro?',
     text: 'El cliente sera editado',
@@ -78,11 +109,8 @@ const editClient = () => {
     cancelButtonText: 'No, cancelar'
   }).then((result) => {
     if (result.isConfirmed) {
-      router.push(`clients/${clientId.value}`)
+      router.push(`clients/${row._id}`)
     }
   })
 }
-
-const header = ['Nombre', 'Direccion', 'Telefono']
-const columns = ['name', 'address', 'phone']
 </script>

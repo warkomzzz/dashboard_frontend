@@ -12,22 +12,17 @@
             </template>
           </BaseButton>
         </div>
-        <BaseTable
-          :data="users"
-          :headers="header"
-          :columns="columns"
-          :actions="true"
-          @selected="rowSelected"
-        >
-          <template #actions>
-            <BaseButtonIcon @click="editUser()">
-              <IconEdit class="w-4 h-4" />
-            </BaseButtonIcon>
-            <BaseButtonIcon @click="deleteUser">
-              <IconTrash class="w-4 h-4" />
-            </BaseButtonIcon>
-          </template>
-        </BaseTable>
+
+        <n-data-table
+        class="mt-4"
+        :virtual-scroll="true"
+      :max-height="600"
+      :scroll-x="800"
+        :columns="columns"
+        :data="users"
+        :pagination="false"
+        :bordered="false"
+      />
       </template>
     </Card>
   </div>
@@ -35,9 +30,10 @@
 
 <script setup>
 import { IconPlus, IconEdit, IconTrash } from '@tabler/icons-vue'
+import { NDataTable } from 'naive-ui'
 import { useRouter } from 'vue-router'
 import Swal from 'sweetalert2'
-import BaseTable from '~~/components/BaseTable.vue'
+import BaseButtonIcon from '~~/components/BaseButtonIcon.vue'
 import { useUsersStore } from '@/store/users'
 definePageMeta({
   title: 'Usuarios',
@@ -47,14 +43,51 @@ definePageMeta({
 const userState = useUsersStore()
 const router = useRouter()
 const users = userState.users
-const header = ['Nombre', 'Email', 'Telefono', 'Rol', 'Cliente']
-const columns = ['name', 'email', 'cellphone', 'role', 'clientName']
-const userId = ref('')
 
-const rowSelected = (row) => {
-  userId.value = row._id
-}
-const deleteUser = () => {
+const columns = [{
+  title: 'Nombre',
+  key: 'name'
+},
+{
+  title: 'Email',
+  key: 'email'
+},
+{
+  title: 'Telefono',
+  key: 'cellphone'
+},
+{
+  title: 'Rol',
+  key: 'role'
+},
+{
+  title: 'Cliente',
+  key: 'clientName'
+},
+{
+  title: 'Acciones',
+  key: 'actions',
+  render (row) {
+    return [h(
+      BaseButtonIcon,
+      {
+        onClick: () => editUser(row)
+      },
+      {
+        default: () => h(IconEdit, { class: 'w-4 h-4' })
+      }
+    ),
+    h(
+      BaseButtonIcon,
+      {
+        onClick: () => deleteUser(row)
+      },
+      {
+        default: () => h(IconTrash, { class: 'w-4 h-4' })
+      })]
+  }
+}]
+const deleteUser = (row) => {
   Swal.fire({
     title: '¿Estas seguro?',
     text: 'El usuario sera eliminado permanentemente',
@@ -67,7 +100,7 @@ const deleteUser = () => {
   }).then(async (result) => {
     if (result.isConfirmed) {
       try {
-        await userState.deleteUser(userId.value)
+        await userState.deleteUser(row._id)
         Swal.fire('Eliminado', 'El usuario ha sido eliminado.', 'success')
       } catch (error) {
         Swal.fire('Error!', 'El usuario no ha sido eliminado.', 'error')
@@ -75,7 +108,7 @@ const deleteUser = () => {
     }
   })
 }
-const editUser = () => {
+const editUser = (row) => {
   Swal.fire({
     title: '¿Estas seguro?',
     text: 'El usuario sera editado',
@@ -87,7 +120,7 @@ const editUser = () => {
     cancelButtonText: 'Cancelar'
   }).then((result) => {
     if (result.isConfirmed) {
-      router.push(`/users/${userId.value}`)
+      router.push(`/users/${row._id}`)
     }
   })
 }

@@ -1,5 +1,5 @@
 <template>
-  <Card class="px-0 bg-slate-500 h-min flex flex-col items-center justify-center">
+  <Card class="px-0 bg-slate-500 flex flex-col items-center justify-center">
     <template #main>
       <div class="flex w-full justify-between px-4 items-center">
         <div class="flex items-center">
@@ -14,10 +14,10 @@
             </span>
         </div>
         <span class="text-[12px] text-[#67748E]">
-        Hace {{ getTimeAgo((Date.now() - Date.now()) / 1000) }}
+        Hace {{ getTimeAgo((nowTime - time) / 1000) }}
         </span>
       </div>
-      <LineChart :ncconfig="config" :datas="data" />
+      <LineChart v-if="isMounted" :ncconfig="config" :datas="datas" class="max-h-[400px]"/>
           <div class="flex justify-between items-center w-full text-[#67748E] px-4 py-2">
             <span>Totalizador</span>
             <span class="text-lg text-[#67748E]">99999m<sup>3</sup></span>
@@ -28,7 +28,10 @@
 
 <script setup>
 import { IconTemperature, IconSunHigh, IconWindmillFilled, IconRipple, IconDropletFilled, IconCloudRain } from '@tabler/icons-vue'
+import eventBus from '~~/utils/eventBus'
 import LineChart from '@/components/Chart/LineChart.vue'
+import { fetchDataChart } from '~~/utils/dataProvider'
+import { formatDate, getTimeAgo } from '~~/utils/functions'
 
 const props = defineProps({
   config: {
@@ -37,9 +40,13 @@ const props = defineProps({
   }
 })
 const value = ref(0)
+const isMounted = ref(true)
+const nowTime = ref(Date.now())
+const time = ref(Date.now())
 const { config } = toRefs(props)
+const topic = `${config.value.selectedDevice.plantId}/${config.value.selectedDevice.dId}/${config.value.variable}/sdata`
 
-const data = [{
+const datas = ref([{
   x: '2021-11-06 23:39:30',
   y: 50
 }, {
@@ -48,30 +55,71 @@ const data = [{
 }, {
   x: '2021-11-08 09:00:28',
   y: 20
-}]
+}])
 
-const getTimeAgo = (seconds) => {
-  if (seconds < 0) {
-    seconds = 0
-  }
+onMounted(() => {
+  eventBus.on(topic, procesAdminReceivedData)
+  getAdminChartData()
+  getNow()
+})
+onUnmounted(() => {
+  eventBus.off(topic)
+})
 
-  if (seconds < 59) {
-    return seconds.toFixed() + ' segundos'
-  }
+const getAdminChartData = async () => {
+  if (config.value.demo) {
+    datas.value = [{
+      x: '2021-11-06 23:39:30',
+      y: 50
+    }, {
+      x: '2021-11-07 01:15:28',
+      y: 60
+    }, {
+      x: '2021-11-08 09:00:28',
+      y: 20
+    }]
+  } else {
+    const params = {
+      dId: config.value.selectedDevice.dId,
+      variable: config.value.variable,
+      chartTimeAgo: config.value.chartTimeAgo
+    }
+    try {
+      const data = await fetchDataChart(params)
+      datas.value = []
+      data.forEach((element) => {
+        const aux = []
 
-  if (seconds > 59 && seconds <= 3600) {
-    seconds = seconds / 60
-    return seconds.toFixed() + ' minutos'
-  }
+        aux.push({
+          y: element.value,
+          x: formatDate(new Date(element.time).getTime())
+        })
 
-  if (seconds > 3600 && seconds <= 86400) {
-    seconds = seconds / 3600
-    return seconds.toFixed() + ' horas'
-  }
+        datas.value.push(...aux)
+      })
+    } catch (error) {
+      console.log(error)
+    }
 
-  if (seconds > 86400) {
-    seconds = seconds / 86400
-    return seconds.toFixed() + ' dias'
+    /* this.getTotalizator() */
   }
 }
+
+const procesAdminReceivedData = (data) => {
+  time.value = Date.now()
+  value.value = data.value
+
+  setTimeout(() => {
+    if (data.save === 1) {
+      getAdminChartData()
+    }
+  }, 1000)
+}
+const getNow = () => {
+  nowTime.value = Date.now()
+  setTimeout(() => {
+    getNow()
+  }, 1000)
+}
+
 </script>

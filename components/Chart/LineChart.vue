@@ -57,12 +57,12 @@ const options = computed(() => ({
     x: {
       type: 'time',
       time: {
-        unit: 'hour',
+        unit: 'minute',
         displayFormats: {
           hour: 'HH:mm'
         },
-        tooltipFormat: 'dd MMMM, HH:mm',
-        minUnit: 'hour'
+        tooltipFormat: 'dd MMMM, HH:mm'
+        /* minUnit: 'hour' */
       },
       ticks: {
         callback: (value) => {
@@ -72,7 +72,7 @@ const options = computed(() => ({
         maxRotation: 0,
         minRotation: 0,
         autoSkip: true,
-        maxTicksLimit: 7
+        maxTicksLimit: 10
       },
       grid: {
         display: false

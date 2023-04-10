@@ -44,57 +44,16 @@
     <div>
       <Card title="Lista de Clientes">
         <template #main>
-          <table
-    class="items-center w-full mb-0 align-top border-gray-200 text-slate-500 mt-4"
-  >
-    <thead class="align-bottom">
-      <tr>
-        <th
-          v-for="(header, index) in headers"
-          :key="index"
-          class="px-6 py-3 font-bold text-left uppercase align-middle bg-transparent border-b border-gray-200 shadow-none text-xs border-b-solid tracking-none whitespace-nowrap text-slate-400 opacity-70"
-        >
-          {{ header }}
-        </th>
-        <th
-          class="px-6 py-3 font-bold text-left uppercase align-middle bg-transparent border-b border-gray-200 shadow-none text-xs border-b-solid tracking-none whitespace-nowrap text-slate-400 opacity-70"
-        >
-          Acción
-        </th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr v-for="(item, index) in devices" :key="index">
-          <td
-            v-for="(column, idx) in columns"
-            :key="idx"
-            class="p-2 align-middle bg-transparent border-b whitespace-nowrap shadow-transparent"
-          >
-            <div class="flex px-2 py-1">
-              <h6 class="mb-0 leading-normal text-sm">
-                {{ item[column] }}
-              </h6>
-            </div>
-          </td>
-          <td
-            class="p-2 align-middle bg-transparent border-b whitespace-nowrap shadow-transparent"
-          >
-          <IconDatabase size="30px" class=" inline-table" :color="[item.saverRules[0].status ? '#08f0c1' : '#ccc']"/>
-              <base-switch v-model:value="item.saverRules[0].status" size="small" class="mx-1" @click="updateSaverRule(item.saverRules[0])"/>
-              <BaseButton class="p-1 mr-1" @click="editDevice(item.dId)">
-                <template #name>
-                  <IconEdit class="w-5 h-5" />
-                </template>
-              </BaseButton>
-              <BaseButton class="p-1" @click="deleteDevice(item.dId)">
-                <template #name>
-                  <IconTrash class="w-5 h-5" />
-                </template>
-              </BaseButton>
-          </td>
-      </tr>
-    </tbody>
-  </table>
+  <n-data-table
+        class="mt-4"
+        :virtual-scroll="true"
+      :max-height="600"
+      :scroll-x="800"
+        :columns="columns"
+        :data="devices"
+        :pagination="false"
+        :bordered="false"
+      />
         </template>
       </Card>
     </div>
@@ -105,10 +64,13 @@
 import { IconPlus, IconTrash, IconEdit, IconDatabase } from '@tabler/icons-vue'
 import Swal from 'sweetalert2'
 import { useRouter } from 'vue-router'
+import { NDataTable } from 'naive-ui'
 import { useDevicesStore } from '@/store/devices'
 import { useTemplateStore } from '@/store/templates'
 import { useClientsStore } from '@/store/clients'
 import { randomCharacters } from '@/utils/functions'
+import BaseSwitch from '~~/components/BaseSwitch.vue'
+import BaseButtonIcon from '~~/components/BaseButtonIcon.vue'
 
 definePageMeta({
   title: 'Dispositivos',
@@ -150,14 +112,76 @@ const handleTemplates = (value, option) => {
   newDevice.value.templateId = option._id
   newDevice.value.templateName = option.name
 }
-const headers = [
-  'Nombre',
-  'Id de Dispositivo',
-  'Contraseña',
-  'Template',
-  'Planta'
+const columns = [{
+  title: 'Nombre',
+  key: 'name'
+},
+{
+  title: 'Id de Dispositivo',
+  key: 'dId'
+},
+{
+  title: 'Contraseña',
+  key: 'password'
+},
+{
+  title: 'Template',
+  key: 'templateName'
+},
+{
+  title: 'Planta',
+  key: 'plantName'
+},
+{
+  title: 'Acción',
+  key: 'action',
+  render: (row) => {
+    return h('div', { class: 'flex items-center gap-1' }, [
+      h(IconDatabase, {
+
+        size: '30px',
+        color: row.saverRules[0].status ? '#08f0c1' : '#ccc'
+
+      }),
+      h(BaseSwitch, {
+
+        value: row.saverRules[0].status,
+        size: 'small',
+        on: {
+          click: () => {
+            updateSaverRule(row.saverRules[0])
+          }
+        }
+      }),
+      h(BaseButtonIcon,
+
+        {
+          onClick: () => {
+            editDevice(row.dId)
+          }
+        },
+        {
+          default: () => h(IconEdit, {
+            class: 'w-4 h-4'
+          })
+        }
+      ),
+      h(BaseButtonIcon,
+        {
+          onClick: () => {
+            deleteDevice(row.dId)
+          }
+        },
+        {
+          default: () => h(IconTrash, {
+            class: 'w-4 h-4'
+          })
+        }
+      )
+    ])
+  }
+}
 ]
-const columns = ['name', 'dId', 'password', 'templateName', 'plantName']
 
 const addDevice = async () => {
   try {

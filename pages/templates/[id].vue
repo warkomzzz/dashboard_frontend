@@ -159,6 +159,10 @@ onMounted(() => {
 const ncconfig = ref({
   variableFullName: '',
   variable: '',
+  selectedDevice: {
+    name: 'Office',
+    dId: 'OFF_2023'
+  },
   decimalPlaces: 2,
   unit: '°C',
   variableType: 'input',
@@ -170,7 +174,8 @@ const ncconfig = ref({
   frequency: 60,
   min: 0,
   max: 100,
-  width: 'w-full'
+  width: 'w-full',
+  demo: true
 })
 const indicatorConfig = ref({
   variableFullName: '',

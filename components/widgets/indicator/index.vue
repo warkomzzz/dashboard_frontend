@@ -58,7 +58,7 @@ onMounted(() => {
   eventBus.on(topic, handleEvent)
 })
 onUnmounted(() => {
-  eventBus.off(topic, handleEvent)
+  eventBus.off(topic)
 })
 
 </script>

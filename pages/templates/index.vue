@@ -12,16 +12,16 @@
             </template>
           </BaseButton>
         </div>
-        <BaseTable :data="templates" :headers="header" :columns="columns" :actions="true" @selected="rowSelected">
-         <template #actions>
-          <BaseButtonIcon @click="editUser()">
-              <IconEdit class="w-4 h-4" />
-            </BaseButtonIcon>
-            <BaseButtonIcon @click="deleteRowTemplate">
-              <IconTrash class="w-4 h-4" />
-            </BaseButtonIcon>
-         </template>
-        </BaseTable>
+        <n-data-table
+        class="mt-4"
+        :virtual-scroll="true"
+      :max-height="600"
+      :scroll-x="800"
+        :columns="columns"
+        :data="templates"
+        :pagination="false"
+        :bordered="false"
+      />
       </template>
     </Card>
   </div>
@@ -31,7 +31,8 @@
 import { IconPlus, IconEdit, IconTrash } from '@tabler/icons-vue'
 import Swal from 'sweetalert2'
 import { useRouter } from 'vue-router'
-import BaseTable from '~~/components/BaseTable.vue'
+import { NDataTable } from 'naive-ui'
+import BaseButtonIcon from '../../components/BaseButtonIcon.vue'
 import { useTemplateStore } from '@/store/templates'
 definePageMeta({
   title: 'Templates',
@@ -42,15 +43,44 @@ const router = useRouter()
 
 const templateStore = useTemplateStore()
 const templates = computed(() => templateStore.templates)
-const header = ['Nombre', 'Descripción', 'Widgets']
-const columns = ['name', 'description', 'widgets.length']
-const templateId = ref('')
 
-const rowSelected = (row) => {
-  templateId.value = row._id
-}
+const columns = [{
+  title: 'Nombre',
+  key: 'name'
+},
+{
+  title: 'Descripción',
+  key: 'description'
+},
+{
+  title: 'Widgets',
+  key: 'widgets.length'
+},
+{
+  title: 'Acciones',
+  key: 'actions',
+  render (row) {
+    return [h(
+      BaseButtonIcon,
+      {
+        onClick: () => editTemplate(row)
+      },
+      {
+        default: () => h(IconEdit, { class: 'w-4 h-4' })
+      }
+    ),
+    h(
+      BaseButtonIcon,
+      {
+        onClick: () => deleteTemplate(row)
+      },
+      {
+        default: () => h(IconTrash, { class: 'w-4 h-4' })
+      })]
+  }
+}]
 
-const deleteRowTemplate = () => {
+const deleteTemplate = (row) => {
   Swal.fire({
     title: '¿Estas seguro?',
     text: 'El template sera eliminado permanentemente',
@@ -63,7 +93,7 @@ const deleteRowTemplate = () => {
   }).then(async (result) => {
     if (result.isConfirmed) {
       try {
-        await templateStore.deleteTemplate(templateId.value)
+        await templateStore.deleteTemplate(row._id)
         Swal.fire('Eliminado!', 'El template ha sido eliminado.', 'success')
       } catch (error) {
         Swal.fire('Error', 'Ha ocurrido un error.', 'error')
@@ -72,7 +102,7 @@ const deleteRowTemplate = () => {
   })
 }
 
-const editUser = () => {
-  router.push(`/templates/${templateId.value}`)
+const editTemplate = (row) => {
+  router.push(`/templates/${row._id}`)
 }
 </script>

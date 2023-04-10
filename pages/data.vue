@@ -1,6 +1,9 @@
 <template>
   <n-space vertical :size="12">
     <n-data-table class="bg-white"
+      :virtual-scroll="true"
+      :max-height="250"
+      :scroll-x="600"
       :bordered="false"
       :single-line="false"
       :columns="columns"
