@@ -1,34 +1,37 @@
 <template>
-  <Card :title="`${config.selectedDevice.name} - ${config.variableFullName}`" class="h-min">
+  <Card
+    :title="`${config.selectedDevice.name} - ${config.variableFullName}`"
+    class="h-min"
+  >
     <template #main>
       <div>
         <IconTemperature
-v-if="config.icon === 'temperature'"
+          v-if="config.icon === 'temperature'"
           class="w-8 h-8"
           :color="[value ? config.fontColor : '#67748E']"
         />
         <IconSunHigh
-v-if="config.icon === 'sun'"
+          v-if="config.icon === 'sun'"
           class="w-8 h-8"
           :color="[value ? config.fontColor : '#67748E']"
         />
         <IconWindmillFilled
-v-if="config.icon === 'windmill'"
+          v-if="config.icon === 'windmill'"
           class="w-8 h-8"
           :color="[value ? config.fontColor : '#67748E']"
         />
         <IconRipple
-v-if="config.icon === 'ripple'"
+          v-if="config.icon === 'ripple'"
           class="w-8 h-8"
           :color="[value ? config.fontColor : '#67748E']"
         />
         <IconDropletFilled
-v-if="config.icon === 'droplet'"
+          v-if="config.icon === 'droplet'"
           class="w-8 h-8"
           :color="[value ? config.fontColor : '#67748E']"
         />
         <IconCloudRain
-v-if="config.icon === 'cloudrain'"
+          v-if="config.icon === 'cloudrain'"
           class="w-8 h-8"
           :color="[value ? config.fontColor : '#67748E']"
         />
@@ -38,7 +41,14 @@ v-if="config.icon === 'cloudrain'"
 </template>
 
 <script setup>
-import { IconTemperature, IconSunHigh, IconWindmillFilled, IconRipple, IconDropletFilled, IconCloudRain } from '@tabler/icons-vue'
+import {
+  IconTemperature,
+  IconSunHigh,
+  IconWindmillFilled,
+  IconRipple,
+  IconDropletFilled,
+  IconCloudRain
+} from '@tabler/icons-vue'
 import eventBus from '~~/utils/eventBus'
 
 const props = defineProps({
@@ -60,5 +70,4 @@ onMounted(() => {
 onUnmounted(() => {
   eventBus.off(topic)
 })
-
 </script>

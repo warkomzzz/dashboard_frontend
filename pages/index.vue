@@ -1,17 +1,29 @@
 <template>
-  <div class="w-full flex flex-wrap gap-4 mt-4">
+  <div v-if="useAuthStore().user.role === 'admin'" class="w-full flex flex-wrap gap-4 mt-4">
     <div v-if="!deviceStore.getSelectedDevice">
-    {{ msg }} Seleccione un dispositivo</div>
-      <div
-      v-for="(widget, index) in deviceStore.getSelectedDevice.template[0].widgets"
-      v-else
-        :key="index" :class="[widget.width]">
-        <rtnumberchart v-if="widget.widget === 'rtnumberchart'" :config="fixWidget(widget)"/>
-        <indicatorWidget v-if="widget.widget === 'indicator'" :config="fixWidget(widget)"/>
-        <switchwidget v-if="widget.widget === 'switch'" :config="widget"/>
-        <buttonwidget v-if="widget.widget === 'button'" :config="fixWidget(widget)"/>
-      </div>
+      {{ msg }} Seleccione un dispositivo
     </div>
+    <div
+      v-for="(widget, index) in deviceStore.getSelectedDevice.template.widgets"
+      v-else
+      :key="index"
+      :class="[widget.width]"
+    >
+      <rtnumberchart
+        v-if="widget.widget === 'rtnumberchart'"
+        :config="fixWidget(widget)"
+      />
+      <indicatorWidget
+        v-if="widget.widget === 'indicator'"
+        :config="fixWidget(widget)"
+      />
+      <switchwidget v-if="widget.widget === 'switch'" :config="widget" />
+      <buttonwidget
+        v-if="widget.widget === 'button'"
+        :config="fixWidget(widget)"
+      />
+    </div>
+  </div>
 </template>
 
 <script setup>
@@ -20,6 +32,7 @@ import indicatorWidget from '~/components/widgets/indicator/index.vue'
 import switchwidget from '~/components/widgets/switch/index.vue'
 import buttonwidget from '~/components/widgets/button/index.vue'
 import { useDevicesStore } from '~~/store/devices'
+import { useAuthStore } from '~~/store/auth'
 
 const deviceStore = useDevicesStore()
 
@@ -41,5 +54,4 @@ const fixWidget = (widget) => {
 
   return widgetCopy
 }
-
 </script>

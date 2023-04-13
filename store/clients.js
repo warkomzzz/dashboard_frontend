@@ -37,24 +37,30 @@ export const useClientsStore = defineStore('clients', {
       return data
     },
     async deleteClient (id) {
-      const { data, error } = await useFetch(`${config.BASE_URL}/clients/${id}`, {
-        method: 'DELETE',
-        headers: {
-          token: useAuthStore().user.token
+      const { data, error } = await useFetch(
+        `${config.BASE_URL}/clients/${id}`,
+        {
+          method: 'DELETE',
+          headers: {
+            token: useAuthStore().user.token
+          }
         }
-      })
+      )
       if (error.value) throw new Error(error.value)
       await this.getClients()
       return data
     },
     async updateClient (id, client) {
-      const { data, error } = await useFetch(`${config.BASE_URL}/clients/${id}`, {
-        method: 'PUT',
-        headers: {
-          token: useAuthStore().user.token
-        },
-        body: client
-      })
+      const { data, error } = await useFetch(
+        `${config.BASE_URL}/clients/${id}`,
+        {
+          method: 'PUT',
+          headers: {
+            token: useAuthStore().user.token
+          },
+          body: client
+        }
+      )
       if (error.value) throw new Error(error.value)
       await this.getClients()
       return data

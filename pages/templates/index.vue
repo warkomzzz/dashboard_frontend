@@ -3,7 +3,10 @@
     <Card title="Lista de Clientes">
       <template #main>
         <div class="flex justify-end">
-          <BaseButton class="py-2 px-3" @click="$router.push('/templates/create')">
+          <BaseButton
+            class="py-2 px-3"
+            @click="$router.push('/templates/create')"
+          >
             <template #name>
               <div class="flex items-center">
                 <IconPlus class="w-5 h-5" />
@@ -13,15 +16,15 @@
           </BaseButton>
         </div>
         <n-data-table
-        class="mt-4"
-        :virtual-scroll="true"
-      :max-height="600"
-      :scroll-x="800"
-        :columns="columns"
-        :data="templates"
-        :pagination="false"
-        :bordered="false"
-      />
+          class="mt-4"
+          :virtual-scroll="true"
+          :max-height="600"
+          :scroll-x="800"
+          :columns="columns"
+          :data="templates"
+          :pagination="false"
+          :bordered="false"
+        />
       </template>
     </Card>
   </div>
@@ -44,41 +47,46 @@ const router = useRouter()
 const templateStore = useTemplateStore()
 const templates = computed(() => templateStore.templates)
 
-const columns = [{
-  title: 'Nombre',
-  key: 'name'
-},
-{
-  title: 'Descripción',
-  key: 'description'
-},
-{
-  title: 'Widgets',
-  key: 'widgets.length'
-},
-{
-  title: 'Acciones',
-  key: 'actions',
-  render (row) {
-    return [h(
-      BaseButtonIcon,
-      {
-        onClick: () => editTemplate(row)
-      },
-      {
-        default: () => h(IconEdit, { class: 'w-4 h-4' })
-      }
-    ),
-    h(
-      BaseButtonIcon,
-      {
-        onClick: () => deleteTemplate(row)
-      },
-      {
-        default: () => h(IconTrash, { class: 'w-4 h-4' })
-      })]
+const columns = [
+  {
+    title: 'Nombre',
+    key: 'name'
+  },
+  {
+    title: 'Descripción',
+    key: 'description'
+  },
+  {
+    title: 'Widgets',
+    key: 'widgets.length'
+  },
+  {
+    title: 'Acciones',
+    key: 'actions',
+    render (row) {
+      return h('div', { class: 'flex items-center gap-1' }, [
+        h(
+          BaseButtonIcon,
+          {
+            onClick: () => editTemplate(row)
+          },
+          {
+            default: () => h(IconEdit, { class: 'w-4 h-4' })
+          }
+        ),
+        h(
+          BaseButtonIcon,
+          {
+            onClick: () => deleteTemplate(row)
+          },
+          {
+            default: () => h(IconTrash, { class: 'w-4 h-4' })
+          }
+        )
+      ])
+    }
   }
-}]
+]
 
 const deleteTemplate = (row) => {
   Swal.fire({

@@ -14,15 +14,15 @@
         </div>
 
         <n-data-table
-        class="mt-4"
-        :virtual-scroll="true"
-      :max-height="600"
-      :scroll-x="800"
-        :columns="columns"
-        :data="users"
-        :pagination="false"
-        :bordered="false"
-      />
+          class="mt-4"
+          :virtual-scroll="true"
+          :max-height="600"
+          :scroll-x="800"
+          :columns="columns"
+          :data="users"
+          :pagination="false"
+          :bordered="false"
+        />
       </template>
     </Card>
   </div>
@@ -43,50 +43,55 @@ definePageMeta({
 const userState = useUsersStore()
 const router = useRouter()
 const users = userState.users
-
-const columns = [{
-  title: 'Nombre',
-  key: 'name'
-},
-{
-  title: 'Email',
-  key: 'email'
-},
-{
-  title: 'Telefono',
-  key: 'cellphone'
-},
-{
-  title: 'Rol',
-  key: 'role'
-},
-{
-  title: 'Cliente',
-  key: 'clientName'
-},
-{
-  title: 'Acciones',
-  key: 'actions',
-  render (row) {
-    return [h(
-      BaseButtonIcon,
-      {
-        onClick: () => editUser(row)
-      },
-      {
-        default: () => h(IconEdit, { class: 'w-4 h-4' })
-      }
-    ),
-    h(
-      BaseButtonIcon,
-      {
-        onClick: () => deleteUser(row)
-      },
-      {
-        default: () => h(IconTrash, { class: 'w-4 h-4' })
-      })]
+console.log(users)
+const columns = [
+  {
+    title: 'Nombre',
+    key: 'name'
+  },
+  {
+    title: 'Email',
+    key: 'email'
+  },
+  {
+    title: 'Telefono',
+    key: 'cellphone'
+  },
+  {
+    title: 'Rol',
+    key: 'role'
+  },
+  {
+    title: 'Cliente',
+    key: 'clientName'
+  },
+  {
+    title: 'Acciones',
+    key: 'actions',
+    render (row) {
+      return h('div', { class: 'flex items-center gap-1' }, [
+        h(
+          BaseButtonIcon,
+          {
+            onClick: () => editUser(row)
+          },
+          {
+            default: () => h(IconEdit, { class: 'w-4 h-4' })
+          }
+        ),
+        h(
+          BaseButtonIcon,
+          {
+            onClick: () => deleteUser(row)
+          },
+          {
+            default: () => h(IconTrash, { class: 'w-4 h-4' })
+          }
+        )
+      ])
+    }
   }
-}]
+]
 const deleteUser = (row) => {
   Swal.fire({
     title: '¿Estas seguro?',

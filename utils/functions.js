@@ -1,5 +1,6 @@
 const randomCharacters = (length) => {
-  const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
+  const characters =
+    'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
   let result = ''
   for (let i = 0; i < length; i++) {
     result += characters.charAt(Math.floor(Math.random() * characters.length))
@@ -40,8 +41,4 @@ const getTimeAgo = (seconds) => {
   }
 }
 
-export {
-  randomCharacters,
-  formatDate,
-  getTimeAgo
-}
+export { randomCharacters, formatDate, getTimeAgo }

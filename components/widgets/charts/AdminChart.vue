@@ -1,33 +1,71 @@
 <template>
-  <Card class="px-0 bg-slate-500 flex flex-col items-center justify-center">
+  <Card class="px-0 bg-slate-500 flex flex-col items-center justify-center" :title="`${config.selectedDevice.name} - ${config.variableFullName}`">
     <template #main>
       <div class="flex w-full justify-between px-4 items-center">
         <div class="flex items-center">
-          <IconTemperature v-if="config.icon === 'temperature'" :color="config.fontColor" size="40"/>
-          <IconSunHigh v-if="config.icon === 'sun'" :color="config.fontColor" size="40"/>
-          <IconWindmillFilled v-if="config.icon === 'windmill'" :color="config.fontColor" size="40"/>
-          <IconRipple v-if="config.icon === 'ripple'" :color="config.fontColor" size="40"/>
-          <IconDropletFilled v-if="config.icon === 'droplet'" :color="config.fontColor" size="40"/>
-          <IconCloudRain v-if="config.icon === 'cloudrain'" :color="config.fontColor" size="40"/>
-            <span class="text-[#67748E]" :class="config.font">
-              {{ value.toFixed(config.decimalPlaces) }} {{ config.unit }}
-            </span>
+          <IconTemperature
+            v-if="config.icon === 'temperature'"
+            :color="config.fontColor"
+            size="40"
+          />
+          <IconSunHigh
+            v-if="config.icon === 'sun'"
+            :color="config.fontColor"
+            size="40"
+          />
+          <IconWindmillFilled
+            v-if="config.icon === 'windmill'"
+            :color="config.fontColor"
+            size="40"
+          />
+          <IconRipple
+            v-if="config.icon === 'ripple'"
+            :color="config.fontColor"
+            size="40"
+          />
+          <IconDropletFilled
+            v-if="config.icon === 'droplet'"
+            :color="config.fontColor"
+            size="40"
+          />
+          <IconCloudRain
+            v-if="config.icon === 'cloudrain'"
+            :color="config.fontColor"
+            size="40"
+          />
+          <span class="text-[#67748E]" :class="config.font">
+            {{ value.toFixed(config.decimalPlaces) }} {{ config.unit }}
+          </span>
         </div>
         <span class="text-[12px] text-[#67748E]">
-        Hace {{ getTimeAgo((nowTime - time) / 1000) }}
+          Hace {{ getTimeAgo((nowTime - time) / 1000) }}
         </span>
       </div>
-      <LineChart v-if="isMounted" :ncconfig="config" :datas="datas" class="max-h-[400px]"/>
-          <div class="flex justify-between items-center w-full text-[#67748E] px-4 py-2">
-            <span>Totalizador</span>
-            <span class="text-lg text-[#67748E]">99999m<sup>3</sup></span>
-          </div>
+      <LineChart
+        v-if="isMounted"
+        :ncconfig="config"
+        :datas="datas"
+        class="max-h-[400px]"
+      />
+      <div
+        class="flex justify-between items-center w-full text-[#67748E] px-4 py-2"
+      >
+        <span>Totalizador</span>
+        <span class="text-lg text-[#67748E]">99999m<sup>3</sup></span>
+      </div>
     </template>
   </Card>
 </template>
 
 <script setup>
-import { IconTemperature, IconSunHigh, IconWindmillFilled, IconRipple, IconDropletFilled, IconCloudRain } from '@tabler/icons-vue'
+import {
+  IconTemperature,
+  IconSunHigh,
+  IconWindmillFilled,
+  IconRipple,
+  IconDropletFilled,
+  IconCloudRain
+} from '@tabler/icons-vue'
 import eventBus from '~~/utils/eventBus'
 import LineChart from '@/components/Chart/LineChart.vue'
 import { fetchDataChart } from '~~/utils/dataProvider'
@@ -46,16 +84,20 @@ const time = ref(Date.now())
 const { config } = toRefs(props)
 const topic = `${config.value.selectedDevice.plantId}/${config.value.selectedDevice.dId}/${config.value.variable}/sdata`
 
-const datas = ref([{
-  x: '2021-11-06 23:39:30',
-  y: 50
-}, {
-  x: '2021-11-07 01:15:28',
-  y: 60
-}, {
-  x: '2021-11-08 09:00:28',
-  y: 20
-}])
+const datas = ref([
+  {
+    x: '2021-11-06 23:39:30',
+    y: 50
+  },
+  {
+    x: '2021-11-07 01:15:28',
+    y: 60
+  },
+  {
+    x: '2021-11-08 09:00:28',
+    y: 20
+  }
+])
 
 onMounted(() => {
   eventBus.on(topic, procesAdminReceivedData)
@@ -68,16 +110,20 @@ onUnmounted(() => {
 
 const getAdminChartData = async () => {
   if (config.value.demo) {
-    datas.value = [{
-      x: '2021-11-06 23:39:30',
-      y: 50
-    }, {
-      x: '2021-11-07 01:15:28',
-      y: 60
-    }, {
-      x: '2021-11-08 09:00:28',
-      y: 20
-    }]
+    datas.value = [
+      {
+        x: '2021-11-06 23:39:30',
+        y: 50
+      },
+      {
+        x: '2021-11-07 01:15:28',
+        y: 60
+      },
+      {
+        x: '2021-11-08 09:00:28',
+        y: 20
+      }
+    ]
   } else {
     const params = {
       dId: config.value.selectedDevice.dId,
@@ -121,5 +167,4 @@ const getNow = () => {
     getNow()
   }, 1000)
 }
-
 </script>

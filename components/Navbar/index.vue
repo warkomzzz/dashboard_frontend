@@ -29,8 +29,33 @@
           </div>
         </div>
         <div class="hidden gap-1 justify-end items-center lg:flex">
-          <div class="relative w-72 min-w-[200px]">
-            <base-select v-if="deviceSelected" :options="devices" label-field="name" value-field="_id" placeholder="Seleccione un dispositivo" :default-value="deviceSelected.name" @update:value="handleDevices"/>
+          <div class="relative w-[150px]">
+            <base-select
+              :options="HOURS"
+              placeholder="Seleccione hora"
+              :default-value="HOURS[0].label"
+              @update:value="handleDevices"
+            />
+          </div>
+          <div v-if="useAuthStore().user.role === 'admin'" class="relative w-72 min-w-[200px]">
+            <base-select
+              :options="devices"
+              label-field="name"
+              value-field="_id"
+              placeholder="Seleccione un dispositivo"
+              :default-value="deviceSelected?.name"
+              @update:value="handleDevices"
+            />
+          </div>
+          <div v-if="useAuthStore().user.role === 'user'" class="relative w-72 min-w-[200px]">
+            <base-select
+              :options="userDevices"
+              label-field="name"
+              value-field="_id"
+              placeholder="Seleccione un dispositivo"
+              :default-value="userDeviceSelected?.name"
+              @update:value="handleDevices"
+            />
           </div>
           <BaseButton class="p-2">
             <template #name>
@@ -112,12 +137,41 @@ import {
   IconDotsVertical,
   IconLogout
 } from '@tabler/icons-vue'
-import { NSelect } from 'naive-ui'
 import Swal from 'sweetalert2'
 import { useDevicesStore } from '~~/store/devices'
+import { useAuthStore } from '~~/store/auth'
+
+const HOURS = [
+  { value: 60, label: '1 hora' },
+  { value: 120, label: '2 horas' },
+  { value: 180, label: '3 horas' },
+  { value: 240, label: '4 horas' },
+  { value: 300, label: '5 horas' },
+  { value: 360, label: '6 horas' },
+  { value: 420, label: '7 horas' },
+  { value: 480, label: '8 horas' },
+  { value: 540, label: '9 horas' },
+  { value: 600, label: '10 horas' },
+  { value: 660, label: '11 horas' },
+  { value: 720, label: '12 horas' },
+  { value: 780, label: '13 horas' },
+  { value: 840, label: '14 horas' },
+  { value: 900, label: '15 horas' },
+  { value: 960, label: '16 horas' },
+  { value: 1020, label: '17 horas' },
+  { value: 1080, label: '18 horas' },
+  { value: 1140, label: '19 horas' },
+  { value: 1200, label: '20 horas' },
+  { value: 1260, label: '21 horas' },
+  { value: 1320, label: '22 horas' },
+  { value: 1380, label: '23 horas' },
+  { value: 1440, label: '24 horas' }
+
+]
 
 const devicesStore = useDevicesStore()
 const devices = computed(() => devicesStore.devices)
+const userDevices = computed(() => devicesStore.userDevices)
 const handleDevices = (value, option) => {
   try {
     devicesStore.selectDevice(option.dId)
@@ -130,6 +184,7 @@ const handleDevices = (value, option) => {
   }
 }
 const deviceSelected = computed(() => devicesStore.getSelectedDevice)
+const userDeviceSelected = computed(() => devicesStore.getSelectedUserDevice)
 const showNotifications = ref(false)
 const shownavbar = ref(false)
 const toggle = inject('toggle')

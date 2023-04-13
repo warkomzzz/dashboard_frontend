@@ -7,27 +7,53 @@
       <div class="flex flex-wrap gap-2 mt-4">
         <div class="w-1/4">
           <label>Clientes</label>
-          <base-select :options="clients" placeholder="Seleccione la empresa" label-field="name" value-field="name" @update:value="loadPlants" />
+          <base-select
+            :options="clients"
+            placeholder="Seleccione la empresa"
+            label-field="name"
+            value-field="name"
+            @update:value="loadPlants"
+          />
         </div>
         <div class="w-1/4">
           <label>Plantas</label>
-          <base-select :options="plants" placeholder="Seleccione la planta" label-field="name" value-field="name" @update:value="handlePlants"/>
+          <base-select
+            :options="plants"
+            placeholder="Seleccione la planta"
+            label-field="name"
+            value-field="name"
+            @update:value="handlePlants"
+          />
         </div>
         <div class="w-1/4">
           <label for="" class="text-gray-700 font-medium text-sm"
             >Nombre de Dispositivo</label
           >
-          <BaseInput v-model="newDevice.name"  size="small" placeholder="Nombre de dispositivo" />
+          <BaseInput
+            v-model="newDevice.name"
+            size="small"
+            placeholder="Nombre de dispositivo"
+          />
         </div>
         <div class="w-1/4">
           <label for="" class="text-gray-700 font-medium text-sm"
             >Id de Dipositivo</label
           >
-          <BaseInput v-model="newDevice.dId" size="" placeholder="Id de dispositivo" />
+          <BaseInput
+            v-model="newDevice.dId"
+            size=""
+            placeholder="Id de dispositivo"
+          />
         </div>
         <div class="w-1/4">
           <label>Templates</label>
-          <base-select :options="templates" placeholder="Seleccione el template" label-field="name" value-field="name" @update:value="handleTemplates" />
+          <base-select
+            :options="useTemplateStore().templates"
+            placeholder="Seleccione el template"
+            label-field="name"
+            value-field="name"
+            @update:value="handleTemplates"
+          />
         </div>
       </div>
       <div class="flex justify-end">
@@ -44,16 +70,16 @@
     <div>
       <Card title="Lista de Clientes">
         <template #main>
-  <n-data-table
-        class="mt-4"
-        :virtual-scroll="true"
-      :max-height="600"
-      :scroll-x="800"
-        :columns="columns"
-        :data="devices"
-        :pagination="false"
-        :bordered="false"
-      />
+          <n-data-table
+            class="mt-4"
+            :virtual-scroll="true"
+            :max-height="600"
+            :scroll-x="800"
+            :columns="columns"
+            :data="devices"
+            :pagination="false"
+            :bordered="false"
+          />
         </template>
       </Card>
     </div>
@@ -81,12 +107,7 @@ const router = useRouter()
 const deviceStore = useDevicesStore()
 const devices = computed(() => deviceStore.devices)
 
-const templates = ref([{ name: 'Seleccione un template', id: '' },
-  ...useTemplateStore().templates
-])
-const clients = ref([
-  ...useClientsStore().clients
-])
+const clients = ref([...useClientsStore().clients])
 const newDevice = ref({
   name: '',
   dId: '',
@@ -112,75 +133,78 @@ const handleTemplates = (value, option) => {
   newDevice.value.templateId = option._id
   newDevice.value.templateName = option.name
 }
-const columns = [{
-  title: 'Nombre',
-  key: 'name'
-},
-{
-  title: 'Id de Dispositivo',
-  key: 'dId'
-},
-{
-  title: 'Contraseña',
-  key: 'password'
-},
-{
-  title: 'Template',
-  key: 'templateName'
-},
-{
-  title: 'Planta',
-  key: 'plantName'
-},
-{
-  title: 'Acción',
-  key: 'action',
-  render: (row) => {
-    return h('div', { class: 'flex items-center gap-1' }, [
-      h(IconDatabase, {
-
-        size: '30px',
-        color: row.saverRules[0].status ? '#08f0c1' : '#ccc'
-
-      }),
-      h(BaseSwitch, {
-
-        value: row.saverRules[0].status,
-        size: 'small',
-        on: {
-          click: () => {
-            updateSaverRule(row.saverRules[0])
-          }
-        }
-      }),
-      h(BaseButtonIcon,
-
-        {
-          onClick: () => {
-            editDevice(row.dId)
-          }
+const columns = [
+  {
+    title: 'Nombre',
+    key: 'name'
+  },
+  {
+    title: 'Id de Dispositivo',
+    key: 'dId'
+  },
+  {
+    title: 'Contraseña',
+    key: 'password'
+  },
+  {
+    title: 'Template',
+    key: 'templateName'
+  },
+  {
+    title: 'Planta',
+    key: 'plantName'
+  },
+  {
+    title: 'Acción',
+    key: 'action',
+    render: (row) => {
+      return h('div', { class: 'flex flex-wrap items-center gap-1' }, [
+        h(IconDatabase, {
+          color: row.saverRule.status ? '#08f0c1' : '#ccc'
         },
         {
-          default: () => h(IconEdit, {
-            class: 'w-4 h-4'
-          })
-        }
-      ),
-      h(BaseButtonIcon,
-        {
-          onClick: () => {
-            deleteDevice(row.dId)
+          class: 'w-6 h-6'
+        }),
+        h(
+          BaseSwitch,
+          {
+            onClick: () => updateSaverRule(row.saverRule),
+            size: 'small',
+            value: row.saverRule.status
           }
-        },
-        {
-          default: () => h(IconTrash, {
-            class: 'w-4 h-4'
-          })
-        }
-      )
-    ])
+        ),
+        h(
+          BaseButtonIcon,
+
+          {
+            onClick: () => {
+              editDevice(row.dId)
+            }
+          },
+          {
+            default: () =>
+              h(IconEdit, {
+                class: 'w-4 h-4'
+              })
+          }
+        ),
+        h(
+          BaseButtonIcon,
+          {
+            onClick: () => {
+              deleteDevice(row.dId)
+            }
+          },
+          {
+            default: () =>
+              h(IconTrash, {
+                class: 'w-4 h-4'
+              })
+          }
+        )
+      ])
+    }
   }
-}
 ]
 
 const addDevice = async () => {
@@ -204,6 +228,7 @@ const addDevice = async () => {
 
 const updateSaverRule = async (rule) => {
   try {
+    rule.status = !rule.status
     await deviceStore.updateSaverRule(rule)
   } catch (error) {
     Swal.fire({

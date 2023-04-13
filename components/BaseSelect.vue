@@ -1,8 +1,7 @@
 <template>
-  <n-select/>
+  <n-select />
 </template>
 
 <script setup>
 import { NSelect } from 'naive-ui'
-
 </script>

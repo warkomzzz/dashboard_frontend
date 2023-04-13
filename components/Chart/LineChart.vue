@@ -67,7 +67,10 @@ const options = computed(() => ({
       ticks: {
         callback: (value) => {
           const dateValue = toDate(value)
-          return format(dateValue, dateValue.getHours() === 0 ? 'dd MMMM' : 'HH:mm')
+          return format(
+            dateValue,
+            dateValue.getHours() === 0 ? 'dd MMMM' : 'HH:mm'
+          )
         },
         maxRotation: 0,
         minRotation: 0,
@@ -80,7 +83,6 @@ const options = computed(() => ({
       title: {
         display: false
       }
-
     },
     y: {
       min: Number(ncconfig.value.min),
@@ -93,5 +95,4 @@ const options = computed(() => ({
     }
   }
 }))
-
 </script>

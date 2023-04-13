@@ -33,6 +33,7 @@ module.exports = {
     onBeforeUnmount: 'readonly',
     onBeforeUpdate: 'readonly',
     definePageMeta: 'readonly',
-    useFetch: 'readonly'
+    useFetch: 'readonly',
+    h: 'readonly'
   }
 }

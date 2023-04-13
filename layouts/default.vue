@@ -1,43 +1,49 @@
 <template>
   <n-config-provider :theme="darkTheme">
-  <DashboardLayout>
-    <slot />
-  </DashboardLayout>
-</n-config-provider>
+    <DashboardLayout>
+      <slot />
+    </DashboardLayout>
+  </n-config-provider>
 </template>
 
 <script setup>
 import mqtt from 'mqtt-browser'
-import { darkTheme } from 'naive-ui'
+/* import { darkTheme } from 'naive-ui' */
 import eventBus from '@/utils/eventBus'
 import DashboardLayout from '~/components/Layout.vue'
 import useGlobalStateStore from '@/store/globalState'
+import useUserGlobalStateStore from '@/store/userGlobalState'
 import { useUsersStore } from '@/store/users'
 import { useMqttStore } from '@/store/mqtt'
+import { useAuthStore } from '@/store/auth'
 
-const globalState = useGlobalStateStore()
-await globalState.init()
+const authStore = useAuthStore()
+authStore.readToken()
+if (authStore.user.role === 'admin') {
+  const globalState = useGlobalStateStore()
+  await globalState.init()
+} else if (authStore.user.role === 'user') {
+  const userGlobalState = useUserGlobalStateStore()
+  await userGlobalState.init()
+}
 const userStore = useUsersStore()
 const mqttStore = useMqttStore()
 const client = ref(null)
 const options = ref({
-
   host: '192.168.4.48',
   port: 8083,
   username: mqttStore.mqtt.username,
   password: mqttStore.mqtt.password,
-  clientId: 'web_' +
-  userStore.me.name +
-          '_' +
-          Math.floor(Math.random() * 1000000 + 1),
+  clientId:
+    'web_' + userStore.me.name + '_' + Math.floor(Math.random() * 1000000 + 1),
   endpoint: '/mqtt',
   keepalive: 60,
   reconnectPeriod: 5000,
   connectTimeout: 5000,
   clean: true
-
 })
 onMounted(() => {
+  console.log(authStore.user.role)
   setTimeout(() => {
     startMqttClient()
   }, 2000)
@@ -48,18 +54,16 @@ onUnmounted(() => {
 })
 
 const connectUrl =
-        'ws://' +
-        options.value.host +
-        ':' +
-        options.value.port +
-        options.value.endpoint
+  'ws://' +
+  options.value.host +
+  ':' +
+  options.value.port +
+  options.value.endpoint
 
 const startMqttClient = () => {
   // ex topic: "userid/did/variableId/sdata"
-  const deviceSubscribeTopic =
-  userStore.me.plantId + '/+/+/sdata'
-  const notifSubscribeTopic =
-  userStore.me.plantId + '/+/+/notif'
+  const deviceSubscribeTopic = userStore.me.plantId + '/+/+/sdata'
+  const notifSubscribeTopic = userStore.me.plantId + '/+/+/notif'
 
   try {
     client.value = mqtt.connect(connectUrl, options.value)

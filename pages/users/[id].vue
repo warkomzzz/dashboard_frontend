@@ -40,10 +40,22 @@
               class="w-2/5 min-w-[140px]"
             />
             <BaseSelect
-            :options="clientStore.clients" class="w-2/5 min-w-[140px]" placeholder="Seleccione la empresa" label-field="name" value-field="name" :default-value="client.name" @update:value="loadPlants"
+              :options="clientStore.clients"
+              class="w-2/5 min-w-[140px]"
+              placeholder="Seleccione la empresa"
+              label-field="name"
+              value-field="name"
+              :default-value="client.name"
+              @update:value="loadPlants"
             />
             <BaseSelect
-            :options="plants" placeholder="Seleccione la planta" class="w-2/5 min-w-[140px]" label-field="name" value-field="name" :default-value="plant.name" @update:value="handlePlants"
+              :options="plants"
+              placeholder="Seleccione la planta"
+              class="w-2/5 min-w-[140px]"
+              label-field="name"
+              value-field="name"
+              :default-value="plant.name"
+              @update:value="handlePlants"
             />
             <BaseSelect
               v-model:value="rolValue"
@@ -98,9 +110,7 @@ const password = ref('')
 const clientId = ref(null)
 const plantId = ref(null)
 const rolValue = ref(null)
-const plants = ref(
-  client.plants
-)
+const plants = ref(client.plants)
 const plant = plants.value.filter((plant) => plant.id === user.plantId)[0]
 
 const loadPlants = (value, option) => {

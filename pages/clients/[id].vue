@@ -39,7 +39,7 @@
               placeholder="Ingrese la URL del logo"
               class="w-full min-w-[140px]"
             />
-            <img v-if="logo" :src="logo" alt="Logo" class=" w-56">
+            <img v-if="logo" :src="logo" alt="Logo" class="w-56" />
           </div>
           <div class="w-full flex items-end justify-center gap-3">
             <BaseInput
@@ -49,12 +49,17 @@
               placeholder="Ingrese las plantas de la compañia"
               class="w-full min-w-[140px]"
             />
-            <BaseButtonIcon class=" rounded-full" @click="addPlant()">
+            <BaseButtonIcon class="rounded-full" @click="addPlant()">
               <IconPlus class="" />
             </BaseButtonIcon>
-
           </div>
-          <BaseTable :data="plants" :headers="['Id', 'Nombre']" :columns="['id', 'name']" :actions="true" @selected="selectRow">
+          <BaseTable
+            :data="plants"
+            :headers="['Id', 'Nombre']"
+            :columns="['id', 'name']"
+            :actions="true"
+            @selected="selectRow"
+          >
             <template #actions>
               <BaseButtonIcon class="rounded-full" @click="deletePlant()">
                 <IconTrash class="w-5 h-5" />
@@ -113,11 +118,19 @@ const addPlant = () => {
 }
 const validateDeletePlant = () => {
   if (devicesStore.getDevicesByPlantId(plantId.value).length > 0) {
-    Swal.fire('Error', 'No se puede eliminar la planta porque tiene dispositivos asociados', 'error')
+    Swal.fire(
+      'Error',
+      'No se puede eliminar la planta porque tiene dispositivos asociados',
+      'error'
+    )
     return false
   }
   if (usersStore.getUsersByPlantId(plantId.value).length > 0) {
-    Swal.fire('Error', 'No se puede eliminar la planta porque tiene usuarios asociados', 'error')
+    Swal.fire(
+      'Error',
+      'No se puede eliminar la planta porque tiene usuarios asociados',
+      'error'
+    )
     return false
   }
   return true
@@ -142,16 +155,20 @@ const deletePlant = () => {
     confirmButtonColor: '#3085d6',
     cancelButtonColor: '#d33',
     confirmButtonText: 'Si, eliminar'
-  }).then((result) => {
-    if (result.isConfirmed) {
-      if (validateDeletePlant()) {
-        plants.value = plants.value.filter((plant) => plant.id !== plantId.value)
-        Swal.fire('Exito', 'La planta ha sido eliminada', 'success')
-      }
-    }
-  }).catch((error) => {
-    Swal.fire('Error', error.message, 'error')
   })
+    .then((result) => {
+      if (result.isConfirmed) {
+        if (validateDeletePlant()) {
+          plants.value = plants.value.filter(
+            (plant) => plant.id !== plantId.value
+          )
+          Swal.fire('Exito', 'La planta ha sido eliminada', 'success')
+        }
+      }
+    })
+    .catch((error) => {
+      Swal.fire('Error', error.message, 'error')
+    })
 }
 const editClient = async () => {
   try {

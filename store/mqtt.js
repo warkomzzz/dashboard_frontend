@@ -9,23 +9,27 @@ export const useMqttStore = defineStore('mqtt', {
   actions: {
     async getMqttCredentials () {
       const { data, error } = await useFetch(
-        `${config.BASE_URL}/getmqttcredentials`, {
+        `${config.BASE_URL}/getmqttcredentials`,
+        {
           method: 'POST',
           headers: {
             token: useAuthStore().user.token
           }
-        })
+        }
+      )
       if (error.value) throw new Error(error.value)
       this.mqtt = data.value
     },
     async getMqttCredentialsForReconnection () {
       const { data, error } = await useFetch(
-        `${config.BASE_URL}/getmqttcredentialsforreconnection`, {
+        `${config.BASE_URL}/getmqttcredentialsforreconnection`,
+        {
           method: 'POST',
           headers: {
             token: useAuthStore().user.token
           }
-        })
+        }
+      )
       if (error.value) throw new Error(error.value)
       this.mqtt = data.value
     }

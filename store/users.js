@@ -23,14 +23,17 @@ export const useUsersStore = defineStore('users', {
         method: 'GET'
       })
       if (error.value) throw new Error(error.value)
-      this.users = data.value.data
+      this.users = data.value
     },
     async getUser () {
-      const { data, error } = await useFetch(`${config.BASE_URL}/users/me`, {
-        headers: {
-          token: useAuthStore().user.token
+      const { data, error } = await useFetch(
+        `${config.BASE_URL}/get-user-data`,
+        {
+          headers: {
+            token: useAuthStore().user.token
+          }
         }
-      })
+      )
       if (error.value) throw new Error(error.value)
       this.me = data.value
     },

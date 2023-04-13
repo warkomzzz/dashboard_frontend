@@ -39,7 +39,7 @@
               placeholder="Ingrese la URL del logo"
               class="w-full min-w-[140px]"
             />
-            <img v-if="logo" :src="logo" alt="Logo" class=" w-56">
+            <img v-if="logo" :src="logo" alt="Logo" class="w-56" />
           </div>
           <div class="w-full flex items-end justify-center gap-3">
             <BaseInput
@@ -49,12 +49,17 @@
               placeholder="Ingrese las plantas de la compañia"
               class="w-full min-w-[140px]"
             />
-            <BaseButtonIcon class=" rounded-full" @click="addPlant()">
+            <BaseButtonIcon class="rounded-full" @click="addPlant()">
               <IconPlus class="" />
             </BaseButtonIcon>
-
           </div>
-          <BaseTable :data="plants" :headers="['Id', 'Nombre']" :columns="['id', 'name']" :actions="true" @selected="selectRow">
+          <BaseTable
+            :data="plants"
+            :headers="['Id', 'Nombre']"
+            :columns="['id', 'name']"
+            :actions="true"
+            @selected="selectRow"
+          >
             <template #actions>
               <BaseButtonIcon class="rounded-full" @click="editPlant()">
                 <IconEdit class="w-5 h-5" />

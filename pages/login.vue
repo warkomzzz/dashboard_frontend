@@ -58,6 +58,7 @@ import { useField } from 'vee-validate'
 import * as Yup from 'yup'
 import Sweet from 'sweetalert2'
 import { useRouter } from 'vue-router'
+import { useUsersStore } from '~~/store/users'
 
 definePageMeta({
   layout: 'auth',
@@ -66,6 +67,7 @@ definePageMeta({
   middleware: ['not-authentication']
 })
 
+const usersStore = useUsersStore()
 const router = useRouter()
 const schema = {
   email: Yup.string().email().required(),
@@ -86,7 +88,7 @@ const {
 const login = async () => {
   try {
     const { data, error } = await useFetch(
-      'http://localhost:3001/api/v1/login',
+      'http://192.168.4.48:3001/api/login',
       {
         method: 'POST',
         body: {
@@ -99,21 +101,20 @@ const login = async () => {
     if (error.value) {
       throw new Error(error.value)
     }
-    if (data.value.status === 'success') {
-      const authData = {
-        token: data.value.token,
-        role: data.value.userData.role,
-        name: data.value.userData.name
-      }
-      window.localStorage.setItem('auth', JSON.stringify(authData))
-      Sweet.fire({
-        icon: 'success',
-        title: 'Bienvenido',
-        text: `Hola ${data.value.userData.name}`
-      }).then(() => {
-        router.push('/')
-      })
+    const authData = {
+      token: data.value.token,
+      role: data.value.userData.role,
+      name: data.value.userData.name
     }
+    console.log(authData)
+    window.localStorage.setItem('auth', JSON.stringify(authData))
+    Sweet.fire({
+      icon: 'success',
+      title: 'Bienvenido',
+      text: `Hola ${data.value.userData.name}`
+    }).then(() => {
+      router.push('/')
+    })
   } catch (error) {
     Sweet.fire({
       icon: 'error',
