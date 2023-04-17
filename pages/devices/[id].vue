@@ -68,7 +68,6 @@
 </template>
 
 <script setup>
-import { NSelect } from 'naive-ui'
 import { useRouter } from 'vue-router'
 import Swal from 'sweetalert2'
 import { useTemplateStore } from '~~/store/templates'

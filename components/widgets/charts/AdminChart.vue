@@ -1,5 +1,5 @@
 <template>
-  <Card class="px-0 bg-slate-500 flex flex-col items-center justify-center" :title="`${config.selectedDevice.name} - ${config.variableFullName}`">
+  <Card class="px-0 bg-slate-500 h-min flex flex-col items-center justify-center" :title="`${config.selectedDevice.name} - ${config.variableFullName}`">
     <template #main>
       <div class="flex w-full justify-between px-4 items-center">
         <div class="flex items-center">

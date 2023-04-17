@@ -8,27 +8,28 @@
           @submit.prevent
         >
           <div class="flex gap-5 flex-wrap justify-center">
-            <BaseInput
+            <div class="2xl:w-[48%] w-full min-w-[140px]">
+              <BaseInput
               id="name"
               v-model="name"
               label="Nombre"
               placeholder="Ingrese el nombre de usuario"
-              class="2xl:w-[48%] w-full min-w-[140px]"
             />
-            <BaseInput
+            </div>
+            <div class="2xl:w-[48%] w-full min-w-[140px]">
+              <BaseInput
               id="adress"
               v-model="address"
               label="Dirección"
               placeholder="Ingrese la dirección"
-              class="2xl:w-[48%] w-full min-w-[140px]"
             />
+            </div>
             <BaseInput
               id="phone"
               v-model="phone"
               input-type="number"
               label="Telefono"
               placeholder="Ingrese un numero de telefono"
-              class="w-full min-w-[140px]"
             />
           </div>
           <div class="flex flex-col w-full items-center gap-4">
@@ -37,7 +38,6 @@
               v-model="logo"
               label="URL Logo"
               placeholder="Ingrese la URL del logo"
-              class="w-full min-w-[140px]"
             />
             <img v-if="logo" :src="logo" alt="Logo" class="w-56" />
           </div>
@@ -47,26 +47,28 @@
               v-model="plantName"
               label="Plantas"
               placeholder="Ingrese las plantas de la compañia"
-              class="w-full min-w-[140px]"
             />
-            <BaseButtonIcon class="rounded-full" @click="addPlant()">
-              <IconPlus class="" />
-            </BaseButtonIcon>
+            <BaseButton class="rounded-full p-[6px]" @click="addPlant()">
+              <template #name>
+                <IconPlus class="w-5 h-5" />
+              </template>
+            </BaseButton>
           </div>
-          <BaseTable
-            :data="plants"
-            :headers="['Id', 'Nombre']"
-            :columns="['id', 'name']"
-            :actions="true"
-            @selected="selectRow"
-          >
-            <template #actions>
-              <BaseButtonIcon class="rounded-full" @click="deletePlant()">
-                <IconTrash class="w-5 h-5" />
-              </BaseButtonIcon>
-            </template>
-          </BaseTable>
-          <BaseButton class="py-2 px-3" @click="editClient()">
+          <el-table :data="plants">
+            <el-table-column v-for="item in COLUNNS" :key="item" :label="item.label" :prop="item.prop" />
+            <el-table-column label="Acción" width="100px">
+              <template #default="scope">
+                <div class="flex items-center gap-2">
+                  <BaseButton class="p-1" @click="deletePlant(scope.row, scope.$index)">
+                    <template #name>
+                      <IconTrash class="w-5 h-5" />
+                    </template>
+                  </BaseButton>
+                </div>
+              </template>
+            </el-table-column>
+          </el-table>
+          <BaseButton class="py-2 px-3 mt-2" @click="editClient()">
             <template #name> Editar cliente </template>
           </BaseButton>
         </form>
@@ -116,28 +118,10 @@ const addPlant = () => {
     plantName.value = ''
   }
 }
-const validateDeletePlant = () => {
-  if (devicesStore.getDevicesByPlantId(plantId.value).length > 0) {
-    Swal.fire(
-      'Error',
-      'No se puede eliminar la planta porque tiene dispositivos asociados',
-      'error'
-    )
-    return false
+const validateDeletePlant = (id) => {
+  if ((devicesStore.getDevicesByPlantId(id).length > 0) || (usersStore.getUsersByPlantId(id).length > 0)) {
+    throw new Error('No se puede eliminar la planta porque tiene dispositivos y/o usuarios asociados')
   }
-  if (usersStore.getUsersByPlantId(plantId.value).length > 0) {
-    Swal.fire(
-      'Error',
-      'No se puede eliminar la planta porque tiene usuarios asociados',
-      'error'
-    )
-    return false
-  }
-  return true
-}
-const plantId = ref('')
-const selectRow = (row) => {
-  plantId.value = row.id
 }
 const validateAddPant = () => {
   if (plantName.value === '') {
@@ -146,7 +130,7 @@ const validateAddPant = () => {
   }
   return true
 }
-const deletePlant = () => {
+const deletePlant = (row, index) => {
   Swal.fire({
     title: '¿Estas seguro?',
     text: 'No podras revertir esta acción',
@@ -158,12 +142,9 @@ const deletePlant = () => {
   })
     .then((result) => {
       if (result.isConfirmed) {
-        if (validateDeletePlant()) {
-          plants.value = plants.value.filter(
-            (plant) => plant.id !== plantId.value
-          )
-          Swal.fire('Exito', 'La planta ha sido eliminada', 'success')
-        }
+        validateDeletePlant(row.id)
+        plants.value.splice(index, 1)
+        return Swal.fire('Exito', 'La planta ha sido eliminada', 'success')
       }
     })
     .catch((error) => {
@@ -185,4 +166,14 @@ const editClient = async () => {
     Swal.fire('Error', error.message, 'error')
   }
 }
+const COLUNNS = [
+  {
+    label: 'Id',
+    prop: 'id'
+  },
+  {
+    label: 'Nombre',
+    prop: 'name'
+  }
+]
 </script>

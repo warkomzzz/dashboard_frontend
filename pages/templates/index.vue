@@ -15,16 +15,25 @@
             </template>
           </BaseButton>
         </div>
-        <n-data-table
-          class="mt-4"
-          :virtual-scroll="true"
-          :max-height="600"
-          :scroll-x="800"
-          :columns="columns"
-          :data="templates"
-          :pagination="false"
-          :bordered="false"
-        />
+        <el-table :data="templates">
+          <el-table-column v-for="item in COLUMNS" :key="item" :label="item.label" :prop="item.prop" min-width="150px"/>
+          <el-table-column label="Acción" width="100px">
+            <template #default="scope">
+              <div class="flex gap-1">
+                <BaseButton class="p-1">
+                  <template #name>
+                    <IconEdit class="w-5 h-5" @click="editTemplate(scope.row)" />
+                  </template>
+                </BaseButton>
+                <BaseButton class="p-1">
+                  <template #name>
+                    <IconTrash class="w-5 h-5" @click="deleteTemplate(scope.row)"/>
+                  </template>
+                </BaseButton>
+              </div>
+            </template>
+          </el-table-column>
+        </el-table>
       </template>
     </Card>
   </div>
@@ -34,8 +43,6 @@
 import { IconPlus, IconEdit, IconTrash } from '@tabler/icons-vue'
 import Swal from 'sweetalert2'
 import { useRouter } from 'vue-router'
-import { NDataTable } from 'naive-ui'
-import BaseButtonIcon from '../../components/BaseButtonIcon.vue'
 import { useTemplateStore } from '@/store/templates'
 definePageMeta({
   title: 'Templates',
@@ -47,44 +54,18 @@ const router = useRouter()
 const templateStore = useTemplateStore()
 const templates = computed(() => templateStore.templates)
 
-const columns = [
+const COLUMNS = [
   {
-    title: 'Nombre',
-    key: 'name'
+    label: 'Nombre',
+    prop: 'name'
   },
   {
-    title: 'Descripción',
-    key: 'description'
+    label: 'Descripción',
+    prop: 'description'
   },
   {
-    title: 'Widgets',
-    key: 'widgets.length'
-  },
-  {
-    title: 'Acciones',
-    key: 'actions',
-    render (row) {
-      return h('div', { class: 'flex items-center gap-1' }, [
-        h(
-          BaseButtonIcon,
-          {
-            onClick: () => editTemplate(row)
-          },
-          {
-            default: () => h(IconEdit, { class: 'w-4 h-4' })
-          }
-        ),
-        h(
-          BaseButtonIcon,
-          {
-            onClick: () => deleteTemplate(row)
-          },
-          {
-            default: () => h(IconTrash, { class: 'w-4 h-4' })
-          }
-        )
-      ])
-    }
+    label: 'Widgets',
+    prop: 'widgets.length'
   }
 ]
 

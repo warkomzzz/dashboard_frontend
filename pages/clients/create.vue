@@ -8,27 +8,28 @@
           @submit.prevent
         >
           <div class="flex gap-5 flex-wrap justify-center">
-            <BaseInput
+            <div class="2xl:w-[48%] w-full min-w-[140px]">
+              <BaseInput
               id="name"
               v-model="name"
               label="Nombre"
               placeholder="Ingrese el nombre de usuario"
-              class="2xl:w-[48%] w-full min-w-[140px]"
             />
-            <BaseInput
+            </div>
+            <div class="2xl:w-[48%] w-full min-w-[140px]">
+              <BaseInput
               id="adress"
               v-model="address"
               label="Dirección"
               placeholder="Ingrese la dirección"
-              class="2xl:w-[48%] w-full min-w-[140px]"
             />
+            </div>
             <BaseInput
               id="phone"
               v-model="phone"
               input-type="number"
               label="Telefono"
               placeholder="Ingrese un numero de telefono"
-              class="w-full min-w-[140px]"
             />
           </div>
           <div class="flex flex-col w-full items-center gap-4">
@@ -37,7 +38,6 @@
               v-model="logo"
               label="URL Logo"
               placeholder="Ingrese la URL del logo"
-              class="w-full min-w-[140px]"
             />
             <img v-if="logo" :src="logo" alt="Logo" class="w-56" />
           </div>
@@ -47,28 +47,27 @@
               v-model="plantName"
               label="Plantas"
               placeholder="Ingrese las plantas de la compañia"
-              class="w-full min-w-[140px]"
             />
-            <BaseButtonIcon class="rounded-full" @click="addPlant()">
-              <IconPlus class="" />
-            </BaseButtonIcon>
+            <BaseButton class="rounded-full p-[6px]" @click="addPlant()">
+              <template #name>
+                <IconPlus class="w-5 h-5" />
+              </template>
+            </BaseButton>
           </div>
-          <BaseTable
-            :data="plants"
-            :headers="['Id', 'Nombre']"
-            :columns="['id', 'name']"
-            :actions="true"
-            @selected="selectRow"
-          >
-            <template #actions>
-              <BaseButtonIcon class="rounded-full" @click="editPlant()">
-                <IconEdit class="w-5 h-5" />
-              </BaseButtonIcon>
-              <BaseButtonIcon class="rounded-full" @click="deletePlant()">
-                <IconTrash class="w-5 h-5" />
-              </BaseButtonIcon>
-            </template>
-          </BaseTable>
+          <el-table :data="plants">
+            <el-table-column v-for="(item, index) in COLUNNS" :key="index" :label="item.label" :prop="item.prop" />
+            <el-table-column label="Acción" width="100px">
+              <template #default="scope">
+                <div class="flex items-center gap-2">
+                  <BaseButton class="p-1" @click="deletePlant(scope.$index)">
+                    <template #name>
+                      <IconTrash class="w-5 h-5" />
+                    </template>
+                  </BaseButton>
+                </div>
+              </template>
+            </el-table-column>
+          </el-table>
           <BaseButton class="py-3" @click="registerClient()">
             <template #name> Registrar cliente </template>
           </BaseButton>
@@ -119,9 +118,6 @@ const addPlant = () => {
   }
 }
 const plantId = ref('')
-const selectRow = (row) => {
-  plantId.value = row.id
-}
 const validateAddPant = () => {
   if (plantName.value === '') {
     Swal.fire('Error', 'El nombre de la planta no puede estar vacio', 'error')
@@ -129,21 +125,8 @@ const validateAddPant = () => {
   }
   return true
 }
-const deletePlant = () => {
-  Swal.fire({
-    title: '¿Estas seguro?',
-    text: 'No podras revertir esta acción',
-    icon: 'warning',
-    showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
-    confirmButtonText: 'Si, eliminar'
-  }).then((result) => {
-    if (result.isConfirmed) {
-      plants.value = plants.value.filter((plant) => plant.id !== plantId.value)
-      Swal.fire('Eliminado', 'La planta ha sido eliminada', 'success')
-    }
-  })
+const deletePlant = (index) => {
+  plants.value.splice(index, 1)
 }
 const registerClient = async () => {
   try {
@@ -160,4 +143,15 @@ const registerClient = async () => {
     Swal.fire('Error', error.message, 'error')
   }
 }
+
+const COLUNNS = [
+  {
+    label: 'Id',
+    prop: 'id'
+  },
+  {
+    label: 'Nombre',
+    prop: 'name'
+  }
+]
 </script>

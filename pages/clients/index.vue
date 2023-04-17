@@ -15,16 +15,25 @@
             </template>
           </BaseButton>
         </div>
-        <n-data-table
-          class="mt-4"
-          :virtual-scroll="true"
-          :max-height="600"
-          :scroll-x="800"
-          :columns="columns"
-          :data="clients"
-          :pagination="false"
-          :bordered="false"
-        />
+        <el-table :data="clients">
+            <el-table-column v-for= "item in COLUNNS" :key="item" :prop="item.prop" :label="item.label"/>
+            <el-table-column label="Acción">
+              <template #default="{ row }">
+                <div class="flex gap-1">
+                  <BaseButton class="p-1">
+                    <template #name>
+                      <IconEdit class="w-5 h-5" @click="editClient(row)" />
+                    </template>
+                  </BaseButton>
+                  <BaseButton class="p-1">
+                    <template #name>
+                      <IconTrash class="w-5 h-5" @click="deleteClient(row)" />
+                    </template>
+                  </BaseButton>
+                </div>
+              </template>
+            </el-table-column>
+          </el-table>
       </template>
     </Card>
   </div>
@@ -34,8 +43,6 @@
 import { IconPlus, IconEdit, IconTrash } from '@tabler/icons-vue'
 import Swal from 'sweetalert2'
 import { useRouter } from 'vue-router'
-import { NDataTable } from 'naive-ui'
-import BaseButtonIcon from '../../components/BaseButtonIcon.vue'
 import { useClientsStore } from '@/store/clients'
 
 definePageMeta({
@@ -46,45 +53,18 @@ definePageMeta({
 const router = useRouter()
 const clientsState = useClientsStore()
 const clients = clientsState.clients
-
-const columns = [
+const COLUNNS = [
   {
-    title: 'Nombre',
-    key: 'name'
+    label: 'Nombre',
+    prop: 'name'
   },
   {
-    title: 'Direccion',
-    key: 'address'
+    label: 'Direccion',
+    prop: 'address'
   },
   {
-    title: 'Telefono',
-    key: 'phone'
-  },
-  {
-    title: 'Acciones',
-    key: 'actions',
-    render (row) {
-      return h('div', { class: 'flex items-center gap-1' }, [
-        h(
-          BaseButtonIcon,
-          {
-            onClick: () => editClient(row)
-          },
-          {
-            default: () => h(IconEdit, { class: 'w-4 h-4' })
-          }
-        ),
-        h(
-          BaseButtonIcon,
-          {
-            onClick: () => deleteClient(row)
-          },
-          {
-            default: () => h(IconTrash, { class: 'w-4 h-4' })
-          }
-        )
-      ])
-    }
+    label: 'Telefono',
+    prop: 'cellphone'
   }
 ]
 

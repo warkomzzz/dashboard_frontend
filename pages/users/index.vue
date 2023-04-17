@@ -38,10 +38,8 @@
 
 <script setup>
 import { IconPlus, IconEdit, IconTrash } from '@tabler/icons-vue'
-/* import { NDataTable } from 'naive-ui' */
 import { useRouter } from 'vue-router'
 import Swal from 'sweetalert2'
-import BaseButtonIcon from '~~/components/BaseButtonIcon.vue'
 import { useUsersStore } from '@/store/users'
 definePageMeta({
   title: 'Usuarios',

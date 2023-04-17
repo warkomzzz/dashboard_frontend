@@ -9,14 +9,13 @@
   </section>
 </template>
 
-<script>
-export default {
-  name: 'Card',
-  props: {
-    title: {
-      type: String,
-      default: ''
-    }
+<script setup>
+const props = defineProps({
+  title: {
+    type: String,
+    default: ''
   }
-}
+})
+const { title } = toRefs(props)
+
 </script>
