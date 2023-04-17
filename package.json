@@ -14,6 +14,7 @@
     "postinstall": "nuxt prepare"
   },
   "devDependencies": {
+    "@element-plus/nuxt": "^1.0.4",
     "@nuxtjs/eslint-config": "12.0.0",
     "@nuxtjs/eslint-config-typescript": "12.0.0",
     "@nuxtjs/eslint-module": "4.0.1",
@@ -39,7 +40,6 @@
     "chartjs-plugin-zoom": "2.0.0",
     "mitt": "3.0.0",
     "mqtt-browser": "4.3.7",
-    "naive-ui": "^2.34.3",
     "pinia": "2.0.33",
     "sweetalert2": "11.7.3",
     "uuid": "9.0.0",

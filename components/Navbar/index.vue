@@ -29,34 +29,37 @@
           </div>
         </div>
         <div class="hidden gap-1 justify-end items-center lg:flex">
-          <div class="relative w-[150px]">
-            <base-select
-              :options="HOURS"
-              placeholder="Seleccione hora"
-              :default-value="HOURS[0].label"
-              @update:value="handleDevices"
-            />
+          <div class="w-[150px]">
+            <el-select v-model="hourValue" >
+              <el-option
+                v-for="item in HOURS"
+                :key="item.value"
+                :label="item.label"
+                :value="item.value"
+              />
+            </el-select>
           </div>
-          <div v-if="useAuthStore().user.role === 'admin'" class="relative w-72 min-w-[200px]">
-            <base-select
-              :options="devices"
-              label-field="name"
-              value-field="_id"
-              placeholder="Seleccione un dispositivo"
-              :default-value="deviceSelected?.name"
-              @update:value="handleDevices"
-            />
-          </div>
-          <div v-if="useAuthStore().user.role === 'user'" class="relative w-72 min-w-[200px]">
-            <base-select
-              :options="userDevices"
-              label-field="name"
-              value-field="_id"
-              placeholder="Seleccione un dispositivo"
-              :default-value="userDeviceSelected?.name"
-              @update:value="handleDevices"
-            />
-          </div>
+
+            <div v-if="useAuthStore().user.role === 'admin'" class="relative w-14 min-w-[200px]">
+              <el-select v-model="selected" @change="handleDevices()">
+                <el-option
+                  v-for="item in devices"
+                  :key="item.dId"
+                  :label="item.name"
+                  :value="item.dId"
+                />
+              </el-select>
+            </div>
+            <div v-if="useAuthStore().user.role === 'user'" class="relative w-14 min-w-[200px]">
+              <base-select
+                :options="userDevices"
+                label-field="name"
+                value-field="_id"
+                placeholder="Seleccione un dispositivo"
+                :default-value="userDeviceSelected?.name"
+                @update:value="handleDevices"
+              />
+            </div>
           <BaseButton class="p-2">
             <template #name>
               <IconLogout class="w-5 h-5" />
@@ -169,12 +172,15 @@ const HOURS = [
 
 ]
 
+const hourValue = ref(60)
 const devicesStore = useDevicesStore()
+const deviceSelected = computed(() => devicesStore.getSelectedDevice)
+const selected = ref(deviceSelected.value.dId)
 const devices = computed(() => devicesStore.devices)
 const userDevices = computed(() => devicesStore.userDevices)
-const handleDevices = (value, option) => {
+const handleDevices = () => {
   try {
-    devicesStore.selectDevice(option.dId)
+    devicesStore.selectDevice(selected.value)
   } catch (error) {
     Swal.fire({
       icon: 'error',
@@ -183,7 +189,6 @@ const handleDevices = (value, option) => {
     })
   }
 }
-const deviceSelected = computed(() => devicesStore.getSelectedDevice)
 const userDeviceSelected = computed(() => devicesStore.getSelectedUserDevice)
 const showNotifications = ref(false)
 const shownavbar = ref(false)

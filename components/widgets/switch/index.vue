@@ -51,7 +51,7 @@ import {
   IconDropletFilled,
   IconCloudRain
 } from '@tabler/icons-vue'
-import { NSwitch } from 'naive-ui'
+/* import { NSwitch } from 'naive-ui' */
 
 const props = defineProps({
   config: {

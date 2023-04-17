@@ -12,17 +12,25 @@
             </template>
           </BaseButton>
         </div>
-
-        <n-data-table
-          class="mt-4"
-          :virtual-scroll="true"
-          :max-height="600"
-          :scroll-x="800"
-          :columns="columns"
-          :data="users"
-          :pagination="false"
-          :bordered="false"
-        />
+        <el-table :data="users">
+          <el-table-column v-for="item in columns" :key="item" :label="item.label" :prop="item.prop" />
+          <el-table-column label="Acción">
+            <template #default="scope">
+              <div class="flex items-center gap-2">
+                <BaseButton class="p-1" @click="editUser(scope.row)">
+                  <template #name>
+                    <IconEdit class="w-5 h-5" />
+                  </template>
+                </BaseButton>
+                <BaseButton class="p-1" @click="deleteUser(scope.row)">
+                  <template #name>
+                    <IconTrash class="w-5 h-5" />
+                  </template>
+                </BaseButton>
+              </div>
+            </template>
+          </el-table-column>
+        </el-table>
       </template>
     </Card>
   </div>
@@ -30,7 +38,7 @@
 
 <script setup>
 import { IconPlus, IconEdit, IconTrash } from '@tabler/icons-vue'
-import { NDataTable } from 'naive-ui'
+/* import { NDataTable } from 'naive-ui' */
 import { useRouter } from 'vue-router'
 import Swal from 'sweetalert2'
 import BaseButtonIcon from '~~/components/BaseButtonIcon.vue'
@@ -43,53 +51,26 @@ definePageMeta({
 const userState = useUsersStore()
 const router = useRouter()
 const users = userState.users
-console.log(users)
 const columns = [
   {
-    title: 'Nombre',
-    key: 'name'
+    label: 'Nombre',
+    prop: 'name'
   },
   {
-    title: 'Email',
-    key: 'email'
+    label: 'Email',
+    prop: 'email'
   },
   {
-    title: 'Telefono',
-    key: 'cellphone'
+    label: 'Telefono',
+    prop: 'cellphone'
   },
   {
-    title: 'Rol',
-    key: 'role'
+    label: 'Rol',
+    prop: 'role'
   },
   {
-    title: 'Cliente',
-    key: 'clientName'
-  },
-  {
-    title: 'Acciones',
-    key: 'actions',
-    render (row) {
-      return h('div', { class: 'flex items-center gap-1' }, [
-        h(
-          BaseButtonIcon,
-          {
-            onClick: () => editUser(row)
-          },
-          {
-            default: () => h(IconEdit, { class: 'w-4 h-4' })
-          }
-        ),
-        h(
-          BaseButtonIcon,
-          {
-            onClick: () => deleteUser(row)
-          },
-          {
-            default: () => h(IconTrash, { class: 'w-4 h-4' })
-          }
-        )
-      ])
-    }
+    label: 'Cliente',
+    prop: 'clientName'
   }
 ]
 const deleteUser = (row) => {

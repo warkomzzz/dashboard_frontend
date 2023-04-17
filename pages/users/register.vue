@@ -8,30 +8,34 @@
           @submit.prevent
         >
           <div class="flex gap-5 flex-wrap justify-center items-center">
-            <BaseInput
-              id="name"
-              v-model="name"
-              label="Nombre"
-              placeholder="Ingrese el nombre de usuario"
-              class="w-2/5 min-w-[140px]"
-            />
-            <BaseInput
+            <div class="w-2/5 min-w-[140px]">
+              <BaseInput
+                id="name"
+                v-model="name"
+                label="Nombre"
+                placeholder="Ingrese el nombre de usuario"
+              />
+            </div>
+            <div class="w-2/5 min-w-[140px]">
+              <BaseInput
               id="email"
               v-model="email"
               input-type="email"
               label="Email"
               placeholder="Ingrese su email"
-              class="w-2/5 min-w-[140px]"
             />
-            <BaseInput
+            </div>
+            <div class="w-2/5 min-w-[140px]">
+              <BaseInput
               id="phone"
               v-model="phone"
               input-type="number"
               label="Telefono"
               placeholder="Ingrese un numero de telefono"
-              class="w-2/5 min-w-[140px]"
             />
-            <BaseInput
+            </div>
+            <div class="w-2/5 min-w-[140px]">
+              <BaseInput
               id="password"
               v-model="password"
               input-type="password"
@@ -39,30 +43,16 @@
               placeholder="Ingrese una contraseña"
               class="w-2/5 min-w-[140px]"
             />
-            <BaseSelect
-              :options="clientStore.clients"
-              class="w-2/5 min-w-[140px]"
-              label-field="name"
-              value-field="name"
-              placeholder="Seleccione una compañia"
-              @update:value="handleClient"
-            />
-            <BaseSelect
-              label="Planta"
-              :options="plants"
-              class="w-2/5 min-w-[140px]"
-              label-field="name"
-              value-field="name"
-              placeholder="Seleccione una planta"
-              @update:value="handlePlants"
-            />
-            <BaseSelect
-              v-model:value="rolValue"
-              :options="rol"
-              class="w-2/5 min-w-[140px]"
-              label-field="name"
-              placeholder="Seleccione un rol"
-            />
+            </div>
+            <el-select v-model="clientId" class="w-2/5 min-w-[140px]" placeholder="Seleccione Planta" @change="handleClientChange">
+              <el-option v-for="item in clientStore.clients" :key="item._id" :label="item.name" :value="item._id"/>
+            </el-select>
+            <el-select v-model="plantId" class="w-2/5 min-w-[140px]" placeholder="Seleccione Planta">
+              <el-option v-for="item in plants" :key="item.id" :label="item.name" :value="item.id"/>
+            </el-select>
+            <el-select v-model="rolValue" class="w-2/5 min-w-[140px]" placeholder="Seleccione Rol">
+              <el-option v-for="item in ROL" :key="item.value" :label="item.name" :value="item.value" />
+            </el-select>
           </div>
           <BaseButton class="max-w-md py-2 px-3" @click="registerUser()">
             <template #name> Registrar Usuario </template>
@@ -87,7 +77,7 @@ definePageMeta({
 const router = useRouter()
 const clientStore = useClientsStore()
 const userState = useUsersStore()
-const rol = [
+const ROL = [
   { name: 'Administrador', value: 'admin' },
   { name: 'Usuario', value: 'user' }
 ]
@@ -97,17 +87,14 @@ const name = ref('')
 const email = ref('')
 const password = ref('')
 const clientId = ref('')
-const plantId = ref([null])
+const plantId = ref(null)
 const clientName = ref('')
 const rolValue = ref(null)
 
-const handleClient = (value, option) => {
-  plants.value = option.plants
-  clientId.value = option._id
-  clientName.value = option.name
-}
-const handlePlants = (value, option) => {
-  plantId.value = option.id
+const handleClientChange = () => {
+  const client = clientStore.getClientById(clientId.value)
+  plants.value = client.plants
+  plantId.value = null
 }
 
 const registerUser = async () => {

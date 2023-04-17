@@ -3,5 +3,5 @@
 </template>
 
 <script setup>
-import { NSelect } from 'naive-ui'
+/* import { NSelect } from 'naive-ui' */
 </script>

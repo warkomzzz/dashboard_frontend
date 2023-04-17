@@ -1,9 +1,7 @@
 <template>
-  <n-config-provider :theme="darkTheme">
     <DashboardLayout>
       <slot />
     </DashboardLayout>
-  </n-config-provider>
 </template>
 
 <script setup>

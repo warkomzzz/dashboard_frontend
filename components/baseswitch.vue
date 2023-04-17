@@ -3,7 +3,7 @@
 </template>
 
 <script setup>
-import { NSwitch } from 'naive-ui'
+/* import { NSwitch } from 'naive-ui' */
 
 const value = ref(false)
 </script>
