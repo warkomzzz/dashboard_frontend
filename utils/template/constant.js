@@ -1,5 +1,5 @@
 const widgetsTypes = [
-  { label: 'Grafico de Linea', value: 'rtnumberchart' },
+  { label: 'Grafico de Linea', value: 'numberchart' },
   { label: 'Gauge', value: 'gaugechart' },
   { label: 'Indicador', value: 'indicator' },
   { label: 'Switch', value: 'switch' },
@@ -39,7 +39,7 @@ const nconfig = {
   decimalPlaces: 2,
   unit: '°C',
   variableType: 'input',
-  widget: 'rtnumberchart',
+  widget: 'numberchart',
   icon: 'temperature',
   font: 'text-lg',
   fontColor: '#e14dca',

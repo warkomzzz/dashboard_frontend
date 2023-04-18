@@ -103,8 +103,7 @@ const login = async () => {
     }
     const authData = {
       token: data.value.token,
-      role: data.value.userData.role,
-      name: data.value.userData.name
+      userData: data.value.userData
     }
     console.log(authData)
     window.localStorage.setItem('auth', JSON.stringify(authData))

@@ -45,7 +45,6 @@ export const useTemplateStore = defineStore('templates', {
       )
       if (error.value) throw new Error(error.value)
       await this.getTemplates()
-      return data
     },
     async deleteTemplate (id) {
       const { data, error } = await useFetch(

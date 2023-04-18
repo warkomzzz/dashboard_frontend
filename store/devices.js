@@ -58,7 +58,7 @@ export const useDevicesStore = defineStore('devices', {
     },
     async deleteDevice (dId) {
       const { data, error } = await useFetch(
-        `${config.BASE_URL}/devices/${dId}`,
+        `${config.BASE_URL}/device/${dId}`,
         {
           method: 'DELETE',
           headers: {
@@ -71,13 +71,13 @@ export const useDevicesStore = defineStore('devices', {
     },
     async updateDevice (device) {
       const { data, error } = await useFetch(
-        `${config.BASE_URL}/devices/${device.dId}`,
+        `${config.BASE_URL}/device/${device.id}`,
         {
           method: 'PUT',
           headers: {
             token: useAuthStore().user.token
           },
-          body: device
+          body: { data: device }
         }
       )
       if (error.value) throw new Error(error.value)
@@ -105,6 +105,42 @@ export const useDevicesStore = defineStore('devices', {
       })
       if (error.value) throw new Error(error.value)
       this.userDevices = data.value
+    },
+    async addAlarm (alarm) {
+      const { data, error } = await useFetch(`${config.BASE_URL}/alarm-rule`, {
+        method: 'POST',
+        headers: {
+          token: useAuthStore().user.token
+        },
+        body: alarm
+      })
+      if (error.value) throw new Error(error.value)
+      await this.getDevices()
+    },
+    async updateAlarmRule (alarm) {
+      const { data, error } = await useFetch(`${config.BASE_URL}/alarm-rule`, {
+        method: 'PUT',
+        headers: {
+          token: useAuthStore().user.token
+        },
+        body: { rule: alarm }
+      })
+      if (error.value) throw new Error(error.value)
+      await this.getDevices()
+    },
+    async deleteAlarmRule (id) {
+      const { data, error } = await useFetch(
+        `${config.BASE_URL}/alarm-rule`,
+        {
+          method: 'DELETE',
+          headers: {
+            token: useAuthStore().user.token
+          },
+          params: { emqxRuleId: id }
+        }
+      )
+      if (error.value) throw new Error(error.value)
+      await this.getDevices()
     }
   }
 })

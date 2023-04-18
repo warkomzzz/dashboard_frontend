@@ -3,57 +3,58 @@
     <template #main>
       <div class="flex flex-wrap gap-2 mt-4">
         <div class="w-1/4">
-          <label>Clientes</label>
-          <n-select
-            :options="clients"
+          <label class=" text-sm text-gray-500" for="client">Cliente</label>
+          <el-select
+            id="client"
+            v-model="newDevice.clientId"
+            class="w-full"
             placeholder="Seleccione la empresa"
-            label-field="name"
-            value-field="name"
-            :default-value="client.name"
-            @update:value="loadPlants"
-          />
+            @change="loadPlants(newDevice.clientId)">
+            <el-option
+              v-for="item in clientStore.clients"
+              :key="item._id"
+              :label="item.name"
+              :value="item._id"
+            />
+          </el-select>
         </div>
         <div class="w-1/4">
-          <label>Plantas</label>
-          <n-select
-            :options="plants"
+          <label class=" text-sm text-gray-500">Planta</label>
+          <el-select
+            v-model="newDevice.plantId"
+            class="w-full"
             placeholder="Seleccione la planta"
-            label-field="name"
-            value-field="name"
-            :default-value="plant.name"
-            @update:value="handlePlants"
-          />
+            @change="handlePlants(newDevice.clientId)">
+            <el-option
+              v-for="item in plants"
+              :key="item.id"
+              :label="item.name"
+              :value="item.id"
+            />
+          </el-select>
         </div>
         <div class="w-1/4">
-          <label for="" class="text-gray-700 font-medium text-sm"
-            >Nombre de Dispositivo</label
-          >
+          <label class=" text-sm text-gray-500" for="device">Dispositivo</label>
           <BaseInput
+          id="device"
             v-model="newDevice.name"
-            size="small"
             placeholder="Nombre de dispositivo"
           />
         </div>
         <div class="w-1/4">
-          <label for="" class="text-gray-700 font-medium text-sm"
-            >Id de Dipositivo</label
-          >
-          <BaseInput
-            v-model="newDevice.dId"
-            size=""
-            placeholder="Id de dispositivo"
-          />
-        </div>
-        <div class="w-1/4">
-          <label>Templates</label>
-          <n-select
-            :options="templates"
+          <label class=" text-sm text-gray-500">Template</label>
+          <el-select
+            v-model="newDevice.templateId"
+            class="w-full"
             placeholder="Seleccione el template"
-            label-field="name"
-            value-field="name"
-            :default-value="template.name"
-            @update:value="handleTemplates"
-          />
+            @change="handleTemplates(newDevice.templateId)">
+            <el-option
+              v-for="item in templateStore.templates"
+              :key="item._id"
+              :label="item.name"
+              :value="item._id"
+            />
+          </el-select>
         </div>
       </div>
       <div class="flex justify-end">
@@ -78,20 +79,14 @@ const router = useRouter()
 const clientStore = useClientsStore()
 const templateStore = useTemplateStore()
 const deviceStore = useDevicesStore()
-const clients = clientStore.clients
-const templates = templateStore.templates
 const device = deviceStore.getDeviceBydId(router.currentRoute.value.params.id)
-const client = clientStore.getClientById(device.clientId)
-const plants = ref(client.plants)
-const plant = plants.value.filter((plant) => plant.id === device.plantId)[0]
-const template = templates.filter(
-  (template) => template._id === device.templateId
-)[0]
+const client = ref(clientStore.getClientById(device.clientId))
+const plants = ref(client.value.plants)
 const newDevice = ref({})
 onMounted(() => {
   newDevice.value = {
+    id: device._id,
     name: device.name,
-    dId: device.dId,
     templateId: device.templateId,
     templateName: device.templateName,
     plantName: device.plantName,
@@ -102,18 +97,21 @@ onMounted(() => {
   }
 })
 
-const loadPlants = (value, option) => {
-  plants.value = option.plants
-  newDevice.value.clientId = option._id
-  newDevice.value.logoImageUrl = option.logoImageUrl
+const loadPlants = (id) => {
+  client.value = clientStore.getClientById(id)
+  plants.value = client.value.plants
+  newDevice.value.logoImageUrl = client.value.logoImageUrl
+  newDevice.value.plantId = ''
 }
-const handlePlants = (value, option) => {
-  newDevice.value.plantId = option.id
-  newDevice.value.plantName = option.name
+const handlePlants = (id) => {
+  const plant = plants.value.filter((plant) => plant.id === id)
+  newDevice.value.plantName = plant.name
 }
-const handleTemplates = (value, option) => {
-  newDevice.value.templateId = option._id
-  newDevice.value.templateName = option.name
+const handleTemplates = (id) => {
+  const template = templateStore.templates.filter(
+    (template) => template._id === id
+  )
+  newDevice.value.templateName = template[0].name
 }
 
 const updateDevice = async () => {

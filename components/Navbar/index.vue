@@ -30,7 +30,7 @@
         </div>
         <div class="hidden gap-1 justify-end items-center lg:flex">
           <div class="w-[150px]">
-            <el-select v-model="hourValue" >
+            <el-select v-model="hourValue" @change="setHour(hourValue)">
               <el-option
                 v-for="item in HOURS"
                 :key="item.value"
@@ -40,7 +40,7 @@
             </el-select>
           </div>
 
-            <div v-if="useAuthStore().user.role === 'admin'" class="relative w-14 min-w-[200px]">
+            <div v-if="useAuthStore().user.userData.role === 'admin'" class="relative w-14 min-w-[200px]">
               <el-select v-model="selected" @change="handleDevices()">
                 <el-option
                   v-for="item in devices"
@@ -50,7 +50,7 @@
                 />
               </el-select>
             </div>
-            <div v-if="useAuthStore().user.role === 'user'" class="relative w-14 min-w-[200px]">
+            <div v-if="useAuthStore().user.userData.role === 'user'" class="relative w-14 min-w-[200px]">
               <base-select
                 :options="userDevices"
                 label-field="name"
@@ -143,6 +143,7 @@ import {
 import Swal from 'sweetalert2'
 import { useDevicesStore } from '~~/store/devices'
 import { useAuthStore } from '~~/store/auth'
+import { useHoursStore } from '~~/store/hours'
 
 const HOURS = [
   { value: 60, label: '1 hora' },
@@ -188,6 +189,9 @@ const handleDevices = () => {
       text: 'Algo salió mal!'
     })
   }
+}
+const setHour = (hour) => {
+  useHoursStore().hours = hour
 }
 const userDeviceSelected = computed(() => devicesStore.getSelectedUserDevice)
 const showNotifications = ref(false)

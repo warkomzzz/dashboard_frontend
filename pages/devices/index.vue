@@ -47,10 +47,10 @@
         <template #main>
           <el-table :data="devices">
             <el-table-column v-for="item in columns" :key="item" :label="item.label" :prop="item.props" />
-            <el-table-column fixed="right" label="Acción">
+            <el-table-column fixed="right" label="Acción" min-width="70px">
               <template #default="scope">
                 <div class="flex items-center gap-2">
-                  <IconDatabase class="w-5 h-5" :color="scope.row.saverRule.status ? '#13ce66' : '#ccc'" />
+                  <IconDatabase class="w-5 h-5 min-w-[30px]" :color="scope.row.saverRule.status ? '#13ce66' : '#ccc'" />
                   <el-switch
 v-model="scope.row.saverRule.status" size="small" inline-prompt
                     style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949;"

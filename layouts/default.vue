@@ -17,10 +17,10 @@ import { useAuthStore } from '@/store/auth'
 
 const authStore = useAuthStore()
 authStore.readToken()
-if (authStore.user.role === 'admin') {
+if (authStore.user.userData.role === 'admin') {
   const globalState = useGlobalStateStore()
   await globalState.init()
-} else if (authStore.user.role === 'user') {
+} else if (authStore.user.userData.role === 'user') {
   const userGlobalState = useUserGlobalStateStore()
   await userGlobalState.init()
 }

@@ -6,19 +6,19 @@
     <sidenav-item title="Datos" to="/data">
       <IconDatabase />
     </sidenav-item>
-    <sidenav-item v-if="authStore.user.role === 'admin'" title="Dispositivos" to="/devices">
+    <sidenav-item v-if="authStore.user.userData.role === 'admin'" title="Dispositivos" to="/devices">
       <IconCpu />
     </sidenav-item>
-    <sidenav-item v-if="authStore.user.role === 'admin'" title="Alarmas" to="/alarms">
+    <sidenav-item v-if="authStore.user.userData.role === 'admin'" title="Alarmas" to="/alarms">
       <IconAlertTriangleFilled />
     </sidenav-item>
-    <sidenav-item v-if="authStore.user.role === 'admin'" title="Templates" to="/templates">
+    <sidenav-item v-if="authStore.user.userData.role === 'admin'" title="Templates" to="/templates">
       <IconFile />
     </sidenav-item>
-    <sidenav-item v-if="authStore.user.role === 'admin'" title="Clientes" to="/clients">
+    <sidenav-item v-if="authStore.user.userData.role === 'admin'" title="Clientes" to="/clients">
       <IconUsers />
     </sidenav-item>
-    <sidenav-item v-if="authStore.user.role === 'admin'" title="Usuarios" to="/users">
+    <sidenav-item v-if="authStore.user.userData.role === 'admin'" title="Usuarios" to="/users">
       <IconId />
     </sidenav-item>
   </ul>

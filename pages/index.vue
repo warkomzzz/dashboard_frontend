@@ -1,16 +1,16 @@
 <template>
-  <div v-if="useAuthStore().user.role === 'admin'" class="w-full flex flex-wrap gap-4 mt-4">
+  <div v-if="useAuthStore().user.userData.role === 'admin'" class="w-full flex flex-wrap gap-4 mt-4">
     <div v-if="!deviceStore.getSelectedDevice">
       {{ msg }} Seleccione un dispositivo
     </div>
     <div
-      v-for="(widget, index) in deviceStore.getSelectedDevice.template.widgets"
-      v-else
-      :key="index"
-      :class="[widget.width]"
+    v-for="widget in deviceStore.getSelectedDevice.template.widgets"
+    v-else
+      :key="widget"
+      :class="widget.width"
     >
       <rtnumberchart
-        v-if="widget.widget === 'rtnumberchart'"
+        v-if="widget.widget === 'numberchart'"
         :config="fixWidget(widget)"
       />
       <indicatorWidget
@@ -48,7 +48,7 @@ const fixWidget = (widget) => {
   widgetCopy.selectedDevice.name = deviceStore.getSelectedDevice.name
   widgetCopy.selectedDevice.plantId = deviceStore.getSelectedDevice.plantId
 
-  if (widgetCopy.widget === 'rtnumberchart') {
+  if (widgetCopy.widget === 'numberchart') {
     widgetCopy.demo = false
   }
 

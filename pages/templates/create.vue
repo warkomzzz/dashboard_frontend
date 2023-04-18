@@ -13,7 +13,7 @@
         </el-select>
         <!-- Numberchart Form -->
         <div
-          v-if="selectedWidget === 'rtnumberchart'"
+          v-if="selectedWidget === 'numberchart'"
           class="flex justify-between"
         >
           <div class="flex flex-col gap-1 w-2/5">
@@ -342,7 +342,7 @@
       <div
         v-for="(widget, index) in widgets"
         :key="index"
-        :class="[widget.width]"
+        :class="widget.width"
       >
         <BaseButton class="p-1" @click="deleteWidget(index)">
           <template #name>
@@ -350,7 +350,7 @@
           </template>
         </BaseButton>
         <rtnumberchart
-          v-if="widget.widget === 'rtnumberchart'"
+          v-if="widget.widget === 'numberchart'"
           :config="widget"
         />
         <indicatorWidget
@@ -372,7 +372,7 @@ import indicatorWidget from '../../components/widgets/indicator/index.vue'
 import switchwidget from '../../components/widgets/switch/index.vue'
 import buttonwidget from '../../components/widgets/button/index.vue'
 import { randomCharacters } from '../../utils/functions'
-import { widgetsTypes, icons, fontColors, fontSizes, widgetSizes, nconfig, indConfig, swconfig, buconfig } from '../../utils/template/constant'
+import { widgetsTypes, icons, fontColors, fontSizes, nconfig, indConfig, swconfig, buconfig } from '../../utils/template/constant'
 import { useTemplateStore } from '~~/store/templates'
 
 const router = useRouter()
@@ -392,7 +392,7 @@ const selectedWidget = ref(null)
 
 const saveWidget = () => {
   switch (selectedWidget.value) {
-    case 'rtnumberchart':
+    case 'numberchart':
       ncconfig.value.variable = randomCharacters(10)
       widgets.value.push(JSON.parse(JSON.stringify(ncconfig.value)))
       break
@@ -446,4 +446,11 @@ const saveTemplate = () => {
     }
   })
 }
+
+const widgetSizes = [
+  { label: 'Pequeño', value: 'w-[23.9%]' },
+  { label: 'Mediano', value: 'w-[33%]' },
+  { label: 'Grande', value: 'w-[49%]' },
+  { label: 'Extra Grande', value: 'w-full' }
+]
 </script>
