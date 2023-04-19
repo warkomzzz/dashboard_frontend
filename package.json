@@ -27,7 +27,8 @@
     "eslint-plugin-vue": "9.9.0",
     "nuxt": "3.2.3",
     "prettier": "2.8.4",
-    "standard": "17.0.0"
+    "standard": "17.0.0",
+    "xlsx": "^0.18.5"
   },
   "dependencies": {
     "@headlessui/vue": "1.7.12",
@@ -43,9 +44,7 @@
     "pinia": "2.0.33",
     "sweetalert2": "11.7.3",
     "uuid": "9.0.0",
-    "vee-validate": "4.8.1",
-    "vue-chartjs": "5.2.0",
-    "yup": "1.0.2"
+    "vue-chartjs": "5.2.0"
   },
   "overrides": {
     "vue": "latest"

@@ -1,11 +1,14 @@
 <template>
+  <el-config-provider :locale="es">
     <DashboardLayout>
       <slot />
     </DashboardLayout>
+  </el-config-provider>
 </template>
 
 <script setup>
 import mqtt from 'mqtt-browser'
+import es from 'element-plus/dist/locale/es.mjs'
 /* import { darkTheme } from 'naive-ui' */
 import eventBus from '@/utils/eventBus'
 import DashboardLayout from '~/components/Layout.vue'

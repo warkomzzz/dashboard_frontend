@@ -45,7 +45,7 @@
           v-if="isMounted"
           :ncconfig="config"
           :datas="datas"
-          class="max-h-[400px]"
+          class="max-h-[300px] "
         />
       <div
         class="flex justify-between items-center w-full text-[#67748E] px-4 py-2"

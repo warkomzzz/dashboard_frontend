@@ -1,5 +1,12 @@
 <template>
-  <Line :data="data" :options="options" />
+  <div>
+    <BaseButton class="p-2" @click="reset()">
+      <template #name>
+        <span>Resetear</span>
+      </template>
+    </BaseButton>
+    <Line ref="myChart" :data="data" :options="options" />
+  </div>
 </template>
 
 <script setup>
@@ -17,6 +24,7 @@ import {
 import { Line } from 'vue-chartjs'
 import { format, toDate } from 'date-fns'
 import 'chartjs-adapter-date-fns'
+import zoomPlugin from 'chartjs-plugin-zoom'
 const props = defineProps({
   ncconfig: {
     type: Object,
@@ -28,7 +36,7 @@ const props = defineProps({
   }
 })
 const { ncconfig, datas } = toRefs(props)
-
+const myChart = ref(null)
 ChartJS.register(
   CategoryScale,
   LinearScale,
@@ -37,8 +45,12 @@ ChartJS.register(
   Title,
   Tooltip,
   Legend,
-  TimeScale
+  TimeScale,
+  zoomPlugin
 )
+const reset = () => {
+  myChart.value.chart.resetZoom()
+}
 const data = computed(() => ({
   datasets: [
     {
@@ -53,6 +65,7 @@ const data = computed(() => ({
   ]
 }))
 const options = computed(() => ({
+  maintainAspectRatio: false,
   scales: {
     x: {
       type: 'time',
@@ -72,6 +85,7 @@ const options = computed(() => ({
             dateValue.getHours() === 0 ? 'dd MMMM' : 'HH:mm'
           )
         },
+        includeBounds: true,
         maxRotation: 0,
         minRotation: 0,
         autoSkip: true,
@@ -90,9 +104,22 @@ const options = computed(() => ({
     }
   },
   plugins: {
+    zoom: {
+      zoom: {
+        drag: {
+          enabled: true
+        },
+        pinch: {
+          enabled: true
+        },
+        mode: 'xy'
+      },
+      resetZoom: true
+    },
     legend: {
       display: false
     }
   }
 }))
+
 </script>
