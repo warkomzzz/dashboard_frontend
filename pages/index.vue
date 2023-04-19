@@ -1,11 +1,14 @@
 <template>
-  <div v-if="useAuthStore().user.userData.role === 'admin'" class="w-full flex flex-wrap gap-4 mt-4">
+  <div
+    v-if="useAuthStore().user.userData.role === 'admin'"
+    class="w-full flex flex-wrap gap-4 mt-4"
+  >
     <div v-if="!deviceStore.getSelectedDevice">
       {{ msg }} Seleccione un dispositivo
     </div>
     <div
-    v-for="widget in deviceStore.getSelectedDevice.template.widgets"
-    v-else
+      v-for="widget in deviceStore.getSelectedDevice.template.widgets"
+      v-else
       :key="widget"
       :class="widget.width"
     >

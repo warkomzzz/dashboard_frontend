@@ -96,4 +96,14 @@ const buconfig = {
   width: 'w-full'
 }
 
-export { widgetsTypes, icons, fontSizes, fontColors, widgetSizes, nconfig, indConfig, swconfig, buconfig }
+export {
+  widgetsTypes,
+  icons,
+  fontSizes,
+  fontColors,
+  widgetSizes,
+  nconfig,
+  indConfig,
+  swconfig,
+  buconfig
+}

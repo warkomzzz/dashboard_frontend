@@ -4,8 +4,12 @@
       <template #main>
         <div class="flex gap-2 flex-wrap">
           <div class="w-[250px]">
-            <label class=" text-sm text-gray-500">Empresa</label>
-            <el-select v-model="clientId" class="w-full" @change="handleClient(clientId)">
+            <label class="text-sm text-gray-500">Empresa</label>
+            <el-select
+              v-model="clientId"
+              class="w-full"
+              @change="handleClient(clientId)"
+            >
               <el-option
                 v-for="client in clientsStore.clients"
                 :key="client._id"
@@ -15,8 +19,12 @@
             </el-select>
           </div>
           <div class="w-[250px]">
-            <label class=" text-sm text-gray-500">Planta</label>
-            <el-select v-model="alarm.plantId" class="w-full" @change="handlePlant(alarm.plantId)">
+            <label class="text-sm text-gray-500">Planta</label>
+            <el-select
+              v-model="alarm.plantId"
+              class="w-full"
+              @change="handlePlant(alarm.plantId)"
+            >
               <el-option
                 v-for="plant in plants"
                 :key="plant.id"
@@ -26,8 +34,12 @@
             </el-select>
           </div>
           <div class="w-[250px]">
-            <label class=" text-sm text-gray-500">Dispositivo</label>
-            <el-select v-model="alarm.dId" class="w-full" @change="handleDevice(alarm.dId)">
+            <label class="text-sm text-gray-500">Dispositivo</label>
+            <el-select
+              v-model="alarm.dId"
+              class="w-full"
+              @change="handleDevice(alarm.dId)"
+            >
               <el-option
                 v-for="item in devices"
                 :key="item.dId"
@@ -37,8 +49,12 @@
             </el-select>
           </div>
           <div class="w-[250px]">
-            <label class=" text-sm text-gray-500">Variable</label>
-            <el-select v-model="alarm.variable" class="w-full" @change="handleVariable(alarm.variable)">
+            <label class="text-sm text-gray-500">Variable</label>
+            <el-select
+              v-model="alarm.variable"
+              class="w-full"
+              @change="handleVariable(alarm.variable)"
+            >
               <el-option
                 v-for="variable in device?.template.widgets"
                 :key="variable.variable"
@@ -48,7 +64,7 @@
             </el-select>
           </div>
           <div class="w-[250px]">
-            <label class=" text-sm text-gray-500">Condición</label>
+            <label class="text-sm text-gray-500">Condición</label>
             <el-select v-model="alarm.condition" class="w-full">
               <el-option
                 v-for="condition in CONDITION"
@@ -59,11 +75,11 @@
             </el-select>
           </div>
           <div class="w-[250px]">
-            <label class=" text-sm text-gray-500">Valor</label>
+            <label class="text-sm text-gray-500">Valor</label>
             <el-input v-model="alarm.value" class="w-full"></el-input>
           </div>
           <div class="w-[250px]">
-            <label class=" text-sm text-gray-500">Activación</label>
+            <label class="text-sm text-gray-500">Activación</label>
             <el-input v-model="alarm.triggerTime" type="number"></el-input>
           </div>
         </div>
@@ -79,15 +95,27 @@
     <Card title="Lista de Dispositivo" class="mt-6">
       <template #main>
         <el-table :data="devicesStore.getSelectedDevice.alarmRules">
-          <el-table-column v-for="item in COLUMNS" :key="item" :prop="item.prop" :label="item.label" align="center"/>
+          <el-table-column
+            v-for="item in COLUMNS"
+            :key="item"
+            :prop="item.prop"
+            :label="item.label"
+            align="center"
+          />
           <el-table-column label="Acciones" width="150px">
             <template #default="{ row }">
               <div class="flex items-center gap-1">
-                <IconAlertTriangleFilled :class="row.status ? 'text-orange-500' : 'text-gray-500'" />
-                <el-switch v-model="row.status" size="small" @click="updateAlarmRule(row)" />
+                <IconAlertTriangleFilled
+                  :class="row.status ? 'text-orange-500' : 'text-gray-500'"
+                />
+                <el-switch
+                  v-model="row.status"
+                  size="small"
+                  @click="updateAlarmRule(row)"
+                />
                 <BaseButton class="p-1" @click="deleteAlarm(row.emqxRuleId)">
                   <template #name>
-                    <IconTrash class="w-5 h-5 min-w-5"/>
+                    <IconTrash class="w-5 h-5 min-w-5" />
                   </template>
                 </BaseButton>
               </div>
@@ -119,7 +147,6 @@ const alarm = ref({
   condition: null,
   triggerTime: null,
   plantId: null
-
 })
 
 const clientsStore = useClientsStore()
@@ -143,7 +170,9 @@ const handleDevice = (id) => {
   alarm.variable = null
 }
 const handleVariable = (variable) => {
-  const widget = device.value.template.widgets.find((v) => v.variable === variable)
+  const widget = device.value.template.widgets.find(
+    (v) => v.variable === variable
+  )
   alarm.value.variableFullName = widget.variableFullName
 }
 const createAlarm = async () => {

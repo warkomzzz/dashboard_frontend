@@ -1,5 +1,5 @@
 <template>
-  <n-switch v-model:value="value"/>
+  <n-switch v-model:value="value" />
 </template>
 
 <script setup>

@@ -9,10 +9,9 @@
         >
           <div class="w-full flex gap-5 flex-wrap justify-center items-center">
             <div class="w-2/5 min-w-[140px]">
-
               <BaseInput
-              id="name"
-              v-model="name"
+                id="name"
+                v-model="name"
                 label="Nombre"
                 placeholder="Ingrese el nombre de usuario"
               />
@@ -44,14 +43,42 @@
                 placeholder="Ingrese una contraseña"
               />
             </div>
-            <el-select v-model="clientId" class="w-2/5 min-w-[140px]" placeholder="Seleccione Planta" @change="handleClientChange">
-              <el-option v-for="item in clientStore.clients" :key="item._id" :label="item.name" :value="item._id"/>
+            <el-select
+              v-model="clientId"
+              class="w-2/5 min-w-[140px]"
+              placeholder="Seleccione Planta"
+              @change="handleClientChange"
+            >
+              <el-option
+                v-for="item in clientStore.clients"
+                :key="item._id"
+                :label="item.name"
+                :value="item._id"
+              />
             </el-select>
-            <el-select v-model="plantId" class="w-2/5 min-w-[140px]" placeholder="Seleccione Planta">
-              <el-option v-for="item in plants" :key="item.id" :label="item.name" :value="item.id"/>
+            <el-select
+              v-model="plantId"
+              class="w-2/5 min-w-[140px]"
+              placeholder="Seleccione Planta"
+            >
+              <el-option
+                v-for="item in plants"
+                :key="item.id"
+                :label="item.name"
+                :value="item.id"
+              />
             </el-select>
-            <el-select v-model="rolValue" class="w-2/5 min-w-[140px]" placeholder="Seleccione Planta">
-              <el-option v-for="item in ROL" :key="item.value" :label="item.name" :value="item.value" />
+            <el-select
+              v-model="rolValue"
+              class="w-2/5 min-w-[140px]"
+              placeholder="Seleccione Planta"
+            >
+              <el-option
+                v-for="item in ROL"
+                :key="item.value"
+                :label="item.name"
+                :value="item.value"
+              />
             </el-select>
           </div>
           <BaseButton class="max-w-md py-2 px-3" @click="editUser()">

@@ -1,7 +1,5 @@
 <template>
-    <el-input
-    />
+  <el-input />
 </template>
 
-<script setup>
-</script>
+<script setup></script>

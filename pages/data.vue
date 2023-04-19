@@ -1,7 +1,11 @@
 <template>
   <div>
     <div class="flex justify-between items-center">
-      <el-select v-if="useAuthStore().user.userData.role === 'admin'" v-model="variable" placeholder="Variable">
+      <el-select
+        v-if="useAuthStore().user.userData.role === 'admin'"
+        v-model="variable"
+        placeholder="Variable"
+      >
         <el-option
           v-for="item in useDevicesStore().getSelectedDevice.template.widgets"
           :key="item"
@@ -11,9 +15,14 @@
         >
         </el-option>
       </el-select>
-      <el-select v-if="useAuthStore().user.userData.role === 'user'" v-model="variable" placeholder="Variable">
+      <el-select
+        v-if="useAuthStore().user.userData.role === 'user'"
+        v-model="variable"
+        placeholder="Variable"
+      >
         <el-option
-          v-for="item in useDevicesStore().getSelectedUserDevice.template.widgets"
+          v-for="item in useDevicesStore().getSelectedUserDevice.template
+            .widgets"
           :key="item"
           class="select-warning"
           :label="item.variableFullName"
@@ -51,19 +60,13 @@
     </div>
     <Card class="mt-4 h-full">
       <template #main>
-        <LineChart
-          :ncconfig="config"
-          :datas="datas"
-          class="max-h-[400px]"
-        />
+        <LineChart :ncconfig="config" :datas="datas" class="max-h-[400px]" />
       </template>
     </Card>
 
     <Card class="mt-4" title="Caudal Promedio">
       <template #main>
-        <label class=" text-sm text-gray-500">
-          Datos por pagina
-        </label>
+        <label class="text-sm text-gray-500"> Datos por pagina </label>
         <el-select
           v-model="pagination.perPage"
           class="mb-3 w-20"
@@ -80,7 +83,12 @@
           </el-option>
         </el-select>
         <el-table :data="queriedData">
-          <el-table-column v-for="item in COLUMNS" :key="item" :prop="item.prop" :label="item.label"/>
+          <el-table-column
+            v-for="item in COLUMNS"
+            :key="item"
+            :prop="item.prop"
+            :label="item.label"
+          />
         </el-table>
         <div class="flex items-center justify-center">
           <el-pagination
@@ -190,7 +198,7 @@ const fetchData = async (endpoint, device) => {
         variable: variable.value
       }
     })
-    if (error.value || (data === null)) {
+    if (error.value || data === null) {
       throw new Error(error.value)
     }
     tableData.value = data.value?.data
@@ -199,7 +207,8 @@ const fetchData = async (endpoint, device) => {
     tableAverage.value = data.value?.average
     tableAverage.value.forEach((element, index) => {
       tableAverage.value[index].time = new Date(
-        new Date(element.time).getTime() + new Date().getTimezoneOffset() * 60 * 1000 * 1
+        new Date(element.time).getTime() +
+          new Date().getTimezoneOffset() * 60 * 1000 * 1
       ).toLocaleDateString('es-ES', {
         year: 'numeric',
         month: '2-digit',
@@ -220,14 +229,20 @@ const getHistoryData = async () => {
     (v) => v.variable === variable.value
   )
   console.log(widget.value)
-  await fetchData('http://localhost:3001/api/history-data', useDevicesStore().getSelectedDevice)
+  await fetchData(
+    'http://localhost:3001/api/history-data',
+    useDevicesStore().getSelectedDevice
+  )
 }
 const getUserHistoryData = async () => {
   widget.value = useDevicesStore().getSelectedUserDevice?.template.widgets.find(
     (v) => v.variable === variable.value
   )
 
-  await fetchData('http://localhost:3001/api/user-history-data', useDevicesStore().getSelectedUserDevice)
+  await fetchData(
+    'http://localhost:3001/api/user-history-data',
+    useDevicesStore().getSelectedUserDevice
+  )
 }
 
 const addDatatoChart = (data) => {
@@ -258,22 +273,25 @@ const addDatatoChart = (data) => {
     tableData.value[index].value = Number(element.value.toFixed(2))
     tableData.value[index]._id = index
   })
-  average.value = tableData.value.reduce((acummulator, object) => {
-    return acummulator + object.value
-  }, 0) / tableData.value.length
+  average.value =
+    tableData.value.reduce((acummulator, object) => {
+      return acummulator + object.value
+    }, 0) / tableData.value.length
   // Convertir datos a formato XLSX
-  tableData.value.push({
-    dId: '',
-    variableFullName: '',
-    value: '',
-    time: ''
-  },
-  {
-    dId: '',
-    variableFullName: 'Promedio',
-    value: average.value.toFixed(2),
-    time: ''
-  })
+  tableData.value.push(
+    {
+      dId: '',
+      variableFullName: '',
+      value: '',
+      time: ''
+    },
+    {
+      dId: '',
+      variableFullName: 'Promedio',
+      value: average.value.toFixed(2),
+      time: ''
+    }
+  )
 }
 const downloadFile = () => {
   try {

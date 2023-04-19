@@ -40,26 +40,32 @@
             </el-select>
           </div>
 
-            <div v-if="useAuthStore().user.userData.role === 'admin'" class="relative w-14 min-w-[200px]">
-              <el-select v-model="selected" @change="handleDevices()">
-                <el-option
-                  v-for="item in devices"
-                  :key="item.dId"
-                  :label="item.name"
-                  :value="item.dId"
-                />
-              </el-select>
-            </div>
-            <div v-if="useAuthStore().user.userData.role === 'user'" class="relative w-14 min-w-[200px]">
-              <base-select
-                :options="userDevices"
-                label-field="name"
-                value-field="_id"
-                placeholder="Seleccione un dispositivo"
-                :default-value="userDeviceSelected?.name"
-                @update:value="handleDevices"
+          <div
+            v-if="useAuthStore().user.userData.role === 'admin'"
+            class="relative w-14 min-w-[200px]"
+          >
+            <el-select v-model="selected" @change="handleDevices()">
+              <el-option
+                v-for="item in devices"
+                :key="item.dId"
+                :label="item.name"
+                :value="item.dId"
               />
-            </div>
+            </el-select>
+          </div>
+          <div
+            v-if="useAuthStore().user.userData.role === 'user'"
+            class="relative w-14 min-w-[200px]"
+          >
+            <base-select
+              :options="userDevices"
+              label-field="name"
+              value-field="_id"
+              placeholder="Seleccione un dispositivo"
+              :default-value="userDeviceSelected?.name"
+              @update:value="handleDevices"
+            />
+          </div>
           <BaseButton class="p-2">
             <template #name>
               <IconLogout class="w-5 h-5" />
@@ -170,7 +176,6 @@ const HOURS = [
   { value: 1320, label: '22 horas' },
   { value: 1380, label: '23 horas' },
   { value: 1440, label: '24 horas' }
-
 ]
 
 const hourValue = ref(60)

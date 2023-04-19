@@ -1,5 +1,8 @@
 <template>
-  <Card class="px-0 bg-slate-500 h-min flex flex-col items-center justify-center" :title="`${config.selectedDevice.name} - ${config.variableFullName}`">
+  <Card
+    class="px-0 bg-slate-500 h-min flex flex-col items-center justify-center"
+    :title="`${config.selectedDevice.name} - ${config.variableFullName}`"
+  >
     <template #main>
       <div class="flex w-full justify-between px-4 items-center">
         <div class="flex items-center">
@@ -41,17 +44,19 @@
           Hace {{ getTimeAgo((nowTime - time) / 1000) }}
         </span>
       </div>
-        <LineChart
-          v-if="isMounted"
-          :ncconfig="config"
-          :datas="datas"
-          class="max-h-[300px] "
-        />
+      <LineChart
+        v-if="isMounted"
+        :ncconfig="config"
+        :datas="datas"
+        class="max-h-[300px]"
+      />
       <div
         class="flex justify-between items-center w-full text-[#67748E] px-4 py-2"
       >
         <span>Totalizador</span>
-        <span class="text-lg text-[#67748E]">{{totalizator}} m<sup>3</sup></span>
+        <span class="text-lg text-[#67748E]"
+          >{{ totalizator }} m<sup>3</sup></span
+        >
       </div>
     </template>
   </Card>
@@ -68,7 +73,11 @@ import {
 } from '@tabler/icons-vue'
 import eventBus from '~~/utils/eventBus'
 import LineChart from '@/components/Chart/LineChart.vue'
-import { fetchDataChart, lastData, adminTotalizator } from '~~/utils/dataProvider'
+import {
+  fetchDataChart,
+  lastData,
+  adminTotalizator
+} from '~~/utils/dataProvider'
 import { formatDate, getTimeAgo } from '~~/utils/functions'
 import { useHoursStore } from '~~/store/hours'
 
@@ -149,7 +158,9 @@ const getAdminChartData = async () => {
   }
 }
 const getLastData = async () => {
-  value.value = await lastData(config.value.selectedDevice.dId, config.value.variable) ?? 0
+  value.value =
+    (await lastData(config.value.selectedDevice.dId, config.value.variable)) ??
+    0
 }
 
 const Totalizador = async () => {

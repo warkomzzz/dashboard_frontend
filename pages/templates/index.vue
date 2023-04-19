@@ -16,18 +16,30 @@
           </BaseButton>
         </div>
         <el-table :data="templates">
-          <el-table-column v-for="item in COLUMNS" :key="item" :label="item.label" :prop="item.prop" min-width="150px"/>
+          <el-table-column
+            v-for="item in COLUMNS"
+            :key="item"
+            :label="item.label"
+            :prop="item.prop"
+            min-width="150px"
+          />
           <el-table-column label="Acción" width="100px">
             <template #default="scope">
               <div class="flex gap-1">
                 <BaseButton class="p-1">
                   <template #name>
-                    <IconEdit class="w-5 h-5" @click="editTemplate(scope.row)" />
+                    <IconEdit
+                      class="w-5 h-5"
+                      @click="editTemplate(scope.row)"
+                    />
                   </template>
                 </BaseButton>
                 <BaseButton class="p-1">
                   <template #name>
-                    <IconTrash class="w-5 h-5" @click="deleteTemplate(scope.row)"/>
+                    <IconTrash
+                      class="w-5 h-5"
+                      @click="deleteTemplate(scope.row)"
+                    />
                   </template>
                 </BaseButton>
               </div>

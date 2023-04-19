@@ -18,40 +18,68 @@
             </div>
             <div class="w-2/5 min-w-[140px]">
               <BaseInput
-              id="email"
-              v-model="email"
-              input-type="email"
-              label="Email"
-              placeholder="Ingrese su email"
-            />
+                id="email"
+                v-model="email"
+                input-type="email"
+                label="Email"
+                placeholder="Ingrese su email"
+              />
             </div>
             <div class="w-2/5 min-w-[140px]">
               <BaseInput
-              id="phone"
-              v-model="phone"
-              input-type="number"
-              label="Telefono"
-              placeholder="Ingrese un numero de telefono"
-            />
+                id="phone"
+                v-model="phone"
+                input-type="number"
+                label="Telefono"
+                placeholder="Ingrese un numero de telefono"
+              />
             </div>
             <div class="w-2/5 min-w-[140px]">
               <BaseInput
-              id="password"
-              v-model="password"
-              input-type="password"
-              label="Contraseña"
-              placeholder="Ingrese una contraseña"
+                id="password"
+                v-model="password"
+                input-type="password"
+                label="Contraseña"
+                placeholder="Ingrese una contraseña"
+                class="w-2/5 min-w-[140px]"
+              />
+            </div>
+            <el-select
+              v-model="clientId"
               class="w-2/5 min-w-[140px]"
-            />
-            </div>
-            <el-select v-model="clientId" class="w-2/5 min-w-[140px]" placeholder="Seleccione Planta" @change="handleClientChange">
-              <el-option v-for="item in clientStore.clients" :key="item._id" :label="item.name" :value="item._id"/>
+              placeholder="Seleccione Planta"
+              @change="handleClientChange"
+            >
+              <el-option
+                v-for="item in clientStore.clients"
+                :key="item._id"
+                :label="item.name"
+                :value="item._id"
+              />
             </el-select>
-            <el-select v-model="plantId" class="w-2/5 min-w-[140px]" placeholder="Seleccione Planta">
-              <el-option v-for="item in plants" :key="item.id" :label="item.name" :value="item.id"/>
+            <el-select
+              v-model="plantId"
+              class="w-2/5 min-w-[140px]"
+              placeholder="Seleccione Planta"
+            >
+              <el-option
+                v-for="item in plants"
+                :key="item.id"
+                :label="item.name"
+                :value="item.id"
+              />
             </el-select>
-            <el-select v-model="rolValue" class="w-2/5 min-w-[140px]" placeholder="Seleccione Rol">
-              <el-option v-for="item in ROL" :key="item.value" :label="item.name" :value="item.value" />
+            <el-select
+              v-model="rolValue"
+              class="w-2/5 min-w-[140px]"
+              placeholder="Seleccione Rol"
+            >
+              <el-option
+                v-for="item in ROL"
+                :key="item.value"
+                :label="item.name"
+                :value="item.value"
+              />
             </el-select>
           </div>
           <BaseButton class="max-w-md py-2 px-3" @click="registerUser()">

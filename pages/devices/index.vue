@@ -1,33 +1,75 @@
 <template>
   <div>
     <section
-      class="relative flex flex-col min-w-0 break-words bg-white shadow-xl dark:bg-slate-850 dark:shadow-dark-xl rounded-2xl bg-clip-border p-4 mb-4">
+      class="relative flex flex-col min-w-0 break-words bg-white shadow-xl dark:bg-slate-850 dark:shadow-dark-xl rounded-2xl bg-clip-border p-4 mb-4"
+    >
       <h1>Agregar Dispositivos</h1>
       <div class="flex flex-wrap gap-2 mt-4">
         <div class="w-1/4">
           <label>Clientes</label>
-          <el-select v-model="indexClient" class="w-full" placeholder="Seleccione Cliente" @change="loadPlants">
-            <el-option v-for="(item, index) in clients" :key="item._id" :label="item.name" :value="index" />
+          <el-select
+            v-model="indexClient"
+            class="w-full"
+            placeholder="Seleccione Cliente"
+            @change="loadPlants"
+          >
+            <el-option
+              v-for="(item, index) in clients"
+              :key="item._id"
+              :label="item.name"
+              :value="index"
+            />
           </el-select>
         </div>
         <div class="w-1/4">
           <label>Plantas</label>
-          <el-select v-model="indexPlant" class="w-full" placeholder="Seleccione Planta" @change="handlePlants">
-            <el-option v-for="(item, index) in plants" :key="item.id" :label="item.name" :value="index" />
+          <el-select
+            v-model="indexPlant"
+            class="w-full"
+            placeholder="Seleccione Planta"
+            @change="handlePlants"
+          >
+            <el-option
+              v-for="(item, index) in plants"
+              :key="item.id"
+              :label="item.name"
+              :value="index"
+            />
           </el-select>
         </div>
         <div class="w-1/4">
-          <label for="" class="text-gray-700 font-medium text-sm">Nombre de Dispositivo</label>
-          <BaseInput v-model="newDevice.name" placeholder="Nombre de dispositivo" />
+          <label for="" class="text-gray-700 font-medium text-sm"
+            >Nombre de Dispositivo</label
+          >
+          <BaseInput
+            v-model="newDevice.name"
+            placeholder="Nombre de dispositivo"
+          />
         </div>
         <div class="w-1/4">
-          <label for="" class="text-gray-700 font-medium text-sm">Id de Dipositivo</label>
-          <BaseInput v-model="newDevice.dId" size="" placeholder="Id de dispositivo" />
+          <label for="" class="text-gray-700 font-medium text-sm"
+            >Id de Dipositivo</label
+          >
+          <BaseInput
+            v-model="newDevice.dId"
+            size=""
+            placeholder="Id de dispositivo"
+          />
         </div>
         <div class="w-1/4">
           <label>Templates</label>
-          <el-select v-model="indexTemplate" class="w-full" placeholder="Seleccione Template" @change="handleTemplates">
-            <el-option v-for="(item, index) in templates" :key="item._id" :label="item.name" :value="index" />
+          <el-select
+            v-model="indexTemplate"
+            class="w-full"
+            placeholder="Seleccione Template"
+            @change="handleTemplates"
+          >
+            <el-option
+              v-for="(item, index) in templates"
+              :key="item._id"
+              :label="item.name"
+              :value="index"
+            />
           </el-select>
         </div>
       </div>
@@ -46,21 +88,38 @@
       <Card title="Lista de Clientes">
         <template #main>
           <el-table :data="devices">
-            <el-table-column v-for="item in columns" :key="item" :label="item.label" :prop="item.props" />
+            <el-table-column
+              v-for="item in columns"
+              :key="item"
+              :label="item.label"
+              :prop="item.props"
+            />
             <el-table-column fixed="right" label="Acción" min-width="70px">
               <template #default="scope">
                 <div class="flex items-center gap-2">
-                  <IconDatabase class="w-5 h-5 min-w-[30px]" :color="scope.row.saverRule.status ? '#13ce66' : '#ccc'" />
+                  <IconDatabase
+                    class="w-5 h-5 min-w-[30px]"
+                    :color="scope.row.saverRule.status ? '#13ce66' : '#ccc'"
+                  />
                   <el-switch
-v-model="scope.row.saverRule.status" size="small" inline-prompt
-                    style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949;"
-                    @click.prevent="updateSaverRule(scope.row.saverRule)" />
+                    v-model="scope.row.saverRule.status"
+                    size="small"
+                    inline-prompt
+                    style="
+                      --el-switch-on-color: #13ce66;
+                      --el-switch-off-color: #ff4949;
+                    "
+                    @click.prevent="updateSaverRule(scope.row.saverRule)"
+                  />
                   <BaseButton class="p-1" @click="editDevice(scope.row.dId)">
                     <template #name>
                       <IconEdit class="w-5 h-5" />
                     </template>
                   </BaseButton>
-                  <BaseButton class="p-1" @click="deleteDevice(scope.row.dId, scope.row.plantId)">
+                  <BaseButton
+                    class="p-1"
+                    @click="deleteDevice(scope.row.dId, scope.row.plantId)"
+                  >
                     <template #name>
                       <IconTrash class="w-5 h-5" />
                     </template>
@@ -122,7 +181,9 @@ const handlePlants = () => {
   newDevice.value.plantName = plant.value.name
 }
 const handleTemplates = () => {
-  const template = computed(() => useTemplateStore().templates[indexTemplate.value])
+  const template = computed(
+    () => useTemplateStore().templates[indexTemplate.value]
+  )
   newDevice.value.templateId = template.value._id
   newDevice.value.templateName = template.value.name
 }

@@ -13,7 +13,12 @@
           </BaseButton>
         </div>
         <el-table :data="users">
-          <el-table-column v-for="item in columns" :key="item" :label="item.label" :prop="item.prop" />
+          <el-table-column
+            v-for="item in columns"
+            :key="item"
+            :label="item.label"
+            :prop="item.prop"
+          />
           <el-table-column label="Acción">
             <template #default="scope">
               <div class="flex items-center gap-2">

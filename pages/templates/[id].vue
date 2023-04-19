@@ -2,8 +2,12 @@
   <div>
     <Card title="Crear Widgets">
       <template #main>
-        <label class=" text-sm text-gray-500">Tipo de Widget</label>
-        <el-select v-model="selectedWidget" placeholder="Seleccione el tipo de widget" class="w-2/5 mb-2">
+        <label class="text-sm text-gray-500">Tipo de Widget</label>
+        <el-select
+          v-model="selectedWidget"
+          placeholder="Seleccione el tipo de widget"
+          class="w-2/5 mb-2"
+        >
           <el-option
             v-for="item in widgetsTypes"
             :key="item.value"
@@ -18,7 +22,9 @@
         >
           <div class="flex flex-col gap-1 w-2/5">
             <div>
-              <label class=" text-sm text-gray-500" for="name">Nombre de Variable</label>
+              <label class="text-sm text-gray-500" for="name"
+                >Nombre de Variable</label
+              >
               <BaseInput
                 id="name"
                 v-model="ncconfig.variableFullName"
@@ -27,7 +33,9 @@
               />
             </div>
             <div>
-              <label class=" text-sm text-gray-500" for="unit">Unidad de medida</label>
+              <label class="text-sm text-gray-500" for="unit"
+                >Unidad de medida</label
+              >
               <BaseInput
                 id="unit"
                 v-model="ncconfig.unit"
@@ -35,7 +43,9 @@
               />
             </div>
             <div>
-              <label class=" text-sm text-gray-500" for="decimals">Decimales</label>
+              <label class="text-sm text-gray-500" for="decimals"
+                >Decimales</label
+              >
               <BaseInput
                 id="decimals"
                 v-model="ncconfig.decimalPlaces"
@@ -44,7 +54,9 @@
               />
             </div>
             <div>
-              <label class=" text-sm text-gray-500" for="frequency">Frecuencia de actualización</label>
+              <label class="text-sm text-gray-500" for="frequency"
+                >Frecuencia de actualización</label
+              >
               <BaseInput
                 id="frequency"
                 v-model="ncconfig.frequency"
@@ -53,7 +65,9 @@
               />
             </div>
             <div>
-              <label class=" text-sm text-gray-500" for="max">Valor máximo</label>
+              <label class="text-sm text-gray-500" for="max"
+                >Valor máximo</label
+              >
               <BaseInput
                 id="max"
                 v-model="ncconfig.max"
@@ -62,7 +76,9 @@
               />
             </div>
             <div>
-              <label class=" text-sm text-gray-500" for="min">Valor mínimo</label>
+              <label class="text-sm text-gray-500" for="min"
+                >Valor mínimo</label
+              >
               <BaseInput
                 id="min"
                 v-model="ncconfig.min"
@@ -71,8 +87,12 @@
               />
             </div>
             <div>
-              <label class=" text-sm text-gray-500" for="icon">Icono</label>
-              <el-select v-model="ncconfig.icon" placeholder="Seleccione un icono" class="w-full">
+              <label class="text-sm text-gray-500" for="icon">Icono</label>
+              <el-select
+                v-model="ncconfig.icon"
+                placeholder="Seleccione un icono"
+                class="w-full"
+              >
                 <el-option
                   v-for="item in icons"
                   :key="item.value"
@@ -82,8 +102,14 @@
               </el-select>
             </div>
             <div>
-              <label class=" text-sm text-gray-500" for="font">Tamaño de la fuente</label>
-              <el-select v-model="ncconfig.font" placeholder="Seleccione el tamaño de la fuente" class="w-full">
+              <label class="text-sm text-gray-500" for="font"
+                >Tamaño de la fuente</label
+              >
+              <el-select
+                v-model="ncconfig.font"
+                placeholder="Seleccione el tamaño de la fuente"
+                class="w-full"
+              >
                 <el-option
                   v-for="item in fontSizes"
                   :key="item.value"
@@ -93,8 +119,14 @@
               </el-select>
             </div>
             <div>
-              <label class=" text-sm text-gray-500" for="fontColor">Color de la fuente</label>
-              <el-select v-model="ncconfig.fontColor" placeholder="Seleccione color" class="w-full">
+              <label class="text-sm text-gray-500" for="fontColor"
+                >Color de la fuente</label
+              >
+              <el-select
+                v-model="ncconfig.fontColor"
+                placeholder="Seleccione color"
+                class="w-full"
+              >
                 <el-option
                   v-for="item in fontColors"
                   :key="item.value"
@@ -104,8 +136,12 @@
               </el-select>
             </div>
             <div>
-              <label class=" text-sm text-gray-500" for="width">Tamaño</label>
-              <el-select v-model="ncconfig.width" placeholder="Seleccione el tamaño" class="w-full">
+              <label class="text-sm text-gray-500" for="width">Tamaño</label>
+              <el-select
+                v-model="ncconfig.width"
+                placeholder="Seleccione el tamaño"
+                class="w-full"
+              >
                 <el-option
                   v-for="item in widgetSizes"
                   :key="item.value"
@@ -115,13 +151,15 @@
               </el-select>
             </div>
           </div>
-          <rtnumberchart class="w-1/2 " :config="ncconfig" />
+          <rtnumberchart class="w-1/2" :config="ncconfig" />
         </div>
         <!-- Indicator Form -->
         <div v-if="selectedWidget === 'indicator'" class="flex justify-between">
           <div class="flex flex-col gap-1 w-2/5">
             <div>
-              <label class=" text-sm text-gray-500" for="name">Nombre de Variable</label>
+              <label class="text-sm text-gray-500" for="name"
+                >Nombre de Variable</label
+              >
               <BaseInput
                 id="name"
                 v-model="indicatorConfig.variableFullName"
@@ -129,8 +167,12 @@
               />
             </div>
             <div>
-              <label class=" text-sm text-gray-500" for="icon">Icono</label>
-              <el-select v-model="indicatorConfig.icon" placeholder="Seleccione un icono" class="w-full">
+              <label class="text-sm text-gray-500" for="icon">Icono</label>
+              <el-select
+                v-model="indicatorConfig.icon"
+                placeholder="Seleccione un icono"
+                class="w-full"
+              >
                 <el-option
                   v-for="item in icons"
                   :key="item.value"
@@ -140,8 +182,14 @@
               </el-select>
             </div>
             <div>
-              <label class=" text-sm text-gray-500" for="font">Tamaño de la fuente</label>
-              <el-select v-model="indicatorConfig.font" placeholder="Seleccione el tamaño de la fuente" class="w-full">
+              <label class="text-sm text-gray-500" for="font"
+                >Tamaño de la fuente</label
+              >
+              <el-select
+                v-model="indicatorConfig.font"
+                placeholder="Seleccione el tamaño de la fuente"
+                class="w-full"
+              >
                 <el-option
                   v-for="item in fontSizes"
                   :key="item.value"
@@ -151,8 +199,14 @@
               </el-select>
             </div>
             <div>
-              <label class=" text-sm text-gray-500" for="fontColor">Color de la fuente</label>
-              <el-select v-model="indicatorConfig.fontColor" placeholder="Seleccione color" class="w-full">
+              <label class="text-sm text-gray-500" for="fontColor"
+                >Color de la fuente</label
+              >
+              <el-select
+                v-model="indicatorConfig.fontColor"
+                placeholder="Seleccione color"
+                class="w-full"
+              >
                 <el-option
                   v-for="item in fontColors"
                   :key="item.value"
@@ -162,8 +216,12 @@
               </el-select>
             </div>
             <div>
-              <label class=" text-sm text-gray-500" for="width">Tamaño</label>
-              <el-select v-model="indicatorConfig.width" placeholder="Seleccione el tamaño" class="w-full">
+              <label class="text-sm text-gray-500" for="width">Tamaño</label>
+              <el-select
+                v-model="indicatorConfig.width"
+                placeholder="Seleccione el tamaño"
+                class="w-full"
+              >
                 <el-option
                   v-for="item in widgetSizes"
                   :key="item.value"
@@ -179,7 +237,9 @@
         <div v-if="selectedWidget === 'switch'" class="flex justify-between">
           <div class="flex flex-col gap-1 w-2/5">
             <div>
-              <label class=" text-sm text-gray-500" for="name">Nombre de Variable</label>
+              <label class="text-sm text-gray-500" for="name"
+                >Nombre de Variable</label
+              >
               <BaseInput
                 id="name"
                 v-model="switchconfig.variableFullName"
@@ -187,8 +247,12 @@
               />
             </div>
             <div>
-              <label class=" text-sm text-gray-500">Icono</label>
-              <el-select v-model="switchconfig.icon" placeholder="Seleccione icono" class="w-full">
+              <label class="text-sm text-gray-500">Icono</label>
+              <el-select
+                v-model="switchconfig.icon"
+                placeholder="Seleccione icono"
+                class="w-full"
+              >
                 <el-option
                   v-for="item in icons"
                   :key="item.value"
@@ -198,8 +262,14 @@
               </el-select>
             </div>
             <div>
-              <label class=" text-sm text-gray-500" for="font">Tamaño de la fuente</label>
-              <el-select v-model="switchconfig.font" placeholder="Seleccione el tamaño de la fuente" class="w-full">
+              <label class="text-sm text-gray-500" for="font"
+                >Tamaño de la fuente</label
+              >
+              <el-select
+                v-model="switchconfig.font"
+                placeholder="Seleccione el tamaño de la fuente"
+                class="w-full"
+              >
                 <el-option
                   v-for="item in fontSizes"
                   :key="item.value"
@@ -209,8 +279,14 @@
               </el-select>
             </div>
             <div>
-              <label class=" text-sm text-gray-500" for="fontColor">Color de la fuente</label>
-              <el-select v-model="switchconfig.fontColor" placeholder="Seleccione color" class="w-full">
+              <label class="text-sm text-gray-500" for="fontColor"
+                >Color de la fuente</label
+              >
+              <el-select
+                v-model="switchconfig.fontColor"
+                placeholder="Seleccione color"
+                class="w-full"
+              >
                 <el-option
                   v-for="item in fontColors"
                   :key="item.value"
@@ -220,8 +296,12 @@
               </el-select>
             </div>
             <div>
-              <label class=" text-sm text-gray-500" for="width">Tamaño</label>
-              <el-select v-model="switchconfig.width" placeholder="Seleccione el tamaño" class="w-full">
+              <label class="text-sm text-gray-500" for="width">Tamaño</label>
+              <el-select
+                v-model="switchconfig.width"
+                placeholder="Seleccione el tamaño"
+                class="w-full"
+              >
                 <el-option
                   v-for="item in widgetSizes"
                   :key="item.value"
@@ -237,7 +317,9 @@
         <div v-if="selectedWidget === 'button'" class="flex justify-between">
           <div class="flex flex-col gap-1 w-2/5">
             <div>
-              <label class=" text-sm text-gray-500" for="name">Nombre de Variable</label>
+              <label class="text-sm text-gray-500" for="name"
+                >Nombre de Variable</label
+              >
               <BaseInput
                 id="name"
                 v-model="buttonconfig.variableFullName"
@@ -245,7 +327,7 @@
               />
             </div>
             <div>
-              <label class=" text-sm text-gray-500" for="message">Mensaje</label>
+              <label class="text-sm text-gray-500" for="message">Mensaje</label>
               <BaseInput
                 id="message"
                 v-model="buttonconfig.message"
@@ -253,7 +335,9 @@
               />
             </div>
             <div>
-              <label class=" text-sm text-gray-500" for="textButton">Texto del botón</label>
+              <label class="text-sm text-gray-500" for="textButton"
+                >Texto del botón</label
+              >
               <BaseInput
                 id="textButton"
                 v-model="buttonconfig.textButton"
@@ -261,8 +345,12 @@
               />
             </div>
             <div>
-              <label class=" text-sm text-gray-500">Icono</label>
-              <el-select v-model="buttonconfig.icon" placeholder="Seleccione icono" class="w-full">
+              <label class="text-sm text-gray-500">Icono</label>
+              <el-select
+                v-model="buttonconfig.icon"
+                placeholder="Seleccione icono"
+                class="w-full"
+              >
                 <el-option
                   v-for="item in icons"
                   :key="item.value"
@@ -272,8 +360,14 @@
               </el-select>
             </div>
             <div>
-              <label class=" text-sm text-gray-500" for="colorButton">Color del botón</label>
-              <el-select v-model="buttonconfig.fontColor" placeholder="Seleccione color" class="w-full">
+              <label class="text-sm text-gray-500" for="colorButton"
+                >Color del botón</label
+              >
+              <el-select
+                v-model="buttonconfig.fontColor"
+                placeholder="Seleccione color"
+                class="w-full"
+              >
                 <el-option
                   v-for="item in fontColors"
                   :key="item.value"
@@ -283,8 +377,14 @@
               </el-select>
             </div>
             <div>
-              <label class=" text-sm text-gray-500" for="font">Tamaño de la fuente</label>
-              <el-select v-model="buttonconfig.font" placeholder="Seleccione el tamaño de la fuente" class="w-full">
+              <label class="text-sm text-gray-500" for="font"
+                >Tamaño de la fuente</label
+              >
+              <el-select
+                v-model="buttonconfig.font"
+                placeholder="Seleccione el tamaño de la fuente"
+                class="w-full"
+              >
                 <el-option
                   v-for="item in fontSizes"
                   :key="item.value"
@@ -294,8 +394,12 @@
               </el-select>
             </div>
             <div>
-              <label class=" text-sm text-gray-500">Tamaño</label>
-              <el-select v-model="buttonconfig.width" placeholder="Seleccione el tamaño" class="w-full">
+              <label class="text-sm text-gray-500">Tamaño</label>
+              <el-select
+                v-model="buttonconfig.width"
+                placeholder="Seleccione el tamaño"
+                class="w-full"
+              >
                 <el-option
                   v-for="item in widgetSizes"
                   :key="item.value"
@@ -395,7 +499,16 @@ import indicatorWidget from '../../components/widgets/indicator/index.vue'
 import switchwidget from '../../components/widgets/switch/index.vue'
 import buttonwidget from '../../components/widgets/button/index.vue'
 import { randomCharacters } from '../../utils/functions'
-import { widgetsTypes, icons, fontColors, fontSizes, nconfig, indConfig, swconfig, buconfig } from '../../utils/template/constant'
+import {
+  widgetsTypes,
+  icons,
+  fontColors,
+  fontSizes,
+  nconfig,
+  indConfig,
+  swconfig,
+  buconfig
+} from '../../utils/template/constant'
 import { useTemplateStore } from '~~/store/templates'
 
 const router = useRouter()

@@ -29,11 +29,10 @@ export const useDevicesStore = defineStore('devices', {
         }
       })
       if (error.value) throw new Error(error.value)
-      console.log(data.value)
       this.devices = data.value
     },
     async addDevice (device) {
-      const { data, error } = await useFetch(`${config.BASE_URL}/device`, {
+      const { error } = await useFetch(`${config.BASE_URL}/device`, {
         method: 'POST',
         headers: {
           token: useAuthStore().user.token
@@ -44,7 +43,7 @@ export const useDevicesStore = defineStore('devices', {
       await this.getDevices()
     },
     async updateSaverRule (rule) {
-      const { data, error } = await useFetch(`${config.BASE_URL}/saver-rule`, {
+      const { error } = await useFetch(`${config.BASE_URL}/saver-rule`, {
         method: 'PUT',
         headers: {
           token: useAuthStore().user.token
@@ -57,7 +56,7 @@ export const useDevicesStore = defineStore('devices', {
       await this.getDevices()
     },
     async deleteDevice (dId) {
-      const { data, error } = await useFetch(
+      const { error } = await useFetch(
         `${config.BASE_URL}/device/${dId}`,
         {
           method: 'DELETE',
@@ -70,7 +69,7 @@ export const useDevicesStore = defineStore('devices', {
       await this.getDevices()
     },
     async updateDevice (device) {
-      const { data, error } = await useFetch(
+      const { error } = await useFetch(
         `${config.BASE_URL}/device/${device.id}`,
         {
           method: 'PUT',
@@ -84,16 +83,13 @@ export const useDevicesStore = defineStore('devices', {
       await this.getDevices()
     },
     async selectDevice (dId) {
-      const { data, error } = await useFetch(
-        `${config.BASE_URL}/device`,
-        {
-          method: 'PUT',
-          headers: {
-            token: useAuthStore().user.token
-          },
-          params: { dId }
-        }
-      )
+      const { error } = await useFetch(`${config.BASE_URL}/device`, {
+        method: 'PUT',
+        headers: {
+          token: useAuthStore().user.token
+        },
+        params: { dId }
+      })
       if (error.value) throw new Error(error.value)
       await this.getDevices()
     },
@@ -107,7 +103,7 @@ export const useDevicesStore = defineStore('devices', {
       this.userDevices = data.value
     },
     async addAlarm (alarm) {
-      const { data, error } = await useFetch(`${config.BASE_URL}/alarm-rule`, {
+      const { error } = await useFetch(`${config.BASE_URL}/alarm-rule`, {
         method: 'POST',
         headers: {
           token: useAuthStore().user.token
@@ -118,7 +114,7 @@ export const useDevicesStore = defineStore('devices', {
       await this.getDevices()
     },
     async updateAlarmRule (alarm) {
-      const { data, error } = await useFetch(`${config.BASE_URL}/alarm-rule`, {
+      const { error } = await useFetch(`${config.BASE_URL}/alarm-rule`, {
         method: 'PUT',
         headers: {
           token: useAuthStore().user.token
@@ -129,16 +125,13 @@ export const useDevicesStore = defineStore('devices', {
       await this.getDevices()
     },
     async deleteAlarmRule (id) {
-      const { data, error } = await useFetch(
-        `${config.BASE_URL}/alarm-rule`,
-        {
-          method: 'DELETE',
-          headers: {
-            token: useAuthStore().user.token
-          },
-          params: { emqxRuleId: id }
-        }
-      )
+      const { error } = await useFetch(`${config.BASE_URL}/alarm-rule`, {
+        method: 'DELETE',
+        headers: {
+          token: useAuthStore().user.token
+        },
+        params: { emqxRuleId: id }
+      })
       if (error.value) throw new Error(error.value)
       await this.getDevices()
     }

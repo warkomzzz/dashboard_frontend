@@ -16,24 +16,29 @@
           </BaseButton>
         </div>
         <el-table :data="clients">
-            <el-table-column v-for= "item in COLUNNS" :key="item" :prop="item.prop" :label="item.label"/>
-            <el-table-column label="Acción">
-              <template #default="{ row }">
-                <div class="flex gap-1">
-                  <BaseButton class="p-1">
-                    <template #name>
-                      <IconEdit class="w-5 h-5" @click="editClient(row)" />
-                    </template>
-                  </BaseButton>
-                  <BaseButton class="p-1">
-                    <template #name>
-                      <IconTrash class="w-5 h-5" @click="deleteClient(row)" />
-                    </template>
-                  </BaseButton>
-                </div>
-              </template>
-            </el-table-column>
-          </el-table>
+          <el-table-column
+            v-for="item in COLUNNS"
+            :key="item"
+            :prop="item.prop"
+            :label="item.label"
+          />
+          <el-table-column label="Acción">
+            <template #default="{ row }">
+              <div class="flex gap-1">
+                <BaseButton class="p-1">
+                  <template #name>
+                    <IconEdit class="w-5 h-5" @click="editClient(row)" />
+                  </template>
+                </BaseButton>
+                <BaseButton class="p-1">
+                  <template #name>
+                    <IconTrash class="w-5 h-5" @click="deleteClient(row)" />
+                  </template>
+                </BaseButton>
+              </div>
+            </template>
+          </el-table-column>
+        </el-table>
       </template>
     </Card>
   </div>

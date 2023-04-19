@@ -9,7 +9,7 @@
 <script setup>
 import mqtt from 'mqtt-browser'
 import es from 'element-plus/dist/locale/es.mjs'
-/* import { darkTheme } from 'naive-ui' */
+import Swal from 'sweetalert2'
 import eventBus from '@/utils/eventBus'
 import DashboardLayout from '~/components/Layout.vue'
 import useGlobalStateStore from '@/store/globalState'
@@ -44,7 +44,6 @@ const options = ref({
   clean: true
 })
 onMounted(() => {
-  console.log(authStore.user.role)
   setTimeout(() => {
     startMqttClient()
   }, 2000)
@@ -68,9 +67,12 @@ const startMqttClient = () => {
 
   try {
     client.value = mqtt.connect(connectUrl, options.value)
-    console.log('MQTT CONNECTING')
   } catch (error) {
-    console.log(error)
+    Swal.fire({
+      icon: 'error',
+      title: 'Oops...',
+      text: 'Error al conectar con el servidor MQTT'
+    })
   }
 
   // MQTT CONNECTION SUCCESS

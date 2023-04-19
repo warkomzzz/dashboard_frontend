@@ -23,7 +23,12 @@ export default defineNuxtConfig({
   },
   // Global CSS: https://go.nuxtjs.dev/config-css
   css: ['@/assets/css/main.css'],
-  modules: ['@nuxtjs/eslint-module', '@nuxtjs/tailwindcss', '@pinia/nuxt', '@element-plus/nuxt']
+  modules: [
+    '@nuxtjs/eslint-module',
+    '@nuxtjs/tailwindcss',
+    '@pinia/nuxt',
+    '@element-plus/nuxt'
+  ]
   /* serverMiddleware: {
     '/api': '~/api'
   } */

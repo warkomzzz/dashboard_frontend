@@ -3,13 +3,14 @@
     <template #main>
       <div class="flex flex-wrap gap-2 mt-4">
         <div class="w-1/4">
-          <label class=" text-sm text-gray-500" for="client">Cliente</label>
+          <label class="text-sm text-gray-500" for="client">Cliente</label>
           <el-select
             id="client"
             v-model="newDevice.clientId"
             class="w-full"
             placeholder="Seleccione la empresa"
-            @change="loadPlants(newDevice.clientId)">
+            @change="loadPlants(newDevice.clientId)"
+          >
             <el-option
               v-for="item in clientStore.clients"
               :key="item._id"
@@ -19,12 +20,13 @@
           </el-select>
         </div>
         <div class="w-1/4">
-          <label class=" text-sm text-gray-500">Planta</label>
+          <label class="text-sm text-gray-500">Planta</label>
           <el-select
             v-model="newDevice.plantId"
             class="w-full"
             placeholder="Seleccione la planta"
-            @change="handlePlants(newDevice.clientId)">
+            @change="handlePlants(newDevice.clientId)"
+          >
             <el-option
               v-for="item in plants"
               :key="item.id"
@@ -34,20 +36,21 @@
           </el-select>
         </div>
         <div class="w-1/4">
-          <label class=" text-sm text-gray-500" for="device">Dispositivo</label>
+          <label class="text-sm text-gray-500" for="device">Dispositivo</label>
           <BaseInput
-          id="device"
+            id="device"
             v-model="newDevice.name"
             placeholder="Nombre de dispositivo"
           />
         </div>
         <div class="w-1/4">
-          <label class=" text-sm text-gray-500">Template</label>
+          <label class="text-sm text-gray-500">Template</label>
           <el-select
             v-model="newDevice.templateId"
             class="w-full"
             placeholder="Seleccione el template"
-            @change="handleTemplates(newDevice.templateId)">
+            @change="handleTemplates(newDevice.templateId)"
+          >
             <el-option
               v-for="item in templateStore.templates"
               :key="item._id"

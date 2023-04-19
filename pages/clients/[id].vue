@@ -10,19 +10,19 @@
           <div class="flex gap-5 flex-wrap justify-center">
             <div class="2xl:w-[48%] w-full min-w-[140px]">
               <BaseInput
-              id="name"
-              v-model="name"
-              label="Nombre"
-              placeholder="Ingrese el nombre de usuario"
-            />
+                id="name"
+                v-model="name"
+                label="Nombre"
+                placeholder="Ingrese el nombre de usuario"
+              />
             </div>
             <div class="2xl:w-[48%] w-full min-w-[140px]">
               <BaseInput
-              id="adress"
-              v-model="address"
-              label="Dirección"
-              placeholder="Ingrese la dirección"
-            />
+                id="adress"
+                v-model="address"
+                label="Dirección"
+                placeholder="Ingrese la dirección"
+              />
             </div>
             <BaseInput
               id="phone"
@@ -55,11 +55,19 @@
             </BaseButton>
           </div>
           <el-table :data="plants">
-            <el-table-column v-for="item in COLUNNS" :key="item" :label="item.label" :prop="item.prop" />
+            <el-table-column
+              v-for="item in COLUNNS"
+              :key="item"
+              :label="item.label"
+              :prop="item.prop"
+            />
             <el-table-column label="Acción" width="100px">
               <template #default="scope">
                 <div class="flex items-center gap-2">
-                  <BaseButton class="p-1" @click="deletePlant(scope.row, scope.$index)">
+                  <BaseButton
+                    class="p-1"
+                    @click="deletePlant(scope.row, scope.$index)"
+                  >
                     <template #name>
                       <IconTrash class="w-5 h-5" />
                     </template>
@@ -119,8 +127,13 @@ const addPlant = () => {
   }
 }
 const validateDeletePlant = (id) => {
-  if ((devicesStore.getDevicesByPlantId(id).length > 0) || (usersStore.getUsersByPlantId(id).length > 0)) {
-    throw new Error('No se puede eliminar la planta porque tiene dispositivos y/o usuarios asociados')
+  if (
+    devicesStore.getDevicesByPlantId(id).length > 0 ||
+    usersStore.getUsersByPlantId(id).length > 0
+  ) {
+    throw new Error(
+      'No se puede eliminar la planta porque tiene dispositivos y/o usuarios asociados'
+    )
   }
 }
 const validateAddPant = () => {
