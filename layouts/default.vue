@@ -7,6 +7,7 @@
 </template>
 
 <script setup>
+import 'element-plus/theme-chalk/dark/css-vars.css'
 import mqtt from 'mqtt-browser'
 import es from 'element-plus/dist/locale/es.mjs'
 import Swal from 'sweetalert2'

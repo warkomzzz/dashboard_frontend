@@ -1,6 +1,6 @@
 <template>
   <dashboard-provider>
-    <div class="h-screen overflow-hidden relative bg-whiteContent z-0">
+    <div class="h-screen overflow-hidden relative bg-whiteContent dark:bg-darkContent dark:text-white z-0">
       <div class="flex items-start">
         <SideNavigation mobile-position="right" />
         <div class="flex flex-col h-screen pl-0 w-full lg:w-99">

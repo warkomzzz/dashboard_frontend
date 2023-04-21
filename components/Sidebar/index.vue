@@ -18,33 +18,29 @@
       <ul class="mt-5 block list-none">
         <sidenav-items />
       </ul>
+      <div class="self-center absolute bottom-3">
+        <el-switch v-model:model-value="theme" class=""/>
+      </div>
     </div>
   </aside>
 </template>
 
-<script>
+<script setup>
 import sidenavItems from '~/components/Sidebar/SideItems.vue'
-export default {
-  name: 'SideNavigation',
-  components: {
-    sidenavItems
-  },
-  inject: ['state'],
-  props: {
-    mobilePosition: {
-      type: String,
-      default: ''
-    }
-  },
-  data () {
-    return {
-      style: {
-        left: 'left-0',
-        right: 'right-0'
-      }
-    }
+
+const props = defineProps({
+  mobilePosition: {
+    type: String,
+    default: ''
   }
+})
+const { mobilePosition } = ref(props)
+const state = inject('state')
+const style = {
+  left: 'left-0',
+  right: 'right-0'
 }
+const theme = useDark()
 </script>
 
 <style scoped>

@@ -1,9 +1,8 @@
 <template>
   <div>
-    <section
-      class="relative flex flex-col min-w-0 break-words bg-white shadow-xl dark:bg-slate-850 dark:shadow-dark-xl rounded-2xl bg-clip-border p-4 mb-4"
+    <Card title="Agregar Dispositivo"
     >
-      <h1>Agregar Dispositivos</h1>
+    <template #main>
       <div class="flex flex-wrap gap-2 mt-4">
         <div class="w-1/4 min-w-[200px] max-w-[350px] flex-1">
           <label>Clientes</label>
@@ -83,7 +82,8 @@
           </template>
         </BaseButton>
       </div>
-    </section>
+    </template>
+    </Card>
     <div>
       <Card title="Lista de Dispositivo">
         <template #main>
