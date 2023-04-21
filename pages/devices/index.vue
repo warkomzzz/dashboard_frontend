@@ -5,7 +5,7 @@
     >
       <h1>Agregar Dispositivos</h1>
       <div class="flex flex-wrap gap-2 mt-4">
-        <div class="w-1/4">
+        <div class="w-1/4 min-w-[200px] max-w-[350px] flex-1">
           <label>Clientes</label>
           <el-select
             v-model="indexClient"
@@ -21,7 +21,7 @@
             />
           </el-select>
         </div>
-        <div class="w-1/4">
+        <div class="w-1/4 min-w-[200px] max-w-[350px] flex-1">
           <label>Plantas</label>
           <el-select
             v-model="indexPlant"
@@ -37,7 +37,7 @@
             />
           </el-select>
         </div>
-        <div class="w-1/4">
+        <div class="w-1/4 min-w-[200px] max-w-[350px] flex-1">
           <label for="" class="text-gray-700 font-medium text-sm"
             >Nombre de Dispositivo</label
           >
@@ -46,7 +46,7 @@
             placeholder="Nombre de dispositivo"
           />
         </div>
-        <div class="w-1/4">
+        <div class="w-1/4 min-w-[200px] max-w-[350px] flex-1">
           <label for="" class="text-gray-700 font-medium text-sm"
             >Id de Dipositivo</label
           >
@@ -56,7 +56,7 @@
             placeholder="Id de dispositivo"
           />
         </div>
-        <div class="w-1/4">
+        <div class="w-1/4 min-w-[200px] max-w-[350px] flex-1">
           <label>Templates</label>
           <el-select
             v-model="indexTemplate"
@@ -85,7 +85,7 @@
       </div>
     </section>
     <div>
-      <Card title="Lista de Clientes">
+      <Card title="Lista de Dispositivo">
         <template #main>
           <el-table :data="devices">
             <el-table-column
@@ -93,8 +93,9 @@
               :key="item"
               :label="item.label"
               :prop="item.props"
+              min-width="110px"
             />
-            <el-table-column fixed="right" label="Acción" min-width="70px">
+            <el-table-column label="Acción" min-width="150px">
               <template #default="scope">
                 <div class="flex items-center gap-2">
                   <IconDatabase

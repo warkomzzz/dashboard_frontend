@@ -1,12 +1,5 @@
 <template>
-  <div>
-    <BaseButton class="p-2" @click="reset()">
-      <template #name>
-        <span>Resetear</span>
-      </template>
-    </BaseButton>
     <Line ref="myChart" :data="data" :options="options" />
-  </div>
 </template>
 
 <script setup>
@@ -25,6 +18,7 @@ import { Line } from 'vue-chartjs'
 import { format, toDate } from 'date-fns'
 import 'chartjs-adapter-date-fns'
 import zoomPlugin from 'chartjs-plugin-zoom'
+import eventBus from '~~/utils/eventBus'
 const props = defineProps({
   ncconfig: {
     type: Object,
@@ -34,9 +28,10 @@ const props = defineProps({
     type: Array,
     default: () => []
   }
+
 })
 const { ncconfig, datas } = toRefs(props)
-const myChart = ref(null)
+const myChart = ref()
 ChartJS.register(
   CategoryScale,
   LinearScale,
@@ -48,9 +43,17 @@ ChartJS.register(
   TimeScale,
   zoomPlugin
 )
-const reset = () => {
-  myChart.value.chart.resetZoom()
+const resetFunction = (reset) => {
+  if (reset) {
+    myChart.value.chart.resetZoom()
+  }
 }
+onMounted(() => {
+  eventBus.on('reset', resetFunction)
+})
+onBeforeUnmount(() => {
+  eventBus.off('reset')
+})
 const data = computed(() => ({
   datasets: [
     {
@@ -99,8 +102,8 @@ const options = computed(() => ({
       }
     },
     y: {
-      min: Number(ncconfig.value.min),
-      max: Number(ncconfig.value.max)
+      min: Number(ncconfig.value.yAxismin),
+      max: Number(ncconfig.value.yAxismax)
     }
   },
   plugins: {

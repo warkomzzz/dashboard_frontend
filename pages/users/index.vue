@@ -18,6 +18,7 @@
             :key="item"
             :label="item.label"
             :prop="item.prop"
+            min-width="110px"
           />
           <el-table-column label="Acción">
             <template #default="scope">

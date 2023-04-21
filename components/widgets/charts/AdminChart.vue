@@ -44,6 +44,13 @@
           Hace {{ getTimeAgo((nowTime - time) / 1000) }}
         </span>
       </div>
+      <div class="flex w-full justify-end mr-4">
+          <BaseButton class="p-2" @click="resetFunction()">
+            <template #name>
+              <span>Resetear</span>
+            </template>
+          </BaseButton>
+        </div>
       <LineChart
         v-if="isMounted"
         :ncconfig="config"
@@ -169,6 +176,15 @@ const Totalizador = async () => {
     variable: config.value.variable
   }
   totalizator.value = await adminTotalizator(params)
+}
+const reset = ref(false)
+const resetFunction = () => {
+  reset.value = true
+  eventBus.emit('reset', reset.value)
+  setTimeout(() => {
+    reset.value = false
+    eventBus.emit('reset', reset.value)
+  }, 100)
 }
 
 const procesAdminReceivedData = (data) => {

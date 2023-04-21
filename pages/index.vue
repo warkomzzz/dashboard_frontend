@@ -10,6 +10,7 @@
       v-for="widget in deviceStore.getSelectedDevice.template.widgets"
       v-else
       :key="widget"
+      class="min-w-[300px] flex-1"
       :class="widget.width"
     >
       <rtnumberchart

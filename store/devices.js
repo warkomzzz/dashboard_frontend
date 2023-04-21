@@ -55,14 +55,15 @@ export const useDevicesStore = defineStore('devices', {
       if (error.value) throw new Error(error.value)
       await this.getDevices()
     },
-    async deleteDevice (dId) {
+    async deleteDevice (dId, plantId) {
       const { error } = await useFetch(
         `${config.BASE_URL}/device/${dId}`,
         {
           method: 'DELETE',
           headers: {
             token: useAuthStore().user.token
-          }
+          },
+          params: { plantId }
         }
       )
       if (error.value) throw new Error(error.value)

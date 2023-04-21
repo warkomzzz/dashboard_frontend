@@ -460,10 +460,11 @@
         </div>
       </template>
     </Card>
-    <div class="w-full flex flex-wrap gap-4 mt-4">
+    <div class="w-full flex flex-wrap justify-center gap-4 mt-4">
       <div
         v-for="(widget, index) in widgets"
         :key="index"
+        class="min-w-[300px] flex-1"
         :class="widget.width"
       >
         <BaseButton class="p-1 mr-1" @click="deleteWidget(index)">
@@ -526,7 +527,7 @@ onMounted(() => {
   widgets.value = editTemplate.widgets
 })
 const widgetSizes = [
-  { label: 'Pequeño', value: 'w-[23.9%]' },
+  { label: 'Pequeño', value: 'w-[32.3%]' },
   { label: 'Mediano', value: 'w-[49%]' },
   { label: 'Grande', value: 'w-full' }
 ]

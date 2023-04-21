@@ -132,7 +132,7 @@
           class="middle none center lg:hidden items-center justify-center rounded-lg p-2 font-sans text-xs font-bold uppercase text-pink-500 transition-all hover:bg-pink-500/10 active:bg-pink-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none flex"
           @click="shownavbar = !shownavbar"
         >
-          <IconDotsVertical class="text-lg w-9 leading-none hidden lg:inline" />
+          <IconDotsVertical class="text-lg w-9 leading-none lg:inline" />
         </button>
       </div>
     </div>

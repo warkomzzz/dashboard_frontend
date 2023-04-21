@@ -21,8 +21,9 @@
             :key="item"
             :prop="item.prop"
             :label="item.label"
+            min-width="110px"
           />
-          <el-table-column label="Acción">
+          <el-table-column label="Acción" min-width="100px">
             <template #default="{ row }">
               <div class="flex gap-1">
                 <BaseButton class="p-1">

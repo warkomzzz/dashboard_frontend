@@ -446,6 +446,7 @@
       <div
         v-for="(widget, index) in widgets"
         :key="index"
+        class="min-w-[300px] flex-1"
         :class="widget.width"
       >
         <BaseButton class="p-1" @click="deleteWidget(index)">

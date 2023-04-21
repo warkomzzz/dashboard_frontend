@@ -44,9 +44,9 @@ const nconfig = {
   font: 'text-lg',
   fontColor: '#e14dca',
   chartTimeAgo: 60,
-  frequency: 60,
-  min: 0,
-  max: 100,
+  variableSendFreq: 60,
+  yAxismin: 0,
+  yAxismax: 100,
   width: 'w-full',
   demo: true
 }
