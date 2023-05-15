@@ -14,30 +14,26 @@ import Swal from 'sweetalert2'
 import eventBus from '@/utils/eventBus'
 import DashboardLayout from '~/components/Layout.vue'
 import useGlobalStateStore from '@/store/globalState'
-import useUserGlobalStateStore from '@/store/userGlobalState'
 import { useUsersStore } from '@/store/users'
 import { useMqttStore } from '@/store/mqtt'
 import { useAuthStore } from '@/store/auth'
+import config from '../utils/config'
 
 const authStore = useAuthStore()
 authStore.readToken()
-if (authStore.user.userData.role === 'admin') {
-  const globalState = useGlobalStateStore()
-  await globalState.init()
-} else if (authStore.user.userData.role === 'user') {
-  const userGlobalState = useUserGlobalStateStore()
-  await userGlobalState.init()
-}
+const globalState = useGlobalStateStore()
+await globalState.init()
 const userStore = useUsersStore()
 const mqttStore = useMqttStore()
 const client = ref(null)
 const options = ref({
-  host: '192.168.4.48',
-  port: 8083,
+  host: config.MQTT_HOST,
+  port: config.MQTT_PORT,
+  prefix: config.MQTT_PREFIX,
   username: mqttStore.mqtt.username,
   password: mqttStore.mqtt.password,
   clientId:
-    'web_' + userStore.me.name + '_' + Math.floor(Math.random() * 1000000 + 1),
+    'web_' + userStore?.me?.name + '_' + Math.floor(Math.random() * 1000000 + 1),
   endpoint: '/mqtt',
   keepalive: 60,
   reconnectPeriod: 5000,
@@ -55,12 +51,12 @@ onUnmounted(() => {
 })
 
 const connectUrl =
-  'ws://' +
+  options.value.prefix +
   options.value.host +
   ':' +
   options.value.port +
   options.value.endpoint
-
+  console.log(options.value)
 const startMqttClient = () => {
   // ex topic: "userid/did/variableId/sdata"
   const deviceSubscribeTopic = userStore.me.plantId + '/+/+/sdata'

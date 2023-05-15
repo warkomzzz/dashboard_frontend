@@ -2,7 +2,7 @@ import config from './config'
 import { useAuthStore } from '~~/store/auth'
 
 const fetchDataChart = async (params) => {
-  const { data, error } = await useFetch(`${config.BASE_URL}/data-chart`, {
+  const { data, error } = await useFetch(`${config.BASE_URL}/user-data-chart`, {
     headers: {
       token: useAuthStore().user.token
     },
@@ -26,8 +26,8 @@ const lastData = async (dId, variable) => {
   return data.value[0]?.value
 }
 
-const adminTotalizator = async (params) => {
-  const { data, error } = await useFetch(`${config.BASE_URL}/totalizator`, {
+const totalizator = async (params) => {
+  const { data, error } = await useFetch(`${config.BASE_URL}/user-totalizator`, {
     headers: {
       token: useAuthStore().user.token
     },
@@ -37,4 +37,4 @@ const adminTotalizator = async (params) => {
   return data.value.value
 }
 
-export { fetchDataChart, lastData, adminTotalizator }
+export { fetchDataChart, lastData, totalizator }

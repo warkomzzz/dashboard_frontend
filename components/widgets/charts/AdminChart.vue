@@ -62,7 +62,7 @@
       >
         <span>Totalizador</span>
         <span class="text-lg text-[#67748E]"
-          >{{ totalizator }} m<sup>3</sup></span
+          >{{ Totalizator }} m<sup>3</sup></span
         >
       </div>
     </template>
@@ -83,7 +83,7 @@ import LineChart from '@/components/Chart/LineChart.vue'
 import {
   fetchDataChart,
   lastData,
-  adminTotalizator
+  totalizator
 } from '~~/utils/dataProvider'
 import { formatDate, getTimeAgo } from '~~/utils/functions'
 import { useHoursStore } from '~~/store/hours'
@@ -103,7 +103,7 @@ const { config } = toRefs(props)
 const topic = `${config.value.selectedDevice.plantId}/${config.value.selectedDevice.dId}/${config.value.variable}/sdata`
 
 const datas = ref([])
-const totalizator = ref(0)
+const Totalizator = ref(0)
 
 onMounted(() => {
   eventBus.on(topic, procesAdminReceivedData)
@@ -175,7 +175,7 @@ const Totalizador = async () => {
     dId: config.value.selectedDevice.dId,
     variable: config.value.variable
   }
-  totalizator.value = await adminTotalizator(params)
+  Totalizator.value = await totalizator(params)
 }
 const reset = ref(false)
 const resetFunction = () => {

@@ -29,8 +29,14 @@ export default defineNuxtConfig({
     '@nuxtjs/tailwindcss',
     '@pinia/nuxt',
     '@element-plus/nuxt'
-  ]
-  /* serverMiddleware: {
-    '/api': '~/api'
-  } */
+  ],
+  runtimeConfig: {
+    public: {
+      BASE_URL: process.env.BASE_URL_API,
+      MQTT_PREFIX: process.env.MQTT_PREFIX,
+      MQTT_PORT: process.env.MQTT_PORT,
+      MQTT_HOST: process.env.MQTT_HOST
+
+    }
+  }
 })

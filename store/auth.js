@@ -11,6 +11,12 @@ export const useAuthStore = defineStore('Auth', {
         auth = JSON.parse(window.localStorage.getItem('auth'))
       }
       this.user = auth
+    },
+    logout () {
+      if (typeof window !== 'undefined') {
+        window.localStorage.removeItem('auth')
+      }
+      this.user = null
     }
   }
 })

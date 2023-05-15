@@ -1,24 +1,18 @@
 import { defineStore } from 'pinia'
-import { useClientsStore } from './clients'
-import { useUsersStore } from './users'
 import { useDevicesStore } from './devices'
-import { useTemplateStore } from './templates'
+import { useUsersStore } from './users'
 import { useMqttStore } from './mqtt'
 
 export default defineStore('globalState', {
   actions: {
     async init () {
-      const clientsStore = useClientsStore()
-      const usersStore = useUsersStore()
       const devicesStore = useDevicesStore()
-      const templateStore = useTemplateStore()
+      const userStore = useUsersStore()
       const mqttStore = useMqttStore()
 
-      await clientsStore.getClients()
-      await usersStore.getUsers()
-      await usersStore.getUser()
+      await devicesStore.defaultDevice()
+      await userStore.getUser()
       await devicesStore.getDevices()
-      await templateStore.getTemplates()
       await mqttStore.getMqttCredentials()
     }
   }

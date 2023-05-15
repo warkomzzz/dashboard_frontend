@@ -39,32 +39,15 @@
               />
             </el-select>
           </div>
-
-          <div
-            v-if="useAuthStore().user.userData.role === 'admin'"
-            class="relative w-14 min-w-[200px]"
-          >
-            <el-select v-model="selected" @change="handleDevices()">
+          <div class="w-[150px]">
+          <el-select v-model="selected" @change="handleDevices()">
               <el-option
-                v-for="item in devices"
+                v-for="item in devicesStore.devices"
                 :key="item.dId"
                 :label="item.name"
                 :value="item.dId"
               />
             </el-select>
-          </div>
-          <div
-            v-if="useAuthStore().user.userData.role === 'user'"
-            class="relative w-14 min-w-[200px]"
-          >
-            <base-select
-              :options="userDevices"
-              label-field="name"
-              value-field="_id"
-              placeholder="Seleccione un dispositivo"
-              :default-value="userDeviceSelected?.name"
-              @update:value="handleDevices"
-            />
           </div>
           <BaseButton class="p-2">
             <template #name>
@@ -180,13 +163,11 @@ const HOURS = [
 
 const hourValue = ref(60)
 const devicesStore = useDevicesStore()
-const deviceSelected = computed(() => devicesStore.getSelectedDevice)
-const selected = ref(deviceSelected.value.dId)
-const devices = computed(() => devicesStore.devices)
-const userDevices = computed(() => devicesStore.userDevices)
+const userDeviceSelected = computed(() => devicesStore.getSelectedUserDevice)
+const selected = ref(userDeviceSelected.value)
 const handleDevices = () => {
   try {
-    devicesStore.selectDevice(selected.value)
+    devicesStore.selectDevice(userDeviceSelected.value)
   } catch (error) {
     Swal.fire({
       icon: 'error',
@@ -198,7 +179,6 @@ const handleDevices = () => {
 const setHour = (hour) => {
   useHoursStore().hours = hour
 }
-const userDeviceSelected = computed(() => devicesStore.getSelectedUserDevice)
 const showNotifications = ref(false)
 const shownavbar = ref(false)
 const toggle = inject('toggle')

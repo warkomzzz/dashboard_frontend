@@ -6,26 +6,11 @@
     <div v-else>
       <div class="flex flex-wrap justify-between items-center gap-2">
         <el-select
-          v-if="useAuthStore().user.userData.role === 'admin'"
-          v-model="variable"
-          placeholder="Variable"
-          class="w-full sm:w-36"
-        >
-          <el-option
-            v-for="item in useDevicesStore().getSelectedDevice.template.widgets"
-            :key="item"
-            :label="item.variableFullName"
-            :value="item.variable"
-          >
-          </el-option>
-        </el-select>
-        <el-select
-          v-if="useAuthStore().user.userData.role === 'user'"
           v-model="variable"
           placeholder="Variable"
         >
           <el-option
-            v-for="item in useDevicesStore().getSelectedUserDevice.template
+            v-for="item in useDevicesStore().getSelectedUserDevice?.template
               .widgets"
             :key="item"
             :label="item.variableFullName"
@@ -33,20 +18,7 @@
           >
           </el-option>
         </el-select>
-        <div v-if="useAuthStore().user.userData.role === 'admin'" class="w-full md:w-1/3 sm:w-60">
-          <el-date-picker
-            v-model="date"
-            type="datetimerange"
-            range-separator="-"
-            start-placeholder="Inicio"
-            end-placeholder="Termino"
-            :disabled-date="disabledDate"
-            style="width: 100%;"
-            @change="getHistoryData()"
-          >
-          </el-date-picker>
-        </div>
-        <div v-if="useAuthStore().user.userData.role === 'user'">
+        <div>
           <el-date-picker
             v-model="date"
             type="datetimerange"

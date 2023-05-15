@@ -88,7 +88,7 @@ const {
 const login = async () => {
   try {
     const { data, error } = await useFetch(
-      'http://192.168.4.48:3001/api/login',
+      'http://localhost:3001/api/login',
       {
         method: 'POST',
         body: {

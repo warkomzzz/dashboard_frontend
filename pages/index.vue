@@ -1,13 +1,12 @@
 <template>
   <div
-    v-if="useAuthStore().user.userData.role === 'admin'"
     class="w-full flex flex-wrap gap-4 mt-4"
   >
-    <div v-if="!deviceStore.getSelectedDevice">
+    <div v-if="!deviceStore.getSelectedUserDevice">
       {{ msg }} Seleccione un dispositivo
     </div>
     <div
-      v-for="widget in deviceStore.getSelectedDevice.template.widgets"
+      v-for="widget in deviceStore.getSelectedUserDevice.template.widgets"
       v-else
       :key="widget"
       class="min-w-[300px] flex-1"
@@ -48,9 +47,9 @@ definePageMeta({
 
 const fixWidget = (widget) => {
   const widgetCopy = JSON.parse(JSON.stringify(widget))
-  widgetCopy.selectedDevice.dId = deviceStore.getSelectedDevice.dId
-  widgetCopy.selectedDevice.name = deviceStore.getSelectedDevice.name
-  widgetCopy.selectedDevice.plantId = deviceStore.getSelectedDevice.plantId
+  widgetCopy.selectedDevice.dId = deviceStore.getSelectedUserDevice.dId
+  widgetCopy.selectedDevice.name = deviceStore.getSelectedUserDevice.name
+  widgetCopy.selectedDevice.plantId = deviceStore.getSelectedUserDevice.plantId
 
   if (widgetCopy.widget === 'numberchart') {
     widgetCopy.demo = false
