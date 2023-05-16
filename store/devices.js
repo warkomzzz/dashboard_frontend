@@ -34,7 +34,7 @@ export const useDevicesStore = defineStore('devices', {
         headers: {
           token: useAuthStore().user.token
         },
-        params: { dId }
+        body: { dId }
       })
       if (error.value) throw new Error(error.value)
       await this.getDevices()

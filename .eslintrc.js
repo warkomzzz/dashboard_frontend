@@ -34,6 +34,7 @@ module.exports = {
     onBeforeUpdate: 'readonly',
     definePageMeta: 'readonly',
     useFetch: 'readonly',
-    h: 'readonly'
+    h: 'readonly',
+    inject: 'readonly'
   }
 }

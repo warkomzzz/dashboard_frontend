@@ -29,7 +29,7 @@
           >
           </el-date-picker>
         </div>
-        <BaseButton class="p-2 w-full sm:w-auto" @click="downloadFile()">
+        <BaseButton class="p-2 w-full sm:w-auto" color="red" @click="downloadFile()">
           <template #name>
             <span>Descargar Excel</span>
           </template>

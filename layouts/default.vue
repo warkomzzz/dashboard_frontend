@@ -12,13 +12,14 @@ import { ElNotification } from 'element-plus'
 import mqtt from 'mqtt-browser'
 import es from 'element-plus/dist/locale/es.mjs'
 import Swal from 'sweetalert2'
+import config from '../utils/config'
 import eventBus from '@/utils/eventBus'
 import DashboardLayout from '~/components/Layout.vue'
 import useGlobalStateStore from '@/store/globalState'
 import { useUsersStore } from '@/store/users'
 import { useMqttStore } from '@/store/mqtt'
 import { useAuthStore } from '@/store/auth'
-import config from '../utils/config'
+import { useNotificationStore } from '~~/store/notifications'
 
 const authStore = useAuthStore()
 authStore.readToken()
@@ -110,6 +111,7 @@ const startMqttClient = () => {
         message: message.toString(),
         type: 'warning'
       })
+      useNotificationStore().getNotifications()
     } else if (msgType === 'sdata') {
       eventBus.emit(topic, JSON.parse(message.toString()))
       console.log(topic, JSON.parse(message.toString()))

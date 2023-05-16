@@ -80,6 +80,7 @@ import {
 } from '@tabler/icons-vue'
 import eventBus from '~~/utils/eventBus'
 import LineChart from '@/components/Chart/LineChart.vue'
+import Swal from 'sweetalert2'
 import {
   fetchDataChart,
   lastData,
@@ -156,10 +157,10 @@ const getAdminChartData = async () => {
         datas.value.push(...aux)
       })
     } catch (error) {
-      this.$notify({
-        type: 'error',
-        title: 'Error',
-        text: 'Error al cargar los datos'
+      Swal.fire({
+        icon: 'error',
+        title: 'Oops...',
+        text: 'No se pudo obtener los datos del gráfico'
       })
     }
   }
