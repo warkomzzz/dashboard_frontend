@@ -24,7 +24,7 @@
               alt=""
             />
             <div class="">
-              <h3>INGELSA DATA I3</h3>
+              <h3 class="text-xl dark:text-white text-gray-500 font-extrabold">INGELSA DATA I3</h3>
             </div>
           </div>
         </div>
@@ -49,67 +49,117 @@
               />
             </el-select>
           </div>
-          <BaseButton class="p-2">
-            <template #name>
-              <IconLogout class="w-5 h-5" />
-            </template>
-          </BaseButton>
           <div>
             <button
-              class="middle none center flex items-center justify-center rounded-lg p-2 font-sans text-xs font-bold uppercase text-pink-500 transition-all hover:bg-pink-500/10 active:bg-pink-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
+              class="middle relative none center flex items-center justify-center rounded-lg p-2 font-sans text-xs font-bold uppercase text-pink-500 transition-all hover:bg-pink-500/10 active:bg-pink-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
               data-ripple-dark="true"
               data-popover-target="notifications-menu"
               @click="showNotifications = !showNotifications"
-            >
-              <IconBellExclamation />
+            ><IconBellFilled class="text-gray-500 dark:text-white"/>
+            <span class="absolute top-2 right-2 flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-sky-500"></span>
+              </span>
             </button>
-            <ul
-              v-if="showNotifications"
-              role="menu"
-              data-popover="notifications-menu "
-              data-popover-placement="bottom"
-              class="absolute z-10 flex min-w-[180px] flex-col gap-2 -right-0 overflow-auto rounded-md border border-blue-gray-50 bg-white p-3 font-sans text-sm font-normal text-blue-gray-500 shadow-lg shadow-blue-gray-500/10 focus:outline-none"
-            >
-              <div
-                role="menuitem"
-                class="flex w-full select-none items-center gap-4 rounded-md px-3 py-2 pr-8 pl-2 text-start leading-tight outline-none transition-all hover:bg-blue-gray-50 hover:bg-opacity-80 hover:text-blue-gray-900 focus:bg-blue-gray-50 focus:bg-opacity-80 focus:text-blue-gray-900 active:bg-blue-gray-50 active:bg-opacity-80 active:text-blue-gray-900"
+            <div v-if="showNotifications" >
+              <ul
+                role="menu"
+                data-popover="notifications-menu"
+                data-popover-placement="bottom"
+                class="absolute z-10 flex mt-4 hover:bg-slate-50 min-w-[180px] flex-col gap-2 right-20 overflow-auto rounded-md border border-blue-gray-50 bg-white p-3 font-sans text-sm font-normal text-blue-gray-500 shadow-lg shadow-blue-gray-500/10 focus:outline-none"
               >
-                <img
-                  alt="candice wu"
-                  src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-1.2.1&amp;ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&amp;auto=format&amp;fit=crop&amp;w=1480&amp;q=80"
-                  class="relative inline-block h-12 w-12 !rounded-full object-cover object-center"
-                />
-                <div class="flex flex-col gap-1">
-                  <p
-                    class="block font-sans text-sm font-normal leading-normal text-gray-700 antialiased"
-                  >
-                    <span class="font-medium text-blue-gray-900">Wu</span> send
-                    you a message
-                  </p>
-                  <p
-                    class="flex items-center gap-1 font-sans text-xs font-light text-gray-600 antialiased"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke-width="1.5"
-                      stroke="currentColor"
-                      aria-hidden="true"
-                      class="h-3 w-3"
+                <div
+                  role="menuitem"
+                  class="flex w-full select-none items-center gap-4 rounded-md px-3 py-2 pr-8 pl-2 text-start leading-tight outline-none transition-all hover:bg-blue-gray-50 hover:bg-opacity-80 hover:text-blue-gray-900 focus:bg-blue-gray-50 focus:bg-opacity-80 focus:text-blue-gray-900 active:bg-blue-gray-50 active:bg-opacity-80 active:text-blue-gray-900"
+                >
+                  <img
+                    alt="candice wu"
+                    src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-1.2.1&amp;ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&amp;auto=format&amp;fit=crop&amp;w=1480&amp;q=80"
+                    class="relative inline-block h-12 w-12 !rounded-full object-cover object-center"
+                  />
+                  <div class="flex flex-col gap-1">
+                    <p
+                      class="block font-sans text-sm font-normal leading-normal text-gray-700 antialiased"
                     >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"
-                      ></path>
-                    </svg>
-                    13 minutes ago
-                  </p>
+                      <span class="font-medium text-blue-gray-900">Wu</span> send
+                      you a message
+                    </p>
+                    <p
+                      class="flex items-center gap-1 font-sans text-xs font-light text-gray-600 antialiased"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke-width="1.5"
+                        stroke="currentColor"
+                        aria-hidden="true"
+                        class="h-3 w-3"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"
+                        ></path>
+                      </svg>
+                      13 minutes ago
+                    </p>
+                  </div>
                 </div>
-              </div>
-            </ul>
+              </ul>
+              <ul
+                role="menu"
+                data-popover="notifications-menu"
+                data-popover-placement="bottom"
+                class="absolute z-10 flex mt-4 hover:bg-slate-50 min-w-[180px] flex-col gap-2 right-20 overflow-auto rounded-md border border-blue-gray-50 bg-white p-3 font-sans text-sm font-normal text-blue-gray-500 shadow-lg shadow-blue-gray-500/10 focus:outline-none"
+              >
+                <div
+                  role="menuitem"
+                  class="flex w-full select-none items-center gap-4 rounded-md px-3 py-2 pr-8 pl-2 text-start leading-tight outline-none transition-all hover:bg-blue-gray-50 hover:bg-opacity-80 hover:text-blue-gray-900 focus:bg-blue-gray-50 focus:bg-opacity-80 focus:text-blue-gray-900 active:bg-blue-gray-50 active:bg-opacity-80 active:text-blue-gray-900"
+                >
+                  <img
+                    alt="candice wu"
+                    src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-1.2.1&amp;ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&amp;auto=format&amp;fit=crop&amp;w=1480&amp;q=80"
+                    class="relative inline-block h-12 w-12 !rounded-full object-cover object-center"
+                  />
+                  <div class="flex flex-col gap-1">
+                    <p
+                      class="block font-sans text-sm font-normal leading-normal text-gray-700 antialiased"
+                    >
+                      <span class="font-medium text-blue-gray-900">Wu</span> send
+                      you a message
+                    </p>
+                    <p
+                      class="flex items-center gap-1 font-sans text-xs font-light text-gray-600 antialiased"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke-width="1.5"
+                        stroke="currentColor"
+                        aria-hidden="true"
+                        class="h-3 w-3"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"
+                        ></path>
+                      </svg>
+                      13 minutes ago
+                    </p>
+                  </div>
+                </div>
+              </ul>
+            </div>
           </div>
+          <BaseButton class="p-1 flex items-center">
+            <template #name>
+              <IconLogout size="25" />
+              <p class="text-xs">Cerrar sesión</p>
+            </template>
+          </BaseButton>
         </div>
         <button
           class="middle none center lg:hidden items-center justify-center rounded-lg p-2 font-sans text-xs font-bold uppercase text-pink-500 transition-all hover:bg-pink-500/10 active:bg-pink-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none flex"
@@ -125,13 +175,12 @@
 <script setup>
 import {
   IconMenu2,
-  IconBellExclamation,
+  IconBellFilled,
   IconDotsVertical,
   IconLogout
 } from '@tabler/icons-vue'
 import Swal from 'sweetalert2'
 import { useDevicesStore } from '~~/store/devices'
-import { useAuthStore } from '~~/store/auth'
 import { useHoursStore } from '~~/store/hours'
 
 const HOURS = [

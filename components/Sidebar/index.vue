@@ -19,13 +19,19 @@
         <sidenav-items />
       </ul>
       <div class="self-center absolute bottom-3">
-        <el-switch v-model:model-value="theme" class=""/>
+        <el-switch
+          v-model:model-value="theme"
+          :active-icon="Moon" border-color="white" size="large"
+          :inactive-icon="Sunny"
+          inline-prompt
+          style="--el-switch-on-color: #000; --el-switch-off-color: none"/>
       </div>
     </div>
   </aside>
 </template>
 
 <script setup>
+import { Sunny, Moon } from '@element-plus/icons-vue'
 import sidenavItems from '~/components/Sidebar/SideItems.vue'
 
 const props = defineProps({

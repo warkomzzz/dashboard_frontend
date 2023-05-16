@@ -8,6 +8,7 @@
 
 <script setup>
 import 'element-plus/theme-chalk/dark/css-vars.css'
+import { ElNotification } from 'element-plus'
 import mqtt from 'mqtt-browser'
 import es from 'element-plus/dist/locale/es.mjs'
 import Swal from 'sweetalert2'
@@ -56,7 +57,6 @@ const connectUrl =
   ':' +
   options.value.port +
   options.value.endpoint
-  console.log(options.value)
 const startMqttClient = () => {
   // ex topic: "userid/did/variableId/sdata"
   const deviceSubscribeTopic = userStore.me.plantId + '/+/+/sdata'
@@ -95,7 +95,6 @@ const startMqttClient = () => {
 
   client.value.on('reconnect', (error) => {
     console.log('reconnecting:', error)
-    console.log(client.value)
   })
 
   client.value.on('disconnect', (error) => {
@@ -106,7 +105,11 @@ const startMqttClient = () => {
     const topicArray = topic.split('/')
     const msgType = topicArray[3]
     if (msgType === 'notif') {
-      console.log('NOTIF MESSAGE RECEIVED')
+      ElNotification({
+        title: 'Anomalia Detectada',
+        message: message.toString(),
+        type: 'warning'
+      })
     } else if (msgType === 'sdata') {
       eventBus.emit(topic, JSON.parse(message.toString()))
       console.log(topic, JSON.parse(message.toString()))
@@ -114,7 +117,6 @@ const startMqttClient = () => {
   })
   eventBus.on('mqtt-send', (toSend) => {
     client.value.publish(toSend.topic, JSON.stringify(toSend.payload))
-    console.log('MQTT SEND', toSend)
   })
 }
 </script>
