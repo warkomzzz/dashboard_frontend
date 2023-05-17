@@ -15,21 +15,15 @@
           >
             <BaseInput
               :id="'email'"
-              v-model="email"
-              :error="errorEmail"
-              size="default"
+              v-model="credential.email"
               class="w-full"
               placeholder="Correo"
-              @blur="handleBlurEmail"
             />
             <BaseInput
-              v-model="password"
-              input-type="password"
-              :error="errorPassword"
-              size="default"
+              v-model="credential.password"
+              type="password"
               class="w-full"
               placeholder="Contraseña"
-              @blur="handleBlurPassword"
             />
             <BaseButton class="w-full py-3" type="submit" @click="login()">
               <template #name>
@@ -54,12 +48,11 @@
 
 <script setup>
 import { IconLock } from '@tabler/icons-vue'
-import { useField } from 'vee-validate'
-import * as Yup from 'yup'
 import Sweet from 'sweetalert2'
 import { useRouter } from 'vue-router'
-import { useUsersStore } from '~~/store/users'
+import config from '~~/utils/config'
 
+const router = useRouter()
 definePageMeta({
   layout: 'auth',
   title: 'Login',
@@ -67,37 +60,22 @@ definePageMeta({
   middleware: ['not-authentication']
 })
 
-const usersStore = useUsersStore()
-const router = useRouter()
-const schema = {
-  email: Yup.string().email().required(),
-  password: Yup.string().required().min(6)
-}
-
-const {
-  value: email,
-  errorMessage: errorEmail,
-  handleBlur: handleBlurEmail
-} = useField('email', schema.email)
-const {
-  value: password,
-  errorMessage: errorPassword,
-  handleBlur: handleBlurPassword
-} = useField('password', schema.password)
-
+const credential = reactive({
+  email: '',
+  password: ''
+})
 const login = async () => {
   try {
     const { data, error } = await useFetch(
-      'http://localhost:3001/api/login',
+      `${config.BASE_URL}/login`,
       {
         method: 'POST',
         body: {
-          email: email.value,
-          password: password.value
+          email: credential.email,
+          password: credential.password
         }
       }
     )
-
     if (error.value) {
       throw new Error(error.value)
     }
@@ -120,6 +98,7 @@ const login = async () => {
       title: 'Error de inicio de sesión',
       text: 'El correo o la contraseña son incorrectos'
     })
+    console.log(credential.email, credential.password)
   }
 }
 </script>

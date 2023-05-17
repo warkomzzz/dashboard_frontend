@@ -13,16 +13,11 @@ export default {
       enumerable: true,
       get: () => this.open
     })
-    Object.defineProperty(state, 'show', {
-      enumerable: true,
-      get: () => this.show
-    })
-    return { state, toggle: this.toggle, navbar: this.navbar }
+    return { state, toggle: this.toggle }
   },
   data () {
     return {
-      open: false,
-      show: false
+      open: false
     }
   },
   watch: {
@@ -38,9 +33,6 @@ export default {
   methods: {
     toggle () {
       this.open = !this.open
-    },
-    navbar () {
-      this.show = !this.show
     }
   }
 }

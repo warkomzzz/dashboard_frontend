@@ -20,17 +20,21 @@
           >
             <img
               class="hidden lg:inline-block rounded-lg w-56 h-14 object-cover"
-              src="https://res.cloudinary.com/dwnzoup02/image/upload/c_thumb,h_56,w_230/v1677087397/assets_project/logo_skgykf.jpg"
-              alt=""
+              :src="devicesStore.getSelectedUserDevice.logoImageUrl"
+              alt="logo"
             />
             <div class="">
               <h3 class="text-xl dark:text-white text-gray-500 font-extrabold text-center">INGELSA DATA I3</h3>
             </div>
           </div>
         </div>
-        <div class="hidden gap-1 justify-end items-center lg:flex">
-          <div class="w-[150px]">
-            <el-select v-model="hourValue" @change="setHour(hourValue)">
+        <div :class="open ? 'block' : 'hidden'" class="absolute dark:bg-slate-900/10 lg:static top-16 w-full sm:w-auto dark:shadow-dark-blur flex-col lg:flex-row gap-2 backdrop-blur-2xl bg-white/10 shadow-blur lg:bg-transparent p-5 lg:p-0 right-0 flex-grow flex lg:flex lg:items-center items-center lg:w-auto rounded-md">
+          <img
+              class="inline-block lg:hidden rounded-lg w-56 h-14 object-cover"
+              :src="devicesStore.getSelectedUserDevice.logoImageUrl"
+              alt="logo"
+            />
+          <el-select v-model="hourValue" class="w-full sm:w-[150px]" @change="setHour(hourValue)">
               <el-option
                 v-for="item in HOURS"
                 :key="item.value"
@@ -38,9 +42,7 @@
                 :value="item.value"
               />
             </el-select>
-          </div>
-          <div class="w-[150px]">
-          <el-select v-model="selected" @change="handleDevices()">
+          <el-select v-model="selected" class="w-full sm:w-[150px]" @change="handleDevices()">
               <el-option
                 v-for="item in devicesStore.devices"
                 :key="item.dId"
@@ -48,7 +50,6 @@
                 :value="item.dId"
               />
             </el-select>
-          </div>
           <div>
             <el-popover
             placement="bottom"
@@ -58,15 +59,16 @@
             >
               <template #reference>
                 <button
-                  class="middle relative none center flex items-center justify-center rounded-lg p-2 font-sans text-xs font-bold uppercase text-pink-500 transition-all hover:bg-pink-500/10 active:bg-pink-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
+                  class="middle relative none center w-full sm:w-auto flex items-center justify-center rounded-lg p-2 font-sans text-xs font-bold uppercase text-pink-500 transition-all hover:bg-pink-500/10 active:bg-pink-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
                   data-ripple-dark="true"
                   data-popover-target="notifications-menu"
                   @click="showNotifications = !showNotifications"
                 ><IconBellFilled class="text-gray-500 dark:text-white"/>
-                  <span v-if="notificationsStore.notifications.length > 0" class="absolute top-2 right-2 flex h-2 w-2">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
-                    <span class="relative inline-flex rounded-full h-2 w-2 bg-sky-500"></span>
-                  </span>
+                <span v-if="notificationsStore.notifications.length > 0" class="absolute top-2 right-2 flex h-2 w-2">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-sky-500"></span>
+                </span>
+                <span class="static sm:hidden text-slate-500">Notificaciones</span>
                 </button>
               </template>
               <div v-if="notificationsStore.notifications.length === 0">
@@ -93,7 +95,7 @@
                       <p>{{ notification.condition }}</p>
                     </li>
                     <li class="flex gap-1">
-                      <span class="font-bold">Value: </span>
+                      <span class="font-bold">Limite: </span>
                       <p>{{ notification.value }}</p>
                     </li>
                     <li class="flex gap-1">
@@ -110,7 +112,7 @@
               </article>
             </el-popover>
           </div>
-          <BaseButton class="p-1 flex items-center" color="">
+          <BaseButton class="p-1 flex items-center justify-center" color="" @click="logout()">
             <template #name>
               <IconLogout size="25" />
               <p class="text-xs">Cerrar sesión</p>
@@ -119,7 +121,7 @@
         </div>
         <button
           class="middle none center lg:hidden items-center justify-center rounded-lg p-2 font-sans text-xs font-bold uppercase text-pink-500 transition-all hover:bg-pink-500/10 active:bg-pink-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none flex"
-          @click="navbar"
+          @click="open = !open"
         >
           <IconDotsVertical class="text-lg w-9 leading-none lg:inline" />
         </button>
@@ -164,7 +166,22 @@ const readNotifications = (id) => {
 const setHour = (hour) => {
   useHoursStore().hours = hour
 }
+const logout = () => {
+  Swal.fire({
+    title: '¿Estás seguro?',
+    text: 'Cerrarás sesión',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonText: 'Si, cerrar sesión',
+    cancelButtonText: 'No, cancelar'
+  }).then((result) => {
+    if (result.isConfirmed) {
+      localStorage.clear()
+      window.location.href = '/'
+    }
+  })
+}
 const showNotifications = ref(false)
 const toggle = inject('toggle')
-const navbar = inject('navbar')
+const open = ref(false)
 </script>

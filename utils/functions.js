@@ -1,3 +1,6 @@
+import config from './config'
+import { useAuthStore } from '~~/store/auth'
+
 const randomCharacters = (length) => {
   const characters =
     'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
@@ -69,4 +72,14 @@ const unixToDate = (ms) => {
   return time
 }
 
-export { randomCharacters, formatDate, getTimeAgo, unixToDate }
+const sendMessage = async (message) => {
+  await useFetch(`${config.BASE_URL}/contact-form`, {
+    method: 'POST',
+    headers: {
+      token: useAuthStore().user.token
+    },
+    body: message
+  })
+}
+
+export { randomCharacters, formatDate, getTimeAgo, unixToDate, sendMessage }

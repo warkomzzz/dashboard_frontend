@@ -8,6 +8,7 @@
         <el-select
           v-model="variable"
           placeholder="Variable"
+          class="w-full sm:w-60"
         >
           <el-option
             v-for="item in useDevicesStore().getSelectedUserDevice?.template
@@ -18,13 +19,14 @@
           >
           </el-option>
         </el-select>
-        <div>
+        <div class="w-full md:w-1/3 sm:w-60">
           <el-date-picker
             v-model="date"
             type="datetimerange"
             range-separator="-"
             start-placeholder="Inicio"
             end-placeholder="Termino"
+            style="width: 100%;"
             @change="getUserHistoryData()"
           >
           </el-date-picker>

@@ -6,18 +6,19 @@
     <sidenav-item title="Datos" to="/data">
       <IconDatabase />
     </sidenav-item>
+    <sidenav-item title="Contacto/Ticket" to="/contact">
+      <IconMail />
+    </sidenav-item>
   </ul>
 </template>
 
 <script setup>
 import {
   IconDashboard,
-  IconDatabase
+  IconDatabase,
+  IconMail
 } from '@tabler/icons-vue'
 import sidenavItem from '~/components/Sidebar/Sideitem.vue'
-import { useAuthStore } from '~~/store/auth'
-
-const authStore = useAuthStore()
 </script>
 
 <style></style>
