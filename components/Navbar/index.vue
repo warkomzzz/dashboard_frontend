@@ -24,7 +24,7 @@
               alt="logo"
             />
             <div class="flex-1">
-              <h3 class="text-xl dark:text-white text-gray-500 font-extrabold text-center">INGELSA DATA I3 V2.0</h3>
+              <h3 class="text-xl dark:text-white text-gray-500 font-extrabold text-center">INGELSA DATA I3 V2.1</h3>
             </div>
           </div>
         </div>
