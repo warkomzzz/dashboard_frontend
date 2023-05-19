@@ -83,7 +83,6 @@ const login = async () => {
       token: data.value.token,
       userData: data.value.userData
     }
-    console.log(authData)
     window.localStorage.setItem('auth', JSON.stringify(authData))
     Sweet.fire({
       icon: 'success',
@@ -98,7 +97,6 @@ const login = async () => {
       title: 'Error de inicio de sesión',
       text: 'El correo o la contraseña son incorrectos'
     })
-    console.log(credential.email, credential.password)
   }
 }
 </script>

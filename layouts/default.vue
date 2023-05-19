@@ -118,7 +118,6 @@ const startMqttClient = () => {
       useNotificationStore().getNotifications()
     } else if (msgType === 'sdata') {
       eventBus.emit(topic, JSON.parse(message.toString()))
-      console.log(topic, JSON.parse(message.toString()))
     }
   })
   eventBus.on('mqtt-send', (toSend) => {
