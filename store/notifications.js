@@ -14,6 +14,15 @@ export const useNotificationStore = defineStore('notification', {
       if (error.value) throw new Error(error.value)
       this.notifications = data.value
     },
+    async getNotificationsBySupervisor () {
+      const { data, error } = await useFetch(`${config.BASE_URL}/supervisor-notifications`, {
+        headers: {
+          token: useAuthStore().user.token
+        }
+      })
+      if (error.value) throw new Error(error.value)
+      this.notifications = data.value
+    },
     async readNotifications (id) {
       const { data, error } = await useFetch(`${config.BASE_URL}/notifications`, {
         method: 'PUT',

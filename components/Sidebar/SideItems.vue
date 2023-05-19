@@ -9,6 +9,9 @@
     <sidenav-item title="Contacto/Ticket" to="/contact">
       <IconMail />
     </sidenav-item>
+    <sidenav-item title="Documentación" to="/doc">
+      <IconFileSearch/>
+    </sidenav-item>
   </ul>
 </template>
 
@@ -16,7 +19,8 @@
 import {
   IconDashboard,
   IconDatabase,
-  IconMail
+  IconMail,
+  IconFileSearch
 } from '@tabler/icons-vue'
 import sidenavItem from '~/components/Sidebar/Sideitem.vue'
 </script>

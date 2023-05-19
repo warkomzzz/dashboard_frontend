@@ -16,6 +16,7 @@ import config from '../utils/config'
 import eventBus from '@/utils/eventBus'
 import DashboardLayout from '~/components/Layout.vue'
 import useGlobalStateStore from '@/store/globalState'
+import useSupervisorGlobalState from '@/store/supervisorGlobalState'
 import { useUsersStore } from '@/store/users'
 import { useMqttStore } from '@/store/mqtt'
 import { useAuthStore } from '@/store/auth'
@@ -23,8 +24,14 @@ import { useNotificationStore } from '~~/store/notifications'
 
 const authStore = useAuthStore()
 authStore.readToken()
-const globalState = useGlobalStateStore()
-await globalState.init()
+
+if (authStore.user.userData.role === 'user') {
+  const globalState = useGlobalStateStore()
+  await globalState.init()
+} else if (authStore.user.userData.role === 'supervisor') {
+  const supervisorGlobalState = useSupervisorGlobalState()
+  await supervisorGlobalState.init()
+}
 const userStore = useUsersStore()
 const mqttStore = useMqttStore()
 const client = ref(null)

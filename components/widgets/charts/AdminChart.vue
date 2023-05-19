@@ -36,11 +36,11 @@
             :color="config.fontColor"
             size="40"
           />
-          <span class="text-[#67748E]" :class="config.font">
+          <span class="text-[#67748E] dark:text-slate-300" :class="config.font">
             {{ value?.toFixed(config.decimalPlaces) }} {{ config.unit }}
           </span>
         </div>
-        <span class="text-[12px] text-[#67748E]">
+        <span class="text-[12px] text-[#67748E] dark:text-slate-300">
           Hace {{ getTimeAgo((nowTime - time) / 1000) }}
         </span>
       </div>
@@ -58,10 +58,10 @@
         class="max-h-[300px]"
       />
       <div
-        class="flex justify-between items-center w-full text-[#67748E] px-4 py-2"
+        class="flex justify-between items-center w-full text-[#67748E] dark:text-slate-300 px-4 py-2"
       >
         <span>Totalizador</span>
-        <span class="text-lg text-[#67748E]"
+        <span class="text-lg text-[#67748E] dark:text-slate-300"
           >{{ Totalizator }} m<sup>3</sup></span
         >
       </div>
@@ -84,10 +84,12 @@ import Swal from 'sweetalert2'
 import {
   fetchDataChart,
   lastData,
-  totalizator
+  totalizator,
+  fetchSupervisorDataChart
 } from '~~/utils/dataProvider'
 import { formatDate, getTimeAgo } from '~~/utils/functions'
 import { useHoursStore } from '~~/store/hours'
+import { useAuthStore } from '~~/store/auth'
 
 const props = defineProps({
   config: {
@@ -143,7 +145,12 @@ const getAdminChartData = async () => {
       chartTimeAgo: hour.value
     }
     try {
-      const data = await fetchDataChart(params)
+      let data = []
+      if (useAuthStore().user.userData.role === 'user') {
+        data = await fetchDataChart(params)
+      } else if (useAuthStore().user.userData.role === 'supervisor') {
+        data = await fetchSupervisorDataChart(params)
+      }
       Totalizador()
       datas.value = []
       data.forEach((element) => {

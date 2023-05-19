@@ -12,6 +12,17 @@ const fetchDataChart = async (params) => {
   return data.value
 }
 
+const fetchSupervisorDataChart = async (params) => {
+  const { data, error } = await useFetch(`${config.BASE_URL}/supervisor-data-chart`, {
+    headers: {
+      token: useAuthStore().user.token
+    },
+    params
+  })
+  if (error.value) throw new Error(error.value)
+  return data.value
+}
+
 const lastData = async (dId, variable) => {
   const { data, error } = await useFetch(`${config.BASE_URL}/last-data`, {
     headers: {
@@ -37,4 +48,4 @@ const totalizator = async (params) => {
   return data.value.value
 }
 
-export { fetchDataChart, lastData, totalizator }
+export { fetchDataChart, lastData, totalizator, fetchSupervisorDataChart }

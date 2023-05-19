@@ -46,7 +46,7 @@
               </template>
             </BaseButton>
           </div>
-          <LineChart :ncconfig="config" :datas="datas" class="max-h-[400px]" />
+          <LineChart :ncconfig="configs" :datas="datas" class="max-h-[400px]" />
         </template>
       </Card>
 
@@ -98,6 +98,7 @@ import { useAuthStore } from '~~/store/auth'
 import LineChart from '~~/components/Chart/LineChart.vue'
 import { formatDate } from '~~/utils/functions'
 import eventBus from '~~/utils/eventBus'
+import config from '../utils/config'
 
 definePageMeta({
   title: 'Data',
@@ -118,7 +119,7 @@ const datas = ref([])
 const variable = ref(null)
 const widget = ref(null)
 const average = ref(0)
-const config = computed(() => {
+const configs = computed(() => {
   return {
     yAxismin: widget.value ? widget.value.yAxismin : 0,
     yAxismax: widget.value ? widget.value.yAxismax : 1000,
@@ -227,24 +228,21 @@ const fetchData = async (endpoint, device) => {
   }
 }
 
-const getHistoryData = async () => {
-  widget.value = useDevicesStore().getSelectedDevice?.template.widgets.find(
-    (v) => v.variable === variable.value
-  )
-  await fetchData(
-    'http://localhost:3001/api/history-data',
-    useDevicesStore().getSelectedDevice
-  )
-}
 const getUserHistoryData = async () => {
   widget.value = useDevicesStore().getSelectedUserDevice?.template.widgets.find(
     (v) => v.variable === variable.value
   )
-
-  await fetchData(
-    'http://localhost:3001/api/user-history-data',
-    useDevicesStore().getSelectedUserDevice
-  )
+  if (useAuthStore().user.userData.role === 'user') {
+    await fetchData(
+      `${config.BASE_URL}/user-history-data`,
+      useDevicesStore().getSelectedUserDevice
+    )
+  } else if (useAuthStore().user.userData.role === 'supervisor') {
+    await fetchData(
+      `${config.BASE_URL}/supervisor-history-data`,
+      useDevicesStore().getSelectedUserDevice
+    )
+  }
 }
 
 const addDatatoChart = (data) => {

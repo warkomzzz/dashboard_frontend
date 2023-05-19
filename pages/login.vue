@@ -5,7 +5,7 @@
         <div class="w-full px-4">
           <img
             class="w-full"
-            src="https://res.cloudinary.com/dwnzoup02/image/upload/c_scale,q_auto:eco,w_590/v1678890417/assets_project/logo_ingelsa_Mesa_de_trabajo_1_copia_2_td7wui.png"
+            src="https://res.cloudinary.com/dwnzoup02/image/upload/v1677087397/assets_project/logo_skgykf.jpg"
             alt="Logo Ingelsa"
           />
         </div>

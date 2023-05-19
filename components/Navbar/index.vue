@@ -16,25 +16,25 @@
             </button>
           </div>
           <div
-            class="flex items-center lg:justify-between justify-end mt-2 w-3/4"
+            class="flex items-center lg:justify-between justify-end mt-2 w-full"
           >
             <img
               class="hidden lg:inline-block rounded-lg w-56 h-14 object-cover"
               :src="devicesStore.getSelectedUserDevice.logoImageUrl"
               alt="logo"
             />
-            <div class="">
-              <h3 class="text-xl dark:text-white text-gray-500 font-extrabold text-center">INGELSA DATA I3</h3>
+            <div class="flex-1">
+              <h3 class="text-xl dark:text-white text-gray-500 font-extrabold text-center">INGELSA DATA I3 V2.0</h3>
             </div>
           </div>
         </div>
-        <div :class="open ? 'block' : 'hidden'" class="absolute dark:bg-slate-900/10 lg:static top-16 w-full sm:w-auto dark:shadow-dark-blur flex-col lg:flex-row gap-2 backdrop-blur-2xl bg-white/10 shadow-blur lg:bg-transparent p-5 lg:p-0 right-0 flex-grow flex lg:flex lg:items-center items-center lg:w-auto rounded-md">
+        <div :class="open ? 'block' : 'hidden'" class="absolute dark:bg-slate-900/10 lg:static top-16 w-full sm:w-auto dark:shadow-dark-blur flex-col lg:flex-row gap-2 backdrop-blur-2xl bg-white/10 shadow-blur lg:bg-transparent p-5 lg:p-0 right-0 flex-grow flex lg:flex lg:items-center items-center justify-end lg:w-auto rounded-md">
           <img
               class="inline-block lg:hidden rounded-lg w-56 h-14 object-cover"
               :src="devicesStore.getSelectedUserDevice.logoImageUrl"
               alt="logo"
             />
-          <el-select v-model="hourValue" class="w-full sm:w-[150px]" @change="setHour(hourValue)">
+          <el-select v-if="$route.fullPath === '/'" v-model="hourValue" class="w-full sm:w-[150px]" @change="setHour(hourValue)">
               <el-option
                 v-for="item in HOURS"
                 :key="item.value"
@@ -42,7 +42,7 @@
                 :value="item.value"
               />
             </el-select>
-          <el-select v-model="selected" class="w-full sm:w-[150px]" @change="handleDevices()">
+          <el-select v-if="(useAuthStore().user.userData.role === 'supervisor') && (($route.fullPath === '/') || ($route.fullPath === '/data'))" v-model="selected" class="w-full sm:w-[150px]" @change="handleDevices()">
               <el-option
                 v-for="item in devicesStore.devices"
                 :key="item.dId"
@@ -142,6 +142,7 @@ import Swal from 'sweetalert2'
 import { useDevicesStore } from '~~/store/devices'
 import { useHoursStore } from '~~/store/hours'
 import { useNotificationStore } from '~~/store/notifications'
+import { useAuthStore } from '~~/store/auth'
 import { unixToDate } from '~~/utils/functions'
 import { HOURS } from '~~/utils/constant'
 
@@ -151,7 +152,7 @@ const notificationsStore = useNotificationStore()
 const selected = ref(devicesStore.getSelectedUserDevice.dId)
 const handleDevices = () => {
   try {
-    devicesStore.selectDevice(selected.value)
+    devicesStore.selectDeviceBySupervisor(selected.value)
   } catch (error) {
     Swal.fire({
       icon: 'error',
