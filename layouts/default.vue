@@ -61,8 +61,7 @@ onUnmounted(() => {
 
 const connectUrl =
   options.value.prefix +
-  options.value.host +
-  options.value.port
+  options.value.host
 const startMqttClient = () => {
   // ex topic: "userid/did/variableId/sdata"
   const deviceSubscribeTopic = userStore.me.plantId + '/+/+/sdata'
