@@ -197,7 +197,7 @@ const resetFunction = () => {
 
 const procesAdminReceivedData = (data) => {
   time.value = Date.now()
-  value.value = data.value
+  value.value = data?.value
 
   setTimeout(() => {
     if (data.save === 1) {
