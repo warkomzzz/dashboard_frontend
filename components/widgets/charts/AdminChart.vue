@@ -58,7 +58,7 @@
         class="max-h-[300px]"
       />
       <div
-        v-if="config.variableFullName !== 'NIVEL'"
+        v-if="config.variableFullName.slice(0,4) !== 'NIVEL'"
         class="flex justify-between items-center w-full text-[#67748E] dark:text-slate-300 px-4 py-2"
       >
         <span>Totalizador</span>
