@@ -58,6 +58,7 @@
         class="max-h-[300px]"
       />
       <div
+        v-if="config.variableFullName !== 'NIVEL'"
         class="flex justify-between items-center w-full text-[#67748E] dark:text-slate-300 px-4 py-2"
       >
         <span>Totalizador</span>
@@ -78,9 +79,9 @@ import {
   IconDropletFilled,
   IconCloudRain
 } from '@tabler/icons-vue'
+import Swal from 'sweetalert2'
 import eventBus from '~~/utils/eventBus'
 import LineChart from '@/components/Chart/LineChart.vue'
-import Swal from 'sweetalert2'
 import {
   fetchDataChart,
   lastData,
