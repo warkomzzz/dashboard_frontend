@@ -102,9 +102,9 @@ const startMqttClient = () => {
 
     client.value.on('reconnect', (error) => {
       console.log('reconnecting:', error)
-      getMqttCredentials().then((res) => {
-        options.value.username = res.username
-        options.value.password = res.password
+      getMqttCredentialsForReconnection().then((res) => {
+        client.value.options.username = res.username
+        client.value.options.password = res.password
       })
     })
 
