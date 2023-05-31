@@ -27,11 +27,23 @@ authStore.readToken()
 if (authStore.user.userData.role === 'user') {
   const globalState = useGlobalStateStore()
   await globalState.init().catch(() => {
+    Swal.fire({
+      icon: 'error',
+      title: 'Requiere iniciar sesión',
+      text: 'Debe iniciar sesión para acceder a esta página'
+    })
     window.location.reload()
   })
 } else if (authStore.user.userData.role === 'supervisor') {
   const supervisorGlobalState = useSupervisorGlobalState()
-  await supervisorGlobalState.init()
+  await supervisorGlobalState.init().catch(() => {
+    Swal.fire({
+      icon: 'error',
+      title: 'Requiere iniciar sesión',
+      text: 'Debe iniciar sesión para acceder a esta página'
+    })
+    window.location.reload()
+  })
 }
 const userStore = useUsersStore()
 const client = ref(null)
@@ -136,6 +148,7 @@ const startMqttClient = () => {
       title: 'Oops...',
       text: 'Error al conectar con el servidor MQTT'
     })
+    window.location.reload()
   })
 }
 </script>

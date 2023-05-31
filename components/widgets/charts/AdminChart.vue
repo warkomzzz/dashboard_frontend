@@ -170,6 +170,7 @@ const getAdminChartData = async () => {
         title: 'Oops...',
         text: 'No se pudo obtener los datos del gráfico'
       })
+      window.location.reload()
     }
   }
 }

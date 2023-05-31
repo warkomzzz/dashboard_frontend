@@ -106,6 +106,7 @@ const submitForm = async (formEl: FormInstance | undefined) => {
           icon: 'error',
           confirmButtonText: 'Aceptar',
         })
+        window.location.reload()
       })
     } else {
       console.log('error submit!', fields)
