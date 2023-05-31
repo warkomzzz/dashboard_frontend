@@ -100,6 +100,10 @@ const startMqttClient = () => {
 
   client.value.on('reconnect', (error) => {
     console.log('reconnecting:', error)
+    mqttStore.getMqttCredentialsForReconnection().then(() => {
+      options.value.username = mqttStore.mqtt.username
+      options.value.password = mqttStore.mqtt.password
+    })
   })
 
   client.value.on('disconnect', (error) => {
