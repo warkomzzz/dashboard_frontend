@@ -24,10 +24,11 @@ import { useNotificationStore } from '~~/store/notifications'
 
 const authStore = useAuthStore()
 authStore.readToken()
-
 if (authStore.user.userData.role === 'user') {
   const globalState = useGlobalStateStore()
-  await globalState.init()
+  await globalState.init().catch(() => {
+    window.location.reload()
+  })
 } else if (authStore.user.userData.role === 'supervisor') {
   const supervisorGlobalState = useSupervisorGlobalState()
   await supervisorGlobalState.init()
