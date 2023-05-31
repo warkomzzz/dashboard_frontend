@@ -18,7 +18,7 @@ import DashboardLayout from '~/components/Layout.vue'
 import useGlobalStateStore from '@/store/globalState'
 import useSupervisorGlobalState from '@/store/supervisorGlobalState'
 import { useUsersStore } from '@/store/users'
-import { useMqttStore } from '@/store/mqtt'
+import { getMqttCredentials, getMqttCredentialsForReconnection } from '~~/utils/mqtt'
 import { useAuthStore } from '@/store/auth'
 import { useNotificationStore } from '~~/store/notifications'
 
@@ -33,14 +33,13 @@ if (authStore.user.userData.role === 'user') {
   await supervisorGlobalState.init()
 }
 const userStore = useUsersStore()
-const mqttStore = useMqttStore()
 const client = ref(null)
 const options = ref({
   host: config.MQTT_HOST,
   port: config.MQTT_PORT,
   prefix: config.MQTT_PREFIX,
-  username: mqttStore.mqtt.username,
-  password: mqttStore.mqtt.password,
+  username: '',
+  password: '',
   clientId:
     'web_' + userStore?.me?.name + '_' + Math.floor(Math.random() * 1000000 + 1),
   endpoint: '/mqtt',
@@ -63,69 +62,79 @@ const connectUrl =
   options.value.prefix +
   options.value.host
 const startMqttClient = () => {
-  // ex topic: "userid/did/variableId/sdata"
-  const deviceSubscribeTopic = userStore.me.plantId + '/+/+/sdata'
-  const notifSubscribeTopic = userStore.me.plantId + '/+/+/notif'
+  getMqttCredentials().then((res) => {
+    options.value.username = res.username
+    options.value.password = res.password
+    // ex topic: "userid/did/variableId/sdata"
+    const deviceSubscribeTopic = userStore.me.plantId + '/+/+/sdata'
+    const notifSubscribeTopic = userStore.me.plantId + '/+/+/notif'
 
-  try {
-    client.value = mqtt.connect(connectUrl, options.value)
-  } catch (error) {
+    try {
+      client.value = mqtt.connect(connectUrl, options.value)
+    } catch (error) {
+      Swal.fire({
+        icon: 'error',
+        title: 'Oops...',
+        text: 'Error al conectar con el servidor MQTT'
+      })
+    }
+
+    // MQTT CONNECTION SUCCESS
+    client.value.on('connect', () => {
+    // SDATA SUBSCRIBE
+      client.value.subscribe(deviceSubscribeTopic, { qos: 0 }, (err) => {
+        if (err) {
+          console.log('Error in DeviceSubscription')
+        }
+      })
+
+      // NOTIF SUBSCRIBE
+      client.value.subscribe(notifSubscribeTopic, { qos: 0 }, (err) => {
+        if (err) {
+          console.log('Error in NotifSubscription')
+        }
+      })
+    })
+
+    client.value.on('error', (error) => {
+      console.log('Connection failed', error)
+    })
+
+    client.value.on('reconnect', (error) => {
+      console.log('reconnecting:', error)
+      getMqttCredentials().then((res) => {
+        options.value.username = res.username
+        options.value.password = res.password
+      })
+    })
+
+    client.value.on('disconnect', (error) => {
+      console.log('MQTT disconnect EVENT FIRED:', error)
+    })
+
+    client.value.on('message', (topic, message) => {
+      const topicArray = topic.split('/')
+      const msgType = topicArray[3]
+      if (msgType === 'notif') {
+        ElNotification({
+          title: 'Anomalia Detectada',
+          message: message.toString(),
+          type: 'warning'
+        })
+        useNotificationStore().getNotifications()
+      } else if (msgType === 'sdata') {
+        eventBus.emit(topic, JSON.parse(message.toString()))
+      }
+    })
+    eventBus.on('mqtt-send', (toSend) => {
+      client.value.publish(toSend.topic, JSON.stringify(toSend.payload))
+    })
+  }).catch(() => {
     Swal.fire({
       icon: 'error',
       title: 'Oops...',
       text: 'Error al conectar con el servidor MQTT'
     })
-  }
-
-  // MQTT CONNECTION SUCCESS
-  client.value.on('connect', () => {
-    // SDATA SUBSCRIBE
-    client.value.subscribe(deviceSubscribeTopic, { qos: 0 }, (err) => {
-      if (err) {
-        console.log('Error in DeviceSubscription')
-      }
-    })
-
-    // NOTIF SUBSCRIBE
-    client.value.subscribe(notifSubscribeTopic, { qos: 0 }, (err) => {
-      if (err) {
-        console.log('Error in NotifSubscription')
-      }
-    })
-  })
-
-  client.value.on('error', (error) => {
-    console.log('Connection failed', error)
-  })
-
-  client.value.on('reconnect', (error) => {
-    console.log('reconnecting:', error)
-    mqttStore.getMqttCredentialsForReconnection().then(() => {
-      options.value.username = mqttStore.mqtt.username
-      options.value.password = mqttStore.mqtt.password
-    })
-  })
-
-  client.value.on('disconnect', (error) => {
-    console.log('MQTT disconnect EVENT FIRED:', error)
-  })
-
-  client.value.on('message', (topic, message) => {
-    const topicArray = topic.split('/')
-    const msgType = topicArray[3]
-    if (msgType === 'notif') {
-      ElNotification({
-        title: 'Anomalia Detectada',
-        message: message.toString(),
-        type: 'warning'
-      })
-      useNotificationStore().getNotifications()
-    } else if (msgType === 'sdata') {
-      eventBus.emit(topic, JSON.parse(message.toString()))
-    }
-  })
-  eventBus.on('mqtt-send', (toSend) => {
-    client.value.publish(toSend.topic, JSON.stringify(toSend.payload))
   })
 }
 </script>
