@@ -57,7 +57,7 @@
         :datas="datas"
         class="max-h-[300px]"
       />
-      <div
+<!--       <div
         v-if="config.variableFullName.slice(0,5) !== 'NIVEL'"
         class="flex justify-between items-center w-full text-[#67748E] dark:text-slate-300 px-4 py-2"
       >
@@ -65,7 +65,7 @@
         <span class="text-lg text-[#67748E] dark:text-slate-300"
           >{{ Totalizator }} m<sup>3</sup></span
         >
-      </div>
+      </div> -->
     </template>
   </Card>
 </template>
@@ -85,7 +85,7 @@ import LineChart from '@/components/Chart/LineChart.vue'
 import {
   fetchDataChart,
   lastData,
-  totalizator,
+  /* totalizator, */
   fetchSupervisorDataChart
 } from '~~/utils/dataProvider'
 import { formatDate, getTimeAgo } from '~~/utils/functions'
@@ -107,7 +107,7 @@ const { config } = toRefs(props)
 const topic = `${config.value.selectedDevice.plantId}/${config.value.selectedDevice.dId}/${config.value.variable}/sdata`
 
 const datas = ref([])
-const Totalizator = ref(0)
+/* const Totalizator = ref(0) */
 
 onMounted(() => {
   eventBus.on(topic, procesAdminReceivedData)
@@ -152,7 +152,7 @@ const getAdminChartData = async () => {
       } else if (useAuthStore().user.userData.role === 'supervisor') {
         data = await fetchSupervisorDataChart(params)
       }
-      Totalizador()
+      /* Totalizador() */
       datas.value = []
       data.forEach((element) => {
         const aux = []
@@ -180,13 +180,13 @@ const getLastData = async () => {
     0
 }
 
-const Totalizador = async () => {
+/* const Totalizador = async () => {
   const params = {
     dId: config.value.selectedDevice.dId,
     variable: config.value.variable
   }
   Totalizator.value = await totalizator(params)
-}
+} */
 const reset = ref(false)
 const resetFunction = () => {
   reset.value = true
@@ -204,7 +204,7 @@ const procesAdminReceivedData = (data) => {
   setTimeout(() => {
     if (data.save === 1) {
       getAdminChartData()
-      Totalizador()
+      /* Totalizador() */
     }
   }, 1000)
 }

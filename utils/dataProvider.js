@@ -37,7 +37,7 @@ const lastData = async (dId, variable) => {
   return data.value[0]?.value
 }
 
-const totalizator = async (params) => {
+/* const totalizator = async (params) => {
   const { data, error } = await useFetch(`${config.BASE_URL}/user-totalizator`, {
     headers: {
       token: useAuthStore().user.token
@@ -46,6 +46,6 @@ const totalizator = async (params) => {
   })
   if (error.value) throw new Error(error.value)
   return data.value.value
-}
+} */
 
-export { fetchDataChart, lastData, totalizator, fetchSupervisorDataChart }
+export { fetchDataChart, lastData, /* totalizator */ fetchSupervisorDataChart }
