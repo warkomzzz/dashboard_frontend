@@ -4,12 +4,8 @@ module.exports = {
     browser: true,
     node: true
   },
-  extends: [
-    '@nuxtjs/eslint-config',
-    'plugin:nuxt/recommended',
-    'prettier',
-    'standard'
-  ],
+  extends: ['@nuxtjs/eslint-config-typescript', 'prettier'],
+  // ...
   plugins: ['vue'],
   // add your custom rules here
   rules: {},

@@ -20,7 +20,7 @@
           >
             <img
               class="hidden lg:inline-block rounded-lg w-56 h-14 object-cover"
-              :src="devicesStore.getSelectedUserDevice.logoImageUrl"
+              :src="deviceSelected?.logoImageUrl"
               alt="logo"
             />
             <div class="flex-1">
@@ -31,10 +31,10 @@
         <div :class="open ? 'block' : 'hidden'" class="absolute dark:bg-slate-900/10 lg:static top-16 w-full sm:w-auto dark:shadow-dark-blur flex-col lg:flex-row gap-2 backdrop-blur-2xl bg-white/10 shadow-blur lg:bg-transparent p-5 lg:p-0 right-0 flex-grow flex lg:flex lg:items-center items-center justify-end lg:w-auto rounded-md">
           <img
               class="inline-block lg:hidden rounded-lg w-56 h-14 object-cover"
-              :src="devicesStore.getSelectedUserDevice.logoImageUrl"
+              :src="deviceSelected?.logoImageUrl"
               alt="logo"
             />
-          <el-select v-if="$route.fullPath === '/'" v-model="hourValue" class="w-full sm:w-[150px]" @change="setHour(hourValue)">
+          <el-select v-if="$route.fullPath === '/'" v-model="hourValue" class="w-full sm:w-[150px]" @change="useHoursStore().setHour(hourValue)">
               <el-option
                 v-for="item in HOURS"
                 :key="item.value"
@@ -44,7 +44,7 @@
             </el-select>
           <el-select v-if="(useAuthStore().user.userData.role === 'supervisor') && (($route.fullPath === '/') || ($route.fullPath === '/data'))" v-model="selected" class="w-full sm:w-[150px]" @change="handleDevices()">
               <el-option
-                v-for="item in devicesStore.devices"
+                v-for="item in devices"
                 :key="item.dId"
                 :label="item.name"
                 :value="item.dId"
@@ -64,19 +64,19 @@
                   data-popover-target="notifications-menu"
                   @click="showNotifications = !showNotifications"
                 ><IconBellFilled class="text-gray-500 dark:text-white"/>
-                <span v-if="notificationsStore.notifications.length > 0" class="absolute top-2 right-2 flex h-2 w-2">
+                <span v-if="notifications.length > 0" class="absolute top-2 right-2 flex h-2 w-2">
                   <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
                   <span class="relative inline-flex rounded-full h-2 w-2 bg-sky-500"></span>
                 </span>
                 <span class="static sm:hidden text-slate-500">Notificaciones</span>
                 </button>
               </template>
-              <div v-if="notificationsStore.notifications.length === 0">
+              <div v-if="notifications.length === 0">
                 <span>
                   No hay notificaciones
                 </span>
               </div>
-              <article v-for="notification in notificationsStore.notifications" :key="notification" class="mt-2 hover:bg-slate-50 dark:hover:bg-slate-700 p-2 text-xs">
+              <article v-for="notification in notifications" :key="notification.variable" class="mt-2 hover:bg-slate-50 dark:hover:bg-slate-700 p-2 text-xs">
                 <header>
                   <h3 class="text-red-400 font-extrabold">{{ unixToDate(notification.time) }}</h3>
                 </header>
@@ -130,7 +130,7 @@
   </header>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import {
   IconMenu2,
   IconBellFilled,
@@ -139,18 +139,18 @@ import {
   IconTrash
 } from '@tabler/icons-vue'
 import Swal from 'sweetalert2'
-import { useDevicesStore } from '~~/store/devices'
+import {useDevice} from '../../composables/useDevice';
+import { useNotification } from '../../composables/useNotification';
 import { useHoursStore } from '~~/store/hours'
-import { useNotificationStore } from '~~/store/notifications'
 import { useAuthStore } from '~~/store/auth'
 import { unixToDate } from '~~/utils/functions'
 import { HOURS } from '~~/utils/constant'
 
-const hourValue = ref(60)
-const devicesStore = useDevicesStore()
-const notificationsStore = useNotificationStore()
-const selected = ref(devicesStore.getSelectedUserDevice.dId)
-const handleDevices = () => {
+const { deviceSelected, devices } = useDevice()
+const { notifications } = useNotification()
+const hourValue = ref<number>(60)
+/* const selected = ref(devicesStore.getSelectedUserDevice.dId) */
+/* const handleDevices = () => {
   try {
     devicesStore.selectDeviceBySupervisor(selected.value)
   } catch (error) {
@@ -160,13 +160,11 @@ const handleDevices = () => {
       text: 'Algo salió mal!'
     })
   }
-}
+} */
 const readNotifications = (id) => {
   notificationsStore.readNotifications(id)
 }
-const setHour = (hour) => {
-  useHoursStore().hours = hour
-}
+
 const logout = () => {
   Swal.fire({
     title: '¿Estás seguro?',

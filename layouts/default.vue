@@ -6,46 +6,24 @@
   </el-config-provider>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import 'element-plus/theme-chalk/dark/css-vars.css'
 import { ElNotification } from 'element-plus'
-import mqtt from 'mqtt-browser'
 import es from 'element-plus/dist/locale/es.mjs'
+import mqtt from 'mqtt-browser'
 import Swal from 'sweetalert2'
 import config from '../utils/config'
+import { useAuth } from '../composables/useAuth';
+import { useGlobal } from '../composables/useGlobal';
 import eventBus from '@/utils/eventBus'
 import DashboardLayout from '~/components/Layout.vue'
-import useGlobalStateStore from '@/store/globalState'
-import useSupervisorGlobalState from '@/store/supervisorGlobalState'
-import { useUsersStore } from '@/store/users'
 import { getMqttCredentials, getMqttCredentialsForReconnection } from '~~/utils/mqtt'
-import { useAuthStore } from '@/store/auth'
 import { useNotificationStore } from '~~/store/notifications'
 
-const authStore = useAuthStore()
-authStore.readToken()
-if (authStore.user.userData.role === 'user') {
-  const globalState = useGlobalStateStore()
-  await globalState.init().catch(() => {
-    Swal.fire({
-      icon: 'error',
-      title: 'Requiere iniciar sesión',
-      text: 'Debe iniciar sesión para acceder a esta página'
-    })
-    window.location.reload()
-  })
-} else if (authStore.user.userData.role === 'supervisor') {
-  const supervisorGlobalState = useSupervisorGlobalState()
-  await supervisorGlobalState.init().catch(() => {
-    Swal.fire({
-      icon: 'error',
-      title: 'Requiere iniciar sesión',
-      text: 'Debe iniciar sesión para acceder a esta página'
-    })
-    window.location.reload()
-  })
+const { user } = useAuth()
+if (user.value.userData.role === 'user') {
+  useGlobal()
 }
-const userStore = useUsersStore()
 const client = ref(null)
 const options = ref({
   host: config.MQTT_HOST,
@@ -54,7 +32,7 @@ const options = ref({
   username: '',
   password: '',
   clientId:
-    'web_' + userStore?.me?.name + '_' + Math.floor(Math.random() * 1000000 + 1),
+    'web_' + user.value.userData.name + '_' + Math.floor(Math.random() * 1000000 + 1),
   endpoint: '/mqtt',
   keepalive: 60,
   reconnectPeriod: 5000,
@@ -79,8 +57,8 @@ const startMqttClient = () => {
     options.value.username = res.username
     options.value.password = res.password
     // ex topic: "userid/did/variableId/sdata"
-    const deviceSubscribeTopic = userStore.me.plantId + '/+/+/sdata'
-    const notifSubscribeTopic = userStore.me.plantId + '/+/+/notif'
+    const deviceSubscribeTopic = user.value.userData.plantId + '/+/+/sdata'
+    const notifSubscribeTopic = user.value.userData.plantId + '/+/+/notif'
 
     try {
       client.value = mqtt.connect(connectUrl, options.value)
