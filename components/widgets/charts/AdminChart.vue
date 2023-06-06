@@ -87,7 +87,15 @@ import {
 } from '~~/utils/dataProvider'
 import { formatDate, getTimeAgo } from '~~/utils/functions'
 import { useHoursStore } from '~~/store/hours'
-import { useAuthStore } from '~~/store/auth'
+
+type Data = {
+  x: string
+  y: number
+}
+type Payload = {
+  value: number
+  save: number
+}
 
 const props = defineProps({
   config: {
@@ -103,7 +111,7 @@ const time = ref(Date.now())
 const { config } = toRefs(props)
 const topic = `${config.value.selectedDevice.plantId}/${config.value.selectedDevice.dId}/${config.value.variable}/sdata`
 
-const datas = ref([])
+const datas = ref<Data[]>([])
 const Totalizator = ref(0)
 
 onMounted(() => {
@@ -178,14 +186,13 @@ const resetFunction = () => {
   }, 100)
 }
 
-const procesAdminReceivedData = (data) => {
+const procesAdminReceivedData = (data: Payload) => {
   time.value = Date.now()
   value.value = data?.value
 
   setTimeout(() => {
     if (data.save === 1) {
       getAdminChartData()
-      /* Totalizador() */
     }
   }, 1000)
 }
