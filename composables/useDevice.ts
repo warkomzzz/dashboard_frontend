@@ -1,28 +1,60 @@
-import { useQuery } from '@tanstack/vue-query'
+import { useQuery, useQueryClient, useMutation } from '@tanstack/vue-query';
 import { storeToRefs } from 'pinia';
 import type { Device } from '../interfaces/device';
 import { useAuth } from './useAuth';
 import { useDevicesStore } from '~~/store/devices';
 
-const getDevices = async(token: string):Promise<Device[]> => {
+const { user } = useAuth()
+const getDevices = async():Promise<Device[]> => {
   const { data, error } = await useFetch<Device[]>(`${config.BASE_URL}/user-device`, {
     headers: {
-      token
+      token: user.value.token
     }
   })
   if (error.value) throw new Error(error.value.message)
   return data.value as Device[]
 }
+const selectDevice = async():Promise<Device> => {
+  const { data } = await useFetch(`${config.BASE_URL}/defualt-device`, {
+    method: 'PATCH',
+    headers: {
+      token: user.value.token
+    }
+  })
+  return data.value as Device
+}
 
 export const useDevice = () => {
 
-  const { user } = useAuth()
   const store = useDevicesStore()
   const { devices, deviceSelected } = storeToRefs(store)
+  const queryClient = useQueryClient()
   const {isLoading, data} = useQuery(
-    ['devices', user.value.token],
-    () => getDevices(user.value.token),
+    ['devices'],
+    () => getDevices(),
   )
+
+  const deviceMutation = useMutation(selectDevice, {
+    onSuccess:( device ) =>  {
+      queryClient.invalidateQueries({
+        queryKey: ['user-device'],
+        exact: false,
+      });
+      store.setDeviceSelected()
+      queryClient.refetchQueries(
+        ['user-device'],
+        {
+          exact: false,
+        }
+      );
+
+      queryClient.setQueryData(
+        ['user-device', device._id],
+        device
+      );
+
+    }
+  })
 
   watch(data, devices => {
     if (devices) store.setDevices(devices)
@@ -32,12 +64,8 @@ export const useDevice = () => {
     devices,
     deviceSelected,
     isLoading,
+    deviceMutation
 
-    // methods
-    selectDevice(device: Device) {
-      const selectedDevice = devices.value.find(d => d.dId === device.dId)
-      if (selectedDevice) store.setDeviceSelected(selectedDevice)
-    }
   }
 
 

@@ -57,7 +57,7 @@
         :datas="datas"
         class="max-h-[300px]"
       />
-<!--       <div
+      <div
         v-if="config.variableFullName.slice(0,5) !== 'NIVEL'"
         class="flex justify-between items-center w-full text-[#67748E] dark:text-slate-300 px-4 py-2"
       >
@@ -65,12 +65,12 @@
         <span class="text-lg text-[#67748E] dark:text-slate-300"
           >{{ Totalizator }} m<sup>3</sup></span
         >
-      </div> -->
+      </div>
     </template>
   </Card>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import {
   IconTemperature,
   IconSunHigh,
@@ -83,10 +83,7 @@ import Swal from 'sweetalert2'
 import eventBus from '~~/utils/eventBus'
 import LineChart from '@/components/Chart/LineChart.vue'
 import {
-  fetchDataChart,
-  lastData,
-  /* totalizator, */
-  fetchSupervisorDataChart
+  fetchData
 } from '~~/utils/dataProvider'
 import { formatDate, getTimeAgo } from '~~/utils/functions'
 import { useHoursStore } from '~~/store/hours'
@@ -107,12 +104,11 @@ const { config } = toRefs(props)
 const topic = `${config.value.selectedDevice.plantId}/${config.value.selectedDevice.dId}/${config.value.variable}/sdata`
 
 const datas = ref([])
-/* const Totalizator = ref(0) */
+const Totalizator = ref(0)
 
 onMounted(() => {
   eventBus.on(topic, procesAdminReceivedData)
   getAdminChartData()
-  getLastData()
   getNow()
 })
 onUnmounted(() => {
@@ -146,12 +142,10 @@ const getAdminChartData = async () => {
       chartTimeAgo: hour.value
     }
     try {
-      let data = []
-      if (useAuthStore().user.userData.role === 'user') {
-        data = await fetchDataChart(params)
-      } else if (useAuthStore().user.userData.role === 'supervisor') {
-        data = await fetchSupervisorDataChart(params)
-      }
+
+      const { lastdata, data, totalizator } = await fetchData(params)
+      value.value = lastdata.value
+      Totalizator.value = totalizator.value
       /* Totalizador() */
       datas.value = []
       data.forEach((element) => {
@@ -170,23 +164,10 @@ const getAdminChartData = async () => {
         title: 'Oops...',
         text: 'No se pudo obtener los datos del gráfico'
       })
-      window.location.reload()
+      /* window.location.reload() */
     }
   }
 }
-const getLastData = async () => {
-  value.value =
-    (await lastData(config.value.selectedDevice.dId, config.value.variable)) ??
-    0
-}
-
-/* const Totalizador = async () => {
-  const params = {
-    dId: config.value.selectedDevice.dId,
-    variable: config.value.variable
-  }
-  Totalizator.value = await totalizator(params)
-} */
 const reset = ref(false)
 const resetFunction = () => {
   reset.value = true

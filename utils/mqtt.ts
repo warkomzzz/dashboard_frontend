@@ -1,12 +1,14 @@
+import { useAuth } from '../composables/useAuth'
 import config from './config'
-import { useAuthStore } from '~~/store/auth'
+
+const { user } = useAuth()
 async function getMqttCredentials () {
   const { data, error } = await useFetch(
     `${config.BASE_URL}/getmqttcredentials`,
     {
       method: 'POST',
       headers: {
-        token: useAuthStore().user.token
+        token: user.value.token
       }
     }
   )
@@ -19,7 +21,7 @@ async function getMqttCredentialsForReconnection () {
     {
       method: 'POST',
       headers: {
-        token: useAuthStore().user.token
+        token: user.value.token
       }
     }
   )

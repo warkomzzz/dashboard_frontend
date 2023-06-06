@@ -7,7 +7,6 @@ export const useAuthStore = defineStore('Auth', () => {
   const authDefault = {
     token: '',
     userData: {
-      _id: '',
       recoveryToken: null,
       role: '',
       name: '',
@@ -16,13 +15,17 @@ export const useAuthStore = defineStore('Auth', () => {
       clientId: '',
       plantId: '',
       clientName: '',
-      __v: 0
+      uid: '',
     }
   }
   const user = ref<Auth>(authDefault)
 
   return {
     user,
-    authDefault
+    authDefault,
+
+    setUser(auth: Auth) {
+      user.value = auth
+    },
   }
 })

@@ -10,7 +10,7 @@
 import 'element-plus/theme-chalk/dark/css-vars.css'
 import { ElNotification } from 'element-plus'
 import es from 'element-plus/dist/locale/es.mjs'
-import mqtt from 'mqtt-browser'
+import {connect} from 'mqtt-browser'
 import Swal from 'sweetalert2'
 import config from '../utils/config'
 import { useAuth } from '../composables/useAuth';
@@ -18,12 +18,10 @@ import { useGlobal } from '../composables/useGlobal';
 import eventBus from '@/utils/eventBus'
 import DashboardLayout from '~/components/Layout.vue'
 import { getMqttCredentials, getMqttCredentialsForReconnection } from '~~/utils/mqtt'
-import { useNotificationStore } from '~~/store/notifications'
+
 
 const { user } = useAuth()
-if (user.value.userData.role === 'user') {
-  useGlobal()
-}
+useGlobal()
 const client = ref(null)
 const options = ref({
   host: config.MQTT_HOST,
@@ -61,8 +59,9 @@ const startMqttClient = () => {
     const notifSubscribeTopic = user.value.userData.plantId + '/+/+/notif'
 
     try {
-      client.value = mqtt.connect(connectUrl, options.value)
+      client.value = connect(connectUrl, options.value)
     } catch (error) {
+
       Swal.fire({
         icon: 'error',
         title: 'Oops...',
@@ -112,7 +111,6 @@ const startMqttClient = () => {
           message: message.toString(),
           type: 'warning'
         })
-        useNotificationStore().getNotifications()
       } else if (msgType === 'sdata') {
         eventBus.emit(topic, JSON.parse(message.toString()))
       }
@@ -120,13 +118,14 @@ const startMqttClient = () => {
     eventBus.on('mqtt-send', (toSend) => {
       client.value.publish(toSend.topic, JSON.stringify(toSend.payload))
     })
-  }).catch(() => {
+  }).catch((error) => {
+    console.log(error)
     Swal.fire({
       icon: 'error',
       title: 'Oops...',
       text: 'Error al conectar con el servidor MQTT'
     })
-    window.location.reload()
+    /* window.location.reload() */
   })
 }
 </script>

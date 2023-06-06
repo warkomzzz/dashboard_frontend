@@ -1,4 +1,5 @@
 import { storeToRefs } from 'pinia';
+import type { Auth } from '../interfaces/auth';
 import { useAuthStore } from '~~/store/auth';
 
 export const useAuth = () => {
@@ -21,20 +22,22 @@ export const useAuth = () => {
     user.value = authDefault.value
   }
 
-  const allowToken = async() => {
-    const { error } = await useFetch(`${config.BASE_URL}/allow-token`, {
-      method: 'POST',
-      body: { token: user.value.token }
+  const validateJWT = async() => {
+    const { data } = await useFetch(`${config.BASE_URL}/token`, {
+      headers:{
+        token: user.value.token
+      }
     })
-    if (error.value) {
-      logout()
-      throw new Error(error.value.message)
+    if (data.value) {
+      const { token, userData } = data.value as Auth
+      localStorage.setItem('auth', JSON.stringify({ token, userData }))
+      user.value = { token, userData }
     }
   }
 
   return {
     readToken,
-    allowToken,
+    validateJWT,
     logout,
     user
   }

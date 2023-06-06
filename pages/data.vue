@@ -224,7 +224,7 @@ const fetchData = async (endpoint, device) => {
     addDatatoChart(data.value?.data)
     pending.value = false
   } catch (error) {
-    window.location.reload()
+    /* window.location.reload() */
   }
 }
 
@@ -341,7 +341,7 @@ const downloadFile = () => {
     link.download = `Historico_${newTableData.value[0].Id_de_Dispositivo}_${newTableData.value[0].Variable}.xlsx`
     link.click()
   } catch (error) {
-    window.location.reload()
+    /* window.location.reload() */
   }
 }
 </script>

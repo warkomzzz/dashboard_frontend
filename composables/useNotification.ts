@@ -1,35 +1,75 @@
-import { useQuery } from '@tanstack/vue-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query';
 import { storeToRefs } from 'pinia';
 import { useAuth } from './useAuth';
-import type { Notification } from "~~/interfaces/notification"
+import type { ID, Notification } from "~~/interfaces/notification"
 import { useNotificationStore } from "~~/store/notifications";
 
-const getNotifications = async(token: string):Promise<Notification[]> => {
-  const { data, error } = await useFetch(`${config.BASE_URL}/notifications`, {
+const {user} = useAuth()
+
+const getNotifications = async():Promise<Notification[]> => {
+  const { data } = await useFetch(`${config.BASE_URL}/notifications`, {
     headers: {
-      token
+      token: user.value.token
     }
   })
-  if (error.value) throw new Error(error.value.message)
   return data.value as Notification[]
 }
 
+const readNotification = async(nId: ID):Promise<Notification> => {
+  const { data } = await useFetch(`${config.BASE_URL}/notifications`, {
+    method: 'PATCH',
+    headers: {
+      token: user.value.token
+    },
+    body: { notifId: nId }
+  })
+  return data.value as Notification
+}
+
 export const useNotification = () => {
-  const {user} = useAuth()
+
   const store = useNotificationStore()
   const { notifications } = storeToRefs(store)
   const {isLoading, data} = useQuery(
-    ['notifications', user.value.token],
-    () => getNotifications(user.value.token),
+    ['notifications'],
+    () => getNotifications(),
   )
+  const queryClient = useQueryClient()
+  const notificationMutation = useMutation(readNotification, {
+    onSuccess:( notification ) =>  {
+
+      queryClient.invalidateQueries({
+        queryKey: ['notifications'],
+        exact: false,
+      });
+
+      queryClient.refetchQueries(
+        ['notifications'],
+        {
+          exact: false,
+        }
+      );
+
+      queryClient.setQueryData(
+        ['notifications', notification._id],
+        notification
+      );
+
+    },
+    onSettled:() => {
+      // Cuando termina con error o successs
+    }
+  })
 
   watch(data, notifications => {
     if (notifications) store.setNotifications(notifications)
-  })
+  }, {immediate: true})
 
   return {
     notifications,
-    isLoading
+    isLoading,
+    notificationMutation,
+    readNotification: notificationMutation.mutate
   }
 }
 

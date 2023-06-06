@@ -1,10 +1,11 @@
+import { useAuth } from '../composables/useAuth'
 import config from './config'
-import { useAuthStore } from '~~/store/auth'
 
-const fetchDataChart = async (params) => {
-  const { data, error } = await useFetch(`${config.BASE_URL}/user-data-chart`, {
+const { user } = useAuth()
+const fetchData = async (params) => {
+  const { data, error } = await useFetch(`${config.BASE_URL}/data`, {
     headers: {
-      token: useAuthStore().user.token
+      token: user.value.token
     },
     params
   })
@@ -15,7 +16,7 @@ const fetchDataChart = async (params) => {
 const fetchSupervisorDataChart = async (params) => {
   const { data, error } = await useFetch(`${config.BASE_URL}/supervisor-data-chart`, {
     headers: {
-      token: useAuthStore().user.token
+      token: user.value.token
     },
     params
   })
@@ -26,7 +27,7 @@ const fetchSupervisorDataChart = async (params) => {
 const lastData = async (dId, variable) => {
   const { data, error } = await useFetch(`${config.BASE_URL}/last-data`, {
     headers: {
-      token: useAuthStore().user.token
+      token: user.value.token
     },
     params: {
       dId,
@@ -48,4 +49,4 @@ const lastData = async (dId, variable) => {
   return data.value.value
 } */
 
-export { fetchDataChart, lastData, /* totalizator */ fetchSupervisorDataChart }
+export { fetchData, lastData, /* totalizator */ fetchSupervisorDataChart }
