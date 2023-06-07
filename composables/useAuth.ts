@@ -23,7 +23,7 @@ export const useAuth = () => {
   }
 
   const validateJWT = async() => {
-    const { data } = await useFetch(`${config.BASE_URL}/token`, {
+    const { data, error } = await useFetch(`${config.BASE_URL}/token`, {
       headers:{
         token: user.value.token
       }
@@ -32,6 +32,9 @@ export const useAuth = () => {
       const { token, userData } = data.value as Auth
       localStorage.setItem('auth', JSON.stringify({ token, userData }))
       user.value = { token, userData }
+    }
+    if (error.value) {
+      logout()
     }
   }
 

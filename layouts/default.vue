@@ -14,14 +14,13 @@ import {connect} from 'mqtt-browser'
 import Swal from 'sweetalert2'
 import config from '../utils/config'
 import { useAuth } from '../composables/useAuth';
-import { useGlobal } from '../composables/useGlobal';
 import eventBus from '@/utils/eventBus'
 import DashboardLayout from '~/components/Layout.vue'
 import { getMqttCredentials, getMqttCredentialsForReconnection } from '~~/utils/mqtt'
 
+useGlobal()
 
 const { user } = useAuth()
-useGlobal()
 const client = ref(null)
 const options = ref({
   host: config.MQTT_HOST,

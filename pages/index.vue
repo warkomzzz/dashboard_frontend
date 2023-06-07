@@ -13,33 +13,36 @@
           </h1>
         </template>
       </Card>
-      <div class="w-full flex flex-wrap gap-4 mt-4">
-        <div
-          v-for="widget in deviceSelected?.template.widgets"
-          :key="widget.variable"
-          class="min-w-[300px] flex-1"
-          :class="widget.width"
-        >
-          <rtnumberchart
-            v-if="widget.widget === 'numberchart'"
-            :config="fixWidget(widget)"
-          />
-          <indicatorWidget
-            v-if="widget.widget === 'indicator'"
-            :config="fixWidget(widget)"
-          />
-          <switchwidget v-if="widget.widget === 'switch'" :config="widget" />
-          <buttonwidget
-            v-if="widget.widget === 'button'"
-            :config="fixWidget(widget)"
-          />
-        </div>
-      </div>
+      <draggabble v-model="array" tag="div" class="w-full flex flex-wrap gap-4 mt-4" item-key="variable" handle=".handle">
+        <template #item="{ element: widget }">
+          <div
+            class="min-w-[300px] flex-1 relative"
+            :class="widget.width"
+            >
+            <IconDragDrop class="handle absolute top-3 left-3 z-50 cursor-move"/>
+            <rtnumberchart
+              v-if="widget.widget === 'numberchart'"
+              :config="fixWidget(widget)"
+            />
+            <indicatorWidget
+              v-if="widget.widget === 'indicator'"
+              :config="fixWidget(widget)"
+            />
+            <switchwidget v-if="widget.widget === 'switch'" :config="widget" />
+            <buttonwidget
+              v-if="widget.widget === 'button'"
+              :config="fixWidget(widget)"
+            />
+          </div>
+        </template>
+      </draggabble>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import draggabble from 'vuedraggable'
+import { IconDragDrop } from '@tabler/icons-vue'
 import type { Widget } from '../interfaces/device';
 import { useDevice } from '../composables/useDevice';
 import rtnumberchart from '~/components/widgets/charts/AdminChart.vue'
@@ -53,7 +56,10 @@ definePageMeta({
   middleware: ['authentication']
 })
 const { deviceSelected } = useDevice()
-
+const array = ref<Widget[]>([])
+setTimeout(() => {
+  array.value = JSON.parse(JSON.stringify(deviceSelected.value?.template.widgets))
+}, 500)
 const fixWidget = (widget: Widget) => {
   const widgetCopy = JSON.parse(JSON.stringify(widget))
   widgetCopy.selectedDevice.dId = deviceSelected.value?.dId

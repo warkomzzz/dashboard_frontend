@@ -1,43 +1,43 @@
 <template>
   <Card
     class="px-0 bg-slate-500 h-min flex flex-col items-center justify-center"
-    :title="`${config.selectedDevice.name} - ${config.variableFullName}`"
+    :title="`${props.config.selectedDevice.name} - ${props.config.variableFullName}`"
   >
     <template #main>
       <div class="flex w-full justify-between px-4 items-center">
         <div class="flex items-center">
           <IconTemperature
-            v-if="config.icon === 'temperature'"
-            :color="config.fontColor"
+            v-if="props.config.icon === 'temperature'"
+            :color="props.config.fontColor"
             size="40"
           />
           <IconSunHigh
-            v-if="config.icon === 'sun'"
-            :color="config.fontColor"
+            v-if="props.config.icon === 'sun'"
+            :color="props.config.fontColor"
             size="40"
           />
           <IconWindmillFilled
-            v-if="config.icon === 'windmill'"
-            :color="config.fontColor"
+            v-if="props.config.icon === 'windmill'"
+            :color="props.config.fontColor"
             size="40"
           />
           <IconRipple
-            v-if="config.icon === 'ripple'"
-            :color="config.fontColor"
+            v-if="props.config.icon === 'ripple'"
+            :color="props.config.fontColor"
             size="40"
           />
           <IconDropletFilled
-            v-if="config.icon === 'droplet'"
-            :color="config.fontColor"
+            v-if="props.config.icon === 'droplet'"
+            :color="props.config.fontColor"
             size="40"
           />
           <IconCloudRain
-            v-if="config.icon === 'cloudrain'"
-            :color="config.fontColor"
+            v-if="props.config.icon === 'cloudrain'"
+            :color="props.config.fontColor"
             size="40"
           />
-          <span class="text-[#67748E] dark:text-slate-300" :class="config.font">
-            {{ value?.toFixed(config.decimalPlaces) }} {{ config.unit }}
+          <span class="text-[#67748E] dark:text-slate-300" :class="props.config.font">
+            {{ value?.toFixed(props.config.decimalPlaces) }} {{ props.config.unit }}
           </span>
         </div>
         <span class="text-[12px] text-[#67748E] dark:text-slate-300">
@@ -58,7 +58,7 @@
         class="max-h-[300px]"
       />
       <div
-        v-if="config.variableFullName.slice(0,5) !== 'NIVEL'"
+        v-if="props.config.variableFullName.slice(0,5) !== 'NIVEL'"
         class="flex justify-between items-center w-full text-[#67748E] dark:text-slate-300 px-4 py-2"
       >
         <span>Totalizador</span>
@@ -97,30 +97,48 @@ type Payload = {
   save: number
 }
 
-const props = defineProps({
+interface Props {
   config: {
-    type: Object,
-    default: () => {}
+    selectedDevice: {
+      dId: string
+      name: string
+      plantId: string
+    }
+    variable: string
+    variableFullName: string
+    icon: string
+    font: string
+    fontColor: string
+    unit: string
+    decimalPlaces: number
+    demo: boolean
   }
-})
+}
+
+const props = defineProps<Props>()
 const value = ref(0)
 const hour = computed(() => useHoursStore().hours)
 const isMounted = ref(true)
 const nowTime = ref(Date.now())
 const time = ref(Date.now())
-const { config } = toRefs(props)
-const topic = `${config.value.selectedDevice.plantId}/${config.value.selectedDevice.dId}/${config.value.variable}/sdata`
-
+const topic = ref(`${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`)
+watch(
+  () => props.config,
+  () => {
+    topic.value = `${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`
+  }
+)
 const datas = ref<Data[]>([])
 const Totalizator = ref(0)
 
+
 onMounted(() => {
-  eventBus.on(topic, procesAdminReceivedData)
+  eventBus.on(topic.value, procesAdminReceivedData)
   getAdminChartData()
   getNow()
 })
 onUnmounted(() => {
-  eventBus.off(topic)
+  eventBus.off(topic.value)
 })
 
 watch(hour, () => {
@@ -128,7 +146,7 @@ watch(hour, () => {
 })
 
 const getAdminChartData = async () => {
-  if (config.value.demo) {
+  if (props.config.demo) {
     datas.value = [
       {
         x: '2021-11-06 23:39:30',
@@ -145,8 +163,8 @@ const getAdminChartData = async () => {
     ]
   } else {
     const params = {
-      dId: config.value.selectedDevice.dId,
-      variable: config.value.variable,
+      dId: props.config.selectedDevice.dId,
+      variable: props.config.variable,
       chartTimeAgo: hour.value
     }
     try {
@@ -196,6 +214,8 @@ const procesAdminReceivedData = (data: Payload) => {
     }
   }, 1000)
 }
+
+
 const getNow = () => {
   nowTime.value = Date.now()
   setTimeout(() => {
