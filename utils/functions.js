@@ -1,3 +1,4 @@
+import { utils, write } from 'xlsx'
 import config from './config'
 import { useAuthStore } from '~~/store/auth'
 
@@ -82,4 +83,56 @@ const sendMessage = async (message) => {
   })
 }
 
-export { randomCharacters, formatDate, getTimeAgo, unixToDate, sendMessage }
+const downloadFile = (data, average) => {
+  try {
+    // Convertir datos a formato XLSX
+    const newTableData = data.map((obj) => {
+      const { _id, dId, variableFullName, value, unit, time, ...rest } = obj
+      return {
+        Id: _id,
+        Id_de_Dispositivo: dId,
+        Variable: variableFullName,
+        Valor: value,
+        Unidad: unit,
+        Fecha: time,
+        ...rest
+      }
+    })
+
+    const newTableAverage = average.map((obj) => {
+      const { _id, dId, variableFullName, value, unit, time, ...rest } = obj
+      return {
+        Id: _id,
+        Id_de_Dispositivo: dId,
+        Variable: variableFullName,
+        Valor: value,
+        Unidad: unit,
+        Fecha: time,
+        ...rest
+      }
+    })
+
+    // Convertir datos a XLSX
+    const worksheet1 = utils.json_to_sheet(newTableData)
+    const worksheet2 = utils.json_to_sheet(newTableAverage)
+    const workbook = utils.book_new()
+    utils.book_append_sheet(workbook, worksheet1, 'Caudal absoluto')
+    utils.book_append_sheet(workbook, worksheet2, 'Promedio por dia')
+    const xlsxData = write(workbook, {
+      type: 'array',
+      bookType: 'xlsx'
+    })
+    // Descargar archivo XLSX
+    const blob = new Blob([xlsxData], {
+      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+    })
+    const link = document.createElement('a')
+    link.href = window.URL.createObjectURL(blob)
+    link.download = `Historico_${newTableData[0].Id_de_Dispositivo}_${newTableData[0].Variable}.xlsx`
+    link.click()
+  } catch (error) {
+    console.log(error)
+  }
+}
+
+export { randomCharacters, formatDate, getTimeAgo, unixToDate, sendMessage, downloadFile }
