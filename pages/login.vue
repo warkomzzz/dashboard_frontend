@@ -1,6 +1,8 @@
 <template>
   <div class="flex justify-center items-center h-screen">
-    <Card class="px-6 mx-auto xl:w-1/4 lg:w-1/3 md:w-2/4 sm:w-[80%] w-[90%]">
+    <CardContainer
+      class="px-6 mx-auto xl:w-1/4 lg:w-1/3 md:w-2/4 sm:w-[80%] w-[90%]"
+    >
       <template #main>
         <div class="w-full px-4">
           <img
@@ -42,7 +44,7 @@
           </p>
         </div>
       </template>
-    </Card>
+    </CardContainer>
   </div>
 </template>
 
@@ -57,37 +59,34 @@ definePageMeta({
   layout: 'auth',
   title: 'Login',
   description: 'Login page',
-  middleware: ['not-authentication']
+  middleware: ['not-authentication'],
 })
 
 const credential = reactive({
   email: '',
-  password: ''
+  password: '',
 })
 const login = async () => {
   try {
-    const { data, error } = await useFetch(
-      `${config.BASE_URL}/login`,
-      {
-        method: 'POST',
-        body: {
-          email: credential.email,
-          password: credential.password
-        }
-      }
-    )
+    const { data, error } = await useFetch(`${config.BASE_URL}/login`, {
+      method: 'POST',
+      body: {
+        email: credential.email,
+        password: credential.password,
+      },
+    })
     if (error.value) {
       throw new Error(error.value)
     }
     const authData = {
       token: data.value.token,
-      userData: data.value.userData
+      userData: data.value.userData,
     }
     window.localStorage.setItem('auth', JSON.stringify(authData))
     Sweet.fire({
       icon: 'success',
       title: 'Bienvenido',
-      text: `Hola ${data.value.userData.name}`
+      text: `Hola ${data.value.userData.name}`,
     }).then(() => {
       router.push('/')
     })
@@ -95,7 +94,7 @@ const login = async () => {
     Sweet.fire({
       icon: 'error',
       title: 'Error de inicio de sesión',
-      text: 'El correo o la contraseña son incorrectos'
+      text: 'El correo o la contraseña son incorrectos',
     })
   }
 }

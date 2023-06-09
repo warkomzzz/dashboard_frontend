@@ -21,10 +21,13 @@
       <div class="self-center absolute bottom-3">
         <el-switch
           v-model:model-value="theme"
-          :active-icon="Moon" border-color="white" size="large"
+          :active-icon="Moon"
+          border-color="white"
+          size="large"
           :inactive-icon="Sunny"
           inline-prompt
-          style="--el-switch-on-color: #000; --el-switch-off-color: none"/>
+          style="--el-switch-on-color: #000; --el-switch-off-color: none"
+        />
       </div>
     </div>
   </aside>
@@ -37,14 +40,14 @@ import sidenavItems from '~/components/Sidebar/SideItems.vue'
 const props = defineProps({
   mobilePosition: {
     type: String,
-    default: ''
-  }
+    default: '',
+  },
 })
 const { mobilePosition } = ref(props)
 const state = inject('state')
 const style = {
   left: 'left-0',
-  right: 'right-0'
+  right: 'right-0',
 }
 const theme = useDark()
 </script>

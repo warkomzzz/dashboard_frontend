@@ -77,9 +77,9 @@ const sendMessage = async (message) => {
   await useFetch(`${config.BASE_URL}/contact-form`, {
     method: 'POST',
     headers: {
-      token: useAuthStore().user.token
+      token: useAuthStore().user.token,
     },
-    body: message
+    body: message,
   })
 }
 
@@ -95,7 +95,7 @@ const downloadFile = (data, average) => {
         Valor: value,
         Unidad: unit,
         Fecha: time,
-        ...rest
+        ...rest,
       }
     })
 
@@ -108,7 +108,7 @@ const downloadFile = (data, average) => {
         Valor: value,
         Unidad: unit,
         Fecha: time,
-        ...rest
+        ...rest,
       }
     })
 
@@ -120,11 +120,11 @@ const downloadFile = (data, average) => {
     utils.book_append_sheet(workbook, worksheet2, 'Promedio por dia')
     const xlsxData = write(workbook, {
       type: 'array',
-      bookType: 'xlsx'
+      bookType: 'xlsx',
     })
     // Descargar archivo XLSX
     const blob = new Blob([xlsxData], {
-      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
     })
     const link = document.createElement('a')
     link.href = window.URL.createObjectURL(blob)
@@ -135,4 +135,11 @@ const downloadFile = (data, average) => {
   }
 }
 
-export { randomCharacters, formatDate, getTimeAgo, unixToDate, sendMessage, downloadFile }
+export {
+  randomCharacters,
+  formatDate,
+  getTimeAgo,
+  unixToDate,
+  sendMessage,
+  downloadFile,
+}

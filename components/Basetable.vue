@@ -54,20 +54,20 @@
 const props = defineProps({
   data: {
     type: Array,
-    default: () => []
+    default: () => [],
   },
   headers: {
     type: Array,
-    default: () => []
+    default: () => [],
   },
   columns: {
     type: Array,
-    default: () => []
+    default: () => [],
   },
   actions: {
     type: Boolean,
-    default: false
-  }
+    default: false,
+  },
 })
 
 const { data, headers, columns, actions } = toRefs(props)

@@ -27,12 +27,12 @@ import { IconPointFilled } from '@tabler/icons-vue'
 const props = defineProps({
   title: {
     type: String,
-    default: ''
+    default: '',
   },
   to: {
     type: String,
-    default: ''
-  }
+    default: '',
+  },
 })
 const { title, to } = toRefs(props)
 </script>

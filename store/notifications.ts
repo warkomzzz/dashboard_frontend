@@ -9,7 +9,7 @@ export const useNotificationStore = defineStore('notification', () => {
 
     setNotifications(newNotifications: Notification[]) {
       notifications.value = newNotifications
-    }
+    },
   }
 })
 

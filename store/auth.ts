@@ -2,7 +2,6 @@ import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { Auth } from '../interfaces/auth'
 
-
 export const useAuthStore = defineStore('Auth', () => {
   const authDefault = {
     token: '',
@@ -16,7 +15,7 @@ export const useAuthStore = defineStore('Auth', () => {
       plantId: '',
       clientName: '',
       uid: '',
-    }
+    },
   }
   const user = ref<Auth>(authDefault)
 

@@ -1,7 +1,38 @@
 <template>
   <div>
-    <div v-if="pending" class="w-full h-[80vh] flex justify-center items-center">
-      <svg class="animate-spin-slow w-20 h-20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M17.6566 12H21M3 12H6.34315M12 6.34342L12 3M12 21L12 17.6569" stroke="#ff9b29" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M16 8.00025L18.3642 5.63611M5.63629 18.364L8.00025 16M8.00022 8.00025L5.63608 5.63611M18.364 18.364L16 16" stroke="#0095FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+    <div
+      v-if="pending"
+      class="w-full h-[80vh] flex justify-center items-center"
+    >
+      <svg
+        class="animate-spin-slow w-20 h-20"
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+        <g
+          id="SVGRepo_tracerCarrier"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        ></g>
+        <g id="SVGRepo_iconCarrier">
+          <path
+            d="M17.6566 12H21M3 12H6.34315M12 6.34342L12 3M12 21L12 17.6569"
+            stroke="#ff9b29"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          ></path>
+          <path
+            d="M16 8.00025L18.3642 5.63611M5.63629 18.364L8.00025 16M8.00022 8.00025L5.63608 5.63611M18.364 18.364L16 16"
+            stroke="#0095FF"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          ></path>
+        </g>
+      </svg>
     </div>
     <div v-else>
       <div class="flex flex-wrap justify-between items-center gap-2">
@@ -11,8 +42,7 @@
           class="w-full sm:w-60"
         >
           <el-option
-            v-for="item in deviceSelected?.template
-              .widgets"
+            v-for="item in deviceSelected?.template.widgets"
             :key="item.variable"
             :label="item.variableFullName"
             :value="item.variable"
@@ -21,24 +51,28 @@
         </el-select>
         <div class="w-full md:w-1/3 sm:w-60">
           <el-date-picker
-          v-model="date"
-          type="datetimerange"
-          range-separator="-"
-          start-placeholder="Inicio"
-          end-placeholder="Termino"
-          style="width: 100%;"
-          :disabledDate="disabledDate"
-          @change="fetchHistoryData()"
+            v-model="date"
+            type="datetimerange"
+            range-separator="-"
+            start-placeholder="Inicio"
+            end-placeholder="Termino"
+            style="width: 100%"
+            :disabled-date="disabledDate"
+            @change="fetchHistoryData()"
           >
           </el-date-picker>
         </div>
-        <BaseButton class="p-2 w-full sm:w-auto" color="red" @click="downloadFile(tableData, tableAverage)">
+        <BaseButton
+          class="p-2 w-full sm:w-auto"
+          color="red"
+          @click="downloadFile(tableData, tableAverage)"
+        >
           <template #name>
             <span>Descargar Excel</span>
           </template>
         </BaseButton>
       </div>
-      <Card class="mt-4 h-[500px]" title="Datos historicos">
+      <CardContainer class="mt-4 h-[500px]" title="Datos historicos">
         <template #main>
           <div class="flex justify-end">
             <BaseButton class="p-2" @click="resetFunction()">
@@ -49,14 +83,14 @@
           </div>
           <LineChart :ncconfig="configs" :datas="datas" class="max-h-[400px]" />
         </template>
-      </Card>
-     <DataTable :columns="COLUMNS" :table-average="tableAverage"/>
+      </CardContainer>
+      <DataTable :columns="COLUMNS" :table-average="tableAverage" />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { useDevice } from '../composables/useDevice';
+import { useDevice } from '../composables/useDevice'
 import { Average } from '../interfaces/data'
 import { useData } from '../composables/useData'
 import LineChart from '~~/components/Chart/LineChart.vue'
@@ -66,7 +100,7 @@ import eventBus from '~~/utils/eventBus'
 definePageMeta({
   title: 'Data',
   description: 'Data page',
-  middleware: ['authentication']
+  middleware: ['authentication'],
 })
 
 interface Datas {
@@ -85,7 +119,13 @@ const disabledDate = (time) => {
 const { fetchHistory, tableData, tableAverage } = useData()
 const fetchHistoryData = async () => {
   pending.value = true
-  const data = await fetchHistory('/user-history-data', deviceSelected.value, date.value[0], date.value[1], variable.value)
+  const data = await fetchHistory(
+    '/user-history-data',
+    deviceSelected.value,
+    date.value[0],
+    date.value[1],
+    variable.value
+  )
   addDatatoChart(data.data)
   pending.value = false
 }
@@ -102,7 +142,8 @@ const configs = computed(() => {
   return {
     yAxismin: widget.value ? widget.value.yAxismin : 0,
     yAxismax: widget.value ? widget.value.yAxismax : 1000,
-    fontColor: '#F56565'
+    unit: widget.value ? widget.value.unit : '',
+    fontColor: '#F56565',
   }
 })
 // Activar funcion en componente hijo line chart
@@ -120,7 +161,7 @@ const addDatatoChart = (data: Average[]) => {
   datas.value = data.flatMap((element) => {
     return {
       y: Number(element?.value.toFixed(2)),
-      x: formatDate(new Date(element.time).getTime())
+      x: formatDate(new Date(element.time).getTime()),
     }
   })
   data.forEach((element, index) => {
@@ -132,7 +173,7 @@ const addDatatoChart = (data: Average[]) => {
       day: '2-digit',
       hour: '2-digit',
       minute: '2-digit',
-      second: '2-digit'
+      second: '2-digit',
     })
     tableData.value[index].value = Number(element.value.toFixed(2))
     tableData.value[index]._id = index
@@ -147,36 +188,36 @@ const addDatatoChart = (data: Average[]) => {
       dId: '',
       variableFullName: '',
       value: '',
-      time: ''
+      time: '',
     },
     {
       dId: '',
       variableFullName: 'Promedio',
       value: average.value.toFixed(2),
-      time: ''
+      time: '',
     }
   )
 }
 const COLUMNS = [
   {
     label: 'ID',
-    prop: 'dId'
+    prop: 'dId',
   },
   {
     label: 'Nombre',
-    prop: 'variableFullName'
+    prop: 'variableFullName',
   },
   {
     label: 'Valor',
-    prop: 'value'
+    prop: 'value',
   },
   {
     label: 'Unidad',
-    prop: 'unit'
+    prop: 'unit',
   },
   {
     label: 'Fecha',
-    prop: 'time'
-  }
+    prop: 'time',
+  },
 ]
 </script>

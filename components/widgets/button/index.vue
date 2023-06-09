@@ -1,6 +1,6 @@
 <!-- eslint-disable vue/multi-word-component-names -->
 <template>
-  <Card
+  <CardContainer
     :title="`${config.selectedDevice.name} - ${config.variableFullName}`"
     class="h-min"
   >
@@ -43,7 +43,7 @@
         </BaseButton>
       </div>
     </template>
-  </Card>
+  </CardContainer>
 </template>
 
 <script setup>
@@ -53,15 +53,15 @@ import {
   IconWindmillFilled,
   IconRipple,
   IconDropletFilled,
-  IconCloudRain
+  IconCloudRain,
 } from '@tabler/icons-vue'
 import eventBus from '~~/utils/eventBus'
 const send = ref(false)
 const props = defineProps({
   config: {
     type: Object,
-    default: () => {}
-  }
+    default: () => {},
+  },
 })
 
 const { config } = toRefs(props)
@@ -73,7 +73,7 @@ const sendData = () => {
 
   const toSend = {
     topic: `${config.value.selectedDevice.plantId}/${config.value.selectedDevice.dId}/${config.value.variable}/actdata`,
-    payload: { value: config.value.message }
+    payload: { value: config.value.message },
   }
   eventBus.emit('mqtt-send', toSend)
 }

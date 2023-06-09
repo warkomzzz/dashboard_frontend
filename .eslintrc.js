@@ -2,13 +2,15 @@ module.exports = {
   root: true,
   env: {
     browser: true,
-    node: true
+    node: true,
   },
   extends: ['@nuxtjs/eslint-config-typescript', 'prettier'],
   // ...
   plugins: ['vue'],
   // add your custom rules here
-  rules: {},
+  rules: {
+    'no-console': 'off',
+  },
   globals: {
     defineNuxtConfig: 'readonly',
     ref: 'readonly',
@@ -31,6 +33,6 @@ module.exports = {
     definePageMeta: 'readonly',
     useFetch: 'readonly',
     h: 'readonly',
-    inject: 'readonly'
-  }
+    inject: 'readonly',
+  },
 }

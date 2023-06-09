@@ -1,5 +1,5 @@
 <template>
-  <Card
+  <CardContainer
     class="px-0 bg-slate-500 h-min flex flex-col items-center justify-center"
     :title="`${props.config.selectedDevice.name} - ${props.config.variableFullName}`"
   >
@@ -36,8 +36,12 @@
             :color="props.config.fontColor"
             size="40"
           />
-          <span class="text-[#67748E] dark:text-slate-300" :class="props.config.font">
-            {{ value?.toFixed(props.config.decimalPlaces) }} {{ props.config.unit }}
+          <span
+            class="text-[#67748E] dark:text-slate-300"
+            :class="props.config.font"
+          >
+            {{ value?.toFixed(props.config.decimalPlaces) }}
+            {{ props.config.unit }}
           </span>
         </div>
         <span class="text-[12px] text-[#67748E] dark:text-slate-300">
@@ -45,12 +49,12 @@
         </span>
       </div>
       <div class="flex w-full justify-end mr-4">
-          <BaseButton class="p-2" @click="resetFunction()">
-            <template #name>
-              <span>Resetear</span>
-            </template>
-          </BaseButton>
-        </div>
+        <BaseButton class="p-2" @click="resetFunction()">
+          <template #name>
+            <span>Resetear</span>
+          </template>
+        </BaseButton>
+      </div>
       <LineChart
         v-if="isMounted"
         :ncconfig="config"
@@ -58,7 +62,7 @@
         class="max-h-[300px]"
       />
       <div
-        v-if="props.config.variableFullName.slice(0,5) !== 'NIVEL'"
+        v-if="props.config.variableFullName.slice(0, 5) !== 'NIVEL'"
         class="flex justify-between items-center w-full text-[#67748E] dark:text-slate-300 px-4 py-2"
       >
         <span>Totalizador</span>
@@ -67,7 +71,7 @@
         >
       </div>
     </template>
-  </Card>
+  </CardContainer>
 </template>
 
 <script setup lang="ts">
@@ -77,14 +81,12 @@ import {
   IconWindmillFilled,
   IconRipple,
   IconDropletFilled,
-  IconCloudRain
+  IconCloudRain,
 } from '@tabler/icons-vue'
 import Swal from 'sweetalert2'
 import eventBus from '~~/utils/eventBus'
 import LineChart from '@/components/Chart/LineChart.vue'
-import {
-  fetchData
-} from '~~/utils/dataProvider'
+import { fetchData } from '~~/utils/dataProvider'
 import { formatDate, getTimeAgo } from '~~/utils/functions'
 import { useHoursStore } from '~~/store/hours'
 
@@ -115,13 +117,17 @@ interface Props {
   }
 }
 
+const { logout } = useAuth()
+
 const props = defineProps<Props>()
 const value = ref(0)
 const hour = computed(() => useHoursStore().hours)
 const isMounted = ref(true)
 const nowTime = ref(Date.now())
 const time = ref(Date.now())
-const topic = ref(`${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`)
+const topic = ref(
+  `${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`
+)
 watch(
   () => props.config,
   () => {
@@ -130,7 +136,6 @@ watch(
 )
 const datas = ref<Data[]>([])
 const Totalizator = ref(0)
-
 
 onMounted(() => {
   eventBus.on(topic.value, procesAdminReceivedData)
@@ -150,25 +155,24 @@ const getAdminChartData = async () => {
     datas.value = [
       {
         x: '2021-11-06 23:39:30',
-        y: 50
+        y: 50,
       },
       {
         x: '2021-11-07 01:15:28',
-        y: 60
+        y: 60,
       },
       {
         x: '2021-11-08 09:00:28',
-        y: 20
-      }
+        y: 20,
+      },
     ]
   } else {
     const params = {
       dId: props.config.selectedDevice.dId,
       variable: props.config.variable,
-      chartTimeAgo: hour.value
+      chartTimeAgo: hour.value,
     }
     try {
-
       const { lastdata, data, totalizator } = await fetchData(params)
       value.value = lastdata.value
       Totalizator.value = totalizator.value
@@ -179,7 +183,7 @@ const getAdminChartData = async () => {
 
         aux.push({
           y: element.value,
-          x: formatDate(new Date(element.time).getTime())
+          x: formatDate(new Date(element.time).getTime()),
         })
 
         datas.value.push(...aux)
@@ -188,9 +192,11 @@ const getAdminChartData = async () => {
       Swal.fire({
         icon: 'error',
         title: 'Oops...',
-        text: 'No se pudo obtener los datos del gráfico'
+        text: 'No se pudo obtener los datos del gráfico',
+        footer: 'Por favor, autentiquese nuevamente',
+      }).then(() => {
+        logout()
       })
-      /* window.location.reload() */
     }
   }
 }
@@ -214,7 +220,6 @@ const procesAdminReceivedData = (data: Payload) => {
     }
   }, 1000)
 }
-
 
 const getNow = () => {
   nowTime.value = Date.now()

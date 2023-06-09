@@ -7,12 +7,12 @@ module.exports = {
     './pages/**/*.vue',
     './plugins/**/*.{js,ts}',
     './nuxt.config.{js,ts}',
-    './app.vue'
+    './app.vue',
   ],
   theme: {
     extend: {
       animation: {
-        'spin-slow': 'spin 3s linear infinite'
+        'spin-slow': 'spin 3s linear infinite',
       },
       backgroundColor: (theme) => ({
         ...theme('colors'),
@@ -21,11 +21,11 @@ module.exports = {
         terciary: '#61AEC9',
         whiteContent: '#f5f6fa',
         darkContent: '#0f182c',
-        darkCard: '#1e293b'
-      })
-    }
+        darkCard: '#1e293b',
+      }),
+    },
   },
   plugins: [
     /* require('@tailwindcss/forms') */
-  ]
+  ],
 }

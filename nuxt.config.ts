@@ -8,16 +8,16 @@ export default defineNuxtConfig({
       viewport: 'width=device-width, initial-scale=1',
       title: 'Ingelsa Chile',
       htmlAttrs: {
-        lang: 'es'
+        lang: 'es',
       },
       link: [
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
         {
           rel: 'stylesheet',
-          href: 'https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css'
-        }
-      ]
-    }
+          href: 'https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css',
+        },
+      ],
+    },
   },
   // Global CSS: https://go.nuxtjs.dev/config-css
   css: ['@/assets/css/main.css'],
@@ -26,15 +26,15 @@ export default defineNuxtConfig({
     '@nuxtjs/eslint-module',
     '@nuxtjs/tailwindcss',
     '@pinia/nuxt',
-    '@element-plus/nuxt'
+    '@element-plus/nuxt',
   ],
+
   runtimeConfig: {
     public: {
       BASE_URL: process.env.BASE_URL_API,
       MQTT_PREFIX: process.env.MQTT_PREFIX,
       MQTT_PORT: process.env.MQTT_PORT,
-      MQTT_HOST: process.env.MQTT_HOST
-
-    }
-  }
+      MQTT_HOST: process.env.MQTT_HOST,
+    },
+  },
 })

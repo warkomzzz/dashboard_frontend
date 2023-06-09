@@ -9,6 +9,6 @@ export const useHoursStore = defineStore('hours', () => {
     // actions
     setHour(hour: number) {
       hours.value = hour
-    }
+    },
   }
 })

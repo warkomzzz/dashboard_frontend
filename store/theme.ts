@@ -1,14 +1,13 @@
 import { defineStore } from 'pinia'
 
 export const useThemeStore = defineStore('theme', () => {
-    const theme = ref<string>('light')
+  const theme = ref<string>('light')
 
-    return {
-      theme,
+  return {
+    theme,
 
-      setTheme (them:string) {
-        theme.value = them
-      }
-
+    setTheme(them: string) {
+      theme.value = them
+    },
   }
 })

@@ -13,8 +13,8 @@ export const useDevicesStore = defineStore('devices', () => {
     },
 
     setDeviceSelected() {
-      const deviceSelect = devices.value.filter(d => d.selected === true)[0]
+      const deviceSelect = devices.value.filter((d) => d.selected === true)[0]
       deviceSelected.value = deviceSelect
-    }
+    },
   }
 })

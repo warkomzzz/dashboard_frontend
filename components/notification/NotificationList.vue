@@ -1,40 +1,53 @@
 <script setup lang="ts">
-import {
-  IconBellFilled,
-  IconTrash
-} from '@tabler/icons-vue'
-import { useNotification } from '../../composables/useNotification';
+import { IconBellFilled, IconTrash } from '@tabler/icons-vue'
+import { useNotification } from '../../composables/useNotification'
 import { unixToDate } from '~~/utils/functions'
 
 const { notifications, readNotification } = useNotification()
 const showNotifications = ref(false)
-
 </script>
 
 <template>
-  <el-popover placement="bottom" title="Notificaciones" :width="400" :visible="showNotifications">
+  <el-popover
+    placement="bottom"
+    title="Notificaciones"
+    :width="400"
+    :visible="showNotifications"
+  >
     <template #reference>
       <button
         class="middle relative none center w-full sm:w-auto flex items-center justify-center rounded-lg p-2 font-sans text-xs font-bold uppercase text-pink-500 transition-all hover:bg-pink-500/10 active:bg-pink-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
-        data-ripple-dark="true" data-popover-target="notifications-menu" @click="showNotifications = !showNotifications">
+        data-ripple-dark="true"
+        data-popover-target="notifications-menu"
+        @click="showNotifications = !showNotifications"
+      >
         <IconBellFilled class="text-gray-500 dark:text-white" />
-        <span v-if="notifications.length > 0" class="absolute top-2 right-2 flex h-2 w-2">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-2 w-2 bg-sky-500"></span>
+        <span
+          v-if="notifications.length > 0"
+          class="absolute top-2 right-2 flex h-2 w-2"
+        >
+          <span
+            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"
+          ></span>
+          <span
+            class="relative inline-flex rounded-full h-2 w-2 bg-sky-500"
+          ></span>
         </span>
         <span class="static sm:hidden text-slate-500">Notificaciones</span>
       </button>
     </template>
     <div v-if="notifications.length === 0">
-      <span>
-        No hay notificaciones
-      </span>
+      <span> No hay notificaciones </span>
     </div>
     <article
-      v-for="notification in notifications" :key="notification.variable"
-      class="mt-2 hover:bg-slate-50 dark:hover:bg-slate-700 p-2 text-xs">
+      v-for="notification in notifications"
+      :key="notification.variable"
+      class="mt-2 hover:bg-slate-50 dark:hover:bg-slate-700 p-2 text-xs"
+    >
       <header>
-        <h3 class="text-red-400 font-extrabold">{{ unixToDate(notification.time) }}</h3>
+        <h3 class="text-red-400 font-extrabold">
+          {{ unixToDate(notification.time) }}
+        </h3>
       </header>
       <main class="flex items-center justify-evenly mt-2">
         <ul>
@@ -59,7 +72,11 @@ const showNotifications = ref(false)
             <p>{{ notification.payload.value }}</p>
           </li>
         </ul>
-        <BaseButton class="p-1" color="red" @click="readNotification(notification._id)">
+        <BaseButton
+          class="p-1"
+          color="red"
+          @click="readNotification(notification._id)"
+        >
           <template #name>
             <IconTrash size="25" />
           </template>

@@ -1,6 +1,4 @@
-
 export default defineNuxtRouteMiddleware(() => {
-
   const { readToken, user } = useAuth()
   readToken()
 

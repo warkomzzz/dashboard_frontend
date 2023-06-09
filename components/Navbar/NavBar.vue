@@ -24,34 +24,58 @@
               alt="logo"
             />
             <div class="flex-1">
-              <h3 class="text-xl dark:text-white text-gray-500 font-extrabold text-center">INGELSA DATA I3 V2.1</h3>
+              <h3
+                class="text-xl dark:text-white text-gray-500 font-extrabold text-center"
+              >
+                INGELSA DATA I3 V2.1
+              </h3>
             </div>
           </div>
         </div>
-        <div :class="open ? 'block' : 'hidden'" class="absolute dark:bg-slate-900/10 lg:static top-16 w-full sm:w-auto dark:shadow-dark-blur flex-col lg:flex-row gap-2 backdrop-blur-2xl bg-white/10 shadow-blur lg:bg-transparent p-5 lg:p-0 right-0 flex-grow flex lg:flex lg:items-center items-center justify-end lg:w-auto rounded-md">
+        <div
+          :class="open ? 'block' : 'hidden'"
+          class="absolute dark:bg-slate-900/10 lg:static top-16 w-full sm:w-auto dark:shadow-dark-blur flex-col lg:flex-row gap-2 backdrop-blur-2xl bg-white/10 shadow-blur lg:bg-transparent p-5 lg:p-0 right-0 flex-grow flex lg:flex lg:items-center items-center justify-end lg:w-auto rounded-md"
+        >
           <img
-              class="inline-block lg:hidden rounded-lg w-56 h-14 object-cover"
-              :src="deviceSelected?.logoImageUrl"
-              alt="logo"
+            class="inline-block lg:hidden rounded-lg w-56 h-14 object-cover"
+            :src="deviceSelected?.logoImageUrl"
+            alt="logo"
+          />
+          <el-select
+            v-if="$route.fullPath === '/'"
+            v-model="hourValue"
+            class="w-full sm:w-[150px]"
+            @change="useHoursStore().setHour(hourValue)"
+          >
+            <el-option
+              v-for="item in HOURS"
+              :key="item.value"
+              :label="item.label"
+              :value="item.value"
             />
-          <el-select v-if="$route.fullPath === '/'" v-model="hourValue" class="w-full sm:w-[150px]" @change="useHoursStore().setHour(hourValue)">
-              <el-option
-                v-for="item in HOURS"
-                :key="item.value"
-                :label="item.label"
-                :value="item.value"
-              />
-            </el-select>
-          <el-select v-if="(user.userData.role=== 'supervisor') && (($route.fullPath === '/') || ($route.fullPath === '/data'))" v-model="selected" class="w-full sm:w-[150px]" @change="handleDevices()">
-              <el-option
-                v-for="item in devices"
-                :key="item.dId"
-                :label="item.name"
-                :value="item.dId"
-              />
-            </el-select>
-            <NotificationList />
-          <BaseButton class="p-1 flex items-center justify-center" color="" @click="logout()">
+          </el-select>
+          <el-select
+            v-if="
+              user.userData.role === 'supervisor' &&
+              ($route.fullPath === '/' || $route.fullPath === '/data')
+            "
+            v-model="selected"
+            class="w-full sm:w-[150px]"
+            @change="handleDevices()"
+          >
+            <el-option
+              v-for="item in devices"
+              :key="item.dId"
+              :label="item.name"
+              :value="item.dId"
+            />
+          </el-select>
+          <NotificationList />
+          <BaseButton
+            class="p-1 flex items-center justify-center"
+            color=""
+            @click="logout()"
+          >
             <template #name>
               <IconLogout size="25" />
               <p class="text-xs">Cerrar sesión</p>
@@ -70,21 +94,17 @@
 </template>
 
 <script setup lang="ts">
-import {
-  IconMenu2,
-  IconDotsVertical,
-  IconLogout,
-} from '@tabler/icons-vue'
+import { IconMenu2, IconDotsVertical, IconLogout } from '@tabler/icons-vue'
 import Swal from 'sweetalert2'
-import {useDevice} from '../../composables/useDevice';
+import { useDevice } from '../../composables/useDevice'
 
-import { useAuth } from '../../composables/useAuth';
+import { useAuth } from '../../composables/useAuth'
 import { useHoursStore } from '~~/store/hours'
 
 import { HOURS } from '~~/utils/constant'
 
 const { deviceSelected, devices } = useDevice()
-const {user} = useAuth()
+const { user } = useAuth()
 
 const hourValue = ref<number>(60)
 /* const selected = ref(devicesStore.getSelectedUserDevice.dId) */
@@ -100,7 +120,6 @@ const hourValue = ref<number>(60)
   }
 } */
 
-
 const logout = () => {
   Swal.fire({
     title: '¿Estás seguro?',
@@ -108,7 +127,7 @@ const logout = () => {
     icon: 'warning',
     showCancelButton: true,
     confirmButtonText: 'Si, cerrar sesión',
-    cancelButtonText: 'No, cancelar'
+    cancelButtonText: 'No, cancelar',
   }).then((result) => {
     if (result.isConfirmed) {
       localStorage.clear()

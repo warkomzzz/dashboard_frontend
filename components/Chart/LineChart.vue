@@ -1,8 +1,8 @@
 <template>
-    <Line ref="myChart" :data="data" :options="options" />
+  <Line ref="myChart" :data="data" :options="options" />
 </template>
 
-<script setup>
+<script setup lang="ts">
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -12,23 +12,22 @@ import {
   Title,
   Tooltip,
   Legend,
-  TimeScale
+  TimeScale,
 } from 'chart.js'
 import { Line } from 'vue-chartjs'
-import { format, toDate } from 'date-fns'
+import { toDate } from 'date-fns'
 import 'chartjs-adapter-date-fns'
 import zoomPlugin from 'chartjs-plugin-zoom'
 import eventBus from '~~/utils/eventBus'
 const props = defineProps({
   ncconfig: {
     type: Object,
-    default: () => {}
+    default: () => {},
   },
   datas: {
     type: Array,
-    default: () => []
-  }
-
+    default: () => [],
+  },
 })
 const { ncconfig, datas } = toRefs(props)
 const myChart = ref()
@@ -63,9 +62,9 @@ const data = computed(() => ({
       borderWidth: 1,
       hoverBackgroundColor: '#cc0000',
       hoverBorderColor: '#cc0000',
-      data: datas.value
-    }
-  ]
+      data: datas.value,
+    },
+  ],
 }))
 const options = computed(() => ({
   maintainAspectRatio: false,
@@ -75,53 +74,74 @@ const options = computed(() => ({
       time: {
         unit: 'minute',
         displayFormats: {
-          hour: 'HH:mm'
+          hour: 'HH:mm',
         },
-        tooltipFormat: 'dd MMMM, HH:mm'
+        tooltipFormat: 'dd MMMM',
         /* minUnit: 'hour' */
       },
       ticks: {
         callback: (value) => {
-          const dateValue = toDate(value)
-          return format(
-            dateValue,
-            dateValue.getHours() === 0 ? 'dd MMMM' : 'HH:mm'
-          )
+          const dateValue = new Date(value)
+          return new Intl.DateTimeFormat('es-ES', {
+            dateStyle:
+              dateValue.getDate() === new Date().getDate() ? 'short' : 'medium',
+            timeStyle: 'medium',
+          }).format(dateValue)
         },
         includeBounds: true,
         maxRotation: 0,
         minRotation: 0,
         autoSkip: true,
-        maxTicksLimit: 10
+        maxTicksLimit: 7,
       },
       grid: {
-        display: false
+        display: false,
       },
       title: {
-        display: false
-      }
+        display: false,
+      },
     },
     y: {
       min: Number(ncconfig.value.yAxismin),
-      max: Number(ncconfig.value.yAxismax)
-    }
+      max: Number(ncconfig.value.yAxismax),
+    },
   },
   plugins: {
+    tooltip: {
+      mode: 'index',
+      intersect: false,
+      callbacks: {
+        title: (context) => {
+          const dateValue = toDate(context[0].parsed.x)
+          return new Intl.DateTimeFormat('es-ES', {
+            dateStyle: 'full',
+            timeStyle: 'long',
+          }).format(dateValue)
+        },
+        label: (context) => {
+          const label = context.dataset.label || ''
+          if (label) {
+            return `${label}: ${context.formattedValue} : ${ncconfig.value.unit}`
+          }
+          return `${context.formattedValue} ${ncconfig.value.unit}`
+        },
+      },
+    },
     zoom: {
       zoom: {
         drag: {
-          enabled: true
+          enabled: true,
         },
         pinch: {
-          enabled: true
+          enabled: true,
         },
-        mode: 'xy'
+        mode: 'xy',
       },
-      resetZoom: true
+      resetZoom: true,
     },
     legend: {
-      display: false
-    }
-  }
+      display: false,
+    },
+  },
 }))
 </script>

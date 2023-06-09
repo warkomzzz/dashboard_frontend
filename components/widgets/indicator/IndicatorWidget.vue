@@ -1,5 +1,5 @@
 <template>
-  <Card
+  <CardContainer
     :title="`${config.selectedDevice.name} - ${config.variableFullName}`"
     class="h-min"
   >
@@ -37,7 +37,7 @@
         />
       </div>
     </template>
-  </Card>
+  </CardContainer>
 </template>
 
 <script setup>
@@ -47,15 +47,15 @@ import {
   IconWindmillFilled,
   IconRipple,
   IconDropletFilled,
-  IconCloudRain
+  IconCloudRain,
 } from '@tabler/icons-vue'
 import eventBus from '~~/utils/eventBus'
 
 const props = defineProps({
   config: {
     type: Object,
-    default: () => {}
-  }
+    default: () => {},
+  },
 })
 const { config } = toRefs(props)
 const topic = `${config.value.selectedDevice.plantId}/${config.value.selectedDevice.dId}/${config.value.variable}/sdata`

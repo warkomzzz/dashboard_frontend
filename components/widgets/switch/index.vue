@@ -1,6 +1,6 @@
 <!-- eslint-disable vue/multi-word-component-names -->
 <template>
-  <Card
+  <CardContainer
     :title="`${config.selectedDevice.name} - ${config.variableFullName}`"
     class="h-min"
   >
@@ -39,7 +39,7 @@
         <n-switch v-model:value="send"> </n-switch>
       </div>
     </template>
-  </Card>
+  </CardContainer>
 </template>
 
 <script setup>
@@ -49,15 +49,15 @@ import {
   IconWindmillFilled,
   IconRipple,
   IconDropletFilled,
-  IconCloudRain
+  IconCloudRain,
 } from '@tabler/icons-vue'
 /* import { NSwitch } from 'naive-ui' */
 
 const props = defineProps({
   config: {
     type: Object,
-    default: () => {}
-  }
+    default: () => {},
+  },
 })
 const { config } = toRefs(props)
 
