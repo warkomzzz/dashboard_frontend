@@ -31,7 +31,8 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      BASE_URL: process.env.BASE_URL_API,
+      BASE_URL_API: process.env.BASE_URL_API,
+      BASE_URL: process.env.BASE_URL,
       MQTT_PREFIX: process.env.MQTT_PREFIX,
       MQTT_PORT: process.env.MQTT_PORT,
       MQTT_HOST: process.env.MQTT_HOST,

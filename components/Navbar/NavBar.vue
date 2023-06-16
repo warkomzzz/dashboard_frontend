@@ -1,5 +1,5 @@
 <template>
-  <header class="h-16 items-center relative w-full z-10">
+  <header class="h-16 items-center relative w-full z-[9999]">
     <div class="flex flex-col h-full justify-center mx-auto px-4 py-3 relative">
       <div
         class="flex items-center justify-between pl-1 relative w-full sm:ml-0 sm:pr-2"

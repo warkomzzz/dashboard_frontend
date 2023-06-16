@@ -1,40 +1,6 @@
 <template>
   <div class="w-full flex flex-wrap gap-4 mt-4">
-    <div
-      v-if="pending"
-      class="w-full h-[80vh] flex justify-center items-center"
-    >
-      <svg
-        class="animate-spin-slow w-20 h-20"
-        viewBox="0 0 24 24"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-        <g
-          id="SVGRepo_tracerCarrier"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        ></g>
-        <g id="SVGRepo_iconCarrier">
-          <path
-            d="M17.6566 12H21M3 12H6.34315M12 6.34342L12 3M12 21L12 17.6569"
-            stroke="#ff9b29"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          ></path>
-          <path
-            d="M16 8.00025L18.3642 5.63611M5.63629 18.364L8.00025 16M8.00022 8.00025L5.63608 5.63611M18.364 18.364L16 16"
-            stroke="#0095FF"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          ></path>
-        </g>
-      </svg>
-    </div>
-    <div v-else class="w-full flex-column">
+    <div class="w-full flex-column">
       <CardContainer class="pt-1">
         <template #main>
           <h1
@@ -79,7 +45,7 @@
 <script setup lang="ts">
 import draggabble from 'vuedraggable'
 import { IconDragDrop } from '@tabler/icons-vue'
-import type { Widget } from '../interfaces/device'
+import { Widget } from '../interfaces/device'
 import { useDevice } from '../composables/useDevice'
 import rtnumberchart from '~/components/widgets/charts/AdminChart.vue'
 import indicatorWidget from '~/components/widgets/indicator/IndicatorWidget.vue'
@@ -92,15 +58,16 @@ definePageMeta({
   middleware: ['authentication'],
 })
 const { deviceSelected } = useDevice()
-const array = ref<Widget[]>([])
-const pending = ref(true)
+const array = ref<Widget[]>()
 
-setTimeout(() => {
-  array.value = JSON.parse(
-    JSON.stringify(deviceSelected.value?.template.widgets)
+watch(
+  () => deviceSelected.value?.template.widgets,
+  () => {
+      array.value = deviceSelected.value?.template.widgets
+  },
+  { immediate: true }
   )
-  pending.value = false
-}, 100)
+
 const fixWidget = (widget: Widget) => {
   const widgetCopy = JSON.parse(JSON.stringify(widget))
   widgetCopy.selectedDevice.dId = deviceSelected.value?.dId

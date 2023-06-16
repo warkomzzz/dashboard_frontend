@@ -3,11 +3,11 @@ import config from './config'
 
 const { user } = useAuth()
 const fetchData = async (params) => {
-  const { data, error } = await useFetch(`${config.BASE_URL}/data`, {
+  const { data, error } = await useFetch(`${config.BASE_URL_API}/data`, {
     headers: {
-      token: user.value.token,
+      token: user.value.token
     },
-    params,
+    params
   })
   if (error.value) throw new Error(error.value)
   return data.value
@@ -15,12 +15,12 @@ const fetchData = async (params) => {
 
 const fetchSupervisorDataChart = async (params) => {
   const { data, error } = await useFetch(
-    `${config.BASE_URL}/supervisor-data-chart`,
+    `${config.BASE_URL_API}/supervisor-data-chart`,
     {
       headers: {
-        token: user.value.token,
+        token: user.value.token
       },
-      params,
+      params
     }
   )
   if (error.value) throw new Error(error.value)
@@ -28,7 +28,7 @@ const fetchSupervisorDataChart = async (params) => {
 }
 
 const lastData = async (dId, variable) => {
-  const { data, error } = await useFetch(`${config.BASE_URL}/last-data`, {
+  const { data, error } = await useFetch(`${config.BASE_URL_API}/last-data`, {
     headers: {
       token: user.value.token,
     },
@@ -37,19 +37,7 @@ const lastData = async (dId, variable) => {
       variable,
     },
   })
-  if (error.value) throw new Error(error.value)
-  return data.value[0]?.value
+  return data.value
 }
 
-/* const totalizator = async (params) => {
-  const { data, error } = await useFetch(`${config.BASE_URL}/user-totalizator`, {
-    headers: {
-      token: useAuthStore().user.token
-    },
-    params
-  })
-  if (error.value) throw new Error(error.value)
-  return data.value.value
-} */
-
-export { fetchData, lastData, /* totalizator */ fetchSupervisorDataChart }
+export { fetchData, lastData, fetchSupervisorDataChart }

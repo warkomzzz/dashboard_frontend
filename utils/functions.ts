@@ -74,7 +74,7 @@ const unixToDate = (ms) => {
 }
 
 const sendMessage = async (message) => {
-  await useFetch(`${config.BASE_URL}/contact-form`, {
+  await useFetch(`${config.BASE_URL_API}/contact-form`, {
     method: 'POST',
     headers: {
       token: useAuthStore().user.token,
@@ -116,8 +116,8 @@ const downloadFile = (data, average) => {
     const worksheet1 = utils.json_to_sheet(newTableData)
     const worksheet2 = utils.json_to_sheet(newTableAverage)
     const workbook = utils.book_new()
-    utils.book_append_sheet(workbook, worksheet1, 'Caudal absoluto')
-    utils.book_append_sheet(workbook, worksheet2, 'Promedio por dia')
+    utils.book_append_sheet(workbook, worksheet1, 'Caudal Instantaneo')
+    utils.book_append_sheet(workbook, worksheet2, 'Caudal Diario')
     const xlsxData = write(workbook, {
       type: 'array',
       bookType: 'xlsx',

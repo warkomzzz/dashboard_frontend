@@ -22,7 +22,7 @@ export const useData = () => {
     endTime: Date,
     variable: string
   ): Promise<HistoryData> => {
-    const { data, error } = await useFetch(`${config.BASE_URL}${endpoint}`, {
+    const { data, error } = await useFetch(`${config.BASE_URL_API}${endpoint}`, {
       headers: {
         token: user.value.token,
       },
@@ -74,7 +74,7 @@ export const useData = () => {
     return data.value as HistoryData
   }
   const fetchData = async (params: FetchDataParams) => {
-    const { data, error } = await useFetch(`${config.BASE_URL}/data`, {
+    const { data, error } = await useFetch(`${config.BASE_URL_API}/data`, {
       headers: {
         token: user.value.token,
       },

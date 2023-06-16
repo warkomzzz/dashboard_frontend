@@ -68,7 +68,7 @@ const credential = reactive({
 })
 const login = async () => {
   try {
-    const { data, error } = await useFetch(`${config.BASE_URL}/login`, {
+    const { data, error } = await useFetch(`${config.BASE_URL_API}/login`, {
       method: 'POST',
       body: {
         email: credential.email,

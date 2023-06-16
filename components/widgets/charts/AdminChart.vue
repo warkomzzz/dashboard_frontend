@@ -1,7 +1,7 @@
 <template>
   <CardContainer
     class="px-0 bg-slate-500 h-min flex flex-col items-center justify-center"
-    :title="`${props.config.selectedDevice.name} - ${props.config.variableFullName}`"
+    :title="`${props.config.variableFullName}`"
   >
     <template #main>
       <div class="flex w-full justify-between px-4 items-center">
@@ -40,7 +40,7 @@
             class="text-[#67748E] dark:text-slate-300"
             :class="props.config.font"
           >
-            {{ value?.toFixed(props.config.decimalPlaces) }}
+            {{ props.config.variableFullName.slice(-8) === 'INACTIVO' ? '---' : value?.toFixed(props.config.decimalPlaces) }}
             {{ props.config.unit }}
           </span>
         </div>
@@ -86,7 +86,7 @@ import {
 import Swal from 'sweetalert2'
 import eventBus from '~~/utils/eventBus'
 import LineChart from '@/components/Chart/LineChart.vue'
-import { fetchData } from '~~/utils/dataProvider'
+import { fetchData, lastData } from '~~/utils/dataProvider'
 import { formatDate, getTimeAgo } from '~~/utils/functions'
 import { useHoursStore } from '~~/store/hours'
 
@@ -137,9 +137,10 @@ watch(
 const datas = ref<Data[]>([])
 const Totalizator = ref(0)
 
-onMounted(() => {
+onMounted(async () => {
+  await lastDataFunction()
   eventBus.on(topic.value, procesAdminReceivedData)
-  getAdminChartData()
+  await getUserData()
   getNow()
 })
 onUnmounted(() => {
@@ -147,10 +148,25 @@ onUnmounted(() => {
 })
 
 watch(hour, () => {
-  getAdminChartData()
+  getUserData()
 })
 
-const getAdminChartData = async () => {
+const lastDataFunction = async () => {
+  try {
+    const res = await lastData(props.config.selectedDevice.dId, props.config.variable)
+    value.value = res.lastdata?.value
+  } catch (error) {
+    console.log(error)
+    Swal.fire({
+      icon: 'error',
+      title: 'Oops...',
+      text: 'No se pudo obtener los datos del gráfico',
+      footer: 'Por favor, autentiquese nuevamente',
+    })
+  }
+}
+
+const getUserData = async () => {
   if (props.config.demo) {
     datas.value = [
       {
@@ -173,8 +189,7 @@ const getAdminChartData = async () => {
       chartTimeAgo: hour.value,
     }
     try {
-      const { lastdata, data, totalizator } = await fetchData(params)
-      value.value = lastdata.value
+      const { data, totalizator } = await fetchData(params)
       Totalizator.value = totalizator.value
       /* Totalizador() */
       datas.value = []
@@ -212,11 +227,12 @@ const resetFunction = () => {
 
 const procesAdminReceivedData = (data: Payload) => {
   time.value = Date.now()
+  console.log(data)
   value.value = data?.value
 
   setTimeout(() => {
-    if (data.save === 1) {
-      getAdminChartData()
+    if (data) {
+      getUserData()
     }
   }, 1000)
 }

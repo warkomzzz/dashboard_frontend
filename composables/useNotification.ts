@@ -7,7 +7,7 @@ import { useNotificationStore } from '~~/store/notifications'
 const { user } = useAuth()
 
 const getNotifications = async (): Promise<Notification[]> => {
-  const { data } = await useFetch(`${config.BASE_URL}/notifications`, {
+  const { data } = await useFetch(`${config.BASE_URL_API}/notifications`, {
     headers: {
       token: user.value.token,
     },
@@ -16,7 +16,7 @@ const getNotifications = async (): Promise<Notification[]> => {
 }
 
 const readNotification = async (nId: ID): Promise<Notification> => {
-  const { data } = await useFetch(`${config.BASE_URL}/notifications`, {
+  const { data } = await useFetch(`${config.BASE_URL_API}/notifications`, {
     method: 'PATCH',
     headers: {
       token: user.value.token,

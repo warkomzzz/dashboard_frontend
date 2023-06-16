@@ -90,6 +90,7 @@
 </template>
 
 <script setup lang="ts">
+import Swal from 'sweetalert2'
 import { useDevice } from '../composables/useDevice'
 import { Average } from '../interfaces/data'
 import { useData } from '../composables/useData'
@@ -118,16 +119,27 @@ const disabledDate = (time) => {
 
 const { fetchHistory, tableData, tableAverage } = useData()
 const fetchHistoryData = async () => {
-  pending.value = true
-  const data = await fetchHistory(
-    '/user-history-data',
-    deviceSelected.value,
-    date.value[0],
-    date.value[1],
-    variable.value
-  )
-  addDatatoChart(data.data)
-  pending.value = false
+  try {
+    if (!variable.value || !date.value) return
+    pending.value = true
+    const data = await fetchHistory(
+      '/user-history-data',
+      deviceSelected.value!,
+      date.value[0],
+      date.value[1],
+      variable.value
+    )
+    addDatatoChart(data.data)
+    pending.value = false
+  } catch (error) {
+    pending.value = false
+    Swal.fire({
+      icon: 'error',
+      title: 'Oops...',
+      text: 'Algo salio mal!',
+    })
+
+  }
 }
 
 const datas = ref<Datas[]>([])

@@ -7,7 +7,7 @@ import { useDevicesStore } from '~~/store/devices'
 const { user } = useAuth()
 const getDevices = async (): Promise<Device[]> => {
   const { data, error } = await useFetch<Device[]>(
-    `${config.BASE_URL}/user-device`,
+    `${config.BASE_URL_API}/user-device`,
     {
       headers: {
         token: user.value.token,
@@ -18,7 +18,7 @@ const getDevices = async (): Promise<Device[]> => {
   return data.value as Device[]
 }
 const selectDevice = async (): Promise<Device> => {
-  const { data } = await useFetch(`${config.BASE_URL}/defualt-device`, {
+  const { data } = await useFetch(`${config.BASE_URL_API}/defualt-device`, {
     method: 'PATCH',
     headers: {
       token: user.value.token,

@@ -75,7 +75,7 @@ const showNotifications = ref(false)
         <BaseButton
           class="p-1"
           color="red"
-          @click="readNotification(notification._id)"
+          @click="readNotification(notification.id)"
         >
           <template #name>
             <IconTrash size="25" />

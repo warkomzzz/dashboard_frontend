@@ -24,7 +24,7 @@ export const useAuth = () => {
   }
 
   const validateJWT = async () => {
-    const { data, error } = await useFetch(`${config.BASE_URL}/token`, {
+    const { data, error } = await useFetch(`${config.BASE_URL_API}/token`, {
       headers: {
         token: user.value.token,
       },

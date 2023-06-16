@@ -59,10 +59,13 @@ const data = computed(() => ({
       label: false,
       backgroundColor: ncconfig.value.fontColor,
       borderColor: ncconfig.value.fontColor,
-      borderWidth: 1,
       hoverBackgroundColor: '#cc0000',
       hoverBorderColor: '#cc0000',
       data: datas.value,
+      tension: 0.1,
+      fill: false,
+      borderWidth: 1,
+      pointRadius: 1
     },
   ],
 }))
@@ -114,8 +117,8 @@ const options = computed(() => ({
         title: (context) => {
           const dateValue = toDate(context[0].parsed.x)
           return new Intl.DateTimeFormat('es-ES', {
-            dateStyle: 'full',
-            timeStyle: 'long',
+            dateStyle: 'short',
+            timeStyle: 'short',
           }).format(dateValue)
         },
         label: (context) => {

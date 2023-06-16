@@ -1,6 +1,6 @@
 <template>
   <aside
-    class="bg-gradient-to-t to-cyan-800 from-blue-800 w-56 fixed inset-0 z-50 mt-20 ml-4 h-[calc(100vh-90px)] rounded-xl transition-transform duration-300 lg:translate-x-0"
+    class="bg-gradient-to-t to-cyan-800 from-blue-800 w-56 fixed inset-0 z-[9999] mt-20 ml-4 h-[calc(100vh-90px)] rounded-xl transition-transform duration-300 lg:translate-x-0"
     :class="[
       style[mobilePosition],
       state.open ? 'translate-x-0' : '-translate-x-80',
