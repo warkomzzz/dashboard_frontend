@@ -156,7 +156,6 @@ const lastDataFunction = async () => {
     const res = await lastData(props.config.selectedDevice.dId, props.config.variable)
     value.value = res.lastdata?.value
   } catch (error) {
-    console.log(error)
     Swal.fire({
       icon: 'error',
       title: 'Oops...',
@@ -227,7 +226,6 @@ const resetFunction = () => {
 
 const procesAdminReceivedData = (data: Payload) => {
   time.value = Date.now()
-  console.log(data)
   value.value = data?.value
 
   setTimeout(() => {
