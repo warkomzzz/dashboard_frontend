@@ -48,10 +48,10 @@ const resetFunction = (reset) => {
   }
 }
 onMounted(() => {
-  eventBus.on('reset', resetFunction)
+  eventBus.on(`reset/${ncconfig.value.variable}`, resetFunction)
 })
 onBeforeUnmount(() => {
-  eventBus.off('reset')
+  eventBus.off(`reset/${ncconfig.value.variable}`)
 })
 const data = computed(() => ({
   datasets: [

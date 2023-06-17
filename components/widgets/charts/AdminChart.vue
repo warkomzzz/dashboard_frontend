@@ -57,7 +57,7 @@
       </div>
       <LineChart
         v-if="isMounted"
-        :ncconfig="config"
+        :ncconfig="props.config"
         :datas="datas"
         class="max-h-[300px]"
       />
@@ -218,7 +218,7 @@ const getUserData = async () => {
 const reset = ref(false)
 const resetFunction = () => {
   reset.value = true
-  eventBus.emit('reset', reset.value)
+  eventBus.emit(`reset/${props.config.variable}`, reset.value)
   setTimeout(() => {
     reset.value = false
     eventBus.emit('reset', reset.value)
