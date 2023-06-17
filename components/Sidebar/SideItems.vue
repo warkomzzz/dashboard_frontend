@@ -18,7 +18,7 @@ import {
   IconDatabase,
   IconMail,
 } from '@tabler/icons-vue'
-import sidenavItem from '~/components/Sidebar/SideItem.vue'
+import sidenavItem from '~/components/Sidebar/Sideitem.vue'
 </script>
 
 <style></style>
