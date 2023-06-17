@@ -1,83 +1,98 @@
-<template>
-  <div class="w-full flex flex-wrap gap-4 mt-4">
-    <div class="w-full flex-column">
-      <CardContainer class="pt-1">
-        <template #main>
-          <h1
-            class="text-2xl text-center text-gray-500 dark:text-white font-bold"
-          >
-            {{ deviceSelected?.plantName }}
-          </h1>
-        </template>
-      </CardContainer>
-      <draggabble
-        v-model="array"
-        tag="div"
-        class="w-full flex flex-wrap gap-4 mt-4"
-        item-key="variable"
-        handle=".handle"
-      >
-        <template #item="{ element: widget }">
-          <div class="min-w-[300px] flex-1 relative" :class="widget.width">
-            <IconDragDrop
-              class="handle absolute top-3 left-3 z-50 cursor-move"
-            />
-            <rtnumberchart
-              v-if="widget.widget === 'numberchart'"
-              :config="fixWidget(widget)"
-            />
-            <indicatorWidget
-              v-if="widget.widget === 'indicator'"
-              :config="fixWidget(widget)"
-            />
-            <switchwidget v-if="widget.widget === 'switch'" :config="widget" />
-            <buttonwidget
-              v-if="widget.widget === 'button'"
-              :config="fixWidget(widget)"
-            />
-          </div>
-        </template>
-      </draggabble>
-    </div>
-  </div>
-</template>
-
 <script setup lang="ts">
-import draggabble from 'vuedraggable'
-import { IconDragDrop } from '@tabler/icons-vue'
-import { Widget } from '../interfaces/device'
-import { useDevice } from '../composables/useDevice'
-import rtnumberchart from '~/components/widgets/charts/AdminChart.vue'
-import indicatorWidget from '~/components/widgets/indicator/IndicatorWidget.vue'
-import switchwidget from '~/components/widgets/switch/index.vue'
-import buttonwidget from '~/components/widgets/button/index.vue'
-
+import  { IconLogout } from '@tabler/icons-vue'
 definePageMeta({
-  title: 'Dashboard',
-  description: 'Dashboard page',
+  title: 'Home',
+  description: 'Home page',
   middleware: ['authentication'],
 })
-const { deviceSelected } = useDevice()
-const array = ref<Widget[]>()
-
-watch(
-  () => deviceSelected.value?.template.widgets,
-  () => {
-      array.value = deviceSelected.value?.template.widgets
-  },
-  { immediate: true }
-  )
-
-const fixWidget = (widget: Widget) => {
-  const widgetCopy = JSON.parse(JSON.stringify(widget))
-  widgetCopy.selectedDevice.dId = deviceSelected.value?.dId
-  widgetCopy.selectedDevice.name = deviceSelected.value?.name
-  widgetCopy.selectedDevice.plantId = deviceSelected.value?.plantId
-
-  if (widgetCopy.widget === 'numberchart') {
-    widgetCopy.demo = false
-  }
-
-  return widgetCopy
-}
 </script>
+
+<template class="h-screen">
+  <div>
+
+    <header class="bg-gradient-to-tl to-cyan-800 from-blue-800 h-auto p-4">
+      <div class="flex justify-between items-center">
+        <img
+          src="@/static/img/logo_ingelsa_negro_Mesa_de_trabajo_1_copia_2_pgrppw.svg"
+          alt="app-logo"
+          class="w-48 rounded-md h-20"
+        />
+        <h3
+          class="text-xl dark:text-white text-white font-extrabold text-center"
+        >
+          INGELSA DATA I3 V2.1
+        </h3>
+        <div class="flex items-center">
+          <NotificationList color-icon="text-white"/>
+          <BaseButton
+            class="p-2 flex items-center justify-center"
+            @click="logout()"
+          >
+            <template #name>
+              <IconLogout size="25"/>
+              <p class="text-xs">Cerrar sesión</p>
+            </template>
+          </BaseButton>
+        </div>
+      </div>
+
+    </header>
+
+    <main class="min-h-[calc(100vh-264px)]">
+      <section class="flex flex-wrap justify-center gap-4 my-10">
+        <CardContainer class="flex flex-col hover:bg-slate-200 cursor-pointer w-80 justify-center items-center">
+          <template #main>
+            <img src="@/static/img/manual.svg" width="70" height="70" alt="Manual"/>
+            <h4>Manuales</h4>
+          </template>
+        </CardContainer>
+        <CardContainer class="flex flex-col hover:bg-slate-200 cursor-pointer w-80 justify-center items-center">
+          <template #main>
+            <img src="@/static/img/documentos.svg" width="70" height="70" alt="Manual"/>
+            <h4>Documentos</h4>
+          </template>
+        </CardContainer>
+        <CardContainer class="flex flex-col hover:bg-slate-200 cursor-pointer w-80 justify-center items-center">
+          <template #main>
+            <img src="@/static/img/planos.svg" width="70" height="70" alt="Manual"/>
+            <h4>Planos</h4>
+          </template>
+        </CardContainer>
+        <CardContainer class="flex flex-col hover:bg-slate-200 cursor-pointer w-80 justify-center items-center">
+          <template #main>
+            <img src="@/static/img/respaldo.svg" width="70" height="70" alt="Manual"/>
+            <h4>Respaldo</h4>
+          </template>
+        </CardContainer>
+        <CardContainer class="flex flex-col hover:bg-slate-200 cursor-pointer w-80 justify-center items-center" @click="$router.push('/iot')">
+          <template #main>
+            <img src="@/static/img/iot.svg" width="70" height="70" alt="Manual"/>
+            <h4>IoT</h4>
+          </template>
+        </CardContainer>
+        <CardContainer class="flex flex-col hover:bg-slate-200 cursor-pointer w-80 justify-center items-center">
+          <template #main>
+            <img src="@/static/img/certification.svg" width="70" height="70" alt="Manual"/>
+            <h4>Certificaciones</h4>
+          </template>
+        </CardContainer>
+        <CardContainer class="flex flex-col hover:bg-slate-200 cursor-pointer w-80 justify-center items-center">
+          <template #main>
+            <img src="@/static/img/contact.svg" width="70" height="70" alt="Manual"/>
+            <h4>Contacto</h4>
+          </template>
+        </CardContainer>
+        <CardContainer class="flex flex-col hover:bg-slate-200 cursor-pointer w-80 justify-center items-center">
+          <template #main>
+            <img src="@/static/img/machine-learning.svg" width="70" height="70" alt="Manual"/>
+            <h4>Machine Learning</h4>
+          </template>
+        </CardContainer>
+      </section>
+    </main>
+
+    <footer class="py-11 bg-gradient-to-tl to-cyan-800 from-blue-800 h-auto w-full">
+      <h3 class="text-white text-center">Ingelsa Chile 2023</h3>
+    </footer>
+  </div>
+</template>

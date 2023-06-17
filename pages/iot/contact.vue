@@ -64,7 +64,14 @@
 <script lang="ts" setup>
 import type { FormInstance, FormRules } from 'element-plus'
 import Swal from 'sweetalert2'
-import { sendMessage } from '../utils/functions'
+import { sendMessage } from '~/utils/functions'
+
+definePageMeta({
+  layout: 'iot',
+  title: 'Contacto',
+  description: 'Contact page',
+  middleware: ['authentication'],
+})
 
 const formSize = ref('default')
 const ruleFormRef = ref<FormInstance>()

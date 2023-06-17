@@ -85,7 +85,7 @@ import {
 } from '@tabler/icons-vue'
 import Swal from 'sweetalert2'
 import eventBus from '~~/utils/eventBus'
-import LineChart from '@/components/Chart/LineChart.vue'
+import LineChart from '@/components/iot/Chart/LineChart.vue'
 import { fetchData, lastData } from '~~/utils/dataProvider'
 import { formatDate, getTimeAgo } from '~~/utils/functions'
 import { useHoursStore } from '~~/store/hours'

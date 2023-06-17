@@ -1,46 +1,12 @@
-<template>
-  <el-config-provider :locale="es">
-    <DashboardLayout>
-      <slot />
-    </DashboardLayout>
-  </el-config-provider>
-</template>
-
 <script setup lang="ts">
-import 'element-plus/theme-chalk/dark/css-vars.css'
-import { ElNotification } from 'element-plus'
-import { io } from 'socket.io-client'
 import es from 'element-plus/dist/locale/es.mjs'
-import config from '../utils/config'
-import { useAuth } from '../composables/useAuth'
-import eventBus from '@/utils/eventBus'
-import DashboardLayout from '~/components/Layout.vue'
-
-const { user } = useAuth()
-const socket = io(config.BASE_URL)
-socket.on('connect', () => {
-  console.log('Connected')
-})
-
-socket.on(`${user.value.userData.plantId}/sdata`, (data) => {
-  eventBus.emit(`${data.plantId}/${data.dId}/${data.variable}/sdata`, data)
-})
-
-socket.on('disconnect', () => {
-  console.log('socket disconnected')
-})
-
-socket.on(`${user.value.userData.plantId}/notif`, (data) => {
-  ElNotification({
-    title: 'Anomalia Detectada',
-    message: `El dispositivo ${data.deviceName} ha detectado una anomalia.`,
-    type: 'warning',
-  })
-})
-useGlobal()
-
-onUnmounted(() => {
-  eventBus.off('mqtt-send')
-})
 
 </script>
+
+<template>
+  <el-config-provider :locale="es">
+    <div class="bg-whiteContent">
+      <slot/>
+    </div>
+  </el-config-provider>
+</template>

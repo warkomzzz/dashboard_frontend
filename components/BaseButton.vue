@@ -1,9 +1,9 @@
 <template>
   <button
-    :type="type"
+    :type="props.type"
     class="inline-block bg-gradient-to-tl font-bold text-center text-white uppercase align-middle transition-all rounded-lg cursor-pointer leading-normal text-xs ease-in tracking-tight-rem shadow-xs bg-150 bg-x-25 hover:-translate-y-px active:opacity-85 hover:shadow-md"
     :class="[
-      color === 'blue'
+      props.color === 'blue'
         ? 'from-blue-700 to-cyan-500'
         : color === 'red'
         ? 'from-red-600 to-orange-600'
@@ -20,17 +20,11 @@
   </button>
 </template>
 
-<script setup>
-const props = defineProps({
-  type: {
-    type: String,
-    default: 'button',
-  },
-  color: {
-    type: String,
-    default: 'blue',
-  },
-})
+<script setup lang="ts">
 
-const { type, color } = toRefs(props)
+interface Props {
+  type?: string
+  color?: string
+}
+const props = defineProps<Props>()
 </script>

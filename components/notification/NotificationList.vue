@@ -5,6 +5,12 @@ import { unixToDate } from '~~/utils/functions'
 
 const { notifications, readNotification } = useNotification()
 const showNotifications = ref(false)
+
+interface Props {
+  colorIcon?: string
+}
+
+const props = defineProps<Props>();
 </script>
 
 <template>
@@ -21,7 +27,7 @@ const showNotifications = ref(false)
         data-popover-target="notifications-menu"
         @click="showNotifications = !showNotifications"
       >
-        <IconBellFilled class="text-gray-500 dark:text-white" />
+        <IconBellFilled :class="props.colorIcon" class="dark:text-white" />
         <span
           v-if="notifications.length > 0"
           class="absolute top-2 right-2 flex h-2 w-2"

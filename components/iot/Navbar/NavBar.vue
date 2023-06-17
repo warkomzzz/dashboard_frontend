@@ -42,7 +42,7 @@
             alt="logo"
           />
           <el-select
-            v-if="$route.fullPath === '/'"
+            v-if="$route.fullPath === '/iot'"
             v-model="hourValue"
             class="w-full sm:w-[150px]"
             @change="useHoursStore().setHour(hourValue)"
@@ -54,10 +54,10 @@
               :value="item.value"
             />
           </el-select>
-          <el-select
+          <!-- <el-select
             v-if="
               user.userData.role === 'supervisor' &&
-              ($route.fullPath === '/' || $route.fullPath === '/data')
+              ($route.fullPath === '/iot' || $route.fullPath === '/iot/data')
             "
             v-model="selected"
             class="w-full sm:w-[150px]"
@@ -69,8 +69,8 @@
               :label="item.name"
               :value="item.dId"
             />
-          </el-select>
-          <NotificationList />
+          </el-select> -->
+          <NotificationList color-icon="text-gray-500"/>
           <BaseButton
             class="p-1 flex items-center justify-center"
             color=""
@@ -96,9 +96,9 @@
 <script setup lang="ts">
 import { IconMenu2, IconDotsVertical, IconLogout } from '@tabler/icons-vue'
 import Swal from 'sweetalert2'
-import { useDevice } from '../../composables/useDevice'
+import { useDevice } from '~/composables/useDevice'
 
-import { useAuth } from '../../composables/useAuth'
+import { useAuth } from '~/composables/useAuth'
 import { useHoursStore } from '~~/store/hours'
 
 import { HOURS } from '~~/utils/constant'
@@ -107,18 +107,6 @@ const { deviceSelected, devices } = useDevice()
 const { user } = useAuth()
 
 const hourValue = ref<number>(60)
-/* const selected = ref(devicesStore.getSelectedUserDevice.dId) */
-/* const handleDevices = () => {
-  try {
-    devicesStore.selectDeviceBySupervisor(selected.value)
-  } catch (error) {
-    Swal.fire({
-      icon: 'error',
-      title: 'Oops...',
-      text: 'Algo salió mal!'
-    })
-  }
-} */
 
 const logout = () => {
   Swal.fire({

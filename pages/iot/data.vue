@@ -91,14 +91,15 @@
 
 <script setup lang="ts">
 import Swal from 'sweetalert2'
-import { useDevice } from '../composables/useDevice'
-import { Average } from '../interfaces/data'
-import { useData } from '../composables/useData'
-import LineChart from '~~/components/Chart/LineChart.vue'
-import { formatDate, downloadFile } from '~~/utils/functions'
-import eventBus from '~~/utils/eventBus'
+import { useDevice } from '~/composables/useDevice'
+import { Average } from '~/interfaces/data'
+import { useData } from '~/composables/useData'
+import LineChart from '~/components/iot/Chart/LineChart.vue'
+import { formatDate, downloadFile } from '~/utils/functions'
+import eventBus from '~/utils/eventBus'
 
 definePageMeta({
+  layout: 'iot',
   title: 'Data',
   description: 'Data page',
   middleware: ['authentication'],

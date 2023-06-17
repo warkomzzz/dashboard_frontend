@@ -9,7 +9,7 @@
     <div class="flex flex-col w-full">
       <div class="relative flex justify-center pt-2 pr-3 pl-3 pb-4 z-40">
         <img
-          src="../../static/img/logo_ingelsa_negro_Mesa_de_trabajo_1_copia_2_pgrppw.svg"
+          src="@/static/img/logo_ingelsa_negro_Mesa_de_trabajo_1_copia_2_pgrppw.svg"
           alt="app-logo"
           class="w-48 rounded-md h-20"
         />
@@ -35,7 +35,7 @@
 
 <script setup>
 import { Sunny, Moon } from '@element-plus/icons-vue'
-import sidenavItems from '~/components/Sidebar/SideItems.vue'
+import sidenavItems from '~/components/iot/Sidebar/SideItems.vue'
 
 const props = defineProps({
   mobilePosition: {
