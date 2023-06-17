@@ -61,7 +61,7 @@
         :datas="datas"
         class="max-h-[300px]"
       />
-      <div
+      <!-- <div
         v-if="props.config.variableFullName.slice(0, 5) !== 'NIVEL'"
         class="flex justify-between items-center w-full text-[#67748E] dark:text-slate-300 px-4 py-2"
       >
@@ -69,7 +69,7 @@
         <span class="text-lg text-[#67748E] dark:text-slate-300"
           >{{ Totalizator }} m<sup>3</sup></span
         >
-      </div>
+      </div> -->
     </template>
   </CardContainer>
 </template>
@@ -135,7 +135,7 @@ watch(
   }
 )
 const datas = ref<Data[]>([])
-const Totalizator = ref(0)
+/* const Totalizator = ref(0) */
 
 onMounted(async () => {
   await lastDataFunction()
@@ -188,8 +188,8 @@ const getUserData = async () => {
       chartTimeAgo: hour.value,
     }
     try {
-      const { data, totalizator } = await fetchData(params)
-      Totalizator.value = totalizator.value
+      const { data /* totalizator */ } = await fetchData(params)
+      /* Totalizator.value = totalizator.value */
       /* Totalizador() */
       datas.value = []
       data.forEach((element) => {
