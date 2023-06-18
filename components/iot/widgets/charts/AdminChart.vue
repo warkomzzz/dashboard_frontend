@@ -57,7 +57,7 @@
       </div>
       <LineChart
         v-if="isMounted"
-        :ncconfig="config"
+        :ncconfig="props.config"
         :datas="datas"
         class="max-h-[300px]"
       />
@@ -135,7 +135,7 @@ watch(
   }
 )
 const datas = ref<Data[]>([])
-const Totalizator = ref(0)
+const Totalizator = ref()
 
 onMounted(async () => {
   await lastDataFunction()
@@ -156,7 +156,6 @@ const lastDataFunction = async () => {
     const res = await lastData(props.config.selectedDevice.dId, props.config.variable)
     value.value = res.lastdata?.value
   } catch (error) {
-    console.log(error)
     Swal.fire({
       icon: 'error',
       title: 'Oops...',
@@ -190,8 +189,7 @@ const getUserData = async () => {
     }
     try {
       const { data, totalizator } = await fetchData(params)
-      Totalizator.value = totalizator.value
-      /* Totalizador() */
+      Totalizator.value = totalizator
       datas.value = []
       data.forEach((element) => {
         const aux = []
@@ -218,7 +216,7 @@ const getUserData = async () => {
 const reset = ref(false)
 const resetFunction = () => {
   reset.value = true
-  eventBus.emit('reset', reset.value)
+  eventBus.emit(`reset/${props.config.variable}`, reset.value)
   setTimeout(() => {
     reset.value = false
     eventBus.emit('reset', reset.value)
@@ -227,7 +225,6 @@ const resetFunction = () => {
 
 const procesAdminReceivedData = (data: Payload) => {
   time.value = Date.now()
-  console.log(data)
   value.value = data?.value
 
   setTimeout(() => {
