@@ -155,6 +155,7 @@ const configs = computed(() => {
     yAxismin: widget.value ? widget.value.yAxismin : 0,
     yAxismax: widget.value ? widget.value.yAxismax : 1000,
     unit: widget.value ? widget.value.unit : '',
+    variable: widget.value ? widget.value.variable : '',
     fontColor: '#F56565',
   }
 })
@@ -162,10 +163,10 @@ const configs = computed(() => {
 const reset = ref(false)
 const resetFunction = () => {
   reset.value = true
-  eventBus.emit('reset', reset.value)
+  eventBus.emit(`reset/${widget.value?.variable}`, reset.value)
   setTimeout(() => {
     reset.value = false
-    eventBus.emit('reset', reset.value)
+    eventBus.emit(`reset/${widget.value?.variable}`, reset.value)
   }, 100)
 }
 

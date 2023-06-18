@@ -31,25 +31,29 @@ export const useDevice = () => {
   const store = useDevicesStore()
   const { devices, deviceSelected } = storeToRefs(store)
   const queryClient = useQueryClient()
-  const { isLoading, data } = useQuery(['devices'], () => getDevices())
+  const { isLoading, data } = useQuery(['devices'], () => getDevices(), {
+    staleTime: 1000 * 60 * 5,
+  })
 
   const deviceMutation = useMutation(selectDevice, {
     onSuccess: (device) => {
       queryClient.invalidateQueries({
-        queryKey: ['user-device'],
+        queryKey: ['devices'],
         exact: false,
       })
-      store.setDeviceSelected()
-      queryClient.refetchQueries(['user-device'], {
+      queryClient.refetchQueries(['devices'], {
         exact: false,
       })
 
-      queryClient.setQueryData(['user-device', device._id], device)
+      queryClient.setQueryData(['devices', device.id], device)
     },
   })
 
   watch(data, (devices) => {
-    if (devices) store.setDevices(devices)
+    if (devices) {
+      store.setDevices(devices)
+      store.setDeviceSelected()
+    }
   })
 
   return {

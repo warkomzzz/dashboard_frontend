@@ -63,7 +63,7 @@ const array = ref<Widget[]>()
 watch(
   () => deviceSelected.value?.template.widgets,
   () => {
-      array.value = deviceSelected.value?.template.widgets
+    array.value = deviceSelected.value?.template.widgets
   },
   { immediate: true }
   )
