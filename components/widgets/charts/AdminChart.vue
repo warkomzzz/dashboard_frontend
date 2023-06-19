@@ -189,7 +189,7 @@ const getUserData = async () => {
     }
     try {
       const { data, totalizator } = await fetchData(params)
-      Totalizator.value = totalizator.toFixed(2)
+      Totalizator.value = totalizator
       datas.value = []
       data.forEach((element) => {
         const aux = []
