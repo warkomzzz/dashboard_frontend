@@ -11,6 +11,8 @@
         ? 'from-emerald-500 to-teal-400'
         : color === 'orange'
         ? 'from-orange-500 to-yellow-500'
+        : color === 'yellow'
+        ? 'from-yellow-500 to-lime-500'
         : color === 'gray'
         ? 'from-slate-600 to-slate-300'
         : 'from-blue-500 to-violet-500',
