@@ -67,7 +67,7 @@
       >
         <span>Totalizador</span>
         <span class="text-[#67748E] dark:text-slate-300"
-          >{{ Totalizator.toFixed(2) }} m<sup>3</sup></span
+          >{{ Totalizator }} m<sup>3</sup></span
         >
       </div>
     </template>
@@ -189,7 +189,7 @@ const getUserData = async () => {
     }
     try {
       const { data, totalizator } = await fetchData(params)
-      Totalizator.value = totalizator
+      Totalizator.value = totalizator.toFixed(2)
       datas.value = []
       data.forEach((element) => {
         const aux = []
