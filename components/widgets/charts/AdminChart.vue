@@ -66,8 +66,8 @@
         class="flex justify-between items-center w-full text-[#67748E] dark:text-slate-300 px-4 py-2"
       >
         <span>Totalizador</span>
-        <span class="text-lg text-[#67748E] dark:text-slate-300"
-          >{{ Totalizator }} m<sup>3</sup></span
+        <span class="text-[#67748E] dark:text-slate-300"
+          >{{ Totalizator.toFixed(2) }} m<sup>3</sup></span
         >
       </div>
     </template>
