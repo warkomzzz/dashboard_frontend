@@ -5,7 +5,7 @@ import es from 'element-plus/dist/locale/es.mjs'
 
 <template>
   <el-config-provider :locale="es">
-    <div class="bg-whiteContent">
+    <div class="bg-white">
       <slot/>
     </div>
   </el-config-provider>

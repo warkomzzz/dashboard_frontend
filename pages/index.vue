@@ -10,7 +10,7 @@ definePageMeta({
 <template class="h-screen">
   <div class="h-screen flex flex-col justify-between">
 
-    <header class="bg-[#026688] h-auto p-2">
+    <header class="bg-[#041e42] h-auto p-2">
       <div class="flex justify-between items-center">
         <img
           src="@/static/img/logo_ingelsa_negro_Mesa_de_trabajo_1_copia_2_pgrppw.svg"
@@ -44,7 +44,7 @@ definePageMeta({
           <template #main>
             <a href="" class="flex flex-col justify-center items-center">
               <img src="@/static/img/manual.svg" width="70" height="70" alt="Manual"/>
-              <h4>Manuales</h4>
+              <h4 class="text-slate-600 font-extrabold">Manuales</h4>
             </a>
           </template>
         </CardContainer>
@@ -52,7 +52,7 @@ definePageMeta({
           <template #main>
             <a href="" class="flex flex-col justify-center items-center">
               <img src="@/static/img/documentos.svg" width="70" height="70" alt="Manual"/>
-              <h4>Documentos</h4>
+              <h4 class="text-slate-600 font-extrabold">Documentos</h4>
             </a>
           </template>
         </CardContainer>
@@ -60,7 +60,7 @@ definePageMeta({
           <template #main>
             <a href="" class="flex flex-col justify-center items-center">
               <img src="@/static/img/planos.svg" width="70" height="70" alt="Manual"/>
-              <h4>Planos</h4>
+              <h4 class="text-slate-600 font-extrabold">Planos</h4>
             </a>
           </template>
         </CardContainer>
@@ -68,21 +68,21 @@ definePageMeta({
           <template #main>
             <a href="" class="flex flex-col justify-center items-center">
               <img src="@/static/img/respaldo.svg" width="70" height="70" alt="Manual"/>
-              <h4>Respaldo</h4>
+              <h4 class="text-slate-600 font-extrabold">Respaldo</h4>
             </a>
           </template>
         </CardContainer>
         <CardContainer class="hover:bg-slate-200 cursor-pointer w-80">
           <template #main>
-            <a href="" class="flex flex-col justify-center items-center">
+            <a href="#" class="flex flex-col justify-center items-center">
               <img src="@/static/img/iot.svg" width="70" height="70" alt="Manual"/>
-              <h4>IoT</h4>
+              <h4 class="text-slate-600 font-extrabold">IoT</h4>
             </a>
           </template>
         </CardContainer>
         <CardContainer class="hover:bg-slate-200 cursor-pointer w-80">
           <template #main>
-            <a href="/iot" class="flex flex-col justify-center items-center">
+            <a href="#" class="flex flex-col justify-center items-center">
               <img src="@/static/img/certification.svg" width="70" height="70" alt="Manual"/>
               <h4 class="text-slate-600 font-extrabold">Certificaciones</h4>
             </a>
@@ -90,9 +90,9 @@ definePageMeta({
         </CardContainer>
         <CardContainer class="hover:bg-slate-200 cursor-pointer w-80">
           <template #main>
-            <a href="" class="flex flex-col justify-center items-center">
+            <a href="/iot" class="flex flex-col justify-center items-center">
               <img src="@/static/img/contact.svg" width="70" height="70" alt="Manual"/>
-              <h4>Contacto</h4>
+              <h4 class="text-slate-600 font-extrabold">Contacto</h4>
             </a>
           </template>
         </CardContainer>
@@ -100,15 +100,16 @@ definePageMeta({
           <template #main>
             <a href="" class="flex flex-col justify-center items-center">
               <img src="@/static/img/machine-learning.svg" width="70" height="70" alt="Manual"/>
-              <h4>Machine Learning</h4>
+              <h4 class="text-slate-600 font-extrabold">Machine Learning</h4>
             </a>
           </template>
         </CardContainer>
       </section>
     </main>
 
-    <footer class="py-11 bg-gradient-to-tl to-cyan-800 from-blue-800 h-auto w-full">
-      <h3 class="text-white text-center">Ingelsa Chile 2023</h3>
+    <footer class="from-blue-800 h-auto w-full">
+      <hr class="mb-4 border-b-1 border-blueGray-200"/>
+      <h3 class="pb-4 text-[#64748b] text-center">Copyright © 2023 Ingelsa Chile 2023</h3>
     </footer>
   </div>
 </template>
