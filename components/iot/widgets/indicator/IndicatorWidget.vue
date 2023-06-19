@@ -1,6 +1,7 @@
 <template>
   <CardContainer
-    :title="`${config.selectedDevice.name} - ${config.variableFullName}`"
+    :title="config.variableFullName"
+    :widget="true"
     class="h-min"
   >
     <template #main>
