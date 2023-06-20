@@ -1,13 +1,13 @@
 <template>
   <ul>
+    <sidenav-item title="Inicio" to="/">
+      <IconHome />
+    </sidenav-item>
     <sidenav-item title="Dashboard" to="/iot">
       <IconDashboard />
     </sidenav-item>
     <sidenav-item title="Datos" to="/iot/data">
       <IconDatabase />
-    </sidenav-item>
-    <sidenav-item title="Contacto/Ticket" to="/iot/contact">
-      <IconMail />
     </sidenav-item>
   </ul>
 </template>
@@ -16,7 +16,7 @@
 import {
   IconDashboard,
   IconDatabase,
-  IconMail,
+  IconHome
 } from '@tabler/icons-vue'
 import sidenavItem from '~/components/iot/Sidebar/SideItem.vue'
 </script>

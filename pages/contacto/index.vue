@@ -36,7 +36,7 @@
         <el-form-item label="Asunto" prop="business">
           <el-input
             v-model="ruleForm.business"
-            placeholder="Ingrese el asunto de sus solicitud"
+            placeholder="Ingrese el motivo de su solicitud"
           />
         </el-form-item>
         <el-form-item label="Mensaje" prop="message">
@@ -109,7 +109,7 @@ import { sendMessage } from '@/utils/functions'
 
 definePageMeta({
   title: 'Contacto',
-  description: 'Contact page',
+  description: 'Pagina de contactos',
   middleware: ['authentication'],
 })
 

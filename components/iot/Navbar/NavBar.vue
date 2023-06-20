@@ -97,14 +97,11 @@
 import { IconMenu2, IconDotsVertical, IconLogout } from '@tabler/icons-vue'
 import Swal from 'sweetalert2'
 import { useDevice } from '~/composables/useDevice'
-
-import { useAuth } from '~/composables/useAuth'
 import { useHoursStore } from '~~/store/hours'
 
 import { HOURS } from '~~/utils/constant'
 
-const { deviceSelected, devices } = useDevice()
-const { user } = useAuth()
+const { deviceSelected } = useDevice()
 
 const hourValue = ref<number>(60)
 

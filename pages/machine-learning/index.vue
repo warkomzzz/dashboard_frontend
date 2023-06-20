@@ -30,5 +30,11 @@
 <script lang="ts" setup>
 import { ref } from 'vue'
 
+definePageMeta({
+  title: 'Machine Learning',
+  description: 'Pagina de Machine Learning',
+  middleware: ['authentication'],
+})
+
 const activeName = ref('1')
 </script>

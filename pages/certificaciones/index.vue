@@ -30,5 +30,11 @@
 <script lang="ts" setup>
 import { ref } from 'vue'
 
+definePageMeta({
+  title: 'Certificaciones',
+  description: 'Pagina de Certificaciones',
+  middleware: ['authentication'],
+})
+
 const activeName = ref('1')
 </script>
