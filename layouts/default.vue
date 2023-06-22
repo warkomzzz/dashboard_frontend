@@ -20,7 +20,7 @@ socket.on('connect', () => {
 })
 
 socket.on(`${user.value.userData.plantId}/sdata`, (data) => {
-  eventBus.emit(`${data.plantId}/${data.dId}/${data.variable}/sdata`, data)
+  eventBus.emit(`${data.plantId}/${data.dId}/${data.variable}/actdata`, data)
 })
 
 socket.on('disconnect', () => {
@@ -38,6 +38,7 @@ useGlobal()
 
 onUnmounted(() => {
   eventBus.off('mqtt-send')
+  socket.disconnect()
 })
 
 const logout = () => {
