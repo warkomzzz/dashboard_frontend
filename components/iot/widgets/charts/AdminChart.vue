@@ -62,7 +62,7 @@
         class="max-h-[300px]"
       />
       <div
-        v-if="props.config.variableFullName.slice(0, 5) !== 'NIVEL'"
+        v-if="!props.config.variableFullName.includes('NIVEL') || !props.config.variableFullName.includes('TEMPERATURA') || !props.config.variableFullName.includes('HUMEDAD')"
         class="flex justify-between items-center w-full text-[#67748E] dark:text-slate-300 px-4 py-2"
       >
         <span>Totalizador</span>
