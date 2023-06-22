@@ -1,79 +1,70 @@
 <script setup lang="ts">
+import 'element-plus/theme-chalk/dark/css-vars.css'
+import ManualIcon from '@/components/assets/icons/ManualIcon.vue'
+import DocumentIcon from '@/components/assets/icons/DocumentIcon.vue'
+import PlansIcon from '@/components/assets/icons/PlansIcon.vue'
+import RespaldoIcon from '@/components/assets/icons/RespaldoIcon.vue'
+import IotIcon from '@/components/assets/icons/IotIcon.vue'
+import CertificationIcon from '@/components/assets/icons/CertificationIcon.vue'
+import ContactIcon from '@/components/assets/icons/ContactIcon.vue'
+import MachineLearningIcon from '@/components/assets/icons/MachineLearning.vue'
 
 definePageMeta({
   title: 'Home',
   description: 'Home page',
   middleware: ['authentication'],
 })
+
+const cardData = [
+  {
+    title: 'Manuales',
+    icon: ManualIcon,
+    route: '/manuales',
+  }, {
+    title: 'Documentos',
+    icon: DocumentIcon,
+    route: '/documentos',
+  }, {
+    title: 'Planos',
+    icon: PlansIcon,
+    route: '/planos',
+  }, {
+    title: 'Respaldo',
+    icon: RespaldoIcon,
+    route: '/respaldos',
+  }, {
+    title: 'IoT',
+    icon: IotIcon,
+    route: '/iot',
+  }, {
+    title: 'Certificaciones',
+    icon: CertificationIcon,
+    route: '/certificaciones',
+  }, {
+    title: 'Contacto',
+    icon: ContactIcon,
+    route: '/contacto',
+  }, {
+    title: 'Machine Learning',
+    icon: MachineLearningIcon,
+    route: '/machine-learning',
+  }
+]
+
 </script>
 
 <template class="h-screen">
-  <main>
-  <section class="flex flex-wrap justify-center gap-4">
-    <CardContainer class="hover:bg-slate-200 dark:hover:bg-slate-500 cursor-pointer w-80">
-      <template #main>
-        <a href="/manuales" class="flex flex-col justify-center items-center">
-          <img src="@/static/img/manual.svg" width="70" height="70" alt="Manual"/>
-          <h4 class="text-slate-600 dark:text-white font-extrabold">Manuales</h4>
-        </a>
-      </template>
-    </CardContainer>
-    <CardContainer class="hover:bg-slate-200 dark:hover:bg-slate-500 cursor-pointer w-80">
-      <template #main>
-        <a href="/documentos" class="flex flex-col justify-center items-center">
-          <img src="@/static/img/documentos.svg" width="70" height="70" alt="Manual"/>
-          <h4 class="text-slate-600 dark:text-white font-extrabold">Documentos</h4>
-        </a>
-      </template>
-    </CardContainer>
-    <CardContainer class="hover:bg-slate-200 dark:hover:bg-slate-500 cursor-pointer w-80">
-      <template #main>
-        <a href="planos" class="flex flex-col justify-center items-center">
-          <img src="@/static/img/planos.svg" width="70" height="70" alt="Manual"/>
-          <h4 class="text-slate-600 dark:text-white font-extrabold">Planos</h4>
-        </a>
-      </template>
-    </CardContainer>
-    <CardContainer class="hover:bg-slate-200 dark:hover:bg-slate-500 cursor-pointer w-80">
-      <template #main>
-        <a href="respaldos" class="flex flex-col justify-center items-center">
-          <img src="@/static/img/respaldo.svg" width="70" height="70" alt="Manual"/>
-          <h4 class="text-slate-600 dark:text-white font-extrabold">Respaldo</h4>
-        </a>
-      </template>
-    </CardContainer>
-    <CardContainer class="hover:bg-slate-200 dark:hover:bg-slate-500 cursor-pointer w-80">
-      <template #main>
-        <a href="/iot" class="flex flex-col justify-center items-center">
-          <img src="@/static/img/iot.svg" width="70" height="70" alt="Manual"/>
-          <h4 class="text-slate-600 dark:text-white font-extrabold">IoT</h4>
-        </a>
-      </template>
-    </CardContainer>
-    <CardContainer class="hover:bg-slate-200 dark:hover:bg-slate-500 cursor-pointer w-80">
-      <template #main>
-        <a href="certificaciones" class="flex flex-col justify-center items-center">
-          <img src="@/static/img/certification.svg" width="70" height="70" alt="Manual"/>
-          <h4 class="text-slate-600 dark:text-white font-extrabold">Certificaciones</h4>
-        </a>
-      </template>
-    </CardContainer>
-    <CardContainer class="hover:bg-slate-200 dark:hover:bg-slate-500 cursor-pointer w-80">
-      <template #main>
-        <a href="contacto" class="flex flex-col justify-center items-center">
-          <img src="@/static/img/contact.svg" width="70" height="70" alt="Manual"/>
-          <h4 class="text-slate-600 dark:text-white font-extrabold">Contacto</h4>
-        </a>
-      </template>
-    </CardContainer>
-    <CardContainer class="hover:bg-slate-200 dark:hover:bg-slate-500 cursor-pointer w-80">
-      <template #main>
-        <a href="machine-learning" class="flex flex-col justify-center items-center">
-          <img src="@/static/img/machine-learning.svg" width="70" height="70" alt="Manual"/>
-          <h4 class="text-slate-600 dark:text-white font-extrabold">Machine Learning</h4>
-        </a>
-      </template>
-    </CardContainer>
-  </section>
-</main>
+  <main class="my-4">
+    <section class="flex flex-wrap justify-center gap-4">
+      <CardContainer
+        v-for="item in cardData" :key="item.title"
+        class="hover:bg-slate-200 dark:hover:bg-slate-500 cursor-pointer w-80 flex flex-col justify-center items-center"
+        @click="$router.push(item.route)">
+        <template #main>
+          <component :is="item.icon" class="w-20" />
+          <h4 class="text-slate-600 dark:text-white font-extrabold">{{ item.title }}</h4>
+        </template>
+      </CardContainer>
+    </section>
+  </main>
 </template>

@@ -1,40 +1,17 @@
 <template>
-  <CardContainer class="w-[80%] mx-auto my-10" >
-    <template #main>
-      <el-collapse v-model="activeName">
-        <el-collapse-item title="Manual 1" name="1">
-          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusantium suscipit amet sequi provident officia error dolorum vitae corporis consequatur, nulla quo dolore adipisci voluptas a, est incidunt? Cum, ut saepe?</p>
-          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusantium suscipit amet sequi provident officia error dolorum vitae corporis consequatur, nulla quo dolore adipisci voluptas a, est incidunt? Cum, ut saepe?</p>
-          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusantium suscipit amet sequi provident officia error dolorum vitae corporis consequatur, nulla quo dolore adipisci voluptas a, est incidunt? Cum, ut saepe?</p>
-        </el-collapse-item>
-        <el-collapse-item title="Manual 2" name="2">
-          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusantium suscipit amet sequi provident officia error dolorum vitae corporis consequatur, nulla quo dolore adipisci voluptas a, est incidunt? Cum, ut saepe?</p>
-          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusantium suscipit amet sequi provident officia error dolorum vitae corporis consequatur, nulla quo dolore adipisci voluptas a, est incidunt? Cum, ut saepe?</p>
-          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusantium suscipit amet sequi provident officia error dolorum vitae corporis consequatur, nulla quo dolore adipisci voluptas a, est incidunt? Cum, ut saepe?</p>
-        </el-collapse-item>
-        <el-collapse-item title="Manual 3" name="3">
-          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusantium suscipit amet sequi provident officia error dolorum vitae corporis consequatur, nulla quo dolore adipisci voluptas a, est incidunt? Cum, ut saepe?</p>
-          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusantium suscipit amet sequi provident officia error dolorum vitae corporis consequatur, nulla quo dolore adipisci voluptas a, est incidunt? Cum, ut saepe?</p>
-          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusantium suscipit amet sequi provident officia error dolorum vitae corporis consequatur, nulla quo dolore adipisci voluptas a, est incidunt? Cum, ut saepe?</p>
-        </el-collapse-item>
-        <el-collapse-item title="Manual 4" name="4">
-          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusantium suscipit amet sequi provident officia error dolorum vitae corporis consequatur, nulla quo dolore adipisci voluptas a, est incidunt? Cum, ut saepe?</p>
-          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusantium suscipit amet sequi provident officia error dolorum vitae corporis consequatur, nulla quo dolore adipisci voluptas a, est incidunt? Cum, ut saepe?</p>
-          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusantium suscipit amet sequi provident officia error dolorum vitae corporis consequatur, nulla quo dolore adipisci voluptas a, est incidunt? Cum, ut saepe?</p>
-        </el-collapse-item>
-      </el-collapse>
-    </template>
-  </CardContainer>
+  <div class="flex flex-col items-center justify-center">
+    <img class="motion-safe:animate-bounce" src="https://res.cloudinary.com/dwnzoup02/image/upload/v1683226647/assets_project/logo_ingelsa_Mesa_de_trabajo_1_copia_2_td7wui.png" width="200" height="200" alt="Ingelsa Logo"/>
+    <h1 class="text-4xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-[#026688] to-[#f3c675] mb-4">Proximamente</h1>
+    <h4 class="text-[#026688] dark:text-[#f3c675]">
+      Estamos trabajando en esta sección, pronto estará disponible.
+    </h4>
+  </div>
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue'
-
 definePageMeta({
   title: 'Machine Learning',
   description: 'Pagina de Machine Learning',
   middleware: ['authentication'],
 })
-
-const activeName = ref('1')
 </script>

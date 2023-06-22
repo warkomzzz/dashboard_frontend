@@ -30,7 +30,7 @@ const props = defineProps<Props>();
         <IconBellFilled :class="props.colorIcon" class="dark:text-white" />
         <span
           v-if="notifications.length > 0"
-          class="absolute top-2 right-2 flex h-2 w-2"
+          class="absolute sm:top-2 sm:right-2 right-[16rem] top-[0.5rem] flex h-2 w-2"
         >
           <span
             class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"

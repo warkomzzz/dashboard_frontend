@@ -1,11 +1,12 @@
 <template>
-  <CardContainer title="Formulario de contacto" class="w-[80%] mx-auto">
+  <CardContainer title="Formulario de contacto" class="w-[80%] mx-auto my-4">
     <template #main>
       <el-form
         ref="ruleFormRef"
         :model="ruleForm"
         :rules="rules"
         label-width="120px"
+        label-position="top"
         class="demo-ruleForm"
         :size="formSize"
         status-icon
@@ -43,12 +44,12 @@
           <el-input v-model="ruleForm.message" type="textarea" />
         </el-form-item>
         <el-form-item>
-          <div class="flex gap-1">
-            <BaseButton class="p-2" @click="submitForm(ruleFormRef)">
+          <div class="flex gap-1 justify-center w-full">
+            <BaseButton class="py-2 px-6" color="blue" @click="submitForm(ruleFormRef)">
               <template #name>Enviar</template>
             </BaseButton>
             <BaseButton
-              class="p-2"
+              class="py-2 px-6"
               color="gray"
               @click="resetForm(ruleFormRef)"
             >
@@ -85,7 +86,7 @@
             <p class="text-sm text-center text-gray-500">+56 9 52510554</p>
           </main>
         </section>
-        <section class="w-[23%] min-w-[210px] flex flex-col items-center justify-center p-3 gap-2">
+        <section class="w-[23%] min-w-[210px] border-r-2 flex flex-col items-center justify-center p-3 gap-2">
           <header class="rounded-full p-5 bg-cyan-700 w-fit">
             <IconUserCircle class="w-6 h-6" color="#FFF"/>
           </header>

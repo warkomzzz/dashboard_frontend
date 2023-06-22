@@ -65,6 +65,7 @@ watch(
   () => deviceSelected.value?.template.widgets,
   () => {
     array.value = deviceSelected.value?.template.widgets
+    console.log(array.value)
   },
   { immediate: true }
   )

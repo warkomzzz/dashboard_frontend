@@ -1,4 +1,4 @@
-import { useQuery, useQueryClient, useMutation } from '@tanstack/vue-query'
+import { useQuery } from '@tanstack/vue-query'
 import { storeToRefs } from 'pinia'
 import type { Device } from '../interfaces/device'
 import { useAuth } from './useAuth'
@@ -18,8 +18,7 @@ const getDevices = async (): Promise<Device[]> => {
   return data.value as Device[]
 }
 const selectDevice = async (): Promise<Device> => {
-  const { data } = await useFetch(`${config.BASE_URL_API}/defualt-device`, {
-    method: 'PATCH',
+  const { data } = await useFetch(`${config.BASE_URL_API}/default-device`, {
     headers: {
       token: user.value.token,
     },
@@ -30,37 +29,30 @@ const selectDevice = async (): Promise<Device> => {
 export const useDevice = () => {
   const store = useDevicesStore()
   const { devices, deviceSelected } = storeToRefs(store)
-  const queryClient = useQueryClient()
   const { isLoading, data } = useQuery(['devices'], () => getDevices(), {
     staleTime: 1000 * 60 * 5,
   })
 
-  const deviceMutation = useMutation(selectDevice, {
-    onSuccess: (device) => {
-      queryClient.invalidateQueries({
-        queryKey: ['devices'],
-        exact: false,
-      })
-      queryClient.refetchQueries(['devices'], {
-        exact: false,
-      })
-
-      queryClient.setQueryData(['devices', device.id], device)
-    },
+  const defaultDevice = useQuery(['defaultDevice'], () => selectDevice(), {
+    staleTime: 1000 * 60 * 5,
   })
 
   watch(data, (devices) => {
     if (devices) {
       store.setDevices(devices)
-      store.setDeviceSelected()
     }
-  })
+  }, {immediate: true})
+
+  watch(defaultDevice.data, (device) => {
+    if (device) {
+      store.setDeviceSelected(device)
+    }
+  }, {immediate: true})
 
   return {
     devices,
     deviceSelected,
     isLoading,
-    deviceMutation,
   }
 
   /* async getDevicesBySupervisor () {

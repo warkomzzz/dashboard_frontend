@@ -1,11 +1,44 @@
 <script setup lang="ts">
-import 'element-plus/theme-chalk/dark/css-vars.css'
-import  { IconLogout } from '@tabler/icons-vue'
-import { Sunny, Moon } from '@element-plus/icons-vue'
+import { IconDotsVertical, IconLogout } from '@tabler/icons-vue'
 import es from 'element-plus/dist/locale/es.mjs'
+import { Sunny, Moon } from '@element-plus/icons-vue'
+import 'element-plus/theme-chalk/dark/css-vars.css'
+import { ElNotification } from 'element-plus'
+import { io } from 'socket.io-client'
 import Swal from 'sweetalert2';
+import config from '../utils/config'
+import { useAuth } from '../composables/useAuth'
+import eventBus from '@/utils/eventBus'
 
 const theme = useDark()
+const open = ref(true)
+
+const { user } = useAuth()
+const socket = io(config.BASE_URL)
+socket.on('connect', () => {
+  console.log('Connected')
+})
+
+socket.on(`${user.value.userData.plantId}/sdata`, (data) => {
+  eventBus.emit(`${data.plantId}/${data.dId}/${data.variable}/sdata`, data)
+})
+
+socket.on('disconnect', () => {
+  console.log('socket disconnected')
+})
+
+socket.on(`${user.value.userData.plantId}/notif`, (data) => {
+  ElNotification({
+    title: 'Anomalia Detectada',
+    message: `El dispositivo ${data.deviceName} ha detectado una anomalia.`,
+    type: 'warning',
+  })
+})
+useGlobal()
+
+onUnmounted(() => {
+  eventBus.off('mqtt-send')
+})
 
 const logout = () => {
   Swal.fire({
@@ -22,56 +55,58 @@ const logout = () => {
     }
   })
 }
-
-
 </script>
 
 <template>
   <el-config-provider :locale="es">
-    <div class="h-screen flex flex-col justify-between bg-white dark:bg-darkContent">
-
-      <header class="bg-darkContent h-auto p-2 px-10">
-        <div class="flex justify-between items-center">
-          <a href="/">
-            <img
-              src="@/static/img/logo_ingelsa_negro_Mesa_de_trabajo_1_copia_2_pgrppw.svg"
-              alt="app-logo"
-              class="w-48 rounded-md h-20"
-            />
-          </a>
-          <h3
-            class="text-xl dark:text-white text-white font-extrabold text-center"
-          >
-            INGELSA DATA I3 V2.1
-          </h3>
-          <div class="flex items-center gap-3">
-            <el-switch
-              v-model:model-value="theme"
-              :active-icon="Moon"
-              border-color="white"
-              size="large"
-              :inactive-icon="Sunny"
-              inline-prompt
-              style="--el-switch-on-color: #000; --el-switch-off-color: none"
-            />
-            <NotificationList color-icon="text-white"/>
-            <BaseButton
-              class="p-2 flex items-center justify-center"
-              @click="logout()"
-            >
-              <template #name>
-                <IconLogout size="25"/>
-                <p class="text-xs">Cerrar sesión</p>
-              </template>
-            </BaseButton>
-          </div>
-        </div>
-
-      </header>
+    <div class="h-screen flex flex-col justify-between  bg-white dark:bg-darkContent">
+      <header class="bg-darkContent h-auto p-2 px-10 border-b-[1px] border-b-white flex justify-between items-center">
+    <img
+      src="@/static/img/logo_ingelsa_negro_Mesa_de_trabajo_1_copia_2_pgrppw.svg"
+      alt="app-logo"
+      class="w-48 h-20 cursor-pointer rounded-md"
+      @click="$router.push('/')"
+    />
+    <h3
+      class="text-xl text-white font-extrabold text-center lg:flex hidden"
+    >
+      INGELSA DATA I3 V2.1
+    </h3>
+    <div
+      class="z-10 absolute lg:flex lg:items-center lg:w-auto lg:static lg:bg-transparent lg:shadow-none top-24 right-0 w-full sm:w-auto backdrop-blur-2xl bg-darkContent shadow-blur lg:p-0 p-5 flex lg:flex-row flex-col items-center justify-end rounded-bl-md rounded-br-md"
+      :class="open ? 'flex' : 'hidden'"
+    >
+      <el-switch
+        v-model:model-value="theme"
+        :active-icon="Moon"
+        border-color="white"
+        size="large"
+        :inactive-icon="Sunny"
+        inline-prompt
+        style="--el-switch-on-color: #000; --el-switch-off-color: none"
+      />
+      <NotificationList color-icon="text-white"/>
+      <BaseButton
+        class="p-2 flex items-center justify-center"
+        @click="logout()"
+      >
+        <template #name>
+          <IconLogout size="25"/>
+          <p class="text-xs">Cerrar sesión</p>
+        </template>
+      </BaseButton>
+    </div>
+    <button
+      class="lg:hidden text-lg w-9 leading-none p-2 font-bold text-pink-500 rounded-lg uppercase transition-all hover:bg-pink-500/10 active:bg-pink-500/30"
+      @click="open = !open"
+    >
+      <IconDotsVertical class="inline"/>
+    </button>
+  </header>
       <slot/>
       <footer class="from-blue-800 h-auto w-full">
         <hr class="mb-4 border-b-1 border-blueGray-200"/>
-        <h3 class="pb-4 text-[#64748b] text-center">Copyright © 2023 Ingelsa Chile 2023</h3>
+        <h3 class="pb-4 text-[#64748b] dark:text-white text-center">Copyright © 2023 Ingelsa Chile 2023</h3>
       </footer>
     </div>
   </el-config-provider>
