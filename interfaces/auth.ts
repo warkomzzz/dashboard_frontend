@@ -9,6 +9,7 @@ export interface Auth {
 export interface UserData {
   recoveryToken: null
   role: string
+  hasIOT: boolean
   name: string
   email: string
   cellphone: number

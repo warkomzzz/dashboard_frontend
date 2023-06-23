@@ -12,6 +12,6 @@
 definePageMeta({
   title: 'Machine Learning',
   description: 'Pagina de Machine Learning',
-  middleware: ['authentication'],
+  middleware: ['authentication', 'has-iot'],
 })
 </script>

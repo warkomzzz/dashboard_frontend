@@ -56,7 +56,7 @@ definePageMeta({
   layout: 'iot',
   title: 'Dashboard',
   description: 'Dashboard page',
-  middleware: ['authentication'],
+  middleware: ['authentication', 'has-iot'],
 })
 const { deviceSelected } = useDevice()
 const array = ref<Widget[]>()
@@ -65,7 +65,6 @@ watch(
   () => deviceSelected.value?.template.widgets,
   () => {
     array.value = deviceSelected.value?.template.widgets
-    console.log(array.value)
   },
   { immediate: true }
   )
