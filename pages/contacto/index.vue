@@ -74,7 +74,7 @@
           </header>
           <main>
             <h4 class="font-bold text-center">Email</h4>
-            <p class="text-sm text-center text-gray-500">proyecto@ingelsa-chile.cl</p>
+            <p class="text-sm text-center text-gray-500">proyectos@ingelsa-chile.cl</p>
           </main>
         </section>
         <section class="w-[23%] min-w-[210px] border-r-2 flex flex-col items-center justify-center p-3 gap-2">

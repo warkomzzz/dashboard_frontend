@@ -6,36 +6,7 @@
     <template #main>
       <div class="flex w-full justify-between px-4 items-center">
         <div class="flex items-center">
-          <IconTemperature
-            v-if="props.config.icon === 'temperature'"
-            :color="props.config.fontColor"
-            size="40"
-          />
-          <IconSunHigh
-            v-if="props.config.icon === 'sun'"
-            :color="props.config.fontColor"
-            size="40"
-          />
-          <IconWindmillFilled
-            v-if="props.config.icon === 'windmill'"
-            :color="props.config.fontColor"
-            size="40"
-          />
-          <IconRipple
-            v-if="props.config.icon === 'ripple'"
-            :color="props.config.fontColor"
-            size="40"
-          />
-          <IconDropletFilled
-            v-if="props.config.icon === 'droplet'"
-            :color="props.config.fontColor"
-            size="40"
-          />
-          <IconCloudRain
-            v-if="props.config.icon === 'cloudrain'"
-            :color="props.config.fontColor"
-            size="40"
-          />
+          <IconComponent :icon="props.config.icon" size="40" :color="props.config.fontColor"/>
           <span
             class="text-[#67748E] dark:text-slate-300"
             :class="props.config.font"
@@ -75,14 +46,6 @@
 </template>
 
 <script setup lang="ts">
-import {
-  IconTemperature,
-  IconSunHigh,
-  IconWindmillFilled,
-  IconRipple,
-  IconDropletFilled,
-  IconCloudRain,
-} from '@tabler/icons-vue'
 import Swal from 'sweetalert2'
 import eventBus from '~~/utils/eventBus'
 import LineChart from '@/components/iot/Chart/LineChart.vue'

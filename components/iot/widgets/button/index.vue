@@ -7,36 +7,7 @@
   >
     <template #main>
       <div class="flex justify-between items-center">
-        <IconTemperature
-          v-if="props.config.icon === 'temperature'"
-          class="w-8 h-8"
-          :color="[send ? props.config.fontColor : '#67748E']"
-        />
-        <IconSunHigh
-          v-if="props.config.icon === 'sun'"
-          class="w-8 h-8"
-          :color="[send ? props.config.fontColor : '#67748E']"
-        />
-        <IconWindmillFilled
-          v-if="props.config.icon === 'windmill'"
-          class="w-8 h-8"
-          :color="[send ? props.config.fontColor : '#67748E']"
-        />
-        <IconRipple
-          v-if="props.config.icon === 'ripple'"
-          class="w-8 h-8"
-          :color="[send ? props.config.fontColor : '#67748E']"
-        />
-        <IconDropletFilled
-          v-if="props.config.icon === 'droplet'"
-          class="w-8 h-8"
-          :color="[send ? props.config.fontColor : '#67748E']"
-        />
-        <IconCloudRain
-          v-if="props.config.icon === 'cloudrain'"
-          class="w-8 h-8"
-          :color="[send ? props.config.fontColor : '#67748E']"
-        />
+        <IconComponent :icon="props.config.icon" size="40" :color="[send ? props.config.fontColorOne : '#67748E']"/>
         <div class="flex flex-col gap-2">
           <BaseButton class="px-3 py-2" @click="sendDataOne" :color="colorButtonOne">
             <template #name>
@@ -55,14 +26,6 @@
 </template>
 
 <script setup lang="ts">
-import {
-  IconTemperature,
-  IconSunHigh,
-  IconWindmillFilled,
-  IconRipple,
-  IconDropletFilled,
-  IconCloudRain,
-} from '@tabler/icons-vue'
 import eventBus from '~~/utils/eventBus'
 
 interface Props {

@@ -1,65 +1,37 @@
 <template>
   <CardContainer
-    :title="config.variableFullName"
+    :title="props.config.variableFullName"
     :widget="true"
     class="h-min"
   >
     <template #main>
-      <div>
-        <IconTemperature
-          v-if="config.icon === 'temperature'"
-          class="w-8 h-8"
-          :color="[value ? config.fontColor : '#67748E']"
-        />
-        <IconSunHigh
-          v-if="config.icon === 'sun'"
-          class="w-8 h-8"
-          :color="[value ? config.fontColor : '#67748E']"
-        />
-        <IconWindmillFilled
-          v-if="config.icon === 'windmill'"
-          class="w-8 h-8"
-          :color="[value ? config.fontColor : '#67748E']"
-        />
-        <IconRipple
-          v-if="config.icon === 'ripple'"
-          class="w-8 h-8"
-          :color="[value ? config.fontColor : '#67748E']"
-        />
-        <IconDropletFilled
-          v-if="config.icon === 'droplet'"
-          class="w-8 h-8"
-          :color="[value ? config.fontColor : '#67748E']"
-        />
-        <IconCloudRain
-          v-if="config.icon === 'cloudrain'"
-          class="w-8 h-8"
-          :color="[value ? config.fontColor : '#67748E']"
-        />
-      </div>
+      <IconComponent :icon="props.config.icon" size="40" :color="props.config.fontColor"/>
     </template>
   </CardContainer>
 </template>
 
-<script setup>
-import {
-  IconTemperature,
-  IconSunHigh,
-  IconWindmillFilled,
-  IconRipple,
-  IconDropletFilled,
-  IconCloudRain,
-} from '@tabler/icons-vue'
+<script setup lang="ts">
 import eventBus from '~~/utils/eventBus'
 
-const props = defineProps({
+interface Props {
   config: {
-    type: Object,
-    default: () => {},
-  },
-})
-const { config } = toRefs(props)
-const topic = `${config.value.selectedDevice.plantId}/${config.value.selectedDevice.dId}/${config.value.variable}/sdata`
+    selectedDevice: {
+      name: string
+      plantId: string
+      dId: string
+    }
+    variable: string
+    variableFullName: string
+    widget: string
+    icon: string
+    font: string
+    fontColor: string
+  }
+}
+
+const props = defineProps<Props>()
+
+const topic = `${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`
 const value = ref(false)
 const handleEvent = (event) => {
   value.value = event

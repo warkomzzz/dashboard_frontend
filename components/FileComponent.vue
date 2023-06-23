@@ -49,7 +49,10 @@ const donwloadFile = async (id: string, filename: string) => {
           <ul v-for="file in subCategoryFilter(index)" :key="file.id">
             <li class="cursor-pointer flex items-center" @click="donwloadFile(file.id, file.filename)">
               <img v-if="file.filename.includes('pdf')" src="@/static/img/pdf.svg" class="mr-1" width="18" alt="PDF" />
-              <img v-if="file.filename.includes('xlsx')" class="mr-1" width="18" src="@/static/img/excel.svg"
+              <img
+                v-if="file.filename.includes('xlsx')"
+                class="mr-1" width="18"
+                src="@/static/img/excel.svg"
                 alt="Excel" />
               <img v-if="file.filename.includes('csv')" class="mr-1" width="18" src="@/static/img/csv.svg" alt="Excel" />
               <img v-if="file.filename.includes('txt')" class="mr-1" width="18" src="@/static/img/txt.svg" alt="txt" />
@@ -57,7 +60,10 @@ const donwloadFile = async (id: string, filename: string) => {
               <img v-if="file.filename.includes('exe')" class="mr-1" width="18" src="@/static/img/exe.svg" alt="exe" />
               <img v-if="file.filename.includes('xml')" class="mr-1" width="18" src="@/static/img/xml.svg" alt="xml" />
               <img v-if="file.filename.includes('ppt')" class="mr-1" width="18" src="@/static/img/ppt.svg" alt="ppt" />
-              <img v-if="file.filename.includes('json')" class="mr-1" width="18" src="@/static/img/unknow.svg"
+              <img
+                v-if="file.filename.includes('json')"
+                class="mr-1" width="18"
+                src="@/static/img/unknow.svg"
                 alt="Desconocido" />
               {{ file.filename }}
             </li>
