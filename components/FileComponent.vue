@@ -47,7 +47,7 @@ const donwloadFile = async (id: string, filename: string) => {
       <el-collapse v-if="props.files?.length > 0" v-model="activeName">
         <el-collapse-item v-for="(item, index) in subCategory" :key="item" :title="item" :name="index">
           <ul v-for="file in subCategoryFilter(index)" :key="file.id">
-            <li class="cursor-pointer flex items-center" @click="donwloadFile(file.id, file.filename)">
+            <li class="cursor-pointer flex items-center hover:underline active:text-slate-600" @click="donwloadFile(file.id, file.filename)">
               <img v-if="file.filename.includes('pdf')" src="@/static/img/pdf.svg" class="mr-1" width="18" alt="PDF" />
               <img
                 v-if="file.filename.includes('xlsx')"

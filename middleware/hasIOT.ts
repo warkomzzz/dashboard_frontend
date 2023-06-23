@@ -7,9 +7,8 @@ export default defineNuxtRouteMiddleware(() => {
     Swal.fire({
       icon: 'warning',
       title: 'No tienes permisos para acceder a esta página',
-      text: 'Contactanos para obtener acceso',
+      text: 'Contáctanos para obtener acceso',
     })
     return navigateTo('/login')
-
   }
 })
