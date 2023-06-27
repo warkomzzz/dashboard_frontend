@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { IconArrowBack, IconHome } from '@tabler/icons-vue'
 import Swal from 'sweetalert2'
 import { File } from '../interfaces/files';
 import { useFile } from '~~/composables/useFile';
@@ -21,7 +22,6 @@ const subCategoryFilter = (index: number) => {
 
 const donwloadFile = async (id: string, filename: string) => {
   try {
-    console.log(id, filename)
     const res = await fileDownloadMutation.mutateAsync(id)
     const url = window.URL.createObjectURL(new Blob([res]))
     const link = document.createElement('a')
@@ -44,29 +44,30 @@ const donwloadFile = async (id: string, filename: string) => {
 
 <template>
   <div class="h-[calc(100vh-154px)]">
-    <CardContainer class="w-[80%] mx-auto my-10" :title="props.title">
+    <div class="flex gap-2">
+      <BaseButton class="ml-4 my-4 py-1 px-3 flex items-center" color="blue" @click="$router.back()">
+        <template #name>
+          <IconArrowBack class="w-6 h-6"/>
+          <span class="ml-2">Volver</span>
+        </template>
+      </BaseButton>
+    </div>
+    <CardContainer class="w-[80%] mx-auto my-6" :title="props.title">
       <template #main>
         <el-collapse v-if="props.files?.length > 0" v-model="activeName">
           <el-collapse-item v-for="(item, index) in subCategory" :key="item" :title="item" :name="index">
             <ul v-for="file in subCategoryFilter(index)" :key="file.id">
               <li class="cursor-pointer flex items-center hover:underline active:text-slate-600" @click="donwloadFile(file.id, file.filename)">
+
                 <img v-if="file.filename.includes('pdf')" src="@/static/img/pdf.svg" class="mr-1" width="18" alt="PDF" />
-                <img
-                  v-if="file.filename.includes('xlsx')"
-                  class="mr-1" width="18"
-                  src="@/static/img/excel.svg"
-                  alt="Excel" />
-                <img v-if="file.filename.includes('csv')" class="mr-1" width="18" src="@/static/img/csv.svg" alt="Excel" />
-                <img v-if="file.filename.includes('txt')" class="mr-1" width="18" src="@/static/img/txt.svg" alt="txt" />
-                <img v-if="file.filename.includes('docx')" class="mr-1" width="18" src="@/static/img/word.svg" alt="Word" />
-                <img v-if="file.filename.includes('exe')" class="mr-1" width="18" src="@/static/img/exe.svg" alt="exe" />
-                <img v-if="file.filename.includes('xml')" class="mr-1" width="18" src="@/static/img/xml.svg" alt="xml" />
-                <img v-if="file.filename.includes('ppt')" class="mr-1" width="18" src="@/static/img/ppt.svg" alt="ppt" />
-                <img
-                  v-if="file.filename.includes('json')"
-                  class="mr-1" width="18"
-                  src="@/static/img/unknow.svg"
-                  alt="Desconocido" />
+                <img v-else-if="file.filename.includes('xlsx') || file.filename.includes('xls')" src="@/static/img/excel.svg" class="mr-1" width="18" alt="Excel" />
+                <img v-else-if="file.filename.includes('csv')" src="@/static/img/csv.svg" class="mr-1" width="18" alt="CSV" />
+                <img v-else-if="file.filename.includes('txt')" src="@/static/img/txt.svg" class="mr-1" width="18" alt="TXT" />
+                <img v-else-if="file.filename.includes('docx')" src="@/static/img/word.svg" class="mr-1" width="18" alt="Word" />
+                <img v-else-if="file.filename.includes('exe')" src="@/static/img/exe.svg" class="mr-1" width="18" alt="EXE" />
+                <img v-else-if="file.filename.includes('xml')" src="@/static/img/xml.svg" class="mr-1" width="18" alt="XML" />
+                <img v-else-if="file.filename.includes('ppt')" src="@/static/img/ppt.svg" class="mr-1" width="18" alt="PPT" />
+                <img v-else src="@/static/img/unknow.svg" class="mr-1" width="18" alt="Unknown" />
                 {{ file.filename }}
               </li>
             </ul>

@@ -103,7 +103,7 @@ const logout = () => {
       </BaseButton>
     </div>
     <button
-      class="lg:hidden text-lg w-9 leading-none p-2 font-bold text-pink-500 rounded-lg uppercase transition-all hover:bg-pink-500/10 active:bg-pink-500/30"
+      class="lg:hidden text-lg w-9 leading-none p-2 font-bold text-slate-300 rounded-lg uppercase transition-all hover:bg-slate-500/10 active:bg-slate-500/30"
       @click="open = !open"
     >
       <IconDotsVertical class="inline"/>

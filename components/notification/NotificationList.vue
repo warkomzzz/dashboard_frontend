@@ -22,7 +22,7 @@ const props = defineProps<Props>();
   >
     <template #reference>
       <button
-        class="middle relative none center w-full sm:w-auto flex items-center justify-center rounded-lg p-2 font-sans text-xs font-bold uppercase text-pink-500 transition-all hover:bg-pink-500/10 active:bg-pink-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
+        class="middle relative none center w-full sm:w-auto flex items-center justify-center rounded-lg p-2 font-sans text-xs font-bold uppercase text-slate-500 transition-all hover:bg-slate-500/10 active:bg-slate-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
         data-ripple-dark="true"
         data-popover-target="notifications-menu"
         @click="showNotifications = !showNotifications"

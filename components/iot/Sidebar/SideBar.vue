@@ -1,6 +1,6 @@
 <template>
   <aside
-    class="bg-gradient-to-t to-cyan-800 from-blue-800 w-56 fixed inset-0 z-[9999] mt-20 ml-4 h-[calc(100vh-90px)] rounded-xl transition-transform duration-300 lg:translate-x-0"
+    class="bg-darkContent w-56 fixed inset-0 z-[9999] mt-20 ml-4 h-[calc(100vh-90px)] rounded-xl transition-transform duration-300 lg:translate-x-0 border-slate-300 border-2"
     :class="[
       style[mobilePosition],
       state.open ? 'translate-x-0' : '-translate-x-80',
@@ -8,11 +8,8 @@
   >
     <div class="flex flex-col w-full">
       <div class="relative flex justify-center pt-2 pr-3 pl-3 pb-4 z-40">
-        <img
-          src="@/static/img/logo_ingelsa_negro_Mesa_de_trabajo_1_copia_2_pgrppw.svg"
-          alt="app-logo"
-          class="w-48 rounded-md h-20"
-        />
+        <assets-img-ingelsa-logo
+          class="w-48 h-20 rounded-md"/>
       </div>
       <div class="ml-3 mr-3 border-b-2"></div>
       <ul class="mt-5 block list-none">

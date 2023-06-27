@@ -19,13 +19,14 @@
               :id="'email'"
               v-model="credential.email"
               class="w-full"
-              placeholder="Correo"
+              placeholder="Nombre de usuario"
             />
             <BaseInput
               v-model="credential.password"
               type="password"
               class="w-full"
               placeholder="Contraseña"
+              show-password
             />
             <BaseButton class="w-full py-3" type="submit" @click="login()">
               <template #name>
@@ -48,7 +49,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { IconLock } from '@tabler/icons-vue'
 import Sweet from 'sweetalert2'
 import { useRouter } from 'vue-router'
