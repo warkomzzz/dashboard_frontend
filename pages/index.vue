@@ -53,12 +53,12 @@ const cardData = [
 
 </script>
 
-<template class="h-screen">
+<template>
   <main class="my-4">
     <section class="flex flex-wrap justify-center gap-4">
       <CardContainer
         v-for="item in cardData" :key="item.title"
-        class="hover:bg-slate-200 dark:hover:bg-slate-500 cursor-pointer w-80 flex flex-col justify-center items-center"
+        class="hover:bg-slate-200 dark:hover:bg-slate-500 cursor-pointer w-[328px] flex flex-col justify-center items-center"
         @click="$router.push(item.route)">
         <template #main>
           <component :is="item.icon" class="w-20" />

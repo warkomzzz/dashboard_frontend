@@ -1,8 +1,10 @@
 <template>
   <ul>
-    <sidenav-item title="Inicio" to="/">
-      <IconHome />
-    </sidenav-item>
+    <a href="/">
+    <sidenav-item title="Inicio">
+        <IconHome />
+      </sidenav-item>
+    </a>
     <sidenav-item title="Dashboard" to="/iot">
       <IconDashboard />
     </sidenav-item>

@@ -1,100 +1,103 @@
 <template>
-  <CardContainer title="Formulario de contacto" class="w-[80%] mx-auto my-4">
+  <CardContainer title="Formulario de contacto" class="w-[80%] my-4 mx-auto">
     <template #main>
-      <el-form
-        ref="ruleFormRef"
-        :model="ruleForm"
-        :rules="rules"
-        label-width="120px"
-        label-position="top"
-        class="demo-ruleForm"
-        :size="formSize"
-        status-icon
-      >
-        <el-form-item label="Tu Nombre" prop="name">
-          <el-input v-model="ruleForm.name" placeholder="Ingrese su nombre" />
-        </el-form-item>
-        <el-form-item label="Tu Email" prop="email">
-          <el-input
-            v-model="ruleForm.email"
-            placeholder="Ingrese su correo electrónico"
-          />
-        </el-form-item>
-        <el-form-item label="Tema" prop="topic">
-          <el-select
-            v-model="ruleForm.topic"
-            placeholder="¿De que se trata su solicitud?"
-            class="w-full"
-          >
-            <el-option label="¿Problemas con la plataforma?" value="issue" />
-            <el-option
-              label="¿Sugerencias que nos desea proporcionar?"
-              value="suggestion"
+      <div class="flex flex-col justify-between lg:flex-row">
+
+        <el-form
+          ref="ruleFormRef"
+          :model="ruleForm"
+          :rules="rules"
+          label-width="120px"
+          label-position="top"
+          class="demo-ruleForm lg:w-[75%]"
+          :size="formSize"
+          status-icon
+        >
+          <el-form-item label="Tu Nombre" prop="name">
+            <el-input v-model="ruleForm.name" placeholder="Ingrese su nombre" />
+          </el-form-item>
+          <el-form-item label="Tu Email" prop="email">
+            <el-input
+              v-model="ruleForm.email"
+              placeholder="Ingrese su correo electrónico"
             />
-            <el-option label="¿Otro tipo de asunto o consulta" value="other" />
-          </el-select>
-        </el-form-item>
-        <el-form-item label="Asunto" prop="business">
-          <el-input
-            v-model="ruleForm.business"
-            placeholder="Ingrese el motivo de su solicitud"
-          />
-        </el-form-item>
-        <el-form-item label="Mensaje" prop="message">
-          <el-input v-model="ruleForm.message" type="textarea" />
-        </el-form-item>
-        <el-form-item>
-          <div class="flex gap-1 justify-center w-full">
-            <BaseButton class="py-2 px-6" color="blue" @click="submitForm(ruleFormRef)">
-              <template #name>Enviar</template>
-            </BaseButton>
-            <BaseButton
-              class="py-2 px-6"
-              color="gray"
-              @click="resetForm(ruleFormRef)"
+          </el-form-item>
+          <el-form-item label="Tema" prop="topic">
+            <el-select
+              v-model="ruleForm.topic"
+              placeholder="¿De que se trata su solicitud?"
+              class="w-full"
             >
-              <template #name>Reiniciar</template>
-            </BaseButton>
-          </div>
-        </el-form-item>
-      </el-form>
-      <div class="flex justify-center flex-wrap gap-3 mt-10">
-        <section class="w-[23%] min-w-[212px] border-r-2 flex flex-col items-center justify-center p-3 gap-2">
-          <header class="rounded-full p-5 bg-cyan-700 w-fit">
-            <IconMapPinFilled class="w-6 h-6" color="#FFF"/>
-          </header>
-          <main>
-            <h4 class="font-bold text-center">Dirección</h4>
-            <p class="text-sm text-center text-gray-500">Republica 249, Puerto Montt</p>
-          </main>
-        </section>
-        <section class="w-[23%] min-w-[210px] border-r-2 flex flex-col items-center justify-center p-3 gap-2">
-          <header class="rounded-full p-5 bg-cyan-700 w-fit">
-            <IconMail class="w-6 h-6" color="#FFF"/>
-          </header>
-          <main>
-            <h4 class="font-bold text-center">Email</h4>
-            <p class="text-sm text-center text-gray-500">proyectos@ingelsa-chile.cl</p>
-          </main>
-        </section>
-        <section class="w-[23%] min-w-[210px] border-r-2 flex flex-col items-center justify-center p-3 gap-2">
-          <header class="rounded-full p-5 bg-cyan-700 w-fit">
-            <IconDeviceMobile class="w-6 h-6" color="#FFF"/>
-          </header>
-          <main>
-            <h4 class="font-bold text-center">Telefono</h4>
-            <p class="text-sm text-center text-gray-500">+56 9 52510554</p>
-          </main>
-        </section>
-        <section class="w-[23%] min-w-[210px] border-r-2 flex flex-col items-center justify-center p-3 gap-2">
-          <header class="rounded-full p-5 bg-cyan-700 w-fit">
-            <IconUserCircle class="w-6 h-6" color="#FFF"/>
-          </header>
-          <main>
-            <h4 class="font-bold text-center">Contacto</h4>
-            <p class="text-sm text-center text-gray-500">Gustavo Cavieres Carrillo</p>
-          </main>
-        </section>
+              <el-option label="¿Problemas con la plataforma?" value="issue" />
+              <el-option
+                label="¿Sugerencias que nos desea proporcionar?"
+                value="suggestion"
+              />
+              <el-option label="¿Otro tipo de asunto o consulta" value="other" />
+            </el-select>
+          </el-form-item>
+          <el-form-item label="Asunto" prop="business">
+            <el-input
+              v-model="ruleForm.business"
+              placeholder="Ingrese el motivo de su solicitud"
+            />
+          </el-form-item>
+          <el-form-item label="Mensaje" prop="message">
+            <el-input v-model="ruleForm.message" type="textarea" />
+          </el-form-item>
+          <el-form-item>
+            <div class="flex gap-1 justify-center w-full">
+              <BaseButton class="py-2 px-6" color="blue" @click="submitForm(ruleFormRef)">
+                <template #name>Enviar</template>
+              </BaseButton>
+              <BaseButton
+                class="py-2 px-6"
+                color="gray"
+                @click="resetForm(ruleFormRef)"
+              >
+                <template #name>Reiniciar</template>
+              </BaseButton>
+            </div>
+          </el-form-item>
+        </el-form>
+        <div class="flex flex-wrap lg:flex-col justify-center gap-3">
+          <section class="w-[23%] min-w-[212px] flex flex-col items-center justify-center p-3 lg:py-0 gap-2">
+            <header class="rounded-full p-5 bg-cyan-700 w-fit">
+              <IconMapPinFilled class="w-6 h-6" color="#FFF"/>
+            </header>
+            <main>
+              <h4 class="font-bold text-center">Dirección</h4>
+              <p class="text-sm text-center text-gray-500">Republica 249, Puerto Montt</p>
+            </main>
+          </section>
+          <section class="w-[23%] min-w-[210px] flex flex-col items-center justify-center p-3 lg:py-0 gap-2">
+            <header class="rounded-full p-5 bg-cyan-700 w-fit">
+              <IconMail class="w-6 h-6" color="#FFF"/>
+            </header>
+            <main>
+              <h4 class="font-bold text-center">Email</h4>
+              <p class="text-sm text-center text-gray-500">proyectos@ingelsa-chile.cl</p>
+            </main>
+          </section>
+          <section class="w-[23%] min-w-[210px] flex flex-col items-center justify-center p-3 lg:py-0 gap-2">
+            <header class="rounded-full p-5 bg-cyan-700 w-fit">
+              <IconDeviceMobile class="w-6 h-6" color="#FFF"/>
+            </header>
+            <main>
+              <h4 class="font-bold text-center">Telefono</h4>
+              <p class="text-sm text-center text-gray-500">+56 9 52510554</p>
+            </main>
+          </section>
+          <section class="w-[23%] min-w-[210px] flex flex-col items-center justify-center p-3 lg:py-0 gap-2">
+            <header class="rounded-full p-5 bg-cyan-700 w-fit">
+              <IconUserCircle class="w-6 h-6" color="#FFF"/>
+            </header>
+            <main>
+              <h4 class="font-bold text-center">Contacto</h4>
+              <p class="text-sm text-center text-gray-500">Gustavo Cavieres Carrillo</p>
+            </main>
+          </section>
+        </div>
       </div>
     </template>
   </CardContainer>
