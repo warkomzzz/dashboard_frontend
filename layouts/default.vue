@@ -14,7 +14,12 @@ const theme = useDark()
 const open = ref(false)
 
 const { user } = useAuth()
-const socket = io(config.BASE_URL)
+const socket = io(config.BASE_URL, {
+  extraHeaders: {
+    'x-token': `${user.value.token}`,
+  }
+})
+
 socket.on('connect', () => {
   console.log('Connected')
 })
