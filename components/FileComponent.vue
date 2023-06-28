@@ -54,7 +54,7 @@ const donwloadFile = async (id: string, filename: string) => {
     </div>
     <CardContainer class="w-[80%] mx-auto my-6" :title="props.title">
       <template #main>
-        <el-collapse v-if="props.files?.length > 0" v-model="activeName">
+        <el-collapse v-if="props.files?.length > 0" v-model="activeName" accordion>
           <el-collapse-item v-for="(item, index) in subCategory" :key="item" :title="item" :name="index">
             <ul v-for="file in subCategoryFilter(index)" :key="file.id">
               <li class="cursor-pointer flex items-center hover:underline active:text-slate-600" @click="donwloadFile(file.id, file.filename)">
