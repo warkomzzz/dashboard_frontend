@@ -65,7 +65,7 @@ const logout = () => {
 
 <template>
   <el-config-provider :locale="es">
-    <div class="h-auto lg:h-screen flex flex-col justify-between  bg-white dark:bg-darkContent">
+    <div class="h-auto flex flex-col justify-between  bg-white dark:bg-darkContent">
       <header class="bg-darkContent h-auto p-2 px-10 border-b-[1px] border-b-white flex justify-between items-center">
     <img
       src="@/static/img/logo_ingelsa_negro_Mesa_de_trabajo_1_copia_2_pgrppw.svg"

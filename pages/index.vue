@@ -54,8 +54,8 @@ const cardData = [
 </script>
 
 <template>
-  <main class="my-4">
-    <section class="flex flex-wrap justify-center gap-4">
+  <main class="my-4 h-auto min-h-[calc(100vh-186px)] flex flex-col justify-center">
+    <section class="flex flex-wrap justify-center items-center gap-4">
       <CardContainer
         v-for="item in cardData" :key="item.title"
         class="hover:bg-slate-200 dark:hover:bg-slate-500 cursor-pointer w-[328px] flex flex-col justify-center items-center"

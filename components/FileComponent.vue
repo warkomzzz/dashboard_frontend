@@ -43,7 +43,7 @@ const donwloadFile = async (id: string, filename: string) => {
 </script>
 
 <template>
-  <div class="min-h-[calc(100vh-154px)] h-auto">
+  <div class="min-h-[calc(100vh-154px)] h-auto pb-4">
     <div class="flex gap-2">
       <BaseButton class="ml-4 my-4 py-1 px-3 flex items-center" color="blue" @click="$router.back()">
         <template #name>
@@ -52,7 +52,7 @@ const donwloadFile = async (id: string, filename: string) => {
         </template>
       </BaseButton>
     </div>
-    <CardContainer class="w-[80%] mx-auto my-6" :title="props.title">
+    <CardContainer class="w-[80%] mx-auto" :title="props.title">
       <template #main>
         <el-collapse v-if="props.files?.length > 0" v-model="activeName" accordion>
           <el-collapse-item v-for="(item, index) in subCategory" :key="item" :title="item" :name="index">
