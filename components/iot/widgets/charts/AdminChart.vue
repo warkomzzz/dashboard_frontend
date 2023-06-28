@@ -117,7 +117,6 @@ watch(hour, () => {
 const lastDataFunction = async () => {
   try {
     const res = await lastData(props.config.selectedDevice.dId, props.config.variable)
-    value.value = res.lastdata?.value
   } catch (error) {
     Swal.fire({
       icon: 'error',
@@ -153,6 +152,11 @@ const getUserData = async () => {
     try {
       const { data, totalizator } = await fetchData(params)
       Totalizator.value = totalizator
+      // Promedio de los ultimos 5 valores
+      const aux = data.slice(-5)
+      const sum = aux.reduce((a, b) => a + b.value, 0)
+      const promedio = sum / aux.length
+      value.value = +promedio.toFixed(2)
       datas.value = []
       data.forEach((element) => {
         const aux = []
@@ -188,8 +192,6 @@ const resetFunction = () => {
 
 const procesAdminReceivedData = (data: Payload) => {
   time.value = Date.now()
-  value.value = data?.value
-
   setTimeout(() => {
     if (data) {
       getUserData()
