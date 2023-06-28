@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { IconArrowBack, IconHome } from '@tabler/icons-vue'
+import { IconArrowBack } from '@tabler/icons-vue'
 import Swal from 'sweetalert2'
 import { File } from '../interfaces/files';
 import { useFile } from '~~/composables/useFile';
@@ -43,7 +43,7 @@ const donwloadFile = async (id: string, filename: string) => {
 </script>
 
 <template>
-  <div class="h-[calc(100vh-154px)]">
+  <div class="min-h-[calc(100vh-154px)] h-auto">
     <div class="flex gap-2">
       <BaseButton class="ml-4 my-4 py-1 px-3 flex items-center" color="blue" @click="$router.back()">
         <template #name>
