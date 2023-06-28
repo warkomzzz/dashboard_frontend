@@ -120,9 +120,15 @@ import Swal from 'sweetalert2'
 import { sendMessage } from '@/utils/functions'
 
 definePageMeta({
-  title: 'Contacto',
-  description: 'Pagina de contactos',
   middleware: ['authentication'],
+})
+
+useHead({
+  title: 'Ingelsa Chile - Contacto',
+  meta: [
+    { name: 'description', content: 'Pagina de contactos' }
+  ]
+
 })
 
 const formSize = ref('default')

@@ -54,9 +54,14 @@ import buttonwidget from '~/components/iot/widgets/button/index.vue'
 
 definePageMeta({
   layout: 'iot',
-  title: 'Dashboard',
-  description: 'Dashboard page',
   middleware: ['authentication', 'has-iot'],
+})
+
+useHead({
+  title: 'Ingelsa Chile - IoT',
+  meta: [
+    { name: 'description', content: 'Pagina de IoT' }
+  ]
 })
 const { deviceSelected } = useDevice()
 const array = ref<Widget[]>()

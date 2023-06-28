@@ -6,9 +6,14 @@
 import { useFile } from '@/composables/useFile';
 
 definePageMeta({
-  title: 'Certificaciones',
-  description: 'Pagina de Certificaciones',
   middleware: ['authentication'],
+})
+
+useHead({
+  title: 'Ingelsa Chile - Certificaciones',
+  meta: [
+    { name: 'description', content: 'Pagina de Certificaciones' }
+  ]
 })
 
 const { certifications } = useFile()

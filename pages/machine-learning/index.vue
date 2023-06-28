@@ -19,8 +19,13 @@
 <script lang="ts" setup>
 import { IconArrowBack } from '@tabler/icons-vue'
 definePageMeta({
-  title: 'Machine Learning',
-  description: 'Pagina de Machine Learning',
   middleware: ['authentication', 'has-iot'],
+})
+
+useHead({
+  title: 'Ingelsa Chile - Machine Learning',
+  meta: [
+    { name: 'description', content: 'Pagina de Machine Learning' }
+  ]
 })
 </script>

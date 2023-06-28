@@ -6,9 +6,14 @@
 import { useFile } from '~~/composables/useFile';
 
 definePageMeta({
-  title: 'Documentos',
-  description: 'Pagina de Docuementos',
   middleware: ['authentication'],
+})
+
+useHead({
+  title: 'Ingelsa Chile - Documentos',
+  meta: [
+    { name: 'description', content: 'Pagina de Docuemntos' }
+  ]
 })
 
 const { documents } = useFile()

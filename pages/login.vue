@@ -58,9 +58,12 @@ import config from '~~/utils/config'
 const router = useRouter()
 definePageMeta({
   layout: 'auth',
-  title: 'Login',
-  description: 'Login page',
   middleware: ['not-authentication'],
+})
+
+useHead({
+  title: 'Ingelsa Chile - Login',
+  meta: [{ name: 'description', content: 'Pagina de login' }],
 })
 
 const credential = reactive({

@@ -72,9 +72,14 @@ import eventBus from '~/utils/eventBus'
 
 definePageMeta({
   layout: 'iot',
-  title: 'Data',
-  description: 'Data page',
   middleware: ['authentication'],
+})
+
+useHead({
+  title: 'Ingelsa Chile - IoT',
+  meta: [
+    { name: 'description', content: 'Pagina de IoT' }
+  ]
 })
 
 interface Datas {
