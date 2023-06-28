@@ -17,6 +17,7 @@ definePageMeta({
 
 useSeoMeta({
   title: 'Ingelsa Chile - Plataforma Digital',
+  ogType: 'website',
   ogTitle: 'Ingelsa Chile - Plataforma Digital',
   description:
     'Somos una empresa líder en control y automatización industrial, especializada en soluciones IoT y servicios de telemetría. Optimizamos operaciones, mejoramos la productividad y reducimos costos a través de tecnología personalizada y de última generación.',
