@@ -65,6 +65,7 @@ const logout = () => {
 
 <template>
   <el-config-provider :locale="es">
+    <SeoKit />
     <div class="h-auto flex flex-col justify-between  bg-white dark:bg-darkContent">
       <header class="bg-darkContent h-auto p-2 px-10 border-b-[1px] border-b-white flex justify-between items-center">
     <img
