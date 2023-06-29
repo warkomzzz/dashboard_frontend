@@ -16,8 +16,9 @@ definePageMeta({
 useSeoMeta({
   title: 'Plataforma Digital',
   description: 'Plataforma Digital de Ingelsa',
-  ogTitle: 'Ingelsa Chile',
+  ogTitle: 'Ingelsa Chile - Plataforma Digital',
   ogType: 'website',
+  ogLocale: 'es_CL',
   ogDescription: 'Somos una empresa experta en proyectos de ingeniería eléctrica y sistemas automatizados, conformada por profesionales, ademas de contar con un departamento de IoT para la implementacion de telemetria a las demas empresa',
   ogImage: 'https://res.cloudinary.com/dwnzoup02/image/upload/v1683226647/assets_project/logo_ingelsa_Mesa_de_trabajo_1_copia_2_td7wui.png'
 })
