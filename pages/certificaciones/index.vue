@@ -10,7 +10,7 @@ definePageMeta({
 })
 
 useHead({
-  title: 'Ingelsa Chile - Certificaciones',
+  title: 'Certificaciones',
   meta: [
     { name: 'description', content: 'Pagina de Certificaciones' }
   ]

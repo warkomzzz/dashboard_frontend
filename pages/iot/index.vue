@@ -58,7 +58,7 @@ definePageMeta({
 })
 
 useHead({
-  title: 'Ingelsa Chile - IoT',
+  title: 'IoT',
   meta: [
     { name: 'description', content: 'Pagina de IoT' }
   ]

@@ -16,7 +16,7 @@ definePageMeta({
 })
 
 useHead({
-  title: 'Ingelsa Chile - Plataforma Digital',
+  title: 'Plataforma Digital',
   link: [{ rel: 'canonical', href: 'https://i3.ingelsa-chile.cl'}],
   meta: [
     { name: 'description', content: 'Somos una empresa experta en proyectos de ingeniería eléctrica y sistemas automatizados, conformada por profesionales, ademas de contar con un departamento de IoT para la implementacion de telemetria a las demas empresa.' },

@@ -33,6 +33,10 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
+      siteName: process.env.SITE_NAME || 'Ingelsa Chile',
+      siteUrl: process.env.SITE_URL || 'https://i3.ingelsa-chile.cl',
+      siteDescription: process.env.SITE_DESCRIPTION || 'Somos una empresa experta en proyectos de ingeniería eléctrica y sistemas automatizados, conformada por profesionales, ademas de contar con un departamento de IoT para la implementacion de telemetria a las demas empresa.',
+      language: process.env.LANGUAGE || 'es',
       BASE_URL_API: process.env.BASE_URL_API,
       BASE_URL: process.env.BASE_URL,
       MQTT_PREFIX: process.env.MQTT_PREFIX,

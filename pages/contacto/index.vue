@@ -124,7 +124,7 @@ definePageMeta({
 })
 
 useHead({
-  title: 'Ingelsa Chile - Contacto',
+  title: 'Contacto',
   meta: [
     { name: 'description', content: 'Pagina de contactos' }
   ]

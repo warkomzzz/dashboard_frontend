@@ -23,7 +23,7 @@ definePageMeta({
 })
 
 useHead({
-  title: 'Ingelsa Chile - Machine Learning',
+  title: 'Machine Learning',
   meta: [
     { name: 'description', content: 'Pagina de Machine Learning' }
   ]

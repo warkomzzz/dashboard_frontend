@@ -62,7 +62,7 @@ definePageMeta({
 })
 
 useHead({
-  title: 'Ingelsa Chile - Login',
+  title: 'Iniciar Sesión',
   meta: [{ name: 'description', content: 'Pagina de login' }],
 })
 

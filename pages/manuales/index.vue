@@ -9,7 +9,7 @@ definePageMeta({
 })
 
 useHead({
-  title: 'Ingelsa Chile - Manuales',
+  title: 'Manuales',
   meta: [
     { name: 'description', content: 'Pagina de Manuales' }
   ]

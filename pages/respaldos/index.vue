@@ -10,7 +10,7 @@ definePageMeta({
 })
 
 useHead({
-  title: 'Ingelsa Chile - Respaldos',
+  title: 'Respaldos',
   meta: [
     { name: 'description', content: 'Pagina de Respaldos' }
   ]

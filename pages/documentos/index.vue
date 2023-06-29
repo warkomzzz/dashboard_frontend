@@ -10,7 +10,7 @@ definePageMeta({
 })
 
 useHead({
-  title: 'Ingelsa Chile - Documentos',
+  title: 'Documentos',
   meta: [
     { name: 'description', content: 'Pagina de Docuemntos' }
   ]
