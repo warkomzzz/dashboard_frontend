@@ -1,0 +1,173 @@
+<template>
+  <div class="h-auto min-h-[calc(100vh-154px)] flex flex-col justify-center items-center">
+    <CardContainer class="w-[80%] my-4 flex flex-col items-center" title="Editar Información">
+      <template #main>
+        <el-form
+          ref="ruleFormRef"
+          :model="{ name, email, cellphone, password }"
+          :rules="rules"
+          label-width="120px"
+          label-position="top"
+          class="demo-ruleForm w-full flex gap-5 flex-wrap justify-center items-center"
+          :size="formSize"
+          status-icon
+          >
+          <el-form-item label="Nombre" prop="name" class="md:w-[48%]">
+            <BaseInput
+              id="name"
+              v-model="name"
+              label="Nombre"
+              placeholder="Ingrese el nombre de usuario"
+            />
+          </el-form-item>
+          <el-form-item label="Nombre de usuario" prop="email" class="md:w-[48%]">
+              <BaseInput
+                id="email"
+                v-model="email"
+                input-type="email"
+                label="Email"
+                placeholder="Ingrese su email"
+              />
+            </el-form-item>
+            <el-form-item label="Celular" prop="cellphone" class="md:w-[48%]">
+              <BaseInput
+                id="cellphone"
+                v-model="cellphone"
+                input-type="number"
+                label="Telefono"
+                placeholder="Ingrese un numero de telefono"
+              />
+            </el-form-item>
+            <el-form-item label="Contraseña" prop="password" class="md:w-[48%]">
+              <BaseInput
+                id="password"
+                v-model="password"
+                input-type="password"
+                label="Contraseña"
+                placeholder="Ingrese una contraseña"
+                show-password
+              />
+            </el-form-item>
+          </el-form>
+          <BaseButton
+            class="max-w-md py-2 px-3"
+            @click="submitForm(ruleFormRef)">
+            <template #name> Editar Usuario </template>
+          </BaseButton>
+      </template>
+    </CardContainer>
+  </div>
+</template>
+
+<script setup lang="ts">
+import Swal from 'sweetalert2';
+import type { FormInstance, FormRules } from 'element-plus'
+import { useAuth } from '@/composables/useAuth'
+
+
+definePageMeta({
+  title: 'Editar Usuario',
+  description: 'Editar Usuario page',
+  middleware: ['authentication']
+})
+
+const { user, editUser } = useAuth()
+
+const cellphone = ref<number>(user.value.userData!.cellphone)
+const name = ref<string>(user.value.userData!.name)
+const email = ref<string>(user.value.userData!.email)
+const password = ref<string>('')
+
+const submitForm = async (formEl: FormInstance | undefined) => {
+  if (!formEl) return
+  await formEl.validate((valid, fields) => {
+    if (valid) {
+      editUser({
+        name: name.value,
+        email: email.value,
+        cellphone: cellphone.value,
+        password: password.value,
+      }).then(() => {
+        Swal.fire({
+          title: 'Usuario editado',
+          text: 'El usuario se edito correctamente',
+          icon: 'success',
+          confirmButtonText: 'Aceptar',
+        }).then((result) => {
+          if (result.isConfirmed) {
+            window.location.href = '/'
+          }
+        })
+      }).catch(() => {
+        Swal.fire({
+        title: 'Error',
+        text: 'Ocurrio un error al editar el usuario',
+        icon: 'error',
+        confirmButtonText: 'Aceptar',
+      })
+      })
+    } else {
+      Swal.fire({
+        title: 'Error',
+        text: 'Ocurrio un error al editar el usuario',
+        icon: 'error',
+        confirmButtonText: 'Aceptar',
+      })
+    }
+  })
+}
+
+const formSize = ref('default')
+const ruleFormRef = ref<FormInstance>()
+
+const rules = reactive<FormRules>({
+  name: [
+    {
+      required: true,
+      message: 'Por favor, ingrese un nombre',
+      trigger: 'blur',
+    },
+    {
+      min: 3,
+      max: 10,
+      message: 'La longitud del nombre debe ser entre 3 a 10 caracteres',
+      trigger: 'blur',
+    },
+  ],
+  email: [
+    {
+      required: true,
+      message: 'Por favor, ingrese un nombre de usuario',
+      trigger: 'blur',
+    },
+    {
+      min: 3,
+      max: 10,
+      message: 'La longitud del nombre debe ser entre 3 a 10 caracteres',
+      trigger: 'blur',
+    },
+  ],
+  cellphone: [
+    {
+      required: false,
+      message: 'Por favor, ingrese un numero de telefono',
+      trigger: 'blur',
+    },
+  ],
+  password: [
+    {
+      required: true,
+      message: 'Por favor, ingrese una contraseña',
+      trigger: 'blur',
+    },
+    {
+      min: 6,
+      max: 20,
+      message: 'La longitud de la contraseña debe ser entre 6 a 20 caracteres',
+      trigger: 'blur',
+    }
+  ]
+})
+
+</script>
+

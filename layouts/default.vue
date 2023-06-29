@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { IconDotsVertical, IconLogout } from '@tabler/icons-vue'
+import { IconDotsVertical, IconUserCircle } from '@tabler/icons-vue'
 import es from 'element-plus/dist/locale/es.mjs'
-import { Sunny, Moon } from '@element-plus/icons-vue'
+import { Sunny, Moon, ArrowDown } from '@element-plus/icons-vue'
 import 'element-plus/theme-chalk/dark/css-vars.css'
 import { ElNotification } from 'element-plus'
 import { io } from 'socket.io-client'
@@ -82,7 +82,22 @@ const logout = () => {
     <div
       class="z-10 absolute lg:flex lg:items-center lg:w-auto lg:static lg:bg-transparent lg:shadow-none top-24 right-0 w-full sm:w-auto backdrop-blur-2xl bg-darkContent shadow-blur lg:p-0 p-5 flex lg:flex-row flex-col items-center justify-end rounded-bl-md rounded-br-md"
       :class="open ? 'flex' : 'hidden'"
-    >
+      >
+      <el-dropdown class="mr-4">
+        <span class="el-dropdown-link flex items-center text-slate-300">
+          <IconUserCircle class="mr-2"/>
+          {{ user.userData.name }}
+          <el-icon class="el-icon--right">
+            <arrow-down />
+          </el-icon>
+        </span>
+        <template #dropdown>
+          <el-dropdown-menu>
+            <el-dropdown-item @click="$router.push('/usuario')">Datos Personales</el-dropdown-item>
+            <el-dropdown-item class="border-t-2" @click="logout()">Cerrar Sesión</el-dropdown-item>
+          </el-dropdown-menu>
+        </template>
+      </el-dropdown>
       <el-switch
         v-model:model-value="theme"
         :active-icon="Moon"
@@ -92,16 +107,8 @@ const logout = () => {
         inline-prompt
         style="--el-switch-on-color: #000; --el-switch-off-color: none"
       />
+
       <NotificationList color-icon="text-white"/>
-      <BaseButton
-        class="p-2 flex items-center justify-center"
-        @click="logout()"
-      >
-        <template #name>
-          <IconLogout size="25"/>
-          <p class="text-xs">Cerrar sesión</p>
-        </template>
-      </BaseButton>
     </div>
     <button
       class="lg:hidden text-lg w-9 leading-none p-2 font-bold text-slate-300 rounded-lg uppercase transition-all hover:bg-slate-500/10 active:bg-slate-500/30"
