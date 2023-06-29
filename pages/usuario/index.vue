@@ -129,7 +129,7 @@ const rules = reactive<FormRules>({
     },
     {
       min: 3,
-      max: 10,
+      max: 50,
       message: 'La longitud del nombre debe ser entre 3 a 10 caracteres',
       trigger: 'blur',
     },
