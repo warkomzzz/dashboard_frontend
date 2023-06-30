@@ -12,6 +12,7 @@ export default defineNuxtConfig({
       htmlAttrs: {
         lang: 'es_CL',
       },
+      meta: [ { name: "google-site-verification", content: "7Qdyf7wzqb3vlyIDzsLgU6RhVu--hws114rfJJXzWaM" }],
       link: [
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
         {
