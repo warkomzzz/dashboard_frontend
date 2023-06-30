@@ -1,5 +1,8 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+  unhead: {
+    ogTitleTemplate: '%s | Ingelsa Chile',
+  },
   ssr: false,
   // Global page headers: https://go.nuxtjs.dev/config-head
   app: {
@@ -7,7 +10,7 @@ export default defineNuxtConfig({
       charset: 'utf-8',
       viewport: 'width=device-width, initial-scale=1',
       htmlAttrs: {
-        lang: 'es',
+        lang: 'es_CL',
       },
       link: [
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
@@ -36,7 +39,7 @@ export default defineNuxtConfig({
       siteName: process.env.SITE_NAME_SEO || 'Ingelsa Chile',
       siteUrl: process.env.SITE_URL_SEO || 'https://i3.ingelsa-chile.cl',
       siteDescription: process.env.SITE_DESCRIPTION_SEO || 'Somos una empresa experta en proyectos de ingeniería eléctrica y sistemas automatizados, conformada por profesionales, ademas de contar con un departamento de IoT para la implementacion de telemetria a las demas empresa.',
-      language: process.env.LANGUAGE || 'es',
+      language: process.env.LANGUAGE || 'es_CL',
       BASE_URL_API: process.env.BASE_URL_API,
       BASE_URL: process.env.BASE_URL,
       MQTT_PREFIX: process.env.MQTT_PREFIX,

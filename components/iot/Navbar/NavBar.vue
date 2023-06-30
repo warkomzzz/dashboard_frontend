@@ -70,9 +70,10 @@
               :value="item.dId"
             />
           </el-select> -->
-          <NotificationList color-icon="text-gray-500"/>
+          <NotificationList color-icon="text-gray-500" :width="width"/>
+          <span class="w-full font-sans text-xs font-bold uppercase rounded-lg static lg:hidden text-slate-300 p-2 text-center cursor-pointer transition-all hover:bg-slate-500/10 active:bg-slate-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none" @click="logout()">Cerrar Sesión</span>
           <BaseButton
-            class="p-1 flex items-center justify-center"
+            class="p-1 lg:flex items-center justify-center hidden"
             color=""
             @click="logout()"
           >
@@ -102,6 +103,17 @@ import { useHoursStore } from '~~/store/hours'
 import { HOURS } from '~~/utils/constant'
 
 const { deviceSelected } = useDevice()
+
+const width = ref(window.innerWidth);
+const height = ref(window.innerHeight);
+
+const updateDimensions = () => {
+  width.value = window.innerWidth;
+  height.value = window.innerHeight;
+};
+
+onMounted(() => window.addEventListener('resize', updateDimensions));
+onUnmounted(() => window.removeEventListener('resize', updateDimensions));
 
 const hourValue = ref<number>(60)
 

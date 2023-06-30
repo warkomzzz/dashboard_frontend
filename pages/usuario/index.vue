@@ -1,6 +1,6 @@
 <template>
   <div class="h-auto min-h-[calc(100vh-154px)] relative flex flex-col justify-center items-center">
-    <BaseButton class="ml-4 py-1 px-3 flex items-center w-fit my-4 absolute top-3 left-3" color="blue" @click="$router.back()">
+    <BaseButton class="ml-4 py-1 px-3 flex items-center w-fit my-4 sm:absolute sm:top-3 sm:left-3 self-start" color="blue" @click="$router.back()">
         <template #name>
           <IconArrowBack class="w-6 h-6"/>
           <span class="ml-2">Volver</span>
