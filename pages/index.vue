@@ -12,21 +12,12 @@ import MachineLearningIcon from '@/components/assets/icons/MachineLearning.vue'
 const { user } = useAuth()
 
 definePageMeta({
-  title: 'Plataforma Digital de Ingelsa',
+  title: 'Plataforma Digital',
   middleware: ['authentication'],
 })
 
 useHead({
   meta: [{ name: 'keywords', content: 'control y automatización, IoT, electronica, digital, ingelsa chile' }]
-})
-
-useSeoMeta({
-  description: 'Plataforma Digital de Ingelsa',
-  ogTitle: 'Ingelsa Chile - Plataforma Digital',
-  ogType: 'website',
-  ogLocale: 'es_CL',
-  ogDescription:  'Somos una empresa experta en la implmentacion de sistemas de control y automatizacion industrial, con enfoque a la industria 4.0',
-  ogImage: 'https://res.cloudinary.com/dwnzoup02/image/upload/v1683226647/assets_project/logo_ingelsa_Mesa_de_trabajo_1_copia_2_td7wui.png'
 })
 
 const cardData = [
