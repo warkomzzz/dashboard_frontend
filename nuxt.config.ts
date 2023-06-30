@@ -12,7 +12,7 @@ export default defineNuxtConfig({
       title: 'Ingelsa Chile - Plataforma Digital',
       meta: [ { name: "google-site-verification", content: "7Qdyf7wzqb3vlyIDzsLgU6RhVu--hws114rfJJXzWaM" },
       { name: 'title', content: 'Ingelsa Chile - Plataforma Digital'},
-      { name: 'description', content: 'Somos una empresa experta en la implmentación de sistemas de control y automatización industrial, con enfoque a la industria 4.0' },
+      { name: 'description', content: 'Somos una empresa experta en la implementación de sistemas de control y automatización industrial, con enfoque a la industria 4.0' },
         { property: 'og:type', content: 'website' },
         { property: 'og:url', content: 'https://i3.ingelsa-chile.cl/' },
         { property: 'og:title', content: 'Ingelsa Chile - Plataforma Digital' },
