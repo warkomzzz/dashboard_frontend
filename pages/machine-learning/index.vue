@@ -22,10 +22,14 @@ definePageMeta({
   middleware: ['authentication', 'has-iot'],
 })
 
+const route = useRoute()
+
 useHead({
   title: 'Machine Learning',
-  meta: [
-    { name: 'description', content: 'Pagina de Machine Learning' }
-  ]
+  meta: [ { name: 'description', content: 'Sección del area de Machine Learning' },
+          { name: 'keywords', content: 'Machine Learning, Inteligencia artificial, electrónica, IoT, ingelsa chile' },
+        ],
+  htmlAttrs: { lang: 'es_CL' },
+  link: [ { rel: 'canonical', href: `${useRuntimeConfig().siteUrl}${route.fullPath}`}]
 })
 </script>

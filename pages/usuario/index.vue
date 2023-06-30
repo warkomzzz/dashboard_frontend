@@ -73,9 +73,16 @@ import { useAuth } from '@/composables/useAuth'
 
 
 definePageMeta({
-  title: 'Editar Usuario',
-  description: 'Editar Usuario page',
   middleware: ['authentication']
+})
+
+useHead({
+  title: 'Editar Usuario',
+  meta: [ { name: 'description', content: 'En esta seccion podrá editar la informacion personal de su cuenta de usuario' },
+          { name: 'keywords', content: 'Editar Usuario, IoT, ingelsa chile' },
+        ],
+  htmlAttrs: { lang: 'es_CL' },
+  link: [ { rel: 'canonical', href: `${useRuntimeConfig().siteUrl}/usuario`}]
 })
 
 const { user, editUser } = useAuth()

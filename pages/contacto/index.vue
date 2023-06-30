@@ -123,13 +123,17 @@ definePageMeta({
   middleware: ['authentication'],
 })
 
+const route = useRoute()
+
 useHead({
   title: 'Contacto',
-  meta: [
-    { name: 'description', content: 'Pagina de contactos' }
-  ]
-
+  meta: [ { name: 'description', content: 'Pagina de contacto, para realizar reclamos, consultas o para contratacion de nuestros servicios' },
+          { name: 'keywords', content: 'Contacto, electrónica, IoT, ingelsa chile' },
+        ],
+  htmlAttrs: { lang: 'es_CL' },
+  link: [ { rel: 'canonical', href: `${useRuntimeConfig().siteUrl}${route.fullPath}`}]
 })
+
 
 const formSize = ref('default')
 const ruleFormRef = ref<FormInstance>()

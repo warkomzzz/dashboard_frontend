@@ -9,9 +9,15 @@ import CertificationIcon from '@/components/assets/icons/CertificationIcon.vue'
 import ContactIcon from '@/components/assets/icons/ContactIcon.vue'
 import MachineLearningIcon from '@/components/assets/icons/MachineLearning.vue'
 
+const { user } = useAuth()
+
 definePageMeta({
-  title: 'Plataforma Digital',
+  title: 'Plataforma Digital de Ingelsa',
   middleware: ['authentication'],
+})
+
+useHead({
+  meta: [{ name: 'keywords', content: 'control y automatización, IoT, electronica, digital, ingelsa chile' }]
 })
 
 useSeoMeta({
@@ -19,7 +25,7 @@ useSeoMeta({
   ogTitle: 'Ingelsa Chile - Plataforma Digital',
   ogType: 'website',
   ogLocale: 'es_CL',
-  ogDescription: 'Somos una empresa experta en proyectos de ingeniería eléctrica y sistemas automatizados, conformada por profesionales, ademas de contar con un departamento de IoT para la implementacion de telemetria a las demas empresa',
+  ogDescription:  'Somos una empresa experta en la implmentacion de sistemas de control y automatizacion industrial, con enfoque a la industria 4.0',
   ogImage: 'https://res.cloudinary.com/dwnzoup02/image/upload/v1683226647/assets_project/logo_ingelsa_Mesa_de_trabajo_1_copia_2_td7wui.png'
 })
 
@@ -71,7 +77,7 @@ const cardData = [
   <div>
     <SeoKit />
     <main
-      class="my-4 h-auto min-h-[calc(100vh-186px)] flex flex-col justify-center"
+      class="my-4 h-auto min-h-[calc(100vh-186px)] flex flex-col gap-10 justify-center"
     >
       <section class="flex flex-wrap justify-center items-center gap-4">
         <CardContainer

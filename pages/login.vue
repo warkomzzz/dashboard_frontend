@@ -61,9 +61,15 @@ definePageMeta({
   middleware: ['not-authentication'],
 })
 
+const route = useRoute()
+
 useHead({
-  title: 'Iniciar Sesión',
-  meta: [{ name: 'description', content: 'Pagina de login' }],
+  title: 'Inicio de sesión',
+  meta: [ { name: 'description', content: 'Seccion de autenticación' },
+          { name: 'keywords', content: 'login, electrónica, IoT, ingelsa chile' },
+        ],
+  htmlAttrs: { lang: 'es_CL' },
+  link: [ { rel: 'canonical', href: `${useRuntimeConfig().siteUrl}${route.fullPath}`}]
 })
 
 const credential = reactive({

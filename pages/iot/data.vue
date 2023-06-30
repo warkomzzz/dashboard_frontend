@@ -71,16 +71,20 @@ import { formatDate, downloadFile } from '~/utils/functions'
 import eventBus from '~/utils/eventBus'
 
 definePageMeta({
-  layout: 'iot',
   middleware: ['authentication'],
 })
 
+const route = useRoute()
+
 useHead({
   title: 'IoT',
-  meta: [
-    { name: 'description', content: 'Pagina de IoT' }
-  ]
+  meta: [ { name: 'description', content: 'En esta pagina podrá consultar los datos historicos de su servicio de telemetria' },
+          { name: 'keywords', content: 'Telemetría, electrónica, IoT, datos, ingelsa chile' },
+        ],
+  htmlAttrs: { lang: 'es_CL' },
+  link: [ { rel: 'canonical', href: `${useRuntimeConfig().siteUrl}${route.fullPath}`}]
 })
+
 
 interface Datas {
   x: string
