@@ -13,7 +13,7 @@ useHead({
   title: 'Certificaciones',
   meta: [
     { name: 'description', content: 'Pagina de Certificaciones' }
-  ]
+  ],
 })
 
 const { certifications } = useFile()

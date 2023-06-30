@@ -10,11 +10,11 @@ import ContactIcon from '@/components/assets/icons/ContactIcon.vue'
 import MachineLearningIcon from '@/components/assets/icons/MachineLearning.vue'
 
 definePageMeta({
+  title: 'Plataforma Digital',
   middleware: ['authentication'],
 })
 
 useSeoMeta({
-  title: 'Plataforma Digital',
   description: 'Plataforma Digital de Ingelsa',
   ogTitle: 'Ingelsa Chile - Plataforma Digital',
   ogType: 'website',
@@ -69,6 +69,7 @@ const cardData = [
 
 <template>
   <div>
+    <SeoKit />
     <main
       class="my-4 h-auto min-h-[calc(100vh-186px)] flex flex-col justify-center"
     >
