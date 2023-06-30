@@ -1,5 +1,11 @@
 <template>
-  <div class="h-auto min-h-[calc(100vh-154px)] flex flex-col justify-center items-center">
+  <div class="h-auto min-h-[calc(100vh-154px)] relative flex flex-col justify-center items-center">
+    <BaseButton class="ml-4 py-1 px-3 flex items-center w-fit my-4 absolute top-3 left-3" color="blue" @click="$router.back()">
+        <template #name>
+          <IconArrowBack class="w-6 h-6"/>
+          <span class="ml-2">Volver</span>
+        </template>
+      </BaseButton>
     <CardContainer class="w-[80%] my-4 flex flex-col items-center" title="Editar Información">
       <template #main>
         <el-form
@@ -50,7 +56,7 @@
             </el-form-item>
           </el-form>
           <BaseButton
-            class="max-w-md py-2 px-3"
+            class="max-w-md py-2 px-3 mt-6"
             @click="submitForm(ruleFormRef)">
             <template #name> Editar Usuario </template>
           </BaseButton>
@@ -60,6 +66,7 @@
 </template>
 
 <script setup lang="ts">
+import { IconArrowBack } from '@tabler/icons-vue'
 import Swal from 'sweetalert2';
 import type { FormInstance, FormRules } from 'element-plus'
 import { useAuth } from '@/composables/useAuth'

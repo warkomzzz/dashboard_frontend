@@ -8,6 +8,7 @@ const showNotifications = ref(false)
 
 interface Props {
   colorIcon?: string
+  width: number
 }
 
 const props = defineProps<Props>();
@@ -29,17 +30,28 @@ const props = defineProps<Props>();
       >
         <IconBellFilled :class="props.colorIcon" class="dark:text-white" />
         <span
-          v-if="notifications.length > 0"
-          class="absolute sm:top-2 sm:right-2 right-[16rem] top-[0.5rem] flex h-2 w-2"
+        v-if="notifications.length > 0 && props.width > 1024"
+        class="absolute sm:top-2 sm:right-2 right-[16rem] top-[0.5rem] flex h-2 w-2"
         >
-          <span
-            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"
-          ></span>
-          <span
-            class="relative inline-flex rounded-full h-2 w-2 bg-sky-500"
-          ></span>
-        </span>
-        <span class="static sm:hidden text-slate-500">Notificaciones</span>
+        <span
+        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"
+        ></span>
+        <span
+        class="relative inline-flex rounded-full bg-sky-500 text-white h-2 w-2"
+        ></span>
+      </span>
+      <span class="static lg:hidden text-slate-300">Notificaciones</span>
+      <span
+        v-if="notifications.length > 0 && props.width < 1024"
+        class="flex items-center justify-center"
+      >
+        <span
+          class="animate-ping absolute ml-2 h-5 w-5 rounded-full bg-sky-400 opacity-75"
+        ></span>
+        <span
+          class="relative inline-flex ml-2 rounded-full bg-sky-500 text-white p-1 px-2"
+        >{{ notifications.length }}</span>
+      </span>
       </button>
     </template>
     <div v-if="notifications.length === 0">

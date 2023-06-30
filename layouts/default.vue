@@ -13,6 +13,16 @@ import eventBus from '@/utils/eventBus'
 const theme = useDark()
 const open = ref(false)
 
+const width = ref(window.innerWidth);
+const height = ref(window.innerHeight);
+
+const updateDimensions = () => {
+  width.value = window.innerWidth;
+  height.value = window.innerHeight;
+};
+
+onMounted(() => window.addEventListener('resize', updateDimensions));
+
 const { user } = useAuth()
 const socket = io(config.BASE_URL, {
   extraHeaders: {
@@ -42,6 +52,7 @@ socket.on(`${user.value.userData.plantId}/notif`, (data) => {
 useGlobal()
 
 onUnmounted(() => {
+  window.removeEventListener('resize', updateDimensions)
   eventBus.off('mqtt-send')
   socket.disconnect()
 })
@@ -80,10 +91,10 @@ const logout = () => {
       INGELSA DATA I3 V2.1
     </h3>
     <div
-      class="z-10 absolute lg:flex lg:items-center lg:w-auto lg:static lg:bg-transparent lg:shadow-none top-24 right-0 w-full sm:w-auto backdrop-blur-2xl bg-darkContent shadow-blur lg:p-0 p-5 flex lg:flex-row flex-col items-center justify-end rounded-bl-md rounded-br-md"
+      class="z-10 font-sans text-xs font-bold uppercase absolute lg:flex lg:items-center lg:w-auto lg:static lg:bg-transparent lg:shadow-none top-24 right-0 w-full sm:w-auto backdrop-blur-2xl bg-darkContent shadow-blur lg:p-0 p-5 flex lg:flex-row flex-col items-center justify-end rounded-bl-md rounded-br-md"
       :class="open ? 'flex' : 'hidden'"
       >
-      <el-dropdown class="mr-4">
+      <el-dropdown v-if="width > 1024" class="mr-4">
         <span class="el-dropdown-link flex items-center text-slate-300">
           <IconUserCircle class="mr-2"/>
           {{ user.userData.name }}
@@ -94,11 +105,13 @@ const logout = () => {
         <template #dropdown>
           <el-dropdown-menu>
             <el-dropdown-item @click="$router.push('/usuario')">Datos Personales</el-dropdown-item>
-            <el-dropdown-item class="border-t-2" @click="logout()">Cerrar Sesión</el-dropdown-item>
+            <el-dropdown-item @click="logout()">Cerrar Sesión</el-dropdown-item>
           </el-dropdown-menu>
         </template>
       </el-dropdown>
+
       <el-switch
+        v-if="width > 1024"
         v-model:model-value="theme"
         :active-icon="Moon"
         border-color="white"
@@ -108,7 +121,20 @@ const logout = () => {
         style="--el-switch-on-color: #000; --el-switch-off-color: none"
       />
 
-      <NotificationList color-icon="text-white"/>
+      <NotificationList color-icon="text-white" :width="width"/>
+
+      <span class="w-full rounded-lg static lg:hidden text-slate-300 p-2 text-center cursor-pointer transition-all hover:bg-slate-500/10 active:bg-slate-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none" @click="$router.push('/usuario')">Datos Personales</span>
+      <span class="w-full rounded-lg static lg:hidden text-slate-300 p-2 text-center cursor-pointer transition-all hover:bg-slate-500/10 active:bg-slate-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none" @click="logout()">Cerrar Sesión</span>
+      <el-switch
+        v-if="width < 1024"
+        v-model:model-value="theme"
+        :active-icon="Moon"
+        border-color="white"
+        size="large"
+        :inactive-icon="Sunny"
+        inline-prompt
+        style="--el-switch-on-color: #000; --el-switch-off-color: none"
+      />
     </div>
     <button
       class="lg:hidden text-lg w-9 leading-none p-2 font-bold text-slate-300 rounded-lg uppercase transition-all hover:bg-slate-500/10 active:bg-slate-500/30"
