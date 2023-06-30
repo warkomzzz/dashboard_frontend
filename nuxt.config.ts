@@ -9,7 +9,7 @@ export default defineNuxtConfig({
     head: {
       charset: 'utf-8',
       viewport: 'width=device-width, initial-scale=1',
-      title: 'Plataforma Digital',
+      title: 'Ingelsa Chile - Plataforma Digital',
       meta: [ { name: "google-site-verification", content: "7Qdyf7wzqb3vlyIDzsLgU6RhVu--hws114rfJJXzWaM" },
       { name: 'title', content: 'Ingelsa Chile - Plataforma Digital'},
       { name: 'description', content: 'Somos una empresa experta en la implmentación de sistemas de control y automatización industrial, con enfoque a la industria 4.0' },
