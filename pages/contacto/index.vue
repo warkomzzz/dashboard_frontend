@@ -17,7 +17,6 @@
             label-width="120px"
             label-position="top"
             class="demo-ruleForm lg:w-[75%]"
-            :size="formSize"
             status-icon
           >
             <el-form-item label="Tu Nombre" prop="name">
@@ -123,19 +122,13 @@ definePageMeta({
   middleware: ['authentication'],
 })
 
-const route = useRoute()
-
 useHead({
   title: 'Contacto',
   meta: [ { name: 'description', content: 'Pagina de contacto, para realizar reclamos, consultas o para contratacion de nuestros servicios' },
           { name: 'keywords', content: 'Contacto, electrónica, IoT, ingelsa chile' },
-        ],
-  htmlAttrs: { lang: 'es_CL' },
-  link: [ { rel: 'canonical', href: `${useRuntimeConfig().siteUrl}${route.fullPath}`}]
+        ]
 })
 
-
-const formSize = ref('default')
 const ruleFormRef = ref<FormInstance>()
 const ruleForm = reactive({
   name: '',

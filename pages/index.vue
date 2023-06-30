@@ -9,8 +9,6 @@ import CertificationIcon from '@/components/assets/icons/CertificationIcon.vue'
 import ContactIcon from '@/components/assets/icons/ContactIcon.vue'
 import MachineLearningIcon from '@/components/assets/icons/MachineLearning.vue'
 
-const { user } = useAuth()
-
 definePageMeta({
   title: 'Plataforma Digital',
   middleware: ['authentication'],
@@ -66,7 +64,6 @@ const cardData = [
 
 <template>
   <div>
-    <SeoKit />
     <main
       class="my-4 h-auto min-h-[calc(100vh-186px)] flex flex-col gap-10 justify-center"
     >

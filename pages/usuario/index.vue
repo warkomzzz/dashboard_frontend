@@ -15,7 +15,6 @@
           label-width="120px"
           label-position="top"
           class="demo-ruleForm w-full flex gap-5 flex-wrap justify-center items-center"
-          :size="formSize"
           status-icon
           >
           <el-form-item label="Nombre" prop="name" class="md:w-[48%]">
@@ -79,10 +78,7 @@ definePageMeta({
 useHead({
   title: 'Editar Usuario',
   meta: [ { name: 'description', content: 'En esta seccion podrá editar la informacion personal de su cuenta de usuario' },
-          { name: 'keywords', content: 'Editar Usuario, IoT, ingelsa chile' },
-        ],
-  htmlAttrs: { lang: 'es_CL' },
-  link: [ { rel: 'canonical', href: `${useRuntimeConfig().siteUrl}/usuario`}]
+          { name: 'keywords', content: 'Editar Usuario, IoT, ingelsa chile' }]
 })
 
 const { user, editUser } = useAuth()
@@ -94,7 +90,7 @@ const password = ref<string>('')
 
 const submitForm = async (formEl: FormInstance | undefined) => {
   if (!formEl) return
-  await formEl.validate((valid, fields) => {
+  await formEl.validate((valid) => {
     if (valid) {
       editUser({
         name: name.value,
@@ -131,7 +127,6 @@ const submitForm = async (formEl: FormInstance | undefined) => {
   })
 }
 
-const formSize = ref('default')
 const ruleFormRef = ref<FormInstance>()
 
 const rules = reactive<FormRules>({

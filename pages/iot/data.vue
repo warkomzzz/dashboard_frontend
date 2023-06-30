@@ -74,15 +74,11 @@ definePageMeta({
   middleware: ['authentication'],
 })
 
-const route = useRoute()
-
 useHead({
   title: 'IoT',
   meta: [ { name: 'description', content: 'En esta pagina podrá consultar los datos historicos de su servicio de telemetria' },
           { name: 'keywords', content: 'Telemetría, electrónica, IoT, datos, ingelsa chile' },
-        ],
-  htmlAttrs: { lang: 'es_CL' },
-  link: [ { rel: 'canonical', href: `${useRuntimeConfig().siteUrl}${route.fullPath}`}]
+        ]
 })
 
 

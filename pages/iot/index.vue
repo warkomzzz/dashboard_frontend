@@ -57,15 +57,11 @@ definePageMeta({
   middleware: ['authentication', 'has-iot'],
 })
 
-const route = useRoute()
-
 useHead({
   title: 'IoT',
   meta: [ { name: 'description', content: 'En esta pagina podrá visualizar su servicio de telemetria contratado en tiempo real' },
           { name: 'keywords', content: 'Telemetría, electrónica, IoT, ingelsa chile' },
-        ],
-  htmlAttrs: { lang: 'es_CL' },
-  link: [ { rel: 'canonical', href: `${useRuntimeConfig().siteUrl}${route.fullPath}`}]
+        ]
 })
 
 const { deviceSelected } = useDevice()
