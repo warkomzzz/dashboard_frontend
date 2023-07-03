@@ -71,6 +71,7 @@ import { formatDate, downloadFile } from '~/utils/functions'
 import eventBus from '~/utils/eventBus'
 
 definePageMeta({
+  layout: 'iot',
   middleware: ['authentication'],
 })
 
