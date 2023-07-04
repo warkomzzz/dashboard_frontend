@@ -81,7 +81,7 @@ const client = ref<any>(null)
 
 const connectUrl = `${connection.value.prefix}${connection.value.host}`
 const startMqttClient = async () => {
-
+  console.log('connecting to:', connectUrl)
   try {
     const credentials = await getMqttCredentials()
     connection.value.username = credentials.username
