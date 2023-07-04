@@ -76,6 +76,8 @@ const connection = ref({
   clientId: `web_${user.value.userData.name}_${Math.random().toString(16).substring(2, 8)}`
 })
 
+const retryTimes = ref(0)
+
 const client = ref<any>(null)
 
 const connectUrl = `${connection.value.prefix}${connection.value.host}`
@@ -97,13 +99,7 @@ const startMqttClient = async () => {
       console.log('Connection failed', error)
     })
 
-    client.value.on('reconnect', (error) => {
-      console.log('reconnecting:', error)
-      getMqttCredentialsForReconnection().then((res) => {
-        client.value.options.username = res.username
-        client.value.options.password = res.password
-      })
-    })
+    client.value.on('reconnect', handleOnReConnect)
 
     client.value.on('disconnect', (error) => {
       console.log('MQTT disconnect EVENT FIRED:', error)
@@ -117,6 +113,19 @@ const startMqttClient = async () => {
       title: 'Oops...',
       text: 'Error al conectar con el servidor MQTT'
     })
+  }
+}
+
+const handleOnReConnect = () => {
+  console.log('reconnecting')
+  retryTimes.value += 1
+  if (retryTimes.value > 5) {
+    try {
+      client.value.end()
+      startMqttClient()
+    } catch (error) {
+      console.log('error', error)
+    }
   }
 }
 </script>
