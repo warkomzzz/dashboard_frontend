@@ -1,5 +1,129 @@
+<script setup lang="ts">
+import mqtt from 'mqtt-browser'
+import Swal from 'sweetalert2'
+import draggabble from 'vuedraggable'
+import { IconDragDrop } from '@tabler/icons-vue'
+import { Widget } from '~/interfaces/device'
+import { useDevice } from '~/composables/useDevice'
+import rtnumberchart from '~/components/iot/widgets/charts/AdminChart.vue'
+import indicatorWidget from '~/components/iot/widgets/indicator/IndicatorWidget.vue'
+import switchwidget from '~/components/iot/widgets/switch/index.vue'
+import buttonwidget from '~/components/iot/widgets/button/index.vue'
+import { getMqttCredentials, getMqttCredentialsForReconnection } from '@/utils/mqtt'
+import eventBus from '@/utils/eventBus'
+import config from '@/utils/config'
+import { useAuth } from '@/composables/useAuth'
+
+definePageMeta({
+  layout: 'iot',
+  middleware: ['authentication', 'has-iot'],
+})
+
+useHead({
+  title: 'IoT',
+  meta: [ { name: 'description', content: 'En esta pagina podrá visualizar su servicio de telemetria contratado en tiempo real' },
+          { name: 'keywords', content: 'Telemetría, electrónica, IoT, ingelsa chile' },
+        ]
+})
+
+const { user } = useAuth()
+const { deviceSelected } = useDevice()
+const array = ref<Widget[]>()
+
+onMounted(() => {
+  startMqttClient()
+})
+
+onUnmounted(() => {
+  client.value.end(false, () => {
+    console.log('MQTT client disconnected')
+  })
+})
+
+
+
+watch(
+  () => deviceSelected.value?.template.widgets,
+  () => {
+    array.value = deviceSelected.value?.template.widgets
+  },
+  { immediate: true }
+  )
+
+const fixWidget = (widget: Widget) => {
+  const widgetCopy = JSON.parse(JSON.stringify(widget))
+  widgetCopy.selectedDevice.dId = deviceSelected.value?.dId
+  widgetCopy.selectedDevice.name = deviceSelected.value?.name
+  widgetCopy.selectedDevice.plantId = deviceSelected.value?.plantId
+
+  if (widgetCopy.widget === 'numberchart') {
+    widgetCopy.demo = false
+  }
+
+  return widgetCopy
+}
+
+const connection = ref({
+  protocol: 'ws',
+  host: config.MQTT_HOST,
+  port: 8083,
+  prefix: config.MQTT_PREFIX,
+  username: '',
+  password: '',
+  endpoint: '/mqtt',
+  clean: true,
+  connectTimeout: 4000,
+  reconnectPeriod: 4000,
+  clientId: `web_${user.value.userData.name}_${Math.random().toString(16).substring(2, 8)}`
+})
+
+const client = ref<any>(null)
+
+const connectUrl = `${connection.value.prefix}${connection.value.host}`
+const startMqttClient = async () => {
+
+  try {
+    const credentials = await getMqttCredentials()
+    connection.value.username = credentials.username
+    connection.value.password = credentials.password
+    client.value = mqtt.connect(connectUrl, connection.value)
+
+    // MQTT CONNECTION SUCCESS
+    client.value.on('connect', () => {
+    // SDATA SUBSCRIBE
+      console.log('MQTT connected')
+    })
+
+    client.value.on('error', (error) => {
+      console.log('Connection failed', error)
+    })
+
+    client.value.on('reconnect', (error) => {
+      console.log('reconnecting:', error)
+      getMqttCredentialsForReconnection().then((res) => {
+        client.value.options.username = res.username
+        client.value.options.password = res.password
+      })
+    })
+
+    client.value.on('disconnect', (error) => {
+      console.log('MQTT disconnect EVENT FIRED:', error)
+    })
+    eventBus.on('mqtt-send', (toSend) => {
+      client.value.publish(toSend.topic, toSend.payload.value)
+    })
+  } catch (error) {
+    Swal.fire({
+      icon: 'error',
+      title: 'Oops...',
+      text: 'Error al conectar con el servidor MQTT'
+    })
+  }
+}
+</script>
+
 <template>
-  <div class="w-full flex flex-wrap gap-4 mt-4">
+  <div class="w-full flex flex-wrap gap-4">
     <div class="w-full flex-column">
       <CardContainer class="pt-1">
         <template #main>
@@ -41,50 +165,3 @@
     </div>
   </div>
 </template>
-
-<script setup lang="ts">
-import draggabble from 'vuedraggable'
-import { IconDragDrop } from '@tabler/icons-vue'
-import { Widget } from '~/interfaces/device'
-import { useDevice } from '~/composables/useDevice'
-import rtnumberchart from '~/components/iot/widgets/charts/AdminChart.vue'
-import indicatorWidget from '~/components/iot/widgets/indicator/IndicatorWidget.vue'
-import switchwidget from '~/components/iot/widgets/switch/index.vue'
-import buttonwidget from '~/components/iot/widgets/button/index.vue'
-
-definePageMeta({
-  layout: 'iot',
-  middleware: ['authentication', 'has-iot'],
-})
-
-useHead({
-  title: 'IoT',
-  meta: [ { name: 'description', content: 'En esta pagina podrá visualizar su servicio de telemetria contratado en tiempo real' },
-          { name: 'keywords', content: 'Telemetría, electrónica, IoT, ingelsa chile' },
-        ]
-})
-
-const { deviceSelected } = useDevice()
-const array = ref<Widget[]>()
-
-watch(
-  () => deviceSelected.value?.template.widgets,
-  () => {
-    array.value = deviceSelected.value?.template.widgets
-  },
-  { immediate: true }
-  )
-
-const fixWidget = (widget: Widget) => {
-  const widgetCopy = JSON.parse(JSON.stringify(widget))
-  widgetCopy.selectedDevice.dId = deviceSelected.value?.dId
-  widgetCopy.selectedDevice.name = deviceSelected.value?.name
-  widgetCopy.selectedDevice.plantId = deviceSelected.value?.plantId
-
-  if (widgetCopy.widget === 'numberchart') {
-    widgetCopy.demo = false
-  }
-
-  return widgetCopy
-}
-</script>
