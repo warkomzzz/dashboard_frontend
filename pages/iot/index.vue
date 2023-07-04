@@ -64,7 +64,6 @@ const fixWidget = (widget: Widget) => {
 }
 
 const connection = ref({
-  protocol: 'ws',
   host: config.MQTT_HOST,
   port: 8083,
   prefix: config.MQTT_PREFIX,
