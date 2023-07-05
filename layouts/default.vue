@@ -9,14 +9,20 @@ import Swal from 'sweetalert2';
 import config from '../utils/config'
 import { useAuth } from '../composables/useAuth'
 import eventBus from '@/utils/eventBus'
+import NotificationList from '~~/components/shared/notification/NotificationList.vue'
+
+interface Data {
+  plantId: string
+  dId: string
+  variable: string
+  value: number
+  deviceName: string
+}
 
 const theme = useDark()
 const open = ref(false)
 
 useHead({
-  // as a string,
-  // where `%s` is replaced with the title
-  // ... or as a function
   titleTemplate: (productCategory) => {
     return productCategory
       ? `${productCategory} - Ingelsa Chile`
@@ -24,9 +30,6 @@ useHead({
   }
 })
 
-/* useHead({
-  meta: [{ property: 'og:title', content: `Ingelsa Chile - ${route.name?.toString}` }],
-}) */
 const width = ref(window.innerWidth);
 const height = ref(window.innerHeight);
 
@@ -48,7 +51,7 @@ socket.on('connect', () => {
   console.log('Connected')
 })
 
-socket.on(`${user.value.userData.plantId}/sdata`, (data) => {
+socket.on(`${user.value.userData.plantId}/sdata`, (data: Data) => {
   eventBus.emit(`${data.plantId}/${data.dId}/${data.variable}/actdata`, data)
 })
 
@@ -56,7 +59,7 @@ socket.on('disconnect', () => {
   console.log('socket disconnected')
 })
 
-socket.on(`${user.value.userData.plantId}/notif`, (data) => {
+socket.on(`${user.value.userData.plantId}/notif`, (data: Data) => {
   ElNotification({
     title: 'Anomalia Detectada',
     message: `El dispositivo ${data.deviceName} ha detectado una anomalia.`,
@@ -90,16 +93,6 @@ const logout = () => {
 
 <template>
   <el-config-provider :locale="es">
-    <!-- <Head>
-      <SeoKit />
-      <SchemaOrgOrganization
-      name="Ingelsa Chile - Plataforma Digital"
-      logo="https://res.cloudinary.com/dwnzoup02/image/upload/v1677087397/assets_project/logo_skgykf.jpg"
-      :same-as="[]"
-      />
-      <SchemaOrgWebSite name="Ingelsa Chile - Plataforma Digital" />
-      <SchemaOrgWebPage />
-    </Head> -->
     <div class="h-auto flex flex-col justify-between  bg-white dark:bg-darkContent">
       <header class="bg-darkContent h-auto p-2 px-10 border-b-[1px] border-b-white flex justify-between items-center">
     <img

@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { IconBellFilled, IconTrash } from '@tabler/icons-vue'
-import { useNotification } from '../../composables/useNotification'
+import { useNotification } from '@/composables/useNotification'
 import { unixToDate } from '~~/utils/functions'
+import BaseButton from '@/components/shared/BaseButton.vue'
 
 const { notifications, readNotification } = useNotification()
 const showNotifications = ref(false)
@@ -96,7 +97,7 @@ const props = defineProps<Props>();
           @click="readNotification(notification.id)"
         >
           <template #name>
-            <IconTrash size="25" />
+            <IconTrash :size=25 />
           </template>
         </BaseButton>
       </main>

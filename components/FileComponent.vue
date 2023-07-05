@@ -2,7 +2,9 @@
 import { IconArrowBack } from '@tabler/icons-vue'
 import Swal from 'sweetalert2'
 import { File } from '../interfaces/files';
+import CardContainer from '@/components/shared/CardContainer.vue'
 import { useFile } from '~~/composables/useFile';
+import BaseButton from '@/components/shared/BaseButton.vue'
 
 interface Props {
   files: File[] | undefined

@@ -33,9 +33,7 @@ export default defineNuxtConfig({
   },
   // Global CSS: https://go.nuxtjs.dev/config-css
   css: ['@/assets/css/main.css'],
-  /* extends: [
-    'nuxt-seo-kit'
-  ], */
+
   modules: [
     '@vueuse/nuxt',
     '@nuxtjs/eslint-module',

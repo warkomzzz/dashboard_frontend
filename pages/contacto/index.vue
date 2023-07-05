@@ -1,3 +1,116 @@
+<script lang="ts" setup>
+import { IconMapPinFilled, IconUserCircle, IconDeviceMobile, IconMail, IconArrowBack } from '@tabler/icons-vue'
+import { ref, reactive } from 'vue';
+import type { FormInstance, FormRules } from 'element-plus'
+import Swal from 'sweetalert2'
+import { sendMessage } from '@/utils/functions'
+import CardContainer from '@/components/shared/CardContainer.vue'
+import BaseButton from '@/components/shared/BaseButton.vue'
+
+definePageMeta({
+  middleware: ['authentication'],
+})
+
+useHead({
+  title: 'Contacto',
+  meta: [ { name: 'description', content: 'Pagina de contacto, para realizar reclamos, consultas o para contratacion de nuestros servicios' },
+          { name: 'keywords', content: 'Contacto, electrónica, IoT, ingelsa chile' },
+        ]
+})
+
+const ruleFormRef = ref<FormInstance>()
+const ruleForm = reactive({
+  name: '',
+  email: '',
+  business: '',
+  topic: '',
+  message: '',
+})
+
+const rules = reactive<FormRules>({
+  name: [
+    {
+      required: true,
+      message: 'Por favor, ingrese un nombre',
+      trigger: 'blur',
+    },
+    {
+      min: 3,
+      max: 10,
+      message: 'La longitud del nombre debe ser entre 3 a 10 caracteres',
+      trigger: 'blur',
+    },
+  ],
+  email: [
+    {
+      required: true,
+      message: 'Por favor, ingrese un correo electrónico',
+      trigger: 'blur',
+    },
+    {
+      type: 'email',
+      message: 'Por favor, ingrese un correo electrónico válido',
+      trigger: ['blur', 'change'],
+    },
+  ],
+  topic: [
+    {
+      required: true,
+      message: 'Por favor, seleccione un asunto',
+      trigger: 'change',
+    },
+  ],
+  business: [
+    {
+      required: true,
+      message: 'Por favor, ingrese un asunto',
+      trigger: 'change',
+    },
+  ],
+  message: [
+    {
+      required: true,
+      message: 'Por favor, ingrese su mensaje',
+      trigger: 'blur',
+    },
+  ],
+})
+
+const submitForm = async (formEl: FormInstance | undefined) => {
+  if (!formEl) return
+  await formEl.validate((valid, fields) => {
+    if (valid) {
+      sendMessage(ruleForm)
+        .then(() => {
+          resetForm(formEl)
+          Swal.fire({
+            title: 'Mensaje enviado',
+            text: 'Su mensaje ha sido enviado con éxito, nos pondremos en contacto con usted lo antes posible.',
+            icon: 'success',
+            confirmButtonText: 'Aceptar',
+          })
+        })
+        .catch(() => {
+          Swal.fire({
+            title: 'Error',
+            text: 'Ha ocurrido un error al enviar su mensaje, por favor intente nuevamente.',
+            icon: 'error',
+            confirmButtonText: 'Aceptar',
+          })
+          window.location.reload()
+        })
+    } else {
+      console.log('error submit!', fields)
+    }
+  })
+}
+
+const resetForm = (formEl: FormInstance | undefined) => {
+  if (!formEl) return
+  formEl.resetFields()
+}
+</script>
+
 <template>
   <div class="h-auto min-h-[calc(100vh-154px)] flex flex-col justify-center relative">
     <BaseButton class="ml-4 py-1 px-3 flex items-center w-fit my-4 lg:my-0 static lg:absolute top-3" color="blue" @click="$router.back()">
@@ -110,114 +223,3 @@
   </div>
 
 </template>
-
-<script lang="ts" setup>
-import { IconMapPinFilled, IconUserCircle, IconDeviceMobile, IconMail, IconArrowBack } from '@tabler/icons-vue'
-import { ref, reactive } from 'vue';
-import type { FormInstance, FormRules } from 'element-plus'
-import Swal from 'sweetalert2'
-import { sendMessage } from '@/utils/functions'
-
-definePageMeta({
-  middleware: ['authentication'],
-})
-
-useHead({
-  title: 'Contacto',
-  meta: [ { name: 'description', content: 'Pagina de contacto, para realizar reclamos, consultas o para contratacion de nuestros servicios' },
-          { name: 'keywords', content: 'Contacto, electrónica, IoT, ingelsa chile' },
-        ]
-})
-
-const ruleFormRef = ref<FormInstance>()
-const ruleForm = reactive({
-  name: '',
-  email: '',
-  business: '',
-  topic: '',
-  message: '',
-})
-
-const rules = reactive<FormRules>({
-  name: [
-    {
-      required: true,
-      message: 'Por favor, ingrese un nombre',
-      trigger: 'blur',
-    },
-    {
-      min: 3,
-      max: 10,
-      message: 'La longitud del nombre debe ser entre 3 a 10 caracteres',
-      trigger: 'blur',
-    },
-  ],
-  email: [
-    {
-      required: true,
-      message: 'Por favor, ingrese un correo electrónico',
-      trigger: 'blur',
-    },
-    {
-      type: 'email',
-      message: 'Por favor, ingrese un correo electrónico válido',
-      trigger: ['blur', 'change'],
-    },
-  ],
-  topic: [
-    {
-      required: true,
-      message: 'Por favor, seleccione un asunto',
-      trigger: 'change',
-    },
-  ],
-  business: [
-    {
-      required: true,
-      message: 'Por favor, ingrese un asunto',
-      trigger: 'change',
-    },
-  ],
-  message: [
-    {
-      required: true,
-      message: 'Por favor, ingrese su mensaje',
-      trigger: 'blur',
-    },
-  ],
-})
-
-const submitForm = async (formEl: FormInstance | undefined) => {
-  if (!formEl) return
-  await formEl.validate((valid, fields) => {
-    if (valid) {
-      sendMessage(ruleForm)
-        .then(() => {
-          resetForm(formEl)
-          Swal.fire({
-            title: 'Mensaje enviado',
-            text: 'Su mensaje ha sido enviado con éxito, nos pondremos en contacto con usted lo antes posible.',
-            icon: 'success',
-            confirmButtonText: 'Aceptar',
-          })
-        })
-        .catch(() => {
-          Swal.fire({
-            title: 'Error',
-            text: 'Ha ocurrido un error al enviar su mensaje, por favor intente nuevamente.',
-            icon: 'error',
-            confirmButtonText: 'Aceptar',
-          })
-          window.location.reload()
-        })
-    } else {
-      console.log('error submit!', fields)
-    }
-  })
-}
-
-const resetForm = (formEl: FormInstance | undefined) => {
-  if (!formEl) return
-  formEl.resetFields()
-}
-</script>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import mqtt from 'mqtt-browser'
+import { connect } from 'mqtt-browser'
 import Swal from 'sweetalert2'
 import draggabble from 'vuedraggable'
 import { IconDragDrop } from '@tabler/icons-vue'
@@ -9,10 +9,11 @@ import rtnumberchart from '~/components/iot/widgets/charts/AdminChart.vue'
 import indicatorWidget from '~/components/iot/widgets/indicator/IndicatorWidget.vue'
 import switchwidget from '~/components/iot/widgets/switch/index.vue'
 import buttonwidget from '~/components/iot/widgets/button/index.vue'
-import { getMqttCredentials, getMqttCredentialsForReconnection } from '@/utils/mqtt'
+import { getMqttCredentials } from '@/utils/mqtt'
 import eventBus from '@/utils/eventBus'
 import config from '@/utils/config'
 import { useAuth } from '@/composables/useAuth'
+import CardContainer from '@/components/shared/CardContainer.vue'
 
 definePageMeta({
   layout: 'iot',
@@ -21,9 +22,10 @@ definePageMeta({
 
 useHead({
   title: 'IoT',
-  meta: [ { name: 'description', content: 'En esta pagina podrá visualizar su servicio de telemetria contratado en tiempo real' },
-          { name: 'keywords', content: 'Telemetría, electrónica, IoT, ingelsa chile' },
-        ]
+  meta: [
+    { name: 'description', content: 'En esta pagina podrá visualizar su servicio de telemetria contratado en tiempo real' },
+    { name: 'keywords', content: 'Telemetría, electrónica, IoT, ingelsa chile' },
+  ]
 })
 
 const { user } = useAuth()
@@ -63,7 +65,7 @@ const fixWidget = (widget: Widget) => {
   return widgetCopy
 }
 
-const connection = ref({
+const connection = ref<any>({
   host: config.MQTT_HOST,
   port: config.MQTT_PORT,
   prefix: config.MQTT_PREFIX,
@@ -83,10 +85,10 @@ const client = ref<any>(null)
 const connectUrl = `${connection.value.prefix}${connection.value.host}`
 const startMqttClient = async () => {
   try {
-    const credentials = await getMqttCredentials()
+    const credentials: any = await getMqttCredentials()
     connection.value.username = credentials.username
     connection.value.password = credentials.password
-    client.value = mqtt.connect(connectUrl, connection.value)
+    client.value = connect(connectUrl, connection.value)
 
     // MQTT CONNECTION SUCCESS
     client.value.on('connect', () => {
@@ -94,16 +96,17 @@ const startMqttClient = async () => {
       console.log('MQTT connected')
     })
 
-    client.value.on('error', (error) => {
+    client.value.on('error', (error: any) => {
       console.log('Connection failed', error)
     })
 
     client.value.on('reconnect', handleOnReConnect)
 
-    client.value.on('disconnect', (error) => {
+    client.value.on('disconnect', (error: any) => {
       console.log('MQTT disconnect EVENT FIRED:', error)
     })
-    eventBus.on('mqtt-send', (toSend) => {
+
+    eventBus.on('mqtt-send', (toSend: any) => {
       client.value.publish(toSend.topic, toSend.payload.value)
     })
   } catch (error) {

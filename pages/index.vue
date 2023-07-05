@@ -2,6 +2,7 @@
 import 'element-plus/theme-chalk/dark/css-vars.css'
 import ManualIcon from '@/components/assets/icons/ManualIcon.vue'
 import DocumentIcon from '@/components/assets/icons/DocumentIcon.vue'
+import CardContainer from '@/components/shared/CardContainer.vue'
 import PlansIcon from '@/components/assets/icons/PlansIcon.vue'
 import RespaldoIcon from '@/components/assets/icons/RespaldoIcon.vue'
 import IotIcon from '@/components/assets/icons/IotIcon.vue'

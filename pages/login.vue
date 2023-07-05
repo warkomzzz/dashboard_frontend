@@ -1,59 +1,10 @@
-<template>
-  <div class="flex justify-center items-center h-screen">
-    <CardContainer
-      class="px-6 mx-auto xl:w-1/4 lg:w-1/3 md:w-2/4 sm:w-[80%] w-[90%]"
-    >
-      <template #main>
-        <div class="w-full px-4">
-          <img
-            class="w-full"
-            src="https://res.cloudinary.com/dwnzoup02/image/upload/v1677087397/assets_project/logo_skgykf.jpg"
-            alt="Logo Ingelsa"
-          />
-        </div>
-        <form @submit="onSubmit" @submit.prevent>
-          <div
-            class="flex flex-col justify-center items-center gap-4 px-12 py-6"
-          >
-            <BaseInput
-              :id="'email'"
-              v-model="credential.email"
-              class="w-full"
-              placeholder="Nombre de usuario"
-            />
-            <BaseInput
-              v-model="credential.password"
-              type="password"
-              class="w-full"
-              placeholder="Contraseña"
-              show-password
-            />
-            <BaseButton class="w-full py-3" type="submit" @click="login()">
-              <template #name>
-                <div class="flex items-center justify-center">
-                  <IconLock class="w-5 h-5" />
-                  <span class="ml-2 text-xs text-center">Iniciar Sesión</span>
-                </div>
-              </template>
-            </BaseButton>
-          </div>
-        </form>
-        <div>
-          <p class="text-center text-gray-500 text-sm">
-            ¿Olvidaste tu contraseña?
-            <a href="#" class="text-blue-500">Recuperala</a>
-          </p>
-        </div>
-      </template>
-    </CardContainer>
-  </div>
-</template>
-
 <script setup lang="ts">
 import { IconLock } from '@tabler/icons-vue'
 import Sweet from 'sweetalert2'
 import { useRouter } from 'vue-router'
+import CardContainer from '@/components/shared/CardContainer.vue'
 import config from '~~/utils/config'
+import BaseButton from '@/components/shared/BaseButton.vue'
 
 const router = useRouter()
 definePageMeta({
@@ -109,3 +60,54 @@ const login = async () => {
   }
 }
 </script>
+
+<template>
+  <div class="flex justify-center items-center h-screen">
+    <CardContainer
+      class="px-6 mx-auto xl:w-1/4 lg:w-1/3 md:w-2/4 sm:w-[80%] w-[90%]"
+    >
+      <template #main>
+        <div class="w-full px-4">
+          <img
+            class="w-full"
+            src="https://res.cloudinary.com/dwnzoup02/image/upload/v1677087397/assets_project/logo_skgykf.jpg"
+            alt="Logo Ingelsa"
+          />
+        </div>
+        <form @submit="onSubmit" @submit.prevent>
+          <div
+            class="flex flex-col justify-center items-center gap-4 px-12 py-6"
+          >
+            <el-input
+              :id="'email'"
+              v-model="credential.email"
+              class="w-full"
+              placeholder="Nombre de usuario"
+            />
+            <el-input
+              v-model="credential.password"
+              type="password"
+              class="w-full"
+              placeholder="Contraseña"
+              show-password
+            />
+            <BaseButton class="w-full py-3" type="submit" @click="login()">
+              <template #name>
+                <div class="flex items-center justify-center">
+                  <IconLock class="w-5 h-5" />
+                  <span class="ml-2 text-xs text-center">Iniciar Sesión</span>
+                </div>
+              </template>
+            </BaseButton>
+          </div>
+        </form>
+        <div>
+          <p class="text-center text-gray-500 text-sm">
+            ¿Olvidaste tu contraseña?
+            <a href="#" class="text-blue-500">Recuperala</a>
+          </p>
+        </div>
+      </template>
+    </CardContainer>
+  </div>
+</template>

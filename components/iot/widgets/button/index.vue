@@ -1,32 +1,8 @@
-<!-- eslint-disable vue/multi-word-component-names -->
-<template>
-  <CardContainer
-    :title="props.config.variableFullName"
-    :widget="true"
-    class="h-min"
-  >
-    <template #main>
-      <div class="flex justify-between items-center">
-        <IconComponent :icon="props.config.icon" size="40" :color="[send ? props.config.fontColorOne : '#67748E']"/>
-        <div class="flex flex-col gap-2">
-          <BaseButton class="px-3 py-2" @click="sendDataOne" :color="colorButtonOne">
-            <template #name>
-              <span class="text-xs">{{ props.config.textButtonOne }}</span>
-            </template>
-          </BaseButton>
-          <BaseButton class="px-3 py-2" @click="sendDataTwo" :color="colorButtonTwo">
-            <template #name>
-              <span class="text-xs">{{ props.config.textButtonTwo }}</span>
-            </template>
-          </BaseButton>
-        </div>
-      </div>
-    </template>
-  </CardContainer>
-</template>
-
 <script setup lang="ts">
+import ButtonWidget from './ButtonWidget.vue'
 import eventBus from '~~/utils/eventBus'
+import CardContainer from '@/components/shared/CardContainer.vue'
+import IconComponent from '@/components/iot/IconComponent.vue'
 
 interface Props {
   config: {
@@ -135,3 +111,29 @@ const sendDataTwo = () => {
   eventBus.emit('mqtt-send', toSend)
 }
 </script>
+
+<template>
+  <CardContainer
+    :title="props.config.variableFullName"
+    :widget="true"
+    class="h-min"
+  >
+    <template #main>
+      <div class="flex justify-between items-center">
+        <IconComponent :icon="props.config.icon" size="40" :color="[send ? props.config.fontColorOne : '#67748E']"/>
+        <div class="flex flex-col gap-2">
+          <ButtonWidget class="px-3 py-2" @click="sendDataOne" :color="colorButtonOne">
+            <template #name>
+              <span class="text-xs">{{ props.config.textButtonOne }}</span>
+            </template>
+          </ButtonWidget>
+          <ButtonWidget class="px-3 py-2" @click="sendDataTwo" :color="colorButtonTwo">
+            <template #name>
+              <span class="text-xs">{{ props.config.textButtonTwo }}</span>
+            </template>
+          </ButtonWidget>
+        </div>
+      </div>
+    </template>
+  </CardContainer>
+</template>

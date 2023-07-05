@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CardContainer from '@/components/shared/CardContainer.vue'
 interface Props {
   tableAverage: [
     {

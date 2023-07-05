@@ -1,3 +1,17 @@
+<script lang="ts" setup>
+import { IconArrowBack } from '@tabler/icons-vue'
+import BaseButton from '@/components/shared/BaseButton.vue'
+definePageMeta({
+  middleware: ['authentication', 'has-iot'],
+})
+useHead({
+  title: 'Machine Learning',
+  meta: [ { name: 'description', content: 'Sección del area de Machine Learning' },
+          { name: 'keywords', content: 'Machine Learning, Inteligencia artificial, electrónica, IoT, ingelsa chile' },
+        ]
+})
+</script>
+
 <template>
   <div class="h-[calc(100vh-154px)] flex flex-col justify-center relative">
     <BaseButton class="ml-4 py-1 px-3 flex items-center absolute top-3" color="blue" @click="$router.back()">
@@ -15,17 +29,3 @@
     </div>
   </div>
 </template>
-
-<script lang="ts" setup>
-import { IconArrowBack } from '@tabler/icons-vue'
-definePageMeta({
-  middleware: ['authentication', 'has-iot'],
-})
-
-useHead({
-  title: 'Machine Learning',
-  meta: [ { name: 'description', content: 'Sección del area de Machine Learning' },
-          { name: 'keywords', content: 'Machine Learning, Inteligencia artificial, electrónica, IoT, ingelsa chile' },
-        ]
-})
-</script>

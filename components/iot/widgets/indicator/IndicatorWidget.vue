@@ -1,17 +1,7 @@
-<template>
-  <CardContainer
-    :title="props.config.variableFullName"
-    :widget="true"
-    class="h-min"
-  >
-    <template #main>
-      <IconComponent :icon="props.config.icon" size="40" :color="props.config.fontColor"/>
-    </template>
-  </CardContainer>
-</template>
-
 <script setup lang="ts">
+import CardContainer from '@/components/shared/CardContainer.vue'
 import eventBus from '~~/utils/eventBus'
+import IconComponent from '@/components/iot/IconComponent.vue'
 
 interface Props {
   config: {
@@ -44,3 +34,15 @@ onUnmounted(() => {
   eventBus.off(topic)
 })
 </script>
+
+<template>
+  <CardContainer
+    :title="props.config.variableFullName"
+    :widget="true"
+    class="h-min"
+  >
+    <template #main>
+      <IconComponent :icon="props.config.icon" size="40" :color="props.config.fontColor"/>
+    </template>
+  </CardContainer>
+</template>

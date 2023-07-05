@@ -1,57 +1,14 @@
-<template>
-  <CardContainer
-    class="px-0 bg-slate-500 h-min flex flex-col items-center justify-center"
-    :title="`${props.config.variableFullName}`"
-  >
-    <template #main>
-      <div class="flex w-full justify-between px-4 items-center">
-        <div class="flex items-center">
-          <IconComponent :icon="props.config.icon" size="40" :color="props.config.fontColor"/>
-          <span
-            class="text-[#67748E] dark:text-slate-300"
-            :class="props.config.font"
-          >
-            {{ props.config.variableFullName.slice(-8) === 'INACTIVO' ? '---' : value?.toFixed(props.config.decimalPlaces) }}
-            {{ props.config.unit }}
-          </span>
-        </div>
-        <span class="text-[12px] text-[#67748E] dark:text-slate-300">
-          Hace {{ getTimeAgo((nowTime - time) / 1000) }}
-        </span>
-      </div>
-      <div class="flex w-full justify-end mr-4">
-        <BaseButton class="p-2" @click="resetFunction()">
-          <template #name>
-            <span>Resetear</span>
-          </template>
-        </BaseButton>
-      </div>
-      <LineChart
-        v-if="isMounted"
-        :ncconfig="props.config"
-        :datas="datas"
-        class="max-h-[300px]"
-      />
-      <div
-        class="justify-between items-center w-full text-[#67748E] dark:text-slate-300 px-4 py-2"
-        :class="(props.config.variableFullName.includes('NIVEL') || props.config.variableFullName.includes('TEMPERATURA') || props.config.variableFullName.includes('HUMEDAD')) ? 'hidden' : 'flex'"
-        >
-        <span>Totalizador</span>
-        <span class="text-[#67748E] dark:text-slate-300"
-          >{{ Totalizator }} m<sup>3</sup></span
-        >
-      </div>
-    </template>
-  </CardContainer>
-</template>
 
 <script setup lang="ts">
 import Swal from 'sweetalert2'
-import eventBus from '~~/utils/eventBus'
+import CardContainer from '@/components/shared/CardContainer.vue'
+import eventBus from '@/utils/eventBus'
 import LineChart from '@/components/iot/Chart/LineChart.vue'
-import { fetchData, lastData } from '~~/utils/dataProvider'
-import { formatDate, getTimeAgo } from '~~/utils/functions'
-import { useHoursStore } from '~~/store/hours'
+import { fetchData, lastData } from '@/utils/dataProvider'
+import { formatDate, getTimeAgo } from '@/utils/functions'
+import { useHoursStore } from '@/store/hours'
+import BaseButton from '@/components/shared/BaseButton.vue'
+import IconComponent from '@/components/iot/IconComponent.vue'
 
 type Data = {
   x: string
@@ -206,3 +163,51 @@ const getNow = () => {
   }, 1000)
 }
 </script>
+
+
+<template>
+  <CardContainer
+    class="px-0 bg-slate-500 h-min flex flex-col items-center justify-center"
+    :title="`${props.config.variableFullName}`"
+  >
+    <template #main>
+      <div class="flex w-full justify-between px-4 items-center">
+        <div class="flex items-center">
+          <IconComponent :icon="props.config.icon" size="40" :color="props.config.fontColor"/>
+          <span
+            class="text-[#67748E] dark:text-slate-300"
+            :class="props.config.font"
+          >
+            {{ props.config.variableFullName.slice(-8) === 'INACTIVO' ? '---' : value?.toFixed(props.config.decimalPlaces) }}
+            {{ props.config.unit }}
+          </span>
+        </div>
+        <span class="text-[12px] text-[#67748E] dark:text-slate-300">
+          Hace {{ getTimeAgo((nowTime - time) / 1000) }}
+        </span>
+      </div>
+      <div class="flex w-full justify-end mr-4">
+        <BaseButton class="p-2" @click="resetFunction()">
+          <template #name>
+            <span>Resetear</span>
+          </template>
+        </BaseButton>
+      </div>
+      <LineChart
+        v-if="isMounted"
+        :ncconfig="props.config"
+        :datas="datas"
+        class="max-h-[300px]"
+      />
+      <div
+        class="justify-between items-center w-full text-[#67748E] dark:text-slate-300 px-4 py-2"
+        :class="(props.config.variableFullName.includes('NIVEL') || props.config.variableFullName.includes('TEMPERATURA') || props.config.variableFullName.includes('HUMEDAD')) ? 'hidden' : 'flex'"
+        >
+        <span>Totalizador</span>
+        <span class="text-[#67748E] dark:text-slate-300"
+          >{{ Totalizator }} m<sup>3</sup></span
+        >
+      </div>
+    </template>
+  </CardContainer>
+</template>

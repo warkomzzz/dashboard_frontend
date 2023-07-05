@@ -1,74 +1,10 @@
-<template>
-  <div class="h-auto min-h-[calc(100vh-154px)] relative flex flex-col justify-center items-center">
-    <BaseButton class="ml-4 py-1 px-3 flex items-center w-fit my-4 sm:absolute sm:top-3 sm:left-3 self-start" color="blue" @click="$router.back()">
-        <template #name>
-          <IconArrowBack class="w-6 h-6"/>
-          <span class="ml-2">Volver</span>
-        </template>
-      </BaseButton>
-    <CardContainer class="w-[80%] my-4 flex flex-col items-center" title="Editar Información">
-      <template #main>
-        <el-form
-          ref="ruleFormRef"
-          :model="{ name, email, cellphone, password }"
-          :rules="rules"
-          label-width="120px"
-          label-position="top"
-          class="demo-ruleForm w-full flex gap-5 flex-wrap justify-center items-center"
-          status-icon
-          >
-          <el-form-item label="Nombre" prop="name" class="md:w-[48%]">
-            <BaseInput
-              id="name"
-              v-model="name"
-              label="Nombre"
-              placeholder="Ingrese el nombre de usuario"
-            />
-          </el-form-item>
-          <el-form-item label="Nombre de usuario" prop="email" class="md:w-[48%]">
-              <BaseInput
-                id="email"
-                v-model="email"
-                input-type="email"
-                label="Email"
-                placeholder="Ingrese su email"
-              />
-            </el-form-item>
-            <el-form-item label="Celular" prop="cellphone" class="md:w-[48%]">
-              <BaseInput
-                id="cellphone"
-                v-model="cellphone"
-                input-type="number"
-                label="Telefono"
-                placeholder="Ingrese un numero de telefono"
-              />
-            </el-form-item>
-            <el-form-item label="Contraseña" prop="password" class="md:w-[48%]">
-              <BaseInput
-                id="password"
-                v-model="password"
-                input-type="password"
-                label="Contraseña"
-                placeholder="Ingrese una contraseña"
-                show-password
-              />
-            </el-form-item>
-          </el-form>
-          <BaseButton
-            class="max-w-md py-2 px-3 mt-6"
-            @click="submitForm(ruleFormRef)">
-            <template #name> Editar Usuario </template>
-          </BaseButton>
-      </template>
-    </CardContainer>
-  </div>
-</template>
-
 <script setup lang="ts">
 import { IconArrowBack } from '@tabler/icons-vue'
 import Swal from 'sweetalert2';
 import type { FormInstance, FormRules } from 'element-plus'
+import CardContainer from '@/components/shared/CardContainer.vue'
 import { useAuth } from '@/composables/useAuth'
+import BaseButton from '~~/components/shared/BaseButton.vue';
 
 
 definePageMeta({
@@ -179,4 +115,72 @@ const rules = reactive<FormRules>({
 })
 
 </script>
+
+<template>
+  <div class="h-auto min-h-[calc(100vh-154px)] relative flex flex-col justify-center items-center">
+    <BaseButton class="ml-4 py-1 px-3 flex items-center w-fit my-4 sm:absolute sm:top-3 sm:left-3 self-start" color="blue" @click="$router.back()">
+        <template #name>
+          <IconArrowBack class="w-6 h-6"/>
+          <span class="ml-2">Volver</span>
+        </template>
+      </BaseButton>
+    <CardContainer class="w-[80%] my-4 flex flex-col items-center" title="Editar Información">
+      <template #main>
+        <el-form
+          ref="ruleFormRef"
+          :model="{ name, email, cellphone, password }"
+          :rules="rules"
+          label-width="120px"
+          label-position="top"
+          class="demo-ruleForm w-full flex gap-5 flex-wrap justify-center items-center"
+          status-icon
+          >
+          <el-form-item label="Nombre" prop="name" class="md:w-[48%]">
+            <el-input
+              id="name"
+              v-model="name"
+              label="Nombre"
+              placeholder="Ingrese el nombre de usuario"
+            />
+          </el-form-item>
+          <el-form-item label="Nombre de usuario" prop="email" class="md:w-[48%]">
+              <el-input
+                id="email"
+                v-model="email"
+                input-type="email"
+                label="Email"
+                placeholder="Ingrese su email"
+              />
+            </el-form-item>
+            <el-form-item label="Celular" prop="cellphone" class="md:w-[48%]">
+              <el-input
+                id="cellphone"
+                v-model="cellphone"
+                input-type="number"
+                label="Telefono"
+                placeholder="Ingrese un numero de telefono"
+              />
+            </el-form-item>
+            <el-form-item label="Contraseña" prop="password" class="md:w-[48%]">
+              <el-input
+                id="password"
+                v-model="password"
+                input-type="password"
+                label="Contraseña"
+                placeholder="Ingrese una contraseña"
+                show-password
+              />
+            </el-form-item>
+          </el-form>
+          <BaseButton
+            class="max-w-md py-2 px-3 mt-6"
+            @click="submitForm(ruleFormRef)">
+            <template #name> Editar Usuario </template>
+          </BaseButton>
+      </template>
+    </CardContainer>
+  </div>
+</template>
+
+
 

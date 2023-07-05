@@ -1,3 +1,48 @@
+<script setup lang="ts">
+import { IconMenu2, IconDotsVertical, IconLogout } from '@tabler/icons-vue'
+import Swal from 'sweetalert2'
+import { useDevice } from '~/composables/useDevice'
+import { useHoursStore } from '~~/store/hours'
+import BaseButton from '~~/components/shared/BaseButton.vue'
+import NotificationList from '~~/components/shared/notification/NotificationList.vue'
+
+import { HOURS } from '~~/utils/constant'
+
+const { deviceSelected } = useDevice()
+
+const width = ref(window.innerWidth);
+const height = ref(window.innerHeight);
+
+const updateDimensions = () => {
+  width.value = window.innerWidth;
+  height.value = window.innerHeight;
+};
+
+onMounted(() => window.addEventListener('resize', updateDimensions));
+onUnmounted(() => window.removeEventListener('resize', updateDimensions));
+
+const hourValue = ref<number>(60)
+
+const logout = () => {
+  Swal.fire({
+    title: '¿Estás seguro?',
+    text: 'Cerrarás sesión',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonText: 'Si, cerrar sesión',
+    cancelButtonText: 'No, cancelar',
+  }).then((result) => {
+    if (result.isConfirmed) {
+      localStorage.clear()
+      window.location.href = '/'
+    }
+  })
+}
+
+const toggle = inject('toggle')
+const open = ref(false)
+</script>
+
 <template>
   <header class="h-16 items-center relative w-full z-[9999]">
     <div class="flex flex-col h-full justify-center mx-auto px-4 py-3 relative">
@@ -54,22 +99,6 @@
               :value="item.value"
             />
           </el-select>
-          <!-- <el-select
-            v-if="
-              user.userData.role === 'supervisor' &&
-              ($route.fullPath === '/iot' || $route.fullPath === '/iot/data')
-            "
-            v-model="selected"
-            class="w-full sm:w-[150px]"
-            @change="handleDevices()"
-          >
-            <el-option
-              v-for="item in devices"
-              :key="item.dId"
-              :label="item.name"
-              :value="item.dId"
-            />
-          </el-select> -->
           <NotificationList color-icon="text-gray-500" :width="width"/>
           <span class="w-full font-sans text-xs font-bold uppercase rounded-lg static lg:hidden text-slate-300 p-2 text-center cursor-pointer transition-all hover:bg-slate-500/10 active:bg-slate-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none" @click="logout()">Cerrar Sesión</span>
           <BaseButton
@@ -78,7 +107,7 @@
             @click="logout()"
           >
             <template #name>
-              <IconLogout size="25" />
+              <IconLogout :size=25 />
               <p class="text-xs">Cerrar sesión</p>
             </template>
           </BaseButton>
@@ -94,45 +123,3 @@
   </header>
 </template>
 
-<script setup lang="ts">
-import { IconMenu2, IconDotsVertical, IconLogout } from '@tabler/icons-vue'
-import Swal from 'sweetalert2'
-import { useDevice } from '~/composables/useDevice'
-import { useHoursStore } from '~~/store/hours'
-
-import { HOURS } from '~~/utils/constant'
-
-const { deviceSelected } = useDevice()
-
-const width = ref(window.innerWidth);
-const height = ref(window.innerHeight);
-
-const updateDimensions = () => {
-  width.value = window.innerWidth;
-  height.value = window.innerHeight;
-};
-
-onMounted(() => window.addEventListener('resize', updateDimensions));
-onUnmounted(() => window.removeEventListener('resize', updateDimensions));
-
-const hourValue = ref<number>(60)
-
-const logout = () => {
-  Swal.fire({
-    title: '¿Estás seguro?',
-    text: 'Cerrarás sesión',
-    icon: 'warning',
-    showCancelButton: true,
-    confirmButtonText: 'Si, cerrar sesión',
-    cancelButtonText: 'No, cancelar',
-  }).then((result) => {
-    if (result.isConfirmed) {
-      localStorage.clear()
-      window.location.href = '/'
-    }
-  })
-}
-
-const toggle = inject('toggle')
-const open = ref(false)
-</script>
