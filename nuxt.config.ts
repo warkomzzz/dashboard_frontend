@@ -6,6 +6,7 @@ export default defineNuxtConfig({
     head: {
       charset: 'utf-8',
       viewport: 'width=device-width',
+      title: 'Plataforma Digital',
       titleTemplate: '%s | Ingelsa Chile',
       meta: [
         {
