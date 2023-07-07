@@ -5,9 +5,9 @@ const { user } = useAuth()
 const fetchData = async (params) => {
   const { data, error } = await useFetch(`${config.BASE_URL_API}/data`, {
     headers: {
-      token: user.value.token
+      token: user.value.token,
     },
-    params
+    params,
   })
   if (error.value) throw new Error(error.value)
   return data.value
@@ -18,9 +18,9 @@ const fetchSupervisorDataChart = async (params) => {
     `${config.BASE_URL_API}/supervisor-data-chart`,
     {
       headers: {
-        token: user.value.token
+        token: user.value.token,
       },
-      params
+      params,
     }
   )
   if (error.value) throw new Error(error.value)
@@ -28,7 +28,7 @@ const fetchSupervisorDataChart = async (params) => {
 }
 
 const lastData = async (dId, variable) => {
-  const { data, error } = await useFetch(`${config.BASE_URL_API}/last-data`, {
+  const { data } = await useFetch(`${config.BASE_URL_API}/last-data`, {
     headers: {
       token: user.value.token,
     },

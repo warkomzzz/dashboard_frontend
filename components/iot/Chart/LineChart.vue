@@ -65,7 +65,7 @@ const data = computed(() => ({
       tension: 0.1,
       fill: false,
       borderWidth: 1,
-      pointRadius: 1
+      pointRadius: 1,
     },
   ],
 }))

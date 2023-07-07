@@ -23,17 +23,16 @@ const send = ref(true)
 </script>
 
 <template>
-  <CardContainer
-    :title="config.variableFullName"
-    :widget="true"
-    class="h-min"
-  >
+  <CardContainer :title="config.variableFullName" :widget="true" class="h-min">
     <template #main>
       <div class="flex justify-between">
-        <IconComponent :icon="props.config.icon" size="40" :color="props.config.fontColor"/>
+        <IconComponent
+          :icon="props.config.icon"
+          size="40"
+          :color="props.config.fontColor"
+        />
         <el-switch v-model="send" />
       </div>
     </template>
   </CardContainer>
 </template>
-

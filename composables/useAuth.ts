@@ -7,7 +7,6 @@ interface credential {
   email: string
   password: string
   cellphone: number
-
 }
 
 export const useAuth = () => {
@@ -20,7 +19,7 @@ export const useAuth = () => {
       headers: {
         token: user.value.token,
       },
-      body: userEdited
+      body: userEdited,
     })
     if (error.value) {
       throw new Error(error.value.message)

@@ -8,8 +8,7 @@
   >
     <div class="flex flex-col w-full">
       <div class="relative flex justify-center pt-2 pr-3 pl-3 pb-4 z-40">
-        <assets-img-ingelsa-logo
-          class="w-48 h-20 rounded-md"/>
+        <assets-img-ingelsa-logo class="w-48 h-20 rounded-md" />
       </div>
       <div class="ml-3 mr-3 border-b-2"></div>
       <ul class="mt-5 block list-none">

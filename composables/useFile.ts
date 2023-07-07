@@ -1,61 +1,61 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/vue-query"
-import { storeToRefs } from "pinia";
-import { useFileStore } from '../store/files';
-import { File } from "~~/interfaces/files";
+import { useMutation, useQuery } from '@tanstack/vue-query'
+import { storeToRefs } from 'pinia'
+import { useFileStore } from '../store/files'
+import { File } from '~~/interfaces/files'
 
 const { user } = useAuth()
-const getManual = async ():Promise<File[]> => {
+const getManual = async (): Promise<File[]> => {
   const { data } = await useFetch(`${config.BASE_URL_API}/manuals`, {
     headers: {
-      token: user.value.token
-    }
+      token: user.value.token,
+    },
   })
 
   return data.value as File[]
 }
-const getDocument = async ():Promise<File[]> => {
+const getDocument = async (): Promise<File[]> => {
   const { data } = await useFetch(`${config.BASE_URL_API}/documents`, {
     headers: {
-      token: user.value.token
-    }
+      token: user.value.token,
+    },
   })
 
   return data.value as File[]
 }
-const getRespaldo = async ():Promise<File[]> => {
+const getRespaldo = async (): Promise<File[]> => {
   const { data } = await useFetch(`${config.BASE_URL_API}/respaldos`, {
     headers: {
-      token: user.value.token
-    }
+      token: user.value.token,
+    },
   })
 
   return data.value as File[]
 }
-const getPlan = async ():Promise<File[]> => {
+const getPlan = async (): Promise<File[]> => {
   const { data } = await useFetch(`${config.BASE_URL_API}/plans`, {
     headers: {
-      token: user.value.token
-    }
+      token: user.value.token,
+    },
   })
 
   return data.value as File[]
 }
-const getCertification = async ():Promise<File[]> => {
+const getCertification = async (): Promise<File[]> => {
   const { data } = await useFetch(`${config.BASE_URL_API}/certifications`, {
     headers: {
-      token: user.value.token
-    }
+      token: user.value.token,
+    },
   })
 
   return data.value as File[]
 }
 
 const downloadFile = async (id): Promise<any> => {
-  const { data, error } = await useFetch(`${config.BASE_URL_API}/download/${id}`, {
+  const { data } = await useFetch(`${config.BASE_URL_API}/download/${id}`, {
     headers: {
-      token: user.value.token
+      token: user.value.token,
     },
-    responseType: 'blob'
+    responseType: 'blob',
   })
 
   return data.value
@@ -63,7 +63,8 @@ const downloadFile = async (id): Promise<any> => {
 
 export const useFile = () => {
   const store = useFileStore()
-  const { manuals, respaldos, plans, documents, certifications } = storeToRefs(store)
+  const { manuals, respaldos, plans, documents, certifications } =
+    storeToRefs(store)
 
   const getManuals = useQuery(['manuals'], () => getManual(), {
     staleTime: 1000 * 60 * 5,
@@ -77,9 +78,13 @@ export const useFile = () => {
   const getPlans = useQuery(['plans'], () => getPlan(), {
     staleTime: 1000 * 60 * 5,
   })
-  const getCertifications = useQuery(['certifications'], () => getCertification(), {
-    staleTime: 1000 * 60 * 5,
-  })
+  const getCertifications = useQuery(
+    ['certifications'],
+    () => getCertification(),
+    {
+      staleTime: 1000 * 60 * 5,
+    }
+  )
 
   const fileDownloadMutation = useMutation(downloadFile)
 
@@ -105,6 +110,6 @@ export const useFile = () => {
     plans,
     respaldos,
     certifications,
-    fileDownloadMutation
+    fileDownloadMutation,
   }
 }

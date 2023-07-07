@@ -22,17 +22,20 @@ export const useData = () => {
     endTime: Date,
     variable: string
   ): Promise<HistoryData> => {
-    const { data, error } = await useFetch(`${config.BASE_URL_API}${endpoint}`, {
-      headers: {
-        token: user.value.token,
-      },
-      params: {
-        startTime: startTime.getTime(),
-        endTime: endTime.getTime(),
-        dId: device.dId,
-        variable,
-      },
-    })
+    const { data, error } = await useFetch(
+      `${config.BASE_URL_API}${endpoint}`,
+      {
+        headers: {
+          token: user.value.token,
+        },
+        params: {
+          startTime: startTime.getTime(),
+          endTime: endTime.getTime(),
+          dId: device.dId,
+          variable,
+        },
+      }
+    )
     if (data.value) {
       tableData.value = data.value.data
       tableAverage.value = data.value.average

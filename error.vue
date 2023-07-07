@@ -1,3 +1,3 @@
 <script setup>
-clearError({ redirect: '/'})
+clearError({ redirect: '/' })
 </script>

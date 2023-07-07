@@ -17,11 +17,18 @@ definePageMeta({
 
 useHead({
   title: 'IoT',
-  meta: [ { name: 'description', content: 'En esta pagina podrá consultar los datos historicos de su servicio de telemetria' },
-          { name: 'keywords', content: 'Telemetría, electrónica, IoT, datos, ingelsa chile' },
-        ]
+  meta: [
+    {
+      name: 'description',
+      content:
+        'En esta pagina podrá consultar los datos historicos de su servicio de telemetria',
+    },
+    {
+      name: 'keywords',
+      content: 'Telemetría, electrónica, IoT, datos, ingelsa chile',
+    },
+  ],
 })
-
 
 interface Datas {
   x: string
@@ -57,7 +64,6 @@ const fetchHistoryData = async () => {
       title: 'Oops...',
       text: 'Algo salio mal!',
     })
-
   }
 }
 
@@ -164,7 +170,13 @@ const COLUMNS = [
       v-if="pending"
       class="w-full h-[80vh] flex justify-center items-center"
     >
-    <img class="motion-safe:animate-spin-slow" src="https://res.cloudinary.com/dwnzoup02/image/upload/v1683226647/assets_project/logo_ingelsa_Mesa_de_trabajo_1_copia_2_td7wui.png" width="100" height="100" alt="Ingelsa Logo"/>
+      <img
+        class="motion-safe:animate-spin-slow"
+        src="https://res.cloudinary.com/dwnzoup02/image/upload/v1683226647/assets_project/logo_ingelsa_Mesa_de_trabajo_1_copia_2_td7wui.png"
+        width="100"
+        height="100"
+        alt="Ingelsa Logo"
+      />
     </div>
     <div v-else>
       <div class="flex flex-wrap justify-between items-center gap-2">

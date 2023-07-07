@@ -39,12 +39,12 @@ type Chart = {
 
 interface Props {
   ncconfig: {
-    variable: string,
+    variable: string
     fontColor: string
     yAxismin: string
     yAxismax: string
     unit: string
-  },
+  }
   charts: Chart[]
 }
 
@@ -84,13 +84,13 @@ const data = computed(() => ({
     pointRadius: 1,
     pointHoverBackgroundColor: chart.ncconfig.fontColor,
     pointHoverBorderColor: chart.ncconfig.fontColor,
-  }))
+  })),
 }))
 const options = computed(() => ({
   maintainAspectRatio: false,
   interaction: {
     mode: 'nearest',
-    axis: 'x'
+    axis: 'x',
   },
   scales: {
     x: {
@@ -134,7 +134,7 @@ const options = computed(() => ({
     tooltip: {
       mode: 'x',
       position: 'nearest',
-     /*  axis: 'x', */
+      /*  axis: 'x', */
       intersect: false,
       callbacks: {
         title: (context) => {

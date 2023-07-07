@@ -8,7 +8,6 @@
 </template>
 
 <script setup lang="ts">
-
 interface Props {
   type?: string
   color?: string

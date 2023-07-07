@@ -16,11 +16,17 @@ const route = useRoute()
 
 useHead({
   title: 'Inicio de sesión',
-  meta: [ { name: 'description', content: 'Seccion de autenticación' },
-          { name: 'keywords', content: 'login, electrónica, IoT, ingelsa chile' },
-        ],
+  meta: [
+    { name: 'description', content: 'Seccion de autenticación' },
+    { name: 'keywords', content: 'login, electrónica, IoT, ingelsa chile' },
+  ],
   htmlAttrs: { lang: 'es_CL' },
-  link: [ { rel: 'canonical', href: `${useRuntimeConfig().siteUrl}${route.fullPath}`}]
+  link: [
+    {
+      rel: 'canonical',
+      href: `${useRuntimeConfig().siteUrl}${route.fullPath}`,
+    },
+  ],
 })
 
 const credential = reactive({

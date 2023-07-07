@@ -42,7 +42,11 @@ onUnmounted(() => {
     class="h-min"
   >
     <template #main>
-      <IconComponent :icon="props.config.icon" size="40" :color="props.config.fontColor"/>
+      <IconComponent
+        :icon="props.config.icon"
+        size="40"
+        :color="props.config.fontColor"
+      />
     </template>
   </CardContainer>
 </template>

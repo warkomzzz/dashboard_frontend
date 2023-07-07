@@ -42,7 +42,7 @@ type Config = {
   font: string
   fontColor: string
   unit: string
-  decimalPlaces: number,
+  decimalPlaces: number
   yAxismin: string
   yAxismax: string
   demo: boolean
@@ -53,7 +53,7 @@ interface Props {
   widgets: Config[]
 }
 
-const { logout } = useAuth()
+/* const { logout } = useAuth() */
 
 const props = defineProps<Props>()
 const value = ref(0)
@@ -74,9 +74,9 @@ watch(
 const charts = ref<Charts[]>([])
 const Totalizator = ref()
 
-onMounted(async () => {
+onMounted(() => {
   eventBus.on(topic.value, procesAdminReceivedData)
-  props.widgets.forEach((w, i) => {
+  props.widgets.forEach((_w, i) => {
     getUserData(
       props.config.selectedDevice.dId,
       props.widgets[i].variable,
@@ -127,10 +127,13 @@ charts.value.push({
   datas: [],
 })
 
-const getUserData = async (dId: string, variable: string, chartTimeAgo: number) => {
+const getUserData = async (
+  dId: string,
+  variable: string,
+  chartTimeAgo: number
+) => {
   if (props.config.demo) {
-    charts.value =
-    [
+    charts.value = [
       {
         ncconfig: {
           variable: 'caudal',
@@ -153,7 +156,7 @@ const getUserData = async (dId: string, variable: string, chartTimeAgo: number) 
             x: '2021-11-08 09:00:28',
             y: 20,
           },
-        ]
+        ],
       },
       {
         ncconfig: {
@@ -177,8 +180,8 @@ const getUserData = async (dId: string, variable: string, chartTimeAgo: number) 
             x: '2021-11-08 09:00:28',
             y: 78,
           },
-        ]
-      }
+        ],
+      },
     ]
   } else {
     const params = {
@@ -197,7 +200,7 @@ const getUserData = async (dId: string, variable: string, chartTimeAgo: number) 
         value.value = +promedio.toFixed(2)
       }
 
-      const aux:any = []
+      const aux: any = []
       data.forEach((element) => {
         aux.push({
           y: element.value,
@@ -235,7 +238,7 @@ const procesAdminReceivedData = (data: Payload) => {
   setTimeout(() => {
     if (data) {
       for (let i = 0; i < props.widgets.length; i++) {
-      getUserData(
+        getUserData(
           props.config.selectedDevice.dId,
           props.widgets[i].variable,
           hour.value
@@ -254,7 +257,6 @@ const getNow = () => {
 }
 </script>
 
-
 <template>
   <CardContainer
     class="px-0 bg-slate-500 h-min flex flex-col items-center justify-center"
@@ -263,12 +265,20 @@ const getNow = () => {
     <template #main>
       <div class="flex w-full justify-between px-4 items-center">
         <div class="flex items-center">
-          <IconComponent :icon="props.config.icon" size=40 :color="props.config.fontColor"/>
+          <IconComponent
+            :icon="props.config.icon"
+            size="40"
+            :color="props.config.fontColor"
+          />
           <span
             class="text-[#67748E] dark:text-slate-300"
             :class="props.config.font"
           >
-            {{ props.config.variableFullName.slice(-8) === 'INACTIVO' ? '---' : value?.toFixed(props.config.decimalPlaces) }}
+            {{
+              props.config.variableFullName.slice(-8) === 'INACTIVO'
+                ? '---'
+                : value?.toFixed(props.config.decimalPlaces)
+            }}
             {{ props.config.unit }}
           </span>
         </div>
@@ -291,8 +301,14 @@ const getNow = () => {
       />
       <div
         class="justify-between items-center w-full text-[#67748E] dark:text-slate-300 px-4 py-2"
-        :class="(props.config.variableFullName.includes('NIVEL') || props.config.variableFullName.includes('TEMPERATURA') || props.config.variableFullName.includes('HUMEDAD')) ? 'hidden' : 'flex'"
-        >
+        :class="
+          props.config.variableFullName.includes('NIVEL') ||
+          props.config.variableFullName.includes('TEMPERATURA') ||
+          props.config.variableFullName.includes('HUMEDAD')
+            ? 'hidden'
+            : 'flex'
+        "
+      >
         <span>Totalizador</span>
         <span class="text-[#67748E] dark:text-slate-300"
           >{{ Totalizator }} m<sup>3</sup></span

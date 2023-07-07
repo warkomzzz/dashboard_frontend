@@ -1,7 +1,7 @@
 <template>
   <ul>
     <a href="/">
-    <sidenav-item title="Inicio">
+      <sidenav-item title="Inicio">
         <IconHome />
       </sidenav-item>
     </a>
@@ -15,11 +15,7 @@
 </template>
 
 <script setup>
-import {
-  IconDashboard,
-  IconDatabase,
-  IconHome
-} from '@tabler/icons-vue'
+import { IconDashboard, IconDatabase, IconHome } from '@tabler/icons-vue'
 import sidenavItem from '~/components/iot/Sidebar/SideItem.vue'
 </script>
 

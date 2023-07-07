@@ -1,10 +1,9 @@
-
 <script setup lang="ts">
 import Swal from 'sweetalert2'
 import CardContainer from '@/components/shared/CardContainer.vue'
 import eventBus from '@/utils/eventBus'
 import LineChart from '@/components/iot/Chart/LineChart.vue'
-import { fetchData, lastData } from '@/utils/dataProvider'
+import { fetchData } from '@/utils/dataProvider'
 import { formatDate, getTimeAgo } from '@/utils/functions'
 import { useHoursStore } from '@/store/hours'
 import BaseButton from '@/components/shared/BaseButton.vue'
@@ -58,7 +57,6 @@ const datas = ref<Data[]>([])
 const Totalizator = ref()
 
 onMounted(async () => {
-  await lastDataFunction()
   eventBus.on(topic.value, procesAdminReceivedData)
   await getUserData()
   getNow()
@@ -70,19 +68,6 @@ onUnmounted(() => {
 watch(hour, () => {
   getUserData()
 })
-
-const lastDataFunction = async () => {
-  try {
-    const res = await lastData(props.config.selectedDevice.dId, props.config.variable)
-  } catch (error) {
-    Swal.fire({
-      icon: 'error',
-      title: 'Oops...',
-      text: 'No se pudo obtener los datos del gráfico',
-      footer: 'Por favor, autentiquese nuevamente',
-    })
-  }
-}
 
 const getUserData = async () => {
   if (props.config.demo) {
@@ -165,7 +150,6 @@ const getNow = () => {
 }
 </script>
 
-
 <template>
   <CardContainer
     class="px-0 bg-slate-500 h-min flex flex-col items-center justify-center"
@@ -174,12 +158,20 @@ const getNow = () => {
     <template #main>
       <div class="flex w-full justify-between px-4 items-center">
         <div class="flex items-center">
-          <IconComponent :icon="props.config.icon" size="40" :color="props.config.fontColor"/>
+          <IconComponent
+            :icon="props.config.icon"
+            size="40"
+            :color="props.config.fontColor"
+          />
           <span
             class="text-[#67748E] dark:text-slate-300"
             :class="props.config.font"
           >
-            {{ props.config.variableFullName.slice(-8) === 'INACTIVO' ? '---' : value?.toFixed(props.config.decimalPlaces) }}
+            {{
+              props.config.variableFullName.slice(-8) === 'INACTIVO'
+                ? '---'
+                : value?.toFixed(props.config.decimalPlaces)
+            }}
             {{ props.config.unit }}
           </span>
         </div>
@@ -202,8 +194,14 @@ const getNow = () => {
       />
       <div
         class="justify-between items-center w-full text-[#67748E] dark:text-slate-300 px-4 py-2"
-        :class="(props.config.variableFullName.includes('NIVEL') || props.config.variableFullName.includes('TEMPERATURA') || props.config.variableFullName.includes('HUMEDAD')) ? 'hidden' : 'flex'"
-        >
+        :class="
+          props.config.variableFullName.includes('NIVEL') ||
+          props.config.variableFullName.includes('TEMPERATURA') ||
+          props.config.variableFullName.includes('HUMEDAD')
+            ? 'hidden'
+            : 'flex'
+        "
+      >
         <span>Totalizador</span>
         <span class="text-[#67748E] dark:text-slate-300"
           >{{ Totalizator }} m<sup>3</sup></span

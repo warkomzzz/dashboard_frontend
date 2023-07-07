@@ -37,17 +37,25 @@ export const useDevice = () => {
     staleTime: 1000 * 60 * 5,
   })
 
-  watch(data, (devices) => {
-    if (devices) {
-      store.setDevices(devices)
-    }
-  }, {immediate: true})
+  watch(
+    data,
+    (devices) => {
+      if (devices) {
+        store.setDevices(devices)
+      }
+    },
+    { immediate: true }
+  )
 
-  watch(defaultDevice.data, (device) => {
-    if (device) {
-      store.setDeviceSelected(device)
-    }
-  }, {immediate: true})
+  watch(
+    defaultDevice.data,
+    (device) => {
+      if (device) {
+        store.setDeviceSelected(device)
+      }
+    },
+    { immediate: true }
+  )
 
   return {
     devices,

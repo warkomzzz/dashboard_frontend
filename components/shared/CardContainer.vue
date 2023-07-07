@@ -4,8 +4,9 @@
   >
     <div class="mb-4">
       <span
-      class="text-md text-gray-700 dark:text-gray-300 uppercase"
-      :class="props.widget ? 'text-center' : 'text-left'">
+        class="text-md text-gray-700 dark:text-gray-300 uppercase"
+        :class="props.widget ? 'text-center' : 'text-left'"
+      >
         {{ props.title }}
       </span>
     </div>
@@ -14,10 +15,9 @@
 </template>
 
 <script setup lang="ts">
-
 interface Props {
-  title?: string,
-  widget?: boolean,
+  title?: string
+  widget?: boolean
 }
 const props = defineProps<Props>()
 </script>

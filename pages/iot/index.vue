@@ -8,8 +8,8 @@ import { useDevice } from '~/composables/useDevice'
 import rtnumberchart from '~/components/iot/widgets/charts/AdminChart.vue'
 import MultiChart from '~~/components/iot/widgets/charts/MultiChart.vue'
 import indicatorWidget from '~/components/iot/widgets/indicator/IndicatorWidget.vue'
-import switchwidget from '~/components/iot/widgets/switch/index.vue'
-import buttonwidget from '~/components/iot/widgets/button/index.vue'
+import SwitchWidget from '~/components/iot/widgets/switch/SwitchWidget.vue'
+import ButtonWidgetComponent from '~/components/iot/widgets/button/ButtonWidgetComponent.vue'
 import { getMqttCredentials } from '@/utils/mqtt'
 import eventBus from '@/utils/eventBus'
 import config from '@/utils/config'
@@ -29,7 +29,6 @@ interface MQTT {
   clientId: string
 }
 
-
 definePageMeta({
   layout: 'iot',
   middleware: ['authentication', 'has-iot'],
@@ -38,9 +37,16 @@ definePageMeta({
 useHead({
   title: 'IoT',
   meta: [
-    { name: 'description', content: 'En esta pagina podrá visualizar su servicio de telemetria contratado en tiempo real' },
-    { name: 'keywords', content: 'Telemetría, electrónica, IoT, ingelsa chile' },
-  ]
+    {
+      name: 'description',
+      content:
+        'En esta pagina podrá visualizar su servicio de telemetria contratado en tiempo real',
+    },
+    {
+      name: 'keywords',
+      content: 'Telemetría, electrónica, IoT, ingelsa chile',
+    },
+  ],
 })
 
 const { user } = useAuth()
@@ -57,15 +63,13 @@ onUnmounted(() => {
   })
 })
 
-
-
 watch(
   () => deviceSelected.value?.template.widgets,
   () => {
     array.value = deviceSelected.value?.template.widgets.filter((w) => !w.multi)
   },
   { immediate: true }
-  )
+)
 
 const fixWidget = (widget: Widget) => {
   const widgetCopy = JSON.parse(JSON.stringify(widget))
@@ -73,7 +77,10 @@ const fixWidget = (widget: Widget) => {
   widgetCopy.selectedDevice.name = deviceSelected.value?.name
   widgetCopy.selectedDevice.plantId = deviceSelected.value?.plantId
 
-  if (widgetCopy.widget === 'numberchart' || widgetCopy.widget === 'multinumberchart') {
+  if (
+    widgetCopy.widget === 'numberchart' ||
+    widgetCopy.widget === 'multinumberchart'
+  ) {
     widgetCopy.demo = false
   }
 
@@ -90,7 +97,9 @@ const connection = ref<MQTT>({
   clean: true,
   connectTimeout: 4000,
   reconnectPeriod: 4000,
-  clientId: `web_${user.value.userData.name}_${Math.random().toString(16).substring(2, 8)}`
+  clientId: `web_${user.value.userData.name}_${Math.random()
+    .toString(16)
+    .substring(2, 8)}`,
 })
 
 const retryTimes = ref(0)
@@ -107,9 +116,11 @@ const startMqttClient = async () => {
 
     // MQTT CONNECTION SUCCESS
     client.value.on('connect', () => {
-    // SDATA SUBSCRIBE
+      // SDATA SUBSCRIBE
       console.log('MQTT connected')
-      client.value.subscribe(`${user.value.userData.plantId}/+/+/indicator`, { qos: 0 })
+      client.value.subscribe(`${user.value.userData.plantId}/+/+/indicator`, {
+        qos: 0,
+      })
     })
 
     client.value.on('error', (error: any) => {
@@ -135,9 +146,12 @@ const startMqttClient = async () => {
         dId,
         variable,
         value,
-        deviceName
+        deviceName,
       }
-      eventBus.emit(`${data.plantId}/${data.dId}/${data.variable}/sdata`, data.value)
+      eventBus.emit(
+        `${data.plantId}/${data.dId}/${data.variable}/sdata`,
+        data.value
+      )
     })
 
     eventBus.on('mqtt-send', (toSend: any) => {
@@ -147,7 +161,7 @@ const startMqttClient = async () => {
     Swal.fire({
       icon: 'error',
       title: 'Oops...',
-      text: 'Error al conectar con el servidor MQTT'
+      text: 'Error al conectar con el servidor MQTT',
     })
   }
 }
@@ -196,14 +210,15 @@ const handleOnReConnect = () => {
             />
             <MultiChart
               v-if="widget.widget === 'multinumberchart'"
-              :config="fixWidget(widget)" :widgets="widget.array"
-              />
+              :config="fixWidget(widget)"
+              :widgets="widget.array"
+            />
             <indicatorWidget
               v-if="widget.widget === 'indicator'"
               :config="fixWidget(widget)"
             />
-            <switchwidget v-if="widget.widget === 'switch'" :config="widget" />
-            <buttonwidget
+            <SwitchWidget v-if="widget.widget === 'switch'" :config="widget" />
+            <ButtonWidgetComponent
               v-if="widget.widget === 'button'"
               :config="fixWidget(widget)"
             />

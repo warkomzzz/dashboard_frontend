@@ -21,7 +21,8 @@ const { user } = useAuth()
 const socket = io(config.BASE_URL, {
   extraHeaders: {
     'x-token': `${user.value.token}`,
-  }})
+  },
+})
 socket.on('connect', () => {
   console.log('Connected')
 })
@@ -46,13 +47,12 @@ onMounted(() => {
   eventBus.on('mqtt-send', (data) => {
     socket.emit('mqtt-send', data)
   })
-  })
+})
 
 onUnmounted(() => {
   eventBus.off('mqtt-send')
   socket.disconnect()
 })
-
 </script>
 
 <template>

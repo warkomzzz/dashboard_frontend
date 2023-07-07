@@ -16,7 +16,13 @@ definePageMeta({
 
 useHead({
   title: 'Plataforma Digital',
-  meta: [{ name: 'keywords', content: 'control y automatización, IoT, electronica, digital, ingelsa chile' }],
+  meta: [
+    {
+      name: 'keywords',
+      content:
+        'control y automatización, IoT, electronica, digital, ingelsa chile',
+    },
+  ],
 })
 
 const cardData = [

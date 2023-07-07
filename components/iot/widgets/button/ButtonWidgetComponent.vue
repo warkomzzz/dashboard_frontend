@@ -32,46 +32,46 @@ const colorButtonTwo = ref('red')
 switch (props.config.fontColorOne) {
   case '#e14dca':
     colorButtonOne.value = 'red'
-    break;
+    break
   case '#08f0c1':
     colorButtonOne.value = 'green'
-    break;
+    break
   case '#0a8df0':
     colorButtonOne.value = 'blue'
-    break;
+    break
   case '#f08a08':
     colorButtonOne.value = 'orange'
-    break;
+    break
   case '#f0e208':
     colorButtonOne.value = 'yellow'
-    break;
+    break
   case '#a208f0':
     colorButtonOne.value = 'purple'
-    break;
+    break
   default:
-    break;
+    break
 }
 switch (props.config.fontColorTwo) {
   case '#e14dca':
     colorButtonTwo.value = 'red'
-    break;
+    break
   case '#08f0c1':
     colorButtonTwo.value = 'green'
-    break;
+    break
   case '#0a8df0':
     colorButtonTwo.value = 'blue'
-    break;
+    break
   case '#f08a08':
     colorButtonTwo.value = 'orange'
-    break;
+    break
   case '#f0e208':
     colorButtonTwo.value = 'yellow'
-    break;
+    break
   case '#a208f0':
     colorButtonTwo.value = 'purple'
-    break;
+    break
   default:
-    break;
+    break
 }
 
 const topic = ref(
@@ -94,7 +94,6 @@ onUnmounted(() => {
 const procesAdminReceivedData = (data: Payload) => {
   send.value = data?.value
 }
-
 
 const sendDataOne = () => {
   const toSend = {
@@ -120,14 +119,26 @@ const sendDataTwo = () => {
   >
     <template #main>
       <div class="flex justify-between items-center">
-        <IconComponent :icon="props.config.icon" size="40" :color="[send ? props.config.fontColorOne : '#67748E']"/>
+        <IconComponent
+          :icon="props.config.icon"
+          size="40"
+          :color="[send ? props.config.fontColorOne : '#67748E']"
+        />
         <div class="flex flex-col gap-2">
-          <ButtonWidget class="px-3 py-2" @click="sendDataOne" :color="colorButtonOne">
+          <ButtonWidget
+            class="px-3 py-2"
+            :color="colorButtonOne"
+            @click="sendDataOne"
+          >
             <template #name>
               <span class="text-xs">{{ props.config.textButtonOne }}</span>
             </template>
           </ButtonWidget>
-          <ButtonWidget class="px-3 py-2" @click="sendDataTwo" :color="colorButtonTwo">
+          <ButtonWidget
+            class="px-3 py-2"
+            :color="colorButtonTwo"
+            @click="sendDataTwo"
+          >
             <template #name>
               <span class="text-xs">{{ props.config.textButtonTwo }}</span>
             </template>
