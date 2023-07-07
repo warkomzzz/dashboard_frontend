@@ -108,6 +108,7 @@ const getUserData = async () => {
     }
     try {
       const { data, totalizator } = await fetchData(params)
+      /* Totalizator.value = totalizator?.value */
       Totalizator.value = totalizator
       // Promedio de los ultimos 5 valores
       const aux = data.slice(-5)
@@ -119,7 +120,7 @@ const getUserData = async () => {
         const aux = []
 
         aux.push({
-          y: element.value,
+          y: element.value.toFixed(2),
           x: formatDate(new Date(element.time).getTime()),
         })
 

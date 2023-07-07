@@ -11,12 +11,12 @@ import ContactIcon from '@/components/assets/icons/ContactIcon.vue'
 import MachineLearningIcon from '@/components/assets/icons/MachineLearning.vue'
 
 definePageMeta({
-  title: 'Plataforma Digital',
   middleware: ['authentication'],
 })
 
 useHead({
-  meta: [{ name: 'keywords', content: 'control y automatización, IoT, electronica, digital, ingelsa chile' }]
+  title: 'Plataforma Digital',
+  meta: [{ name: 'keywords', content: 'control y automatización, IoT, electronica, digital, ingelsa chile' }],
 })
 
 const cardData = [
@@ -77,9 +77,9 @@ const cardData = [
         >
           <template #main>
             <component :is="item.icon" class="w-20" />
-            <h4 class="text-slate-600 dark:text-white font-extrabold">
+            <h2 class="text-slate-600 dark:text-white font-extrabold">
               {{ item.title }}
-            </h4>
+            </h2>
           </template>
         </CardContainer>
       </section>

@@ -1,24 +1,24 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
- /*  unhead: {
-    ogTitleTemplate: '%s | Ingelsa Chile',
-  }, */
+
   ssr: false,
   // Global page headers: https://go.nuxtjs.dev/config-head
   app: {
     head: {
       charset: 'utf-8',
-      viewport: 'width=device-width, initial-scale=1',
-      title: 'Ingelsa Chile - Plataforma Digital',
-      meta: [ { name: "google-site-verification", content: "7Qdyf7wzqb3vlyIDzsLgU6RhVu--hws114rfJJXzWaM" },
-      { name: 'title', content: 'Ingelsa Chile - Plataforma Digital'},
-      { name: 'description', content: 'Somos una empresa experta en la implementación de sistemas de control y automatización industrial, con enfoque a la industria 4.0' },
+      viewport: 'width=device-width',
+      titleTemplate: '%s | Ingelsa Chile',
+      meta: [
+        { hid: 'description', name: 'description', content: 'Somos una empresa experta en la implementación de sistemas de control y automatización industrial, con enfoque a la industria 4.0'},
+        { hid: 'keywords', name:'keywords', content: 'ingelsa, chile, ingenieria, automatizacion, control, industrial, plc, scada, hmi, iot, industria 4.0, industria, 4.0, ingenieria, ingenieria 4.0, ingenieria industrial, ingenieria de control, ingenieria de automatizacion, ingenieria de control industrial, ingenieria de automatizacion industrial, ingenieria de control y automatizacion, ingenieria de control y automatizacion industrial, ingenieria de control y automatizacion industrial 4.0, ingenieria' },
+        { name: 'title', content: 'Ingelsa Chile - Plataforma Digital'},
+        { name: 'author', content: 'Ingelsa Chile' },
         { property: 'og:type', content: 'website' },
         { property: 'og:url', content: 'https://i3.ingelsa-chile.cl/' },
         { property: 'og:title', content: 'Ingelsa Chile - Plataforma Digital' },
         { property: 'og:description', content: 'Somos una empresa experta en la implementación de sistemas de control y automatización industrial, con enfoque a la industria 4.0' },
         { property: 'og:image', content: 'https://res.cloudinary.com/dwnzoup02/image/upload/v1677087397/assets_project/logo_skgykf.jpg'}
-    ],
+      ],
       htmlAttrs: {
         lang: 'es_CL',
       },

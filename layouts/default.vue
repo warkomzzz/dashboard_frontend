@@ -101,11 +101,11 @@ const logout = () => {
       class="w-48 h-20 cursor-pointer rounded-md"
       @click="$router.push('/')"
     />
-    <h3
+    <h1
       class="text-xl text-white font-extrabold text-center lg:flex hidden"
     >
       INGELSA DATA I3 V2.1
-    </h3>
+    </h1>
     <div
       class="z-10 font-sans text-xs font-bold uppercase absolute lg:flex lg:items-center lg:w-auto lg:static lg:bg-transparent lg:shadow-none top-24 right-0 w-full sm:w-auto backdrop-blur-2xl bg-darkContent shadow-blur lg:p-0 p-5 flex lg:flex-row flex-col items-center justify-end rounded-bl-md rounded-br-md"
       :class="open ? 'flex' : 'hidden'"

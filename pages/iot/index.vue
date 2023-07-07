@@ -16,6 +16,20 @@ import config from '@/utils/config'
 import { useAuth } from '@/composables/useAuth'
 import CardContainer from '@/components/shared/CardContainer.vue'
 
+interface MQTT {
+  host: string
+  port: string
+  prefix: string
+  username: string
+  password: string
+  endpoint: string
+  clean: boolean
+  connectTimeout: number
+  reconnectPeriod: number
+  clientId: string
+}
+
+
 definePageMeta({
   layout: 'iot',
   middleware: ['authentication', 'has-iot'],
@@ -66,7 +80,7 @@ const fixWidget = (widget: Widget) => {
   return widgetCopy
 }
 
-const connection = ref<any>({
+const connection = ref<MQTT>({
   host: config.MQTT_HOST,
   port: config.MQTT_PORT,
   prefix: config.MQTT_PREFIX,
