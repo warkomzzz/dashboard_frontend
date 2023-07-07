@@ -6,6 +6,7 @@ import { IconDragDrop } from '@tabler/icons-vue'
 import { Widget } from '~/interfaces/device'
 import { useDevice } from '~/composables/useDevice'
 import rtnumberchart from '~/components/iot/widgets/charts/AdminChart.vue'
+import MultiChart from '~~/components/iot/widgets/charts/MultiChart.vue'
 import indicatorWidget from '~/components/iot/widgets/indicator/IndicatorWidget.vue'
 import switchwidget from '~/components/iot/widgets/switch/index.vue'
 import buttonwidget from '~/components/iot/widgets/button/index.vue'
@@ -47,7 +48,7 @@ onUnmounted(() => {
 watch(
   () => deviceSelected.value?.template.widgets,
   () => {
-    array.value = deviceSelected.value?.template.widgets
+    array.value = deviceSelected.value?.template.widgets.filter((w) => !w.multi)
   },
   { immediate: true }
   )
@@ -58,7 +59,7 @@ const fixWidget = (widget: Widget) => {
   widgetCopy.selectedDevice.name = deviceSelected.value?.name
   widgetCopy.selectedDevice.plantId = deviceSelected.value?.plantId
 
-  if (widgetCopy.widget === 'numberchart') {
+  if (widgetCopy.widget === 'numberchart' || widgetCopy.widget === 'multinumberchart') {
     widgetCopy.demo = false
   }
 
@@ -160,6 +161,10 @@ const handleOnReConnect = () => {
               v-if="widget.widget === 'numberchart'"
               :config="fixWidget(widget)"
             />
+            <MultiChart
+              v-if="widget.widget === 'multinumberchart'"
+              :config="fixWidget(widget)" :widgets="widget.array"
+              />
             <indicatorWidget
               v-if="widget.widget === 'indicator'"
               :config="fixWidget(widget)"

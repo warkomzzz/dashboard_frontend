@@ -42,7 +42,9 @@ export interface Widget {
   yAxismin: number
   font: string
   fontColor: string
-  width: string
+  width: string,
+  multi?: boolean
+  array?: object[]
 }
 
 export interface SelectedDevice {
