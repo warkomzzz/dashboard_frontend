@@ -95,6 +95,7 @@ const startMqttClient = async () => {
     client.value.on('connect', () => {
     // SDATA SUBSCRIBE
       console.log('MQTT connected')
+      client.value.subscribe(`${user.value.userData.plantId}/+/+/indicator`, { qos: 0 })
     })
 
     client.value.on('error', (error: any) => {
@@ -105,6 +106,24 @@ const startMqttClient = async () => {
 
     client.value.on('disconnect', (error: any) => {
       console.log('MQTT disconnect EVENT FIRED:', error)
+    })
+
+    client.value.on('message', (topic: string, payload: any) => {
+      const topicArray = topic.split('/')
+      const plantId = topicArray[0]
+      const dId = topicArray[1]
+      const variable = topicArray[2]
+      const value = JSON.parse(payload.toString())
+      const deviceName = topicArray[3]
+
+      const data = {
+        plantId,
+        dId,
+        variable,
+        value,
+        deviceName
+      }
+      eventBus.emit(`${data.plantId}/${data.dId}/${data.variable}/sdata`, data.value)
     })
 
     eventBus.on('mqtt-send', (toSend: any) => {
