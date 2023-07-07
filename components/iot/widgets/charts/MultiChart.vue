@@ -118,16 +118,16 @@ props.widgets.forEach((w) => {
 charts.value.push({
   ncconfig: {
     variable: 'multi',
-    variableFullName: 'SUMATORIA',
+    variableFullName: props.config.variableFullName,
     fontColor: props.config.fontColor,
-    yAxismin: '0',
-    yAxismax: '100',
-    unit: 'm3/h',
+    yAxismin: props.config.yAxismin,
+    yAxismax: props.config.yAxismax,
+    unit: props.config.unit,
   },
   datas: [],
 })
 
-const getUserData = async (dId: string, variable: string, chartTimeAgo) => {
+const getUserData = async (dId: string, variable: string, chartTimeAgo: number) => {
   if (props.config.demo) {
     charts.value =
     [
@@ -189,6 +189,7 @@ const getUserData = async (dId: string, variable: string, chartTimeAgo) => {
     try {
       const { data, totalizator } = await fetchData(params)
       if (variable === 'multi') {
+        /* Totalizator.value = totalizator.value */
         Totalizator.value = totalizator
         const aux = data.slice(-5)
         const sum = aux.reduce((a, b) => a + b.value, 0)
@@ -216,7 +217,6 @@ const getUserData = async (dId: string, variable: string, chartTimeAgo) => {
         text: 'No se pudo obtener los datos del gráfico',
         footer: 'Por favor, autentiquese nuevamente',
       })
-      console.log(error)
     }
   }
 }
