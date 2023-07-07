@@ -39,7 +39,7 @@ const disabledDate = (time: any) => {
 const { fetchHistory, tableData, tableAverage } = useData()
 const fetchHistoryData = async () => {
   try {
-    if (!variable.value || !date.value) return
+    if (!variable.value || date.value.length === 0) return
     pending.value = true
     const data = await fetchHistory(
       '/user-history-data',
@@ -172,6 +172,7 @@ const COLUMNS = [
           v-model="variable"
           placeholder="Variable"
           class="w-full sm:w-60"
+          @change="fetchHistoryData()"
         >
           <el-option
             v-for="item in deviceSelected?.template.widgets"
