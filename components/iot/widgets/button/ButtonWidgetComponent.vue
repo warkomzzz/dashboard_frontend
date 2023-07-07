@@ -113,9 +113,9 @@ const sendDataTwo = () => {
 
 <template>
   <CardContainer
+    class="h-min text-center"
     :title="props.config.variableFullName"
     :widget="true"
-    class="h-min"
   >
     <template #main>
       <div class="flex justify-between items-center">
