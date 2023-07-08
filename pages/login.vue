@@ -77,7 +77,8 @@ const login = async () => {
           <img
             class="w-full"
             src="https://res.cloudinary.com/dwnzoup02/image/upload/v1677087397/assets_project/logo_skgykf.jpg"
-            alt="Logo Ingelsa"
+            alt="Plataforma Digital | Ingelsa Chile"
+            title="Plataforma Digital | Ingelsa Chile"
           />
         </div>
         <form @submit="onSubmit" @submit.prevent>
