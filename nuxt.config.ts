@@ -58,7 +58,13 @@ export default defineNuxtConfig({
     '@nuxtjs/tailwindcss',
     '@pinia/nuxt',
     '@element-plus/nuxt',
+    '@nuxtjs/robots',
   ],
+
+  robots: {
+    UserAgent: "*",
+    Disallow: "",
+  },
 
   runtimeConfig: {
     public: {
