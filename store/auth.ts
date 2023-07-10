@@ -15,6 +15,7 @@ export const useAuthStore = defineStore('Auth', () => {
       plantId: '',
       clientName: '',
       uid: '',
+      hasIOT: false,
     },
   }
   const user = ref<Auth>(authDefault)

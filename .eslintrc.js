@@ -10,6 +10,7 @@ module.exports = {
   // add your custom rules here
   rules: {
     'no-console': 'off',
+    '@typescript-eslint/no-unused-vars': 'off',
   },
   globals: {
     defineNuxtConfig: 'readonly',

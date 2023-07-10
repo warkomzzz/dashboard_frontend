@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import Swal from 'sweetalert2'
+import { Widget } from '@/interfaces/device'
 import { useDevice } from '@/composables/useDevice'
 import { Average } from '@/interfaces/data'
 import { useData } from '@/composables/useData'
@@ -42,6 +43,14 @@ const date = ref<Date[]>([])
 const disabledDate = (time: any) => {
   return time.getTime() < new Date(new Date().getTime() - 3600 * 1000 * 24 * 31)
 }
+const array = ref<Widget[]>()
+watch(
+  () => deviceSelected.value?.template.widgets,
+  () => {
+    array.value = deviceSelected.value?.template.widgets.filter((w) => !w.multi)
+  },
+  { immediate: true }
+)
 
 const { fetchHistory, tableData, tableAverage } = useData()
 const fetchHistoryData = async () => {
@@ -187,7 +196,7 @@ const COLUMNS = [
           @change="fetchHistoryData()"
         >
           <el-option
-            v-for="item in deviceSelected?.template.widgets"
+            v-for="item in array"
             :key="item.variable"
             :label="item.variableFullName"
             :value="item.variable"

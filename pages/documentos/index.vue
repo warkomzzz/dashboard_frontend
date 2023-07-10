@@ -1,14 +1,9 @@
-<template>
-  <FileComponent :files="documents" title="Documentos" />
-</template>
-
 <script lang="ts" setup>
 import { useFile } from '~~/composables/useFile'
 
 definePageMeta({
   middleware: ['authentication'],
 })
-
 useHead({
   title: 'Documentos',
   meta: [
@@ -23,6 +18,9 @@ useHead({
     },
   ],
 })
-
 const { documents } = useFile()
 </script>
+
+<template>
+  <FileComponent :files="documents" title="Documentos" />
+</template>

@@ -1,14 +1,17 @@
 <script setup lang="ts">
-import { IconMenu2, IconDotsVertical, IconLogout } from '@tabler/icons-vue'
+import { IconMenu2, IconLogout } from '@tabler/icons-vue'
 import Swal from 'sweetalert2'
-import { useDevice } from '~/composables/useDevice'
-import { useHoursStore } from '~~/store/hours'
-import BaseButton from '~~/components/shared/BaseButton.vue'
-import NotificationList from '~~/components/shared/notification/NotificationList.vue'
+import { useDevice } from '@/composables/useDevice'
+import { useHoursStore } from '@/store/hours'
+import BaseButton from '@/components/shared/BaseButton.vue'
+import NotificationList from '@/components/shared/notification/NotificationList.vue'
 
-import { HOURS } from '~~/utils/constant'
+import { HOURS } from '@/utils/constant'
+import MenuIcon from '@/components/assets/icons/MenuIcon.vue'
 
 const { deviceSelected } = useDevice()
+
+const menu = ref(false)
 
 const width = ref(window.innerWidth)
 const height = ref(window.innerHeight)
@@ -20,6 +23,15 @@ const updateDimensions = () => {
 
 onMounted(() => window.addEventListener('resize', updateDimensions))
 onUnmounted(() => window.removeEventListener('resize', updateDimensions))
+
+watch(menu, (value) => {
+  if (value) {
+    window.scrollTo(0, 0)
+    document.body.style.overflow = 'hidden'
+  } else {
+    document.body.style.overflow = 'auto'
+  }
+})
 
 const hourValue = ref<number>(60)
 
@@ -40,16 +52,15 @@ const logout = () => {
 }
 
 const toggle = inject('toggle')
-const open = ref(false)
 </script>
 
 <template>
   <header class="h-16 items-center relative w-full z-[9999]">
-    <div class="flex flex-col h-full justify-center mx-auto px-4 py-3 relative">
+    <div class="flex flex-col h-full justify-center mx-auto py-3 relative">
       <div
         class="flex items-center justify-between pl-1 relative w-full sm:ml-0 sm:pr-2"
       >
-        <div class="flex items-center left-0 relative w-3/4">
+        <div class="flex items-center left-0 relative w-full">
           <div class="flex group h-full relative w-12 lg:hidden">
             <button
               class="middle none center flex justify-center rounded-lg p-3 font-sans text-xs font-bold uppercase dark:text-slate-300 text-[#0f182c] transition-all hover:bg-slate-500/10 active:bg-slate-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
@@ -61,25 +72,30 @@ const open = ref(false)
             </button>
           </div>
           <div
-            class="flex items-center lg:justify-between justify-end mt-2 w-full"
+            class="relative flex items-center mt-2 w-full flex-1 justify-around"
           >
             <img
-              class="hidden lg:inline-block rounded-lg w-56 h-14 object-cover"
+              class="hidden lg:inline-block lg:absolute rounded-lg w-56 h-14 object-cover left-4"
               :src="deviceSelected?.logoImageUrl"
               alt="logo"
             />
-            <div class="flex-1">
-              <h3
-                class="text-xl dark:text-white text-gray-500 font-extrabold text-center"
-              >
-                INGELSA DATA I3 V2.1
-              </h3>
-            </div>
+            <div class="hidden lg:inline-block"></div>
+            <h3
+              class="text-xl dark:text-white text-gray-500 font-extrabold text-center"
+            >
+              INGELSA DATA I3 V2.1
+            </h3>
           </div>
         </div>
-        <div
-          :class="open ? 'block' : 'hidden'"
-          class="absolute dark:bg-slate-900/10 lg:static top-16 w-full sm:w-auto dark:shadow-dark-blur flex-col lg:flex-row gap-2 backdrop-blur-2xl bg-white/10 shadow-blur lg:bg-transparent p-5 lg:p-0 right-0 flex-grow flex lg:flex lg:items-center items-center justify-end lg:w-auto rounded-md"
+        <input id="menu" v-model="menu" hidden type="checkbox" class="peer" />
+        <label
+          for="menu"
+          class="relative z-50 lg:hidden peer-checked:[&>div>.first]:hidden peer-checked:[&>div>.last]:block [&>div>.first]:stroke-[#0f182c] dark:[&>div>.first]:stroke-slate-300"
+        >
+          <MenuIcon />
+        </label>
+        <nav
+          class="absolute top-0 left-0 right-0 z-40 min-h-screen py-24 hidden flex-col items-center peer-checked:flex peer-checked:overflow-y-hidden lg:flex lg:flex-row gap-4 lg:static lg:bg-inherit lg:py-0 lg:min-h-0 bg-slate-800/50 backdrop-blur-lg lg:backdrop-blur-0"
         >
           <img
             class="inline-block lg:hidden rounded-lg w-56 h-14 object-cover"
@@ -89,7 +105,7 @@ const open = ref(false)
           <el-select
             v-if="$route.fullPath === '/iot'"
             v-model="hourValue"
-            class="w-full sm:w-[150px]"
+            class="w-[150px]"
             @change="useHoursStore().setHour(hourValue)"
           >
             <el-option
@@ -106,7 +122,7 @@ const open = ref(false)
             >Cerrar Sesión</span
           >
           <BaseButton
-            class="p-1 lg:flex items-center justify-center hidden"
+            class="p-1 lg:flex items-center justify-center hidden mr-4"
             color=""
             @click="logout()"
           >
@@ -115,13 +131,7 @@ const open = ref(false)
               <p class="text-xs">Cerrar sesión</p>
             </template>
           </BaseButton>
-        </div>
-        <button
-          class="middle none center lg:hidden items-center justify-center rounded-lg p-2 font-sans text-xs font-bold uppercase dark:text-slate-300 text-[#0f182c] transition-all hover:bg-slate-500/10 active:bg-slate-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none flex"
-          @click="open = !open"
-        >
-          <IconDotsVertical class="text-lg w-9 leading-none lg:inline" />
-        </button>
+        </nav>
       </div>
     </div>
   </header>

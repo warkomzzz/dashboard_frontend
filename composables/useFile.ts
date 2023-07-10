@@ -50,7 +50,7 @@ const getCertification = async (): Promise<File[]> => {
   return data.value as File[]
 }
 
-const downloadFile = async (id): Promise<any> => {
+const downloadFile = async (id: string): Promise<any> => {
   const { data } = await useFetch(`${config.BASE_URL_API}/download/${id}`, {
     headers: {
       token: user.value.token,

@@ -43,8 +43,9 @@ const login = async () => {
       },
     })
     if (error.value) {
-      throw new Error(error.value)
+      throw new Error(error.value.message)
     }
+
     const authData = {
       token: data.value.token,
       userData: data.value.userData,

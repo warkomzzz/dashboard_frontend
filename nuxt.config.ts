@@ -62,8 +62,8 @@ export default defineNuxtConfig({
   ],
 
   robots: {
-    UserAgent: "*",
-    Disallow: "",
+    UserAgent: '*',
+    Disallow: '',
   },
 
   runtimeConfig: {

@@ -19,7 +19,6 @@ interface Props {
 
 const props = defineProps<Props>()
 
-const searchedData = ref([])
 const pagination = ref({
   perPage: 5,
   currentPage: 1,
@@ -27,10 +26,7 @@ const pagination = ref({
   total: 0,
 })
 const queriedData = computed(() => {
-  let result = props.tableAverage
-  if (searchedData.length > 0) {
-    result = searchedData
-  }
+  const result = props.tableAverage
   return result.slice(from.value, to.value)
 })
 const to = computed(() => {
@@ -44,9 +40,7 @@ const from = computed(() => {
   return pagination.value.perPage * (pagination.value.currentPage - 1)
 })
 const total = computed(() => {
-  return searchedData.value.length > 0
-    ? searchedData.value.length
-    : props.tableAverage.length
+  return props.tableAverage.length
 })
 </script>
 

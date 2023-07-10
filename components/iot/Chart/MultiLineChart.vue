@@ -18,6 +18,7 @@ import { Line } from 'vue-chartjs'
 import { toDate } from 'date-fns'
 import 'chartjs-adapter-date-fns'
 import zoomPlugin from 'chartjs-plugin-zoom'
+import { Handler } from 'mitt'
 import eventBus from '@/utils/eventBus'
 
 type Data = {
@@ -61,7 +62,7 @@ ChartJS.register(
   TimeScale,
   zoomPlugin
 )
-const resetFunction = (reset) => {
+const resetFunction: Handler = (reset) => {
   if (reset) {
     myChart.value.chart.resetZoom()
   }
@@ -104,7 +105,7 @@ const options = computed(() => ({
         /* minUnit: 'hour' */
       },
       ticks: {
-        callback: (value) => {
+        callback: (value: Date) => {
           const dateValue = new Date(value)
           return new Intl.DateTimeFormat('es-ES', {
             dateStyle:
@@ -137,14 +138,17 @@ const options = computed(() => ({
       /*  axis: 'x', */
       intersect: false,
       callbacks: {
-        title: (context) => {
+        title: (context: { parsed: { x: number | Date } }[]) => {
           const dateValue = toDate(context[0].parsed.x)
           return new Intl.DateTimeFormat('es-ES', {
             dateStyle: 'short',
             timeStyle: 'short',
           }).format(dateValue)
         },
-        label: (context) => {
+        label: (context: {
+          dataset: { label: string }
+          formattedValue: any
+        }) => {
           const label = context.dataset.label || ''
           if (label) {
             return `${label}: ${context.formattedValue} ${props.ncconfig.unit}`

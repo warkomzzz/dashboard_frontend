@@ -44,10 +44,7 @@ export const useNotification = () => {
         exact: false,
       })
 
-      queryClient.setQueryData(
-        ['notifications', notification._id],
-        notification
-      )
+      queryClient.setQueryData(['notifications', notification.id], notification)
     },
     onSettled: () => {
       // Cuando termina con error o successs
