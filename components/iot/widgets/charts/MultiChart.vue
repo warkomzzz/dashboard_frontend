@@ -76,8 +76,8 @@ const Totalizator = ref()
 
 onMounted(() => {
   eventBus.on(topic.value, procesAdminReceivedData)
-  props.widgets.forEach((_w, i) => {
-    getUserData(
+  props.widgets.forEach(async(_w, i) => {
+    await getUserData(
       props.config.selectedDevice.dId,
       props.widgets[i].variable,
       hour.value
@@ -90,9 +90,9 @@ onUnmounted(() => {
   eventBus.off(topic.value)
 })
 
-watch(hour, () => {
-  props.widgets.forEach((w, i) => {
-    getUserData(
+watch(hour,() => {
+  props.widgets.forEach(async (w, i) => {
+    await getUserData(
       props.config.selectedDevice.dId,
       props.widgets[i].variable,
       hour.value
@@ -192,10 +192,9 @@ const getUserData = async (
     try {
       const { data, totalizator } = await fetchData(params)
       if (variable === 'multi') {
-        /* Totalizator.value = totalizator.value */
-        Totalizator.value = totalizator
+        Totalizator.value = totalizator.value
         const aux = data.slice(-5)
-        const sum = aux.reduce((a, b) => a + b.value, 0)
+        const sum = aux.reduce((a: number, b: { value: number }) => a + b.value, 0)
         const promedio = sum / aux.length
         value.value = +promedio.toFixed(2)
       }
@@ -235,10 +234,10 @@ const resetFunction = () => {
 
 const procesAdminReceivedData = (data: Payload) => {
   time.value = Date.now()
-  setTimeout(() => {
+  setTimeout(async () => {
     if (data) {
       for (let i = 0; i < props.widgets.length; i++) {
-        getUserData(
+        await getUserData(
           props.config.selectedDevice.dId,
           props.widgets[i].variable,
           hour.value

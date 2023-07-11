@@ -2,18 +2,18 @@ import { useAuth } from '../composables/useAuth'
 import config from './config'
 
 const { user } = useAuth()
-const fetchData = async (params) => {
+const fetchData = async (params: Object) => {
   const { data, error } = await useFetch(`${config.BASE_URL_API}/data`, {
     headers: {
       token: user.value.token,
     },
     params,
   })
-  if (error.value) throw new Error(error.value)
+  if (error.value) throw new Error(error.value.message)
   return data.value
 }
 
-const fetchSupervisorDataChart = async (params) => {
+const fetchSupervisorDataChart = async (params: Object) => {
   const { data, error } = await useFetch(
     `${config.BASE_URL_API}/supervisor-data-chart`,
     {
@@ -23,11 +23,11 @@ const fetchSupervisorDataChart = async (params) => {
       params,
     }
   )
-  if (error.value) throw new Error(error.value)
+  if (error.value) throw new Error(error.value.message)
   return data.value
 }
 
-const lastData = async (dId, variable) => {
+const lastData = async (dId: string, variable: string) => {
   const { data } = await useFetch(`${config.BASE_URL_API}/last-data`, {
     headers: {
       token: user.value.token,

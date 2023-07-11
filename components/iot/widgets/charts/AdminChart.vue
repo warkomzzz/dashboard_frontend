@@ -65,8 +65,8 @@ onUnmounted(() => {
   eventBus.off(topic.value)
 })
 
-watch(hour, () => {
-  getUserData()
+watch(hour, async() => {
+  await getUserData()
 })
 
 const getUserData = async () => {
@@ -93,11 +93,10 @@ const getUserData = async () => {
     }
     try {
       const { data, totalizator } = await fetchData(params)
-      /* Totalizator.value = totalizator?.value */
-      Totalizator.value = totalizator
+      Totalizator.value = totalizator?.value
       // Promedio de los ultimos 5 valores
       const aux = data.slice(-5)
-      const sum = aux.reduce((a, b) => a + b.value, 0)
+      const sum = aux.reduce((a: number, b: { value: number }) => a + b.value, 0)
       const promedio = sum / aux.length
       value.value = +promedio.toFixed(2)
       datas.value = []
@@ -135,9 +134,9 @@ const resetFunction = () => {
 
 const procesAdminReceivedData = (data: Payload) => {
   time.value = Date.now()
-  setTimeout(() => {
+  setTimeout(async () => {
     if (data) {
-      getUserData()
+      await getUserData()
     }
   }, 1000)
 }
