@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Handler } from 'mitt';
 import ButtonWidget from './ButtonWidget.vue'
 import eventBus from '~~/utils/eventBus'
 import CardContainer from '@/components/shared/CardContainer.vue'
@@ -91,7 +92,7 @@ onUnmounted(() => {
   eventBus.off(topic.value)
 })
 
-const procesAdminReceivedData = (data: Payload) => {
+const procesAdminReceivedData: Handler = (data: any) => {
   send.value = data?.value
 }
 
@@ -122,7 +123,7 @@ const sendDataTwo = () => {
         <IconComponent
           :icon="props.config.icon"
           size="40"
-          :color="[send ? props.config.fontColorOne : '#67748E']"
+          :color="send ? props.config.fontColorOne : '#67748E'"
         />
         <div class="flex flex-col gap-2">
           <ButtonWidget

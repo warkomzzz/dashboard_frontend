@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import Swal from 'sweetalert2'
+import { Handler } from 'mitt'
 import CardContainer from '@/components/shared/CardContainer.vue'
 import eventBus from '@/utils/eventBus'
 import LineChart from '@/components/iot/Chart/LineChart.vue'
@@ -100,12 +101,12 @@ const getUserData = async () => {
       const promedio = sum / aux.length
       value.value = +promedio.toFixed(2)
       datas.value = []
-      data.forEach((element) => {
+      data.forEach((element: {value: number, time: Date}) => {
         const aux = []
 
         aux.push({
-          y: element.value.toFixed(2),
           x: formatDate(new Date(element.time).getTime()),
+          y: +element.value.toFixed(2),
         })
 
         datas.value.push(...aux)
@@ -123,7 +124,7 @@ const getUserData = async () => {
   }
 }
 const reset = ref(false)
-const resetFunction = () => {
+const resetFunction: Handler = () => {
   reset.value = true
   eventBus.emit(`reset/${props.config.variable}`, reset.value)
   setTimeout(() => {
@@ -132,7 +133,7 @@ const resetFunction = () => {
   }, 100)
 }
 
-const procesAdminReceivedData = (data: Payload) => {
+const procesAdminReceivedData: Handler = (data) => {
   time.value = Date.now()
   setTimeout(async () => {
     if (data) {
@@ -179,7 +180,7 @@ const getNow = () => {
         </span>
       </div>
       <div class="flex w-full justify-end mr-4">
-        <BaseButton class="p-2" @click="resetFunction()">
+        <BaseButton class="p-2" @click="resetFunction">
           <template #name>
             <span>Resetear</span>
           </template>
@@ -194,11 +195,7 @@ const getNow = () => {
       <div
         class="justify-between items-center w-full text-[#67748E] dark:text-slate-300 px-4 py-2"
         :class="
-          props.config.variableFullName.includes('NIVEL') ||
-          props.config.variableFullName.includes('TEMPERATURA') ||
-          props.config.variableFullName.includes('HUMEDAD')
-            ? 'hidden'
-            : 'flex'
+          props.config.variableFullName.includes('CAUDAL') ? 'flex' : 'hidden'
         "
       >
         <span>Totalizador</span>

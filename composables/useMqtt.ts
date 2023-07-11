@@ -7,8 +7,21 @@ import { useAuth } from '@/composables/useAuth'
 
 const { user } = useAuth()
 
+interface Connection {
+  host: string
+  port: any
+  prefix: string
+  username: string
+  password: string
+  endpoint: string
+  clean: boolean
+  connectTimeout: number
+  reconnectPeriod: number
+  clientId: string
+}
+
 export const useMqtt = () => {
-  const connection = ref({
+  const connection = ref<Connection>({
     host: config.MQTT_HOST,
     port: config.MQTT_PORT,
     prefix: config.MQTT_PREFIX,
