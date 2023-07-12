@@ -8,6 +8,9 @@ import {
   IconSunHigh,
   IconWindmillFilled,
   IconRipple,
+  IconBulb,
+  IconBolt
+
 } from '@tabler/icons-vue'
 
 interface Props {
@@ -43,6 +46,12 @@ switch (props.icon) {
     break
   case 'ripple':
     icon.value = IconRipple
+    break
+  case 'bulb':
+    icon.value = IconBulb
+    break
+  case 'bolt':
+    icon.value = IconBolt
     break
   default:
     break

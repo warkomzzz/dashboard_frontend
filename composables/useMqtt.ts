@@ -23,7 +23,7 @@ interface Connection {
 export const useMqtt = () => {
   const connection = ref<Connection>({
     host: config.MQTT_HOST,
-    port: config.MQTT_PORT,
+    port: 8083,
     prefix: config.MQTT_PREFIX,
     username: '',
     password: '',
@@ -40,7 +40,7 @@ export const useMqtt = () => {
 
   const client = ref<MqttClient>()
 
-  const connectUrl = `${connection.value.prefix}${connection.value.host}`
+  const connectUrl = `${connection.value.prefix}${connection.value.host}:${connection.value.port}/mqtt`
   const startMqttClient = async () => {
     try {
       const credentials: any = await getMqttCredentials()

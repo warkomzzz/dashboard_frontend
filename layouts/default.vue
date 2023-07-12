@@ -18,7 +18,6 @@ useHead({
 useGlobal()
 
 onUnmounted(() => {
-  eventBus.off('mqtt-send')
   socket.disconnect()
 })
 </script>
