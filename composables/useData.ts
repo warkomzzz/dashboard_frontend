@@ -21,27 +21,27 @@ export const useData = () => {
     startTime: Date,
     endTime: Date,
     variable: string
-  ): Promise<HistoryData> => {
-    const { data, error } = await useFetch(
-      `${config.BASE_URL_API}${endpoint}`,
-      {
-        headers: {
-          token: user.value.token,
-        },
-        params: {
-          startTime: startTime.getTime(),
-          endTime: endTime.getTime(),
-          dId: device.dId,
-          variable,
-        },
-      }
-    )
-    if (data.value) {
-      tableData.value = data.value.data
-      tableAverage.value = data.value.average
+  ) => {
+    try {
+      const res = await $fetch<HistoryData>(
+        `${config.BASE_URL_API}${endpoint}`,
+        {
+          headers: {
+            token: user.value.token,
+          },
+          params: {
+            startTime: startTime.getTime(),
+            endTime: endTime.getTime(),
+            dId: device.dId,
+            variable,
+          },
+        }
+      )
+      tableData.value = res.data
+      tableAverage.value = res.average
       /* this.chartOptions.series[0].name =
-          data.value?.data[0]?.variableFullName + ' ' + data.value?.data[0]?.unit */
-      tableAverage.value = data.value?.average
+            res?.data[0]?.variableFullName + ' ' + res?.data[0]?.unit */
+      tableAverage.value = res?.average
       tableAverage.value.forEach((element, index) => {
         tableAverage.value[index].time = new Date(
           new Date(element.time).getTime() +
@@ -54,37 +54,35 @@ export const useData = () => {
         tableAverage.value[index].value = Number(element.value.toFixed(2))
         tableAverage.value[index]._id = index
       })
-    }
-    if (tableData.value.length === 0) {
-      Swal.fire({
-        title: 'No hay datos',
-        text: 'No se encontraron datos para los filtros seleccionados',
-        icon: 'warning',
-        footer: 'En la tabla se muestran los datos promedio por día',
-        confirmButtonText: 'Aceptar',
-      })
-    }
-    if (error.value) {
+      if (tableData.value.length === 0) {
+        Swal.fire({
+          title: 'No hay datos',
+          text: 'No se encontraron datos para los filtros seleccionados',
+          icon: 'warning',
+          footer: 'En la tabla se muestran los datos promedio por día',
+          confirmButtonText: 'Aceptar',
+        })
+      }
+      return res
+    } catch (error) {
       Swal.fire({
         title: 'Error',
-        text: error.value.message,
+        text: 'Error al obtener los datos',
         icon: 'error',
         confirmButtonText: 'Aceptar',
       }).then(() => {
         logout()
       })
     }
-    return data.value as HistoryData
   }
   const fetchData = async (params: FetchDataParams) => {
-    const { data, error } = await useFetch(`${config.BASE_URL_API}/data`, {
+    const res = await $fetch(`${config.BASE_URL_API}/data`, {
       headers: {
         token: user.value.token,
       },
       params,
     })
-    if (error.value) throw new Error(error.value.message)
-    return data.value
+    return res
   }
 
   return {

@@ -47,7 +47,9 @@ const array = ref<Widget[]>()
 watch(
   () => deviceSelected.value?.template.widgets,
   () => {
-    array.value = deviceSelected.value?.template.widgets.filter((w) => !w.multi)
+    array.value = deviceSelected.value?.template.widgets.filter(
+      (w) => !w.multi && w.variableType === 'input'
+    )
   },
   { immediate: true }
 )
@@ -64,7 +66,7 @@ const fetchHistoryData = async () => {
       date.value[1],
       variable.value
     )
-    addDatatoChart(data.data)
+    addDatatoChart(data!.data)
     pending.value = false
   } catch (error) {
     pending.value = false
@@ -73,6 +75,7 @@ const fetchHistoryData = async () => {
       title: 'Oops...',
       text: 'Algo salio mal!',
     })
+    console.log(error)
   }
 }
 
@@ -83,7 +86,6 @@ const widget = computed(() => {
     return element.variable === variable.value
   })
 })
-const average = ref(0)
 const configs = computed(() => {
   return {
     yAxismin: widget.value ? widget.value.yAxismin : 0,
@@ -111,7 +113,7 @@ const addDatatoChart = (data: Average[]) => {
       x: formatDate(new Date(element.time).getTime()),
     }
   })
-  data.forEach((element, index) => {
+  data?.forEach((element, index) => {
     tableData.value[index].time = new Date(
       new Date(element.time).getTime()
     ).toLocaleDateString('es-ES', {
@@ -125,29 +127,6 @@ const addDatatoChart = (data: Average[]) => {
     tableData.value[index].value = Number(element.value.toFixed(2))
     tableData.value[index]._id = index
   })
-  average.value =
-    tableData.value.reduce((acummulator, object) => {
-      return acummulator + object.value
-    }, 0) / tableData.value.length
-  // Convertir datos a formato XLSX
-  tableData.value.push(
-    {
-      _id: '',
-      dId: '',
-      variableFullName: '',
-      value: NaN,
-      time: '',
-      unit: '',
-    },
-    {
-      _id: '',
-      dId: '',
-      variableFullName: 'Promedio',
-      value: +average.value.toFixed(2),
-      time: '',
-      unit: '',
-    }
-  )
 }
 const COLUMNS = [
   {

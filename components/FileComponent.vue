@@ -7,7 +7,7 @@ import { useFile } from '~~/composables/useFile'
 import BaseButton from '@/components/shared/BaseButton.vue'
 
 interface Props {
-  files: File[] | undefined
+  files: File[] | []
   title?: string
 }
 const activeName = ref(0)
@@ -24,8 +24,11 @@ const subCategoryFilter = (index: number) => {
   )
 }
 
+const loading = ref(false)
+
 const donwloadFile = async (id: string, filename: string) => {
   try {
+    loading.value = true
     const res = await fileDownloadMutation.mutateAsync(id)
     const url = window.URL.createObjectURL(new Blob([res]))
     const link = document.createElement('a')
@@ -33,8 +36,9 @@ const donwloadFile = async (id: string, filename: string) => {
     link.setAttribute('download', filename)
     document.body.appendChild(link)
     link.click()
+    loading.value = false
   } catch (error) {
-    console.log(error)
+    loading.value = false
     Swal.fire({
       title: 'Error!',
       text: 'Error downloading file',
@@ -75,6 +79,7 @@ const donwloadFile = async (id: string, filename: string) => {
             <ul v-for="file in subCategoryFilter(index)" :key="file.id">
               <li
                 class="cursor-pointer flex items-center hover:underline active:text-slate-600"
+                :disabled="loading"
                 @click="donwloadFile(file.id, file.filename)"
               >
                 <img

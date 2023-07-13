@@ -108,11 +108,6 @@ const rules = reactive<FormRules>({
   ],
   password: [
     {
-      required: true,
-      message: 'Por favor, ingrese una contraseña',
-      trigger: 'blur',
-    },
-    {
       min: 6,
       max: 20,
       message: 'La longitud de la contraseña debe ser entre 6 a 20 caracteres',

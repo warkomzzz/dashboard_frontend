@@ -1,5 +1,5 @@
 import { storeToRefs } from 'pinia'
-import type { Auth } from '../interfaces/auth'
+import type { Auth, UserData } from '../interfaces/auth'
 import { useAuthStore } from '~~/store/auth'
 
 interface credential {
@@ -14,17 +14,14 @@ export const useAuth = () => {
 
   const { user, authDefault } = storeToRefs(store)
   const editUser = async (userEdited: credential) => {
-    const { data, error } = await useFetch(`${config.BASE_URL_API}/user`, {
+    const res = await $fetch<UserData>(`${config.BASE_URL_API}/user`, {
       method: 'PATCH',
       headers: {
         token: user.value.token,
       },
       body: userEdited,
     })
-    if (error.value) {
-      throw new Error(error.value.message)
-    }
-    return data.value
+    return res
   }
 
   const readToken = () => {
@@ -44,17 +41,18 @@ export const useAuth = () => {
   }
 
   const validateJWT = async () => {
-    const { data, error } = await useFetch(`${config.BASE_URL_API}/token`, {
-      headers: {
-        token: user.value.token,
-      },
-    })
-    if (data.value) {
-      const { token, userData } = data.value as Auth
-      localStorage.setItem('auth', JSON.stringify({ token, userData }))
-      user.value = { token, userData }
-    }
-    if (error.value) {
+    try {
+      const res = await $fetch<Auth>(`${config.BASE_URL_API}/token`, {
+        headers: {
+          token: user.value.token,
+        },
+      })
+      if (res) {
+        const { token, userData } = res
+        localStorage.setItem('auth', JSON.stringify({ token, userData }))
+        user.value = { token, userData }
+      }
+    } catch (error) {
       logout()
     }
   }

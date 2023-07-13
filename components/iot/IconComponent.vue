@@ -9,8 +9,7 @@ import {
   IconWindmillFilled,
   IconRipple,
   IconBulb,
-  IconBolt
-
+  IconBolt,
 } from '@tabler/icons-vue'
 
 interface Props {

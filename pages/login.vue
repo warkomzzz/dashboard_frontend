@@ -5,6 +5,7 @@ import { useRouter } from 'vue-router'
 import CardContainer from '@/components/shared/CardContainer.vue'
 import config from '~~/utils/config'
 import BaseButton from '@/components/shared/BaseButton.vue'
+import { Auth } from '~~/interfaces/auth'
 
 const router = useRouter()
 definePageMeta({
@@ -35,26 +36,22 @@ const credential = reactive({
 })
 const login = async () => {
   try {
-    const { data, error } = await useFetch(`${config.BASE_URL_API}/login`, {
+    const res = await $fetch<Auth>(`${config.BASE_URL_API}/login`, {
       method: 'POST',
       body: {
         email: credential.email,
         password: credential.password,
       },
     })
-    if (error.value) {
-      throw new Error(error.value.message)
-    }
-
     const authData = {
-      token: data.value.token,
-      userData: data.value.userData,
+      token: res.token,
+      userData: res.userData,
     }
     window.localStorage.setItem('auth', JSON.stringify(authData))
     Sweet.fire({
       icon: 'success',
       title: 'Bienvenido',
-      text: `Hola ${data.value.userData.name}`,
+      text: `Hola ${res.userData.name}`,
     }).then(() => {
       router.push('/')
     })

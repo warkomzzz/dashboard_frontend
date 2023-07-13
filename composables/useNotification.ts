@@ -7,23 +7,29 @@ import { useNotificationStore } from '~~/store/notifications'
 const { user } = useAuth()
 
 const getNotifications = async (): Promise<Notification[]> => {
-  const { data } = await useFetch(`${config.BASE_URL_API}/notifications`, {
-    headers: {
-      token: user.value.token,
-    },
-  })
-  return data.value as Notification[]
+  const res = await $fetch<Notification[]>(
+    `${config.BASE_URL_API}/notifications`,
+    {
+      headers: {
+        token: user.value.token,
+      },
+    }
+  )
+  return res
 }
 
 const readNotification = async (nId: ID): Promise<Notification> => {
-  const { data } = await useFetch(`${config.BASE_URL_API}/notifications`, {
-    method: 'PATCH',
-    headers: {
-      token: user.value.token,
-    },
-    body: { notifId: nId },
-  })
-  return data.value as Notification
+  const res = await $fetch<Notification>(
+    `${config.BASE_URL_API}/notifications`,
+    {
+      method: 'PATCH',
+      headers: {
+        token: user.value.token,
+      },
+      body: { notifId: nId },
+    }
+  )
+  return res
 }
 
 export const useNotification = () => {
@@ -63,7 +69,7 @@ export const useNotification = () => {
     notifications,
     isLoading,
     notificationMutation,
-    readNotification: notificationMutation.mutate,
+    readNotification: notificationMutation,
   }
 }
 

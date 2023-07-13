@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Handler } from 'mitt';
+import { Handler } from 'mitt'
 import ButtonWidget from './ButtonWidget.vue'
 import eventBus from '~~/utils/eventBus'
 import CardContainer from '@/components/shared/CardContainer.vue'

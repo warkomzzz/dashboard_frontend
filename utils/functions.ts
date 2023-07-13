@@ -2,7 +2,7 @@ import { utils, write } from 'xlsx'
 import config from './config'
 import { useAuthStore } from '~~/store/auth'
 
-const randomCharacters = (length) => {
+const randomCharacters = (length: number) => {
   const characters =
     'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
   let result = ''
@@ -12,7 +12,7 @@ const randomCharacters = (length) => {
   return result
 }
 
-const formatDate = (timestamp) => {
+const formatDate = (timestamp: number) => {
   const date = new Date(timestamp)
   const year = date.getFullYear()
   const month = ('0' + (date.getMonth() + 1)).slice(-2)
@@ -24,7 +24,7 @@ const formatDate = (timestamp) => {
   return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`
 }
 
-const getTimeAgo = (seconds) => {
+const getTimeAgo = (seconds: number) => {
   if (seconds < 0) {
     seconds = 0
   }
@@ -46,7 +46,7 @@ const getTimeAgo = (seconds) => {
 }
 
 // UNIX to Date
-const unixToDate = (ms) => {
+const unixToDate = (ms: string) => {
   const d = new Date(parseInt(ms))
   const yyyy = d.getFullYear()
   const mm = ('0' + (d.getMonth() + 1)).slice(-2) // Months are zero based. Add leading 0.
@@ -73,7 +73,15 @@ const unixToDate = (ms) => {
   return time
 }
 
-const sendMessage = async (message) => {
+interface Message {
+  name: string
+  email: string
+  message: string
+  business: string
+  topic: string
+}
+
+const sendMessage = async (message: Message) => {
   await useFetch(`${config.BASE_URL_API}/contact-form`, {
     method: 'POST',
     headers: {
@@ -83,10 +91,19 @@ const sendMessage = async (message) => {
   })
 }
 
-const downloadFile = (data, average) => {
+interface TableData {
+  _id: string
+  dId: string
+  variableFullName: string
+  value: number
+  unit: string
+  time: string
+}
+
+const downloadFile = (data: TableData[], average: TableData[]) => {
   try {
     // Convertir datos a formato XLSX
-    const newTableData = data.map((obj) => {
+    const newTableData = data.map((obj: TableData) => {
       const { _id, dId, variableFullName, value, unit, time, ...rest } = obj
       return {
         Id: _id,

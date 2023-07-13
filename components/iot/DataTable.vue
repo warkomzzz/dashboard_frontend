@@ -1,20 +1,18 @@
 <script setup lang="ts">
 import CardContainer from '@/components/shared/CardContainer.vue'
 interface Props {
-  tableAverage: [
-    {
-      dId: string
-      variableFullName: string
-      value: number
-      time: Date
-    }
-  ]
-  columns: [
-    {
-      label: string
-      prop: string
-    }
-  ]
+  tableAverage: {
+    _id?: string
+    dId: string
+    variableFullName: string
+    value: number
+    unit?: string
+    time: string
+  }[]
+  columns: {
+    label: string
+    prop: string
+  }[]
 }
 
 const props = defineProps<Props>()

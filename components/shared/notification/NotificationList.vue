@@ -12,6 +12,15 @@ interface Props {
   width: number
 }
 
+watch(
+  () => readNotification.isSuccess.value,
+  (isSuccess) => {
+    if (isSuccess) {
+      readNotification.reset()
+    }
+  }
+)
+
 const props = defineProps<Props>()
 </script>
 
@@ -95,7 +104,7 @@ const props = defineProps<Props>()
         <BaseButton
           class="p-1"
           color="red"
-          @click="readNotification(notification.id)"
+          @click="readNotification.mutate(notification.id)"
         >
           <template #name>
             <IconTrash :size="25" />

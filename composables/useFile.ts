@@ -1,64 +1,64 @@
-import { useMutation, useQuery } from '@tanstack/vue-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
 import { storeToRefs } from 'pinia'
-import { useFileStore } from '../store/files'
-import { File } from '~~/interfaces/files'
+import { useFileStore } from '@/store/files'
+import { File } from '@/interfaces/files'
 
 const { user } = useAuth()
 const getManual = async (): Promise<File[]> => {
-  const { data } = await useFetch(`${config.BASE_URL_API}/manuals`, {
+  const res = await $fetch<File[]>(`${config.BASE_URL_API}/manuals`, {
     headers: {
       token: user.value.token,
     },
   })
 
-  return data.value as File[]
+  return res
 }
 const getDocument = async (): Promise<File[]> => {
-  const { data } = await useFetch(`${config.BASE_URL_API}/documents`, {
+  const res = await $fetch<File[]>(`${config.BASE_URL_API}/documents`, {
     headers: {
       token: user.value.token,
     },
   })
 
-  return data.value as File[]
+  return res
 }
 const getRespaldo = async (): Promise<File[]> => {
-  const { data } = await useFetch(`${config.BASE_URL_API}/respaldos`, {
+  const res = await $fetch<File[]>(`${config.BASE_URL_API}/respaldos`, {
     headers: {
       token: user.value.token,
     },
   })
 
-  return data.value as File[]
+  return res
 }
 const getPlan = async (): Promise<File[]> => {
-  const { data } = await useFetch(`${config.BASE_URL_API}/plans`, {
+  const res = await $fetch<File[]>(`${config.BASE_URL_API}/plans`, {
     headers: {
       token: user.value.token,
     },
   })
 
-  return data.value as File[]
+  return res
 }
 const getCertification = async (): Promise<File[]> => {
-  const { data } = await useFetch(`${config.BASE_URL_API}/certifications`, {
+  const res = await $fetch<File[]>(`${config.BASE_URL_API}/certifications`, {
     headers: {
       token: user.value.token,
     },
   })
 
-  return data.value as File[]
+  return res
 }
 
 const downloadFile = async (id: string): Promise<any> => {
-  const { data } = await useFetch(`${config.BASE_URL_API}/download/${id}`, {
+  const res = await $fetch<File[]>(`${config.BASE_URL_API}/download/${id}`, {
     headers: {
       token: user.value.token,
     },
     responseType: 'blob',
   })
 
-  return data.value
+  return res
 }
 
 export const useFile = () => {
@@ -85,7 +85,6 @@ export const useFile = () => {
       staleTime: 1000 * 60 * 5,
     }
   )
-
   const fileDownloadMutation = useMutation(downloadFile)
 
   watch(getManuals.data, (manual) => {

@@ -77,7 +77,7 @@ const Totalizator = ref()
 
 onMounted(() => {
   eventBus.on(topic.value, procesAdminReceivedData)
-  props.widgets.forEach(async(_w, i) => {
+  props.widgets.forEach(async (_w, i) => {
     await getUserData(
       props.config.selectedDevice.dId,
       props.widgets[i].variable,
@@ -91,7 +91,7 @@ onUnmounted(() => {
   eventBus.off(topic.value)
 })
 
-watch(hour,() => {
+watch(hour, () => {
   props.widgets.forEach(async (w, i) => {
     await getUserData(
       props.config.selectedDevice.dId,
@@ -195,13 +195,16 @@ const getUserData = async (
       if (variable === 'multi') {
         Totalizator.value = totalizator.value
         const aux = data.slice(-5)
-        const sum = aux.reduce((a: number, b: { value: number }) => a + b.value, 0)
+        const sum = aux.reduce(
+          (a: number, b: { value: number }) => a + b.value,
+          0
+        )
         const promedio = sum / aux.length
         value.value = +promedio.toFixed(2)
       }
 
       const aux: any = []
-      data.forEach((element: { value: number, time: Date }) => {
+      data.forEach((element: { value: number; time: Date }) => {
         aux.push({
           y: element.value,
           x: formatDate(new Date(element.time).getTime()),

@@ -1,29 +1,25 @@
 import { useQuery } from '@tanstack/vue-query'
 import { storeToRefs } from 'pinia'
-import type { Device } from '../interfaces/device'
 import { useAuth } from './useAuth'
-import { useDevicesStore } from '~~/store/devices'
+import type { Device } from '@/interfaces/device'
+import { useDevicesStore } from '@/store/devices'
 
 const { user } = useAuth()
 const getDevices = async (): Promise<Device[]> => {
-  const { data, error } = await useFetch<Device[]>(
-    `${config.BASE_URL_API}/user-device`,
-    {
-      headers: {
-        token: user.value.token,
-      },
-    }
-  )
-  if (error.value) throw new Error(error.value.message)
-  return data.value as Device[]
-}
-const selectDevice = async (): Promise<Device> => {
-  const { data } = await useFetch(`${config.BASE_URL_API}/default-device`, {
+  const res = await $fetch<Device[]>(`${config.BASE_URL_API}/user-device`, {
     headers: {
       token: user.value.token,
     },
   })
-  return data.value as Device
+  return res
+}
+const selectDevice = async () => {
+  const res = await $fetch<Device>(`${config.BASE_URL_API}/default-device`, {
+    headers: {
+      token: user.value.token,
+    },
+  })
+  return res
 }
 
 export const useDevice = () => {
@@ -62,38 +58,6 @@ export const useDevice = () => {
     deviceSelected,
     isLoading,
   }
-
-  /* async getDevicesBySupervisor () {
-    const { data, error } = await useFetch(`${config.BASE_URL}/supervisor-device`, {
-      headers: {
-        token: useAuthStore().user.token
-      }
-    })
-    if (error.value) throw new Error(error.value)
-    this.devices = data.value
-  },
-  async selectDevice (dId) {
-    const { error } = await useFetch(`${config.BASE_URL}/user-device`, {
-      method: 'PUT',
-      headers: {
-        token: useAuthStore().user.token
-      },
-      body: { dId }
-    })
-    if (error.value) throw new Error(error.value)
-    await this.getDevices()
-  },
-  async selectDeviceBySupervisor (dId) {
-    const { error } = await useFetch(`${config.BASE_URL}/supervisor-device`, {
-      method: 'PUT',
-      headers: {
-        token: useAuthStore().user.token
-      },
-      body: { dId }
-    })
-    if (error.value) throw new Error(error.value)
-    await this.getDevicesBySupervisor()
-  } */
 }
 
 export default useDevice

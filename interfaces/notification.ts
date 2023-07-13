@@ -14,7 +14,7 @@ export interface Notification {
   variable: string
   variableFullName: string
   readed: boolean
-  time: number
+  time: string
 }
 
 export interface ID {

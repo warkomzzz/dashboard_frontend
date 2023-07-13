@@ -1,5 +1,5 @@
 import Swal from 'sweetalert2'
-import {connect, MqttClient } from 'mqtt-browser'
+import { connect, MqttClient } from 'mqtt-browser'
 import { getMqttCredentials } from '@/utils/mqtt'
 import eventBus from '@/utils/eventBus'
 import config from '@/utils/config'
@@ -44,7 +44,11 @@ export const useMqtt = () => {
   const startMqttClient = async () => {
     try {
       const credentials: any = await getMqttCredentials()
-      connection.value = { ...connection.value, username: credentials.username, password: credentials.password }
+      connection.value = {
+        ...connection.value,
+        username: credentials.username,
+        password: credentials.password,
+      }
       client.value = connect(connectUrl, connection.value)
 
       // MQTT CONNECTION SUCCESS
@@ -104,7 +108,7 @@ export const useMqtt = () => {
     function handleOnReConnect() {
       console.log('reconnecting')
       retryTimes.value += 1
-      const MAX_RETRY_TIMES = 5;
+      const MAX_RETRY_TIMES = 5
       if (retryTimes.value > MAX_RETRY_TIMES) {
         try {
           client.value!.end()
