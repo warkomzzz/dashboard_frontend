@@ -1,6 +1,6 @@
 import { storeToRefs } from 'pinia'
-import type { Auth, UserData } from '../interfaces/auth'
-import { useAuthStore } from '~~/store/auth'
+import type { Auth, UserData } from '@/interfaces/auth'
+import { useAuthStore } from '@/store/auth'
 
 interface credential {
   name: string

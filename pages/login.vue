@@ -3,18 +3,15 @@ import { IconLock } from '@tabler/icons-vue'
 import Sweet from 'sweetalert2'
 import { useRouter } from 'vue-router'
 import CardContainer from '@/components/shared/CardContainer.vue'
-import config from '~~/utils/config'
+import config from '@/utils/config'
 import BaseButton from '@/components/shared/BaseButton.vue'
-import { Auth } from '~~/interfaces/auth'
-
+import { Auth } from '@/interfaces/auth'
+const route = useRoute()
 const router = useRouter()
 definePageMeta({
   layout: 'auth',
   middleware: ['not-authentication'],
 })
-
-const route = useRoute()
-
 useHead({
   title: 'Inicio de sesión',
   meta: [
@@ -30,10 +27,24 @@ useHead({
   ],
 })
 
+
 const credential = reactive({
   email: '',
   password: '',
 })
+
+watch(
+  () => credential.email,
+  (value) => {
+    credential.email = value.trim()
+  }
+)
+watch(
+  () => credential.password,
+  (value) => {
+    credential.password = value.trim()
+  }
+)
 const login = async () => {
   try {
     const res = await $fetch<Auth>(`${config.BASE_URL_API}/login`, {

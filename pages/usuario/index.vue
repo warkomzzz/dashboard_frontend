@@ -4,7 +4,7 @@ import Swal from 'sweetalert2'
 import type { FormInstance, FormRules } from 'element-plus'
 import CardContainer from '@/components/shared/CardContainer.vue'
 import { useAuth } from '@/composables/useAuth'
-import BaseButton from '~~/components/shared/BaseButton.vue'
+import BaseButton from '@/components/shared/BaseButton.vue'
 
 definePageMeta({
   middleware: ['authentication'],
@@ -28,6 +28,10 @@ const cellphone = ref<number>(user.value.userData!.cellphone)
 const name = ref<string>(user.value.userData!.name)
 const email = ref<string>(user.value.userData!.email)
 const password = ref<string>('')
+
+watch(() => password.value, (value) => {
+  password.value = value.trim()
+})
 
 const submitForm = async (formEl: FormInstance | undefined) => {
   if (!formEl) return

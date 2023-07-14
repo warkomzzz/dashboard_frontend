@@ -1,7 +1,7 @@
 import Swal from 'sweetalert2'
-import { Device } from '../interfaces/device'
-import type { HistoryData, Average } from '../interfaces/data'
 import { useAuth } from './useAuth'
+import { Device } from '@/interfaces/device'
+import type { HistoryData, Average } from '@/interfaces/data'
 
 const { user, logout } = useAuth()
 
