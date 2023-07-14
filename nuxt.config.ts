@@ -64,6 +64,7 @@ export default defineNuxtConfig({
   robots: {
     UserAgent: '*',
     Disallow: '',
+    Sitemap: 'https://i3.ingelsa-chile.cl/sitemap.xml',
   },
 
   runtimeConfig: {

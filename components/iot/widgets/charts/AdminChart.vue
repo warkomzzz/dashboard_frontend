@@ -95,7 +95,6 @@ const getUserData = async () => {
     try {
       const { data, totalizator } = await fetchData(params)
       Totalizator.value = totalizator?.value
-      // Promedio de los ultimos 5 valores
       const aux = data.slice(-5)
       const sum = aux.reduce(
         (a: number, b: { value: number }) => a + b.value,
@@ -104,7 +103,7 @@ const getUserData = async () => {
       const promedio = sum / aux.length
       value.value = +promedio.toFixed(2)
       datas.value = []
-      data.forEach((element: { value: number; time: Date }) => {
+      data.forEach((element) => {
         const aux = []
 
         aux.push({

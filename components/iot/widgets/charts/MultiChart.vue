@@ -204,7 +204,7 @@ const getUserData = async (
       }
 
       const aux: any = []
-      data.forEach((element: { value: number; time: Date }) => {
+      data.forEach((element) => {
         aux.push({
           y: element.value,
           x: formatDate(new Date(element.time).getTime()),

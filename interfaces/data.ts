@@ -7,8 +7,21 @@ export interface Average {
   unit: string
   time: string
 }
-
 export interface HistoryData {
   data: Average[]
   average: Average[]
+}
+
+export interface Datum {
+  value: number;
+  variable: string;
+  time:  string;
+}
+
+export interface Totalizator {
+  value: number;
+}
+export interface Data {
+  data:        Datum[];
+  totalizator: Totalizator;
 }
