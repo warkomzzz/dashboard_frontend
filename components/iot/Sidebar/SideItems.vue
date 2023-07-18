@@ -11,11 +11,14 @@
     <sidenav-item title="Datos" to="/iot/data">
       <IconDatabase />
     </sidenav-item>
+    <sidenav-item title="Contacto/Ticket" to="/contacto">
+      <IconBrandTelegram />
+    </sidenav-item>
   </ul>
 </template>
 
 <script setup>
-import { IconDashboard, IconDatabase, IconHome } from '@tabler/icons-vue'
+import { IconDashboard, IconDatabase, IconHome, IconBrandTelegram } from '@tabler/icons-vue'
 import sidenavItem from '~/components/iot/Sidebar/SideItem.vue'
 </script>
 

@@ -8,5 +8,7 @@ export interface File {
   subType: string
   destination: string
   createdTime: string
-  id: string
+  id: string,
+  subName: string,
+  category: string,
 }

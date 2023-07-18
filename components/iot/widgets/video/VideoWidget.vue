@@ -1,17 +1,34 @@
 <template>
-  <CardContainer title="Camara" class="text-center">
+  <CardContainer :title="props.config.variableFullName" :widget="true" class="text-center">
     <template #main>
       <canvas id="canvas"></canvas>
     </template>
   </CardContainer>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import JSMpeg from '@cycjimmy/jsmpeg-player'
 import CardContainer from '~~/components/shared/CardContainer.vue'
 
-const player = ref(null)
-const wsUrl = 'ws://localhost:3002' // Reemplaza esto con la URL de tu WebSocket
+interface Props {
+  config: {
+    variableFullName: string,
+    variable: string,
+    selectedDevice: {
+      name: string,
+      dId: string
+    },
+    variableType: string,
+    widget: string,
+    font: string,
+    width: string
+  }
+}
+
+const props = defineProps<Props>()
+
+const player = ref<any>(null)
+const wsUrl = `${config.URL_STREAM}` // Reemplaza esto con la URL de tu WebSocket
 
 onMounted(() => {
   player.value = new JSMpeg.Player(wsUrl, {

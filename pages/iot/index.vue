@@ -18,6 +18,8 @@ definePageMeta({
   middleware: ['authentication', 'has-iot'],
 })
 
+const width = ref('col-span-2')
+
 useHead({
   title: 'IoT',
   meta: [
@@ -183,8 +185,7 @@ const startMqttClient = async () => {
 </script>
 
 <template>
-  <div class="w-full flex flex-wrap gap-4">
-    <div class="w-full flex-column">
+    <div class="w-full flex flex-col">
       <CardContainer class="pt-1">
         <template #main>
           <h1
@@ -197,36 +198,37 @@ const startMqttClient = async () => {
       <draggabble
         v-model="array"
         tag="div"
-        class="w-full flex flex-wrap gap-4 mt-4"
+        class="w-full grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-6 gap-4 mt-4"
         item-key="variable"
         handle=".handle"
       >
-        <template #item="{ element: widget }">
-          <div class="min-w-[300px] flex-1 relative" :class="widget.width">
-            <IconDragDrop
-              class="handle absolute top-3 left-3 z-50 cursor-move"
-            />
-            <rtnumberchart
-              v-if="widget.widget === 'numberchart'"
-              :config="fixWidget(widget)"
-            />
-            <MultiChart
-              v-if="widget.widget === 'multinumberchart'"
-              :config="fixWidget(widget)"
-              :widgets="widget.array"
-            />
-            <indicatorWidget
-              v-if="widget.widget === 'indicator'"
-              :config="fixWidget(widget)"
-            />
-            <SwitchWidget v-if="widget.widget === 'switch'" :config="widget" />
-            <ButtonWidgetComponent
-              v-if="widget.widget === 'button'"
-              :config="fixWidget(widget)"
-            />
-          </div>
-        </template>
+      <template #item="{ element: widget }">
+        <div class="relative" :class="(widget.widget === 'numberchart' || widget.widget === 'multinumberchart') ? width : (widget.widget === 'button') ? 'col-span-2' : (widget.widget === 'video') ? 'col-span-2 xl:col-start-2 xl:col-span-4' : null">
+          <IconDragDrop
+            class="handle absolute top-3 left-3 z-50 cursor-move"
+          />
+          <rtnumberchart
+            v-if="widget.widget === 'numberchart'"
+            :config="fixWidget(widget)"
+          />
+          <MultiChart
+            v-if="widget.widget === 'multinumberchart'"
+            :config="fixWidget(widget)"
+            :widgets="widget.array"
+          />
+          <indicatorWidget
+            v-if="widget.widget === 'indicator'"
+            :config="fixWidget(widget)"
+          />
+          <SwitchWidget v-if="widget.widget === 'switch'" :config="widget" />
+          <ButtonWidgetComponent
+            v-if="widget.widget === 'button'"
+            :config="fixWidget(widget)"
+          />
+          <IotWidgetsVideoWidget v-if="widget.widget === 'video'" :config="fixWidget(widget)"/>
+        </div>
+      </template>
+>
       </draggabble>
     </div>
-  </div>
 </template>

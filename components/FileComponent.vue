@@ -7,17 +7,26 @@ import { useFile } from '~~/composables/useFile'
 import BaseButton from '@/components/shared/BaseButton.vue'
 
 interface Props {
-  files: File[] | []
+  files: File[] | [] | undefined
   title?: string
 }
 const activeName = ref(0)
 const props = defineProps<Props>()
 const { fileDownloadMutation } = useFile()
 
+const categories = computed(() => {
+  return Array.from(new Set(props.files?.map((item: any) => item.category)))
+})
 const subCategory = computed(() => {
   return Array.from(new Set(props.files?.map((item: any) => item.subName)))
 })
 
+
+const categoryFilter = (index: number) => {
+  return props.files?.filter(
+    (item: any) => item.category === categories.value[index]
+  )
+}
 const subCategoryFilter = (index: number) => {
   return props.files?.filter(
     (item: any) => item.subName === subCategory.value[index]
@@ -68,17 +77,31 @@ const donwloadFile = async (id: string, filename: string) => {
         <el-collapse
           v-if="props.files?.length > 0"
           v-model="activeName"
-          accordion
         >
+        <el-collapse-item
+          v-for="(category, idx) in categories"
+          :key="category"
+          :name="idx"
+        >
+        <template #title>
+          <h1 class="text-[14px] text-center text-gray-500 dark:text-white font-bold">
+            {{ category }}
+          </h1>
+        </template>
+
           <el-collapse-item
-            v-for="(item, index) in subCategory"
+            v-for="(item, index) in categoryFilter(idx)"
             :key="item"
-            :title="item"
-            :name="index"
+            :name="item.subName"
           >
+          <template #title>
+            <h1 class="text-center text-gray-500 dark:text-white font-bold ml-4">
+              {{ item.subName }}
+            </h1>
+          </template>
             <ul v-for="file in subCategoryFilter(index)" :key="file.id">
               <li
-                class="cursor-pointer flex items-center hover:underline active:text-slate-600"
+                class="cursor-pointer flex items-center hover:underline active:text-slate-600 ml-8"
                 :disabled="loading"
                 @click="donwloadFile(file.id, file.filename)"
               >
@@ -152,6 +175,7 @@ const donwloadFile = async (id: string, filename: string) => {
               </li>
             </ul>
           </el-collapse-item>
+        </el-collapse-item>
         </el-collapse>
         <div
           v-else
