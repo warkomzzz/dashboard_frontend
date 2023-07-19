@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { IconArrowBack } from '@tabler/icons-vue'
 import Swal from 'sweetalert2'
-import { File } from '../interfaces/files'
+import { File } from '@/interfaces/files'
 import CardContainer from '@/components/shared/CardContainer.vue'
 import { useFile } from '~~/composables/useFile'
 import BaseButton from '@/components/shared/BaseButton.vue'
@@ -17,20 +17,17 @@ const { fileDownloadMutation } = useFile()
 const categories = computed(() => {
   return Array.from(new Set(props.files?.map((item: any) => item.category)))
 })
-const subCategory = computed(() => {
-  return Array.from(new Set(props.files?.map((item: any) => item.subName)))
-})
 
-
-const categoryFilter = (index: number) => {
-  return props.files?.filter(
-    (item: any) => item.category === categories.value[index]
-  )
+const categoriesFilter = (index: number) => {
+  return props.files?.filter((item: any) => item.category === categories.value[index])
 }
-const subCategoryFilter = (index: number) => {
-  return props.files?.filter(
-    (item: any) => item.subName === subCategory.value[index]
-  )
+
+const subcategories = (index: number) => {
+  return Array.from(new Set(categoriesFilter(index)?.map((item: any) => item.subName)))
+}
+
+const subCategoryFilter = (indexCat: number, indexSub: number) => {
+  return props.files?.filter((item: File) => item.subName === subcategories(indexCat)[indexSub])
 }
 
 const loading = ref(false)
@@ -59,8 +56,20 @@ const donwloadFile = async (id: string, filename: string) => {
 </script>
 
 <template>
-  <div class="min-h-[calc(100vh-154px)] h-auto pb-4">
-    <div class="flex gap-2">
+    <div
+      v-if="loading"
+      class="min-h-[calc(100vh-154px)] h-auto pb-4 flex items-center justify-center"
+    >
+      <img
+        class="motion-safe:animate-spin-slow"
+        src="https://res.cloudinary.com/dwnzoup02/image/upload/v1683226647/assets_project/logo_ingelsa_Mesa_de_trabajo_1_copia_2_td7wui.png"
+        width="100"
+        height="100"
+        alt="Ingelsa Logo"
+      />
+    </div>
+    <div v-else class="min-h-[calc(100vh-154px)] h-auto pb-4">
+    <div  class="flex gap-2">
       <BaseButton
         class="ml-4 my-4 py-1 px-3 flex items-center"
         color="blue"
@@ -90,19 +99,18 @@ const donwloadFile = async (id: string, filename: string) => {
         </template>
 
           <el-collapse-item
-            v-for="(item, index) in categoryFilter(idx)"
+            v-for="(item, index) in subcategories(idx)"
             :key="item"
-            :name="item.subName"
+            :name="item"
           >
           <template #title>
             <h1 class="text-center text-gray-500 dark:text-white font-bold ml-4">
-              {{ item.subName }}
+              {{ item }}
             </h1>
           </template>
-            <ul v-for="file in subCategoryFilter(index)" :key="file.id">
+            <ul v-for="file in subCategoryFilter(idx, index)" :key="file.id">
               <li
                 class="cursor-pointer flex items-center hover:underline active:text-slate-600 ml-8"
-                :disabled="loading"
                 @click="donwloadFile(file.id, file.filename)"
               >
                 <img
