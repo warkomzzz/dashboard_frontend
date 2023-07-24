@@ -38,7 +38,6 @@ interface Props {
 }
 
 const { logout } = useAuth()
-
 const props = defineProps<Props>()
 const value = ref(0)
 const hour = computed(() => useHoursStore().hours)
@@ -102,6 +101,9 @@ const getUserData = async () => {
       )
       const promedio = sum / aux.length
       value.value = +promedio.toFixed(2)
+      if (props.config.selectedDevice.dId === 'SALMONESAYSEN_ROLLIZO' && props.config.variable === 'NfH9f8fRSh') {
+        value.value = aux[aux.length - 1]?.value
+      }
       datas.value = []
       data.forEach((element) => {
         const aux = []

@@ -24,7 +24,7 @@ onUnmounted(() => {
 <template>
   <el-config-provider :locale="es">
     <div
-      class="h-auto flex flex-col justify-between bg-white dark:bg-darkContent"
+      class="h-auto flex flex-col justify-between bg-[#fefefe] dark:bg-darkContent"
     >
       <NavBar />
       <slot />

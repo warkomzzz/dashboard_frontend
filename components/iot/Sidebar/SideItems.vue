@@ -8,7 +8,7 @@
     <sidenav-item title="Dashboard" to="/iot">
       <IconDashboard />
     </sidenav-item>
-    <sidenav-item title="Datos" to="/iot/data">
+    <sidenav-item title="Reportes" to="/iot/reportes">
       <IconDatabase />
     </sidenav-item>
     <sidenav-item title="Contacto/Ticket" to="/contacto">
