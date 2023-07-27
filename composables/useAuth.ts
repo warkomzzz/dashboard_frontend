@@ -1,0 +1,67 @@
+import { storeToRefs } from 'pinia'
+import type { Auth, UserData } from '@/interfaces/auth'
+import { useAuthStore } from '@/store/auth'
+
+interface credential {
+  name: string
+  email: string
+  password: string
+  cellphone: number
+}
+
+export const useAuth = () => {
+  const store = useAuthStore()
+
+  const { user, authDefault } = storeToRefs(store)
+  const editUser = async (userEdited: credential) => {
+    const res = await $fetch<UserData>(`${config.BASE_URL_API}/user`, {
+      method: 'PATCH',
+      headers: {
+        token: user.value.token,
+      },
+      body: userEdited,
+    })
+    return res
+  }
+
+  const readToken = () => {
+    let auth = null
+    if (typeof window !== 'undefined') {
+      auth = JSON.parse(window.localStorage.getItem('auth') as string)
+    }
+    user.value = auth
+  }
+
+  const logout = () => {
+    if (typeof window !== 'undefined') {
+      window.localStorage.clear()
+      window.location.reload()
+    }
+    user.value = authDefault.value
+  }
+
+  const validateJWT = async () => {
+    try {
+      const res = await $fetch<Auth>(`${config.BASE_URL_API}/token`, {
+        headers: {
+          token: user.value.token,
+        },
+      })
+      if (res) {
+        const { token, userData } = res
+        localStorage.setItem('auth', JSON.stringify({ token, userData }))
+        user.value = { token, userData }
+      }
+    } catch (error) {
+      logout()
+    }
+  }
+
+  return {
+    readToken,
+    validateJWT,
+    logout,
+    editUser,
+    user,
+  }
+}

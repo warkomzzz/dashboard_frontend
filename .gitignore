@@ -9,3 +9,4 @@ dist
 .DS_Store
 sw.*
 package-lock.json
+target

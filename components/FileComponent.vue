@@ -1,0 +1,247 @@
+<script setup lang="ts">
+import { IconArrowBack } from '@tabler/icons-vue'
+import Swal from 'sweetalert2'
+import { File } from '@/interfaces/files'
+import CardContainer from '@/components/shared/CardContainer.vue'
+import { useFile } from '~~/composables/useFile'
+import BaseButton from '@/components/shared/BaseButton.vue'
+
+interface Props {
+  files: File[] | [] | undefined
+  title?: string
+}
+const activeName = ref(0)
+const props = defineProps<Props>()
+const { fileDownloadMutation } = useFile()
+
+const categories = computed(() => {
+  return Array.from(new Set(props.files?.map((item: any) => item.category)))
+})
+
+const categoriesFilter = (index: number) => {
+  return props.files?.filter((item: any) => item.category === categories.value[index])
+}
+
+const subcategories = (index: number) => {
+  return Array.from(new Set(categoriesFilter(index)?.map((item: any) => item.subName)))
+}
+
+const subCategoryFilter = (indexCat: number, indexSub: number) => {
+  return props.files?.filter((item: File) => item.subName === subcategories(indexCat)[indexSub])
+}
+
+const loading = ref(false)
+
+const donwloadFile = async (id: string, filename: string) => {
+  try {
+    loading.value = true
+    const res = await fileDownloadMutation.mutateAsync(id)
+    const url = window.URL.createObjectURL(new Blob([res]))
+    const link = document.createElement('a')
+    link.href = url
+    link.setAttribute('download', filename)
+    document.body.appendChild(link)
+    link.click()
+    loading.value = false
+  } catch (error) {
+    loading.value = false
+    Swal.fire({
+      title: 'Error!',
+      text: 'Error downloading file',
+      icon: 'error',
+      confirmButtonText: 'Ok',
+    })
+  }
+}
+</script>
+
+<template>
+    <div
+      v-if="loading"
+      class="min-h-[calc(100vh-154px)] h-auto pb-4 flex items-center justify-center"
+    >
+      <img
+        class="motion-safe:animate-spin-slow"
+        src="https://res.cloudinary.com/dwnzoup02/image/upload/v1683226647/assets_project/logo_ingelsa_Mesa_de_trabajo_1_copia_2_td7wui.png"
+        width="100"
+        height="100"
+        alt="Ingelsa Logo"
+      />
+    </div>
+    <div v-else class="min-h-[calc(100vh-154px)] h-auto pb-4">
+    <div  class="flex gap-2">
+      <BaseButton
+        class="ml-4 my-4 py-1 px-3 flex items-center"
+        color="blue"
+        @click="$router.back()"
+      >
+        <template #name>
+          <IconArrowBack class="w-6 h-6" />
+          <span class="ml-2">Volver</span>
+        </template>
+      </BaseButton>
+    </div>
+    <CardContainer class="w-[80%] mx-auto" :title="props.title">
+      <template #main>
+        <el-collapse
+          v-if="props.files?.length > 0"
+          v-model="activeName"
+        >
+        <el-collapse-item
+          v-for="(category, idx) in categories"
+          :key="category"
+          :name="idx"
+        >
+        <template #title>
+          <h1 class="text-[14px] text-center text-gray-500 dark:text-white font-bold">
+            {{ category }}
+          </h1>
+        </template>
+
+          <el-collapse-item
+            v-for="(item, index) in subcategories(idx)"
+            :key="item"
+            :name="item"
+          >
+          <template #title>
+            <h1 class="text-center text-gray-500 dark:text-white font-bold ml-4">
+              {{ item }}
+            </h1>
+          </template>
+            <ul v-for="file in subCategoryFilter(idx, index)" :key="file.id">
+              <li
+                class="cursor-pointer flex items-center hover:underline active:text-slate-600 ml-8"
+                @click="donwloadFile(file.id, file.filename)"
+              >
+                <img
+                  v-if="file.filename.includes('pdf')"
+                  src="@/static/img/pdf.svg"
+                  class="mr-1"
+                  width="18"
+                  alt="PDF"
+                />
+                <img
+                  v-else-if="
+                    file.filename.includes('xlsx') ||
+                    file.filename.includes('xls')
+                  "
+                  src="@/static/img/excel.svg"
+                  class="mr-1"
+                  width="18"
+                  alt="Excel"
+                />
+                <img
+                  v-else-if="file.filename.includes('csv')"
+                  src="@/static/img/csv.svg"
+                  class="mr-1"
+                  width="18"
+                  alt="CSV"
+                />
+                <img
+                  v-else-if="file.filename.includes('txt')"
+                  src="@/static/img/txt.svg"
+                  class="mr-1"
+                  width="18"
+                  alt="TXT"
+                />
+                <img
+                  v-else-if="file.filename.includes('docx')"
+                  src="@/static/img/word.svg"
+                  class="mr-1"
+                  width="18"
+                  alt="Word"
+                />
+                <img
+                  v-else-if="file.filename.includes('exe')"
+                  src="@/static/img/exe.svg"
+                  class="mr-1"
+                  width="18"
+                  alt="EXE"
+                />
+                <img
+                  v-else-if="file.filename.includes('xml')"
+                  src="@/static/img/xml.svg"
+                  class="mr-1"
+                  width="18"
+                  alt="XML"
+                />
+                <img
+                  v-else-if="file.filename.includes('ppt')"
+                  src="@/static/img/ppt.svg"
+                  class="mr-1"
+                  width="18"
+                  alt="PPT"
+                />
+                <img
+                  v-else
+                  src="@/static/img/unknow.svg"
+                  class="mr-1"
+                  width="18"
+                  alt="Unknown"
+                />
+                {{ file.filename }}
+              </li>
+            </ul>
+          </el-collapse-item>
+        </el-collapse-item>
+        </el-collapse>
+        <div
+          v-else
+          class="flex flex-col items-center gap-4 justify-center h-[50vh]"
+        >
+          <svg
+            id="Layer_1"
+            height="60%"
+            width="60%"
+            version="1.1"
+            xmlns="http://www.w3.org/2000/svg"
+            xmlns:xlink="http://www.w3.org/1999/xlink"
+            viewBox="0 0 512 512"
+            xml:space="preserve"
+            fill="#000000"
+          >
+            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+            <g
+              id="SVGRepo_tracerCarrier"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></g>
+            <g id="SVGRepo_iconCarrier">
+              <polygon
+                style="fill: #8b8892"
+                points="221.633,58.851 195.072,58.851 243.21,145.999 443.265,145.999 443.265,130.327 443.265,58.851 "
+              ></polygon>
+              <polygon
+                style="fill: #ffb74d"
+                points="261.703,114.659 221.635,42.108 220.559,40.164 0,40.164 0,378.891 310.443,378.891 443.27,378.891 443.27,275.528 443.27,271.165 443.27,114.659 "
+              ></polygon>
+              <polygon
+                style="fill: #ffa91e"
+                points="261.703,114.659 221.635,42.108 221.635,378.891 310.443,378.891 443.27,378.891 443.27,275.528 443.27,271.165 443.27,114.659 "
+              ></polygon>
+              <path
+                style="fill: #fd7052"
+                d="M512,366.446c0,58.206-47.183,105.39-105.39,105.39c-0.251,0-0.502,0-0.752-0.01 c-28.471-0.188-54.246-11.681-73.095-30.205c-16.926-16.633-28.262-38.929-30.926-63.838c-0.397-3.719-0.616-7.502-0.616-11.336 c0-31.585,13.906-59.92,35.91-79.238c0.24-0.209,0.481-0.418,0.721-0.616c8.578-7.397,18.368-13.426,29.014-17.772 c12.047-4.9,25.201-7.658,38.992-7.742c0.251-0.01,0.502-0.01,0.752-0.01C464.818,261.067,512,308.24,512,366.446z"
+              ></path>
+              <path
+                style="fill: #ff4f18"
+                d="M512,366.446c0,58.206-47.183,105.39-105.39,105.39c-0.251,0-0.502,0-0.752-0.01V261.077 c0.251-0.01,0.502-0.01,0.752-0.01C464.818,261.067,512,308.24,512,366.446z"
+              ></path>
+              <polygon
+                style="fill: #ffffff"
+                points="428.025,367.475 456.161,395.601 433.991,417.772 405.864,389.635 376.265,419.235 354.105,397.064 383.694,367.475 355.567,339.338 377.728,317.178 405.854,345.294 405.864,345.304 435.453,315.715 457.614,337.886 "
+              ></polygon>
+              <polygon
+                style="fill: #d9d8db"
+                points="428.025,367.475 456.161,395.601 433.991,417.772 405.864,389.635 405.854,389.646 405.854,345.294 405.864,345.304 435.453,315.715 457.614,337.886 "
+              ></polygon>
+            </g>
+          </svg>
+          <h2 class="text-2xl text-center text-gray-500">
+            No hay archivos en esta sección
+          </h2>
+        </div>
+      </template>
+    </CardContainer>
+  </div>
+</template>

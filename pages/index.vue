@@ -1,69 +1,94 @@
-<template>
-  <div
-    class="w-full flex flex-wrap gap-4 mt-4"
-  >
-    <div v-if="!deviceStore.getSelectedUserDevice">
-      {{ msg }} Seleccione un dispositivo
-    </div>
-    <div v-else class="w-full flex-column ">
-      <Card class="pt-1">
-        <template #main>
-          <h1 class="text-2xl text-center text-gray-500 dark:text-white font-bold">
-            {{ deviceStore.getSelectedUserDevice.plantName }}
-          </h1>
-        </template>
-      </Card>
-      <div class="w-full flex flex-wrap gap-4 mt-4">
-        <div
-          v-for="widget in deviceStore.getSelectedUserDevice.template.widgets"
-          :key="widget"
-          class="min-w-[300px] flex-1"
-          :class="widget.width"
-        >
-          <rtnumberchart
-            v-if="widget.widget === 'numberchart'"
-            :config="fixWidget(widget)"
-          />
-          <indicatorWidget
-            v-if="widget.widget === 'indicator'"
-            :config="fixWidget(widget)"
-          />
-          <switchwidget v-if="widget.widget === 'switch'" :config="widget" />
-          <buttonwidget
-            v-if="widget.widget === 'button'"
-            :config="fixWidget(widget)"
-          />
-        </div>
-      </div>
-    </div>
-  </div>
-</template>
-
-<script setup>
-import rtnumberchart from '~/components/widgets/charts/AdminChart.vue'
-import indicatorWidget from '~/components/widgets/indicator/index.vue'
-import switchwidget from '~/components/widgets/switch/index.vue'
-import buttonwidget from '~/components/widgets/button/index.vue'
-import { useDevicesStore } from '~~/store/devices'
-
-const deviceStore = useDevicesStore()
+<script setup lang="ts">
+import 'element-plus/theme-chalk/dark/css-vars.css'
+import ManualIcon from '@/components/assets/icons/ManualIcon.vue'
+import DocumentIcon from '@/components/assets/icons/DocumentIcon.vue'
+import CardContainer from '@/components/shared/CardContainer.vue'
+import PlansIcon from '@/components/assets/icons/PlansIcon.vue'
+import RespaldoIcon from '@/components/assets/icons/RespaldoIcon.vue'
+import IotIcon from '@/components/assets/icons/IotIcon.vue'
+import CertificationIcon from '@/components/assets/icons/CertificationIcon.vue'
+import ContactIcon from '@/components/assets/icons/ContactIcon.vue'
+import MachineLearningIcon from '@/components/assets/icons/MachineLearning.vue'
 
 definePageMeta({
-  title: 'Dashboard',
-  description: 'Dashboard page',
-  middleware: ['authentication']
+  middleware: ['authentication'],
 })
 
-const fixWidget = (widget) => {
-  const widgetCopy = JSON.parse(JSON.stringify(widget))
-  widgetCopy.selectedDevice.dId = deviceStore.getSelectedUserDevice.dId
-  widgetCopy.selectedDevice.name = deviceStore.getSelectedUserDevice.name
-  widgetCopy.selectedDevice.plantId = deviceStore.getSelectedUserDevice.plantId
+useHead({
+  title: 'Plataforma Digital',
+  meta: [
+    {
+      name: 'keywords',
+      content:
+        'control y automatización, IoT, electronica, digital, ingelsa chile',
+    },
+  ],
+})
 
-  if (widgetCopy.widget === 'numberchart') {
-    widgetCopy.demo = false
-  }
-
-  return widgetCopy
-}
+const cardData = [
+  {
+    title: 'Manuales',
+    icon: ManualIcon,
+    route: '/manuales',
+  },
+  {
+    title: 'Documentos',
+    icon: DocumentIcon,
+    route: '/documentos',
+  },
+  {
+    title: 'Planos',
+    icon: PlansIcon,
+    route: '/planos',
+  },
+  {
+    title: 'Respaldo',
+    icon: RespaldoIcon,
+    route: '/respaldos',
+  },
+  {
+    title: 'IoT',
+    icon: IotIcon,
+    route: '/iot',
+  },
+  {
+    title: 'Certificaciones',
+    icon: CertificationIcon,
+    route: '/certificaciones',
+  },
+  {
+    title: 'Contacto',
+    icon: ContactIcon,
+    route: '/contacto',
+  },
+  {
+    title: 'Machine Learning',
+    icon: MachineLearningIcon,
+    route: '/machine-learning',
+  },
+]
 </script>
+
+<template>
+  <div>
+    <main
+      class="my-4 h-auto min-h-[calc(100vh-186px)] flex flex-col gap-10 justify-center"
+    >
+      <section class="flex flex-wrap justify-center items-center gap-4">
+        <CardContainer
+          v-for="item in cardData"
+          :key="item.title"
+          class="hover:bg-slate-200 dark:hover:bg-slate-500 cursor-pointer w-[328px] flex flex-col justify-center items-center"
+          @click="$router.push(item.route)"
+        >
+          <template #main>
+            <component :is="item.icon" class="w-20" />
+            <h2 class="text-slate-600 dark:text-white font-extrabold">
+              {{ item.title }}
+            </h2>
+          </template>
+        </CardContainer>
+      </section>
+    </main>
+  </div>
+</template>
