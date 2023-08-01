@@ -116,14 +116,7 @@ const getUserData = async () => {
         datas.value.push(...aux)
       })
     } catch (error) {
-      Swal.fire({
-        icon: 'error',
-        title: 'Oops...',
-        text: 'No se pudo obtener los datos del gráfico',
-        footer: 'Por favor, autentiquese nuevamente',
-      }).then(() => {
-        logout()
-      })
+      console.log('Reconectando...')
     }
   }
 }
