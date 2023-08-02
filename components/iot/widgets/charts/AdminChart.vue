@@ -55,6 +55,7 @@ watch(
 )
 const datas = ref<Data[]>([])
 const Totalizator = ref()
+const { user } = useAuth()
 
 onMounted(async () => {
   eventBus.on(topic.value, procesAdminReceivedData)
@@ -116,14 +117,7 @@ const getUserData = async () => {
         datas.value.push(...aux)
       })
     } catch (error) {
-      Swal.fire({
-        icon: 'error',
-        title: 'Oops...',
-        text: 'No se pudo obtener los datos del gráfico',
-        footer: 'Por favor, autentiquese nuevamente',
-      }).then(() => {
-        logout()
-      })
+      console.log('Reconectando...')
     }
   }
 }
@@ -168,6 +162,15 @@ const getNow = () => {
             :color="props.config.fontColor"
           />
           <span
+          v-if="((user.userData.uid === '642f04c7e813140014d3e892') && ((props.config.variable === 'dBNDLqs81w') || (props.config.variable === '8rBug3TTPq')))"
+            class="text-[#67748E] dark:text-slate-300"
+            :class="props.config.font"
+          >
+            ---
+            {{ props.config.unit }}
+          </span>
+          <span
+          v-else
             class="text-[#67748E] dark:text-slate-300"
             :class="props.config.font"
           >
@@ -191,12 +194,32 @@ const getNow = () => {
         </BaseButton>
       </div>
       <LineChart
-        v-if="isMounted"
+        v-if="((user.userData.uid === '642f04c7e813140014d3e892') && ((props.config.variable === 'dBNDLqs81w') || (props.config.variable === '8rBug3TTPq')))"
+        :ncconfig="props.config"
+        :datas="[]"
+        class="max-h-[300px]"
+      />
+      <LineChart
+        v-else
         :ncconfig="props.config"
         :datas="datas"
         class="max-h-[300px]"
       />
       <div
+      v-if="((user.userData.uid === '642f04c7e813140014d3e892') && ((props.config.variable === 'dBNDLqs81w') || (props.config.variable === '8rBug3TTPq')))"
+        class="justify-between items-center w-full text-[#67748E] dark:text-slate-300 px-4 py-2"
+        :class="
+          props.config.variableFullName.includes('CAUDAL') ? 'flex' : 'hidden'
+        "
+      >
+        <span>Totalizador</span>
+        <span class="text-[#67748E] dark:text-slate-300"
+          > --- m<sup>3</sup></span
+        >
+      </div>
+
+      <div
+      v-else
         class="justify-between items-center w-full text-[#67748E] dark:text-slate-300 px-4 py-2"
         :class="
           props.config.variableFullName.includes('CAUDAL') ? 'flex' : 'hidden'
