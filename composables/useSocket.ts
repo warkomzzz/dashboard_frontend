@@ -30,10 +30,6 @@ export const useSocket = () => {
     eventBus.emit(`${data.plantId}/${data.dId}/${data.variable}/actdata`, data)
   })
 
-  socket.on(`${user.value.userData.plantId}/stream`, (data: Data) => {
-    eventBus.emit('stream', data)
-  })
-
   socket.on('disconnect', () => {
     console.log('socket disconnected')
   })

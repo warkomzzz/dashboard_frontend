@@ -8,9 +8,10 @@
 
 <script setup lang="ts">
 import { Handler } from 'mitt';
-import CardContainer from '~~/components/shared/CardContainer.vue'
+import CardContainer from '@/components/shared/CardContainer.vue'
+import { useSocket } from '@/composables/useSocket';
 const { user } = useAuth()
-
+const { socket } = useSocket()
 interface Props {
   config: {
     variableFullName: string,
@@ -28,17 +29,9 @@ interface Props {
 
 const props = defineProps<Props>()
 const urlStream = ref<string>()
-const topic = ref(
-  `stream`
-)
-onMounted(() => {
-  eventBus.on(topic.value, procesAdminReceivedData)
-})
-onUnmounted(() => {
-  eventBus.off(topic.value)
+
+socket.on(`${user.value.userData.plantId}/stream`, (data: string) => {
+  urlStream.value = data
 })
 
-const procesAdminReceivedData: Handler = (data: any) => {
-  urlStream.value = data
-}
 </script>
