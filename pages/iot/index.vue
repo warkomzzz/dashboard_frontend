@@ -161,11 +161,7 @@ const startMqttClient = async () => {
       client.value!.publish(toSend.topic, toSend.payload.value)
     })
   } catch (error) {
-    Swal.fire({
-      icon: 'error',
-      title: 'Oops...',
-      text: 'Error al conectar con el servidor MQTT',
-    })
+    console.log('Reconectando...')
   }
 
   function handleOnReConnect() {

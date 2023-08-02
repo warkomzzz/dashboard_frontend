@@ -10,6 +10,7 @@ export interface UserData {
   recoveryToken: null
   role: string
   hasIOT: boolean
+  stream?: boolean
   name: string
   email: string
   cellphone: number

@@ -1,14 +1,15 @@
 <template>
   <CardContainer :title="props.config.variableFullName" :widget="true" class="text-center">
     <template #main>
-      <canvas id="canvas"></canvas>
+      <img :src="urlStream"/>
     </template>
   </CardContainer>
 </template>
 
 <script setup lang="ts">
-import JSMpeg from '@cycjimmy/jsmpeg-player'
+import { Handler } from 'mitt';
 import CardContainer from '~~/components/shared/CardContainer.vue'
+const { user } = useAuth()
 
 interface Props {
   config: {
@@ -26,18 +27,18 @@ interface Props {
 }
 
 const props = defineProps<Props>()
-
-const player = ref<any>(null)
-const wsUrl = `${config.URL_STREAM}` // Reemplaza esto con la URL de tu WebSocket
-
+const urlStream = ref<string>()
+const topic = ref(
+  `stream`
+)
 onMounted(() => {
-  player.value = new JSMpeg.Player(wsUrl, {
-    canvas: document.getElementById('canvas'),
-  })
+  eventBus.on(topic.value, procesAdminReceivedData)
 })
-onBeforeUnmount(() => {
-  if (player.value) {
-    player.value.destroy()
-  }
+onUnmounted(() => {
+  eventBus.off(topic.value)
 })
+
+const procesAdminReceivedData: Handler = (data: any) => {
+  urlStream.value = data
+}
 </script>
