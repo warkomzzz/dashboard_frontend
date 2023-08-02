@@ -37,7 +37,7 @@ const handleButton = () => {
     loadVideo(stream)
     setInterval(() => {
       showVideo()
-    }, 0.1)
+    }, 1)
   })
 }
 </script>
