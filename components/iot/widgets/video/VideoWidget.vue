@@ -1,17 +1,14 @@
 <template>
   <CardContainer :title="props.config.variableFullName" :widget="true" class="text-center">
     <template #main>
-      <img :src="urlStream"/>
+      <img :src="props.urlStream"/>
     </template>
   </CardContainer>
 </template>
 
 <script setup lang="ts">
-import { Handler } from 'mitt';
 import CardContainer from '@/components/shared/CardContainer.vue'
 import { useSocket } from '@/composables/useSocket';
-const { user } = useAuth()
-const { socket } = useSocket()
 interface Props {
   config: {
     variableFullName: string,
@@ -25,13 +22,8 @@ interface Props {
     font: string,
     width: string
   }
+  urlStream: string
 }
 
 const props = defineProps<Props>()
-const urlStream = ref<string>()
-
-socket.on(`${user.value.userData.plantId}/stream`, (data: string) => {
-  urlStream.value = data
-})
-
 </script>

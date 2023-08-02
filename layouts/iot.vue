@@ -4,11 +4,6 @@ import 'element-plus/theme-chalk/dark/css-vars.css'
 import DashboardLayout from '@/components/iot/Layout.vue'
 import { useSocket } from '@/composables/useSocket'
 
-const { socket } = useSocket()
-
-onUnmounted(() => {
-  socket.disconnect()
-})
 </script>
 
 <template>

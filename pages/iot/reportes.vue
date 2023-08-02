@@ -150,6 +150,12 @@ const COLUMNS = [
     prop: 'time',
   },
 ]
+
+const { socket } = useSocket()
+
+onUnmounted(() => {
+  socket.disconnect()
+})
 </script>
 
 <template>

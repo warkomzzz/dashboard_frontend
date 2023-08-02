@@ -178,6 +178,17 @@ const startMqttClient = async () => {
     }
   }
 }
+
+const { socket } = useSocket()
+
+onUnmounted(() => {
+  socket.disconnect()
+})
+
+const urlStream = ref()
+socket.on(`${user.value.userData.plantId}/stream`, (data: string) => {
+  urlStream.value = data
+})
 </script>
 
 <template>
@@ -221,7 +232,7 @@ const startMqttClient = async () => {
             v-if="widget.widget === 'button'"
             :config="fixWidget(widget)"
           />
-          <IotWidgetsVideoWidget v-if="widget.widget === 'video'" :config="fixWidget(widget)"/>
+          <IotWidgetsVideoWidget v-if="widget.widget === 'video'" :config="fixWidget(widget)" :url-stream="urlStream"/>
         </div>
       </template>
 >
