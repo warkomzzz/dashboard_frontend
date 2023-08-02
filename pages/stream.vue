@@ -1,16 +1,10 @@
 <script setup>
-import { IconLock } from '@tabler/icons-vue'
-import Sweet from 'sweetalert2'
-import { useRouter } from 'vue-router'
 import CardContainer from '@/components/shared/CardContainer.vue'
-import config from '@/utils/config'
 import BaseButton from '@/components/shared/BaseButton.vue'
 
-const route = useRoute()
-const router = useRouter()
 definePageMeta({
   layout: 'auth',
-  middleware: ['authentication'],
+  middleware: ['authentication', 'stream'],
 })
 
 const video = ref(null)
@@ -24,7 +18,7 @@ onMounted(() => {
 })
 
 const { socket } = useSocket()
-
+const { user } = useAuth()
 const loadVideo = (stream) => {
   video.value.srcObject = stream
   video.value.onloadedmetadata = () => {
@@ -35,7 +29,7 @@ const loadVideo = (stream) => {
 const showVideo = () => {
   if (video.value.readyState === video.value.HAVE_ENOUGH_DATA) {
     context.value.drawImage(video.value, 0, 0, preview.value.width, preview.value.height)
-    socket.emit('stream', preview.value.toDataURL('image/webp'))
+    socket.emit(`${user.value.userData.plantId}/emit/stream`, preview.value.toDataURL('image/webp'))
   }
 }
 const handleButton = () => {
