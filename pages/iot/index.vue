@@ -185,10 +185,6 @@ onUnmounted(() => {
   socket.disconnect()
 })
 
-const urlStream = ref<string>('')
-socket.on(`${user.value.userData.plantId}/stream`, (data: string) => {
-  urlStream.value = data
-})
 </script>
 
 <template>
@@ -245,7 +241,6 @@ socket.on(`${user.value.userData.plantId}/stream`, (data: string) => {
           <IotWidgetsVideoWidget
             v-if="widget.widget === 'video'"
             :config="fixWidget(widget)"
-            :url-stream="urlStream"
           />
         </div>
       </template>

@@ -5,7 +5,7 @@
     class="text-center"
   >
     <template #main>
-      <img :src="props.urlStream" />
+      <img :src="urlStream" />
     </template>
   </CardContainer>
 </template>
@@ -25,8 +25,16 @@ interface Props {
     font: string
     width: string
   }
-  urlStream: string
 }
 
+const { socket } = useSocket()
+onUnmounted(() => {
+  socket.disconnect()
+})
+const { user } = useAuth()
 const props = defineProps<Props>()
+const urlStream = ref<string>('')
+socket.on(`${user.value.userData.plantId}/stream`, (data: string) => {
+  urlStream.value = data
+})
 </script>
