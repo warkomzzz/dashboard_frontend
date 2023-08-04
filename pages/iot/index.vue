@@ -185,35 +185,45 @@ onUnmounted(() => {
   socket.disconnect()
 })
 
-const urlStream = ref()
+const urlStream = ref<string>('')
 socket.on(`${user.value.userData.plantId}/stream`, (data: string) => {
   urlStream.value = data
 })
 </script>
 
 <template>
-    <div class="w-full flex flex-col">
-      <CardContainer class="pt-1">
-        <template #main>
-          <h1
-            class="text-2xl text-center text-gray-500 dark:text-white font-bold"
-          >
-            {{ deviceSelected?.plantName }}
-          </h1>
-        </template>
-      </CardContainer>
-      <draggabble
-        v-model="array"
-        tag="div"
-        class="w-full grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-6 gap-4 mt-4"
-        item-key="variable"
-        handle=".handle"
-      >
+  <div class="w-full flex flex-col">
+    <CardContainer class="pt-1">
+      <template #main>
+        <h1
+          class="text-2xl text-center text-gray-500 dark:text-white font-bold"
+        >
+          {{ deviceSelected?.plantName }}
+        </h1>
+      </template>
+    </CardContainer>
+    <draggabble
+      v-model="array"
+      tag="div"
+      class="w-full grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-6 gap-4 mt-4"
+      item-key="variable"
+      handle=".handle"
+    >
       <template #item="{ element: widget }">
-        <div class="relative" :class="(widget.widget === 'numberchart' || widget.widget === 'multinumberchart') ? width : (widget.widget === 'button') ? 'col-span-2' : (widget.widget === 'video') ? 'col-span-2 xl:col-start-2 xl:col-span-4' : null">
-          <IconDragDrop
-            class="handle absolute top-3 left-3 z-50 cursor-move"
-          />
+        <div
+          class="relative"
+          :class="
+            widget.widget === 'numberchart' ||
+            widget.widget === 'multinumberchart'
+              ? width
+              : widget.widget === 'button'
+              ? 'col-span-2'
+              : widget.widget === 'video'
+              ? 'col-span-2 xl:col-start-2 xl:col-span-4'
+              : null
+          "
+        >
+          <IconDragDrop class="handle absolute top-3 left-3 z-50 cursor-move" />
           <rtnumberchart
             v-if="widget.widget === 'numberchart'"
             :config="fixWidget(widget)"
@@ -232,10 +242,14 @@ socket.on(`${user.value.userData.plantId}/stream`, (data: string) => {
             v-if="widget.widget === 'button'"
             :config="fixWidget(widget)"
           />
-          <IotWidgetsVideoWidget v-if="widget.widget === 'video'" :config="fixWidget(widget)" :url-stream="urlStream"/>
+          <IotWidgetsVideoWidget
+            v-if="widget.widget === 'video'"
+            :config="fixWidget(widget)"
+            :url-stream="urlStream"
+          />
         </div>
       </template>
->
-      </draggabble>
-    </div>
+      >
+    </draggabble>
+  </div>
 </template>

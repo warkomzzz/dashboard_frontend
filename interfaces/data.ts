@@ -13,15 +13,15 @@ export interface HistoryData {
 }
 
 export interface Datum {
-  value: number;
-  variable: string;
-  time:  string;
+  value: number
+  variable: string
+  time: string
 }
 
 export interface Totalizator {
-  value: number;
+  value: number
 }
 export interface Data {
-  data:        Datum[];
-  totalizator: Totalizator;
+  data: Datum[]
+  totalizator: Totalizator
 }

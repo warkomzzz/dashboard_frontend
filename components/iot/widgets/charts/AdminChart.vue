@@ -102,7 +102,10 @@ const getUserData = async () => {
       )
       const promedio = sum / aux.length
       value.value = +promedio.toFixed(2)
-      if (props.config.selectedDevice.dId === 'SALMONESAYSEN_ROLLIZO' && props.config.variable === 'NfH9f8fRSh') {
+      if (
+        props.config.selectedDevice.dId === 'SALMONESAYSEN_ROLLIZO' &&
+        props.config.variable === 'NfH9f8fRSh'
+      ) {
         value.value = aux[aux.length - 1]?.value
       }
       datas.value = []

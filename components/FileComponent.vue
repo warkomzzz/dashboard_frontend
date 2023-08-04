@@ -19,15 +19,21 @@ const categories = computed(() => {
 })
 
 const categoriesFilter = (index: number) => {
-  return props.files?.filter((item: any) => item.category === categories.value[index])
+  return props.files?.filter(
+    (item: any) => item.category === categories.value[index]
+  )
 }
 
 const subcategories = (index: number) => {
-  return Array.from(new Set(categoriesFilter(index)?.map((item: any) => item.subName)))
+  return Array.from(
+    new Set(categoriesFilter(index)?.map((item: any) => item.subName))
+  )
 }
 
 const subCategoryFilter = (indexCat: number, indexSub: number) => {
-  return props.files?.filter((item: File) => item.subName === subcategories(indexCat)[indexSub])
+  return props.files?.filter(
+    (item: File) => item.subName === subcategories(indexCat)[indexSub]
+  )
 }
 
 const loading = ref(false)
@@ -56,20 +62,20 @@ const donwloadFile = async (id: string, filename: string) => {
 </script>
 
 <template>
-    <div
-      v-if="loading"
-      class="min-h-[calc(100vh-154px)] h-auto pb-4 flex items-center justify-center"
-    >
-      <img
-        class="motion-safe:animate-spin-slow"
-        src="https://res.cloudinary.com/dwnzoup02/image/upload/v1683226647/assets_project/logo_ingelsa_Mesa_de_trabajo_1_copia_2_td7wui.png"
-        width="100"
-        height="100"
-        alt="Ingelsa Logo"
-      />
-    </div>
-    <div v-else class="min-h-[calc(100vh-154px)] h-auto pb-4">
-    <div  class="flex gap-2">
+  <div
+    v-if="loading"
+    class="min-h-[calc(100vh-154px)] h-auto pb-4 flex items-center justify-center"
+  >
+    <img
+      class="motion-safe:animate-spin-slow"
+      src="https://res.cloudinary.com/dwnzoup02/image/upload/v1683226647/assets_project/logo_ingelsa_Mesa_de_trabajo_1_copia_2_td7wui.png"
+      width="100"
+      height="100"
+      alt="Ingelsa Logo"
+    />
+  </div>
+  <div v-else class="min-h-[calc(100vh-154px)] h-auto pb-4">
+    <div class="flex gap-2">
       <BaseButton
         class="ml-4 my-4 py-1 px-3 flex items-center"
         color="blue"
@@ -83,107 +89,108 @@ const donwloadFile = async (id: string, filename: string) => {
     </div>
     <CardContainer class="w-[80%] mx-auto" :title="props.title">
       <template #main>
-        <el-collapse
-          v-if="props.files?.length > 0"
-          v-model="activeName"
-        >
-        <el-collapse-item
-          v-for="(category, idx) in categories"
-          :key="category"
-          :name="idx"
-        >
-        <template #title>
-          <h1 class="text-[14px] text-center text-gray-500 dark:text-white font-bold">
-            {{ category }}
-          </h1>
-        </template>
-
+        <el-collapse v-if="props.files?.length > 0" v-model="activeName">
           <el-collapse-item
-            v-for="(item, index) in subcategories(idx)"
-            :key="item"
-            :name="item"
+            v-for="(category, idx) in categories"
+            :key="category"
+            :name="idx"
           >
-          <template #title>
-            <h1 class="text-center text-gray-500 dark:text-white font-bold ml-4">
-              {{ item }}
-            </h1>
-          </template>
-            <ul v-for="file in subCategoryFilter(idx, index)" :key="file.id">
-              <li
-                class="cursor-pointer flex items-center hover:underline active:text-slate-600 ml-8"
-                @click="donwloadFile(file.id, file.filename)"
+            <template #title>
+              <h1
+                class="text-[14px] text-center text-gray-500 dark:text-white font-bold"
               >
-                <img
-                  v-if="file.filename.includes('pdf')"
-                  src="@/static/img/pdf.svg"
-                  class="mr-1"
-                  width="18"
-                  alt="PDF"
-                />
-                <img
-                  v-else-if="
-                    file.filename.includes('xlsx') ||
-                    file.filename.includes('xls')
-                  "
-                  src="@/static/img/excel.svg"
-                  class="mr-1"
-                  width="18"
-                  alt="Excel"
-                />
-                <img
-                  v-else-if="file.filename.includes('csv')"
-                  src="@/static/img/csv.svg"
-                  class="mr-1"
-                  width="18"
-                  alt="CSV"
-                />
-                <img
-                  v-else-if="file.filename.includes('txt')"
-                  src="@/static/img/txt.svg"
-                  class="mr-1"
-                  width="18"
-                  alt="TXT"
-                />
-                <img
-                  v-else-if="file.filename.includes('docx')"
-                  src="@/static/img/word.svg"
-                  class="mr-1"
-                  width="18"
-                  alt="Word"
-                />
-                <img
-                  v-else-if="file.filename.includes('exe')"
-                  src="@/static/img/exe.svg"
-                  class="mr-1"
-                  width="18"
-                  alt="EXE"
-                />
-                <img
-                  v-else-if="file.filename.includes('xml')"
-                  src="@/static/img/xml.svg"
-                  class="mr-1"
-                  width="18"
-                  alt="XML"
-                />
-                <img
-                  v-else-if="file.filename.includes('ppt')"
-                  src="@/static/img/ppt.svg"
-                  class="mr-1"
-                  width="18"
-                  alt="PPT"
-                />
-                <img
-                  v-else
-                  src="@/static/img/unknow.svg"
-                  class="mr-1"
-                  width="18"
-                  alt="Unknown"
-                />
-                {{ file.filename }}
-              </li>
-            </ul>
+                {{ category }}
+              </h1>
+            </template>
+
+            <el-collapse-item
+              v-for="(item, index) in subcategories(idx)"
+              :key="item"
+              :name="item"
+            >
+              <template #title>
+                <h1
+                  class="text-center text-gray-500 dark:text-white font-bold ml-4"
+                >
+                  {{ item }}
+                </h1>
+              </template>
+              <ul v-for="file in subCategoryFilter(idx, index)" :key="file.id">
+                <li
+                  class="cursor-pointer flex items-center hover:underline active:text-slate-600 ml-8"
+                  @click="donwloadFile(file.id, file.filename)"
+                >
+                  <img
+                    v-if="file.filename.includes('pdf')"
+                    src="@/static/img/pdf.svg"
+                    class="mr-1"
+                    width="18"
+                    alt="PDF"
+                  />
+                  <img
+                    v-else-if="
+                      file.filename.includes('xlsx') ||
+                      file.filename.includes('xls')
+                    "
+                    src="@/static/img/excel.svg"
+                    class="mr-1"
+                    width="18"
+                    alt="Excel"
+                  />
+                  <img
+                    v-else-if="file.filename.includes('csv')"
+                    src="@/static/img/csv.svg"
+                    class="mr-1"
+                    width="18"
+                    alt="CSV"
+                  />
+                  <img
+                    v-else-if="file.filename.includes('txt')"
+                    src="@/static/img/txt.svg"
+                    class="mr-1"
+                    width="18"
+                    alt="TXT"
+                  />
+                  <img
+                    v-else-if="file.filename.includes('docx')"
+                    src="@/static/img/word.svg"
+                    class="mr-1"
+                    width="18"
+                    alt="Word"
+                  />
+                  <img
+                    v-else-if="file.filename.includes('exe')"
+                    src="@/static/img/exe.svg"
+                    class="mr-1"
+                    width="18"
+                    alt="EXE"
+                  />
+                  <img
+                    v-else-if="file.filename.includes('xml')"
+                    src="@/static/img/xml.svg"
+                    class="mr-1"
+                    width="18"
+                    alt="XML"
+                  />
+                  <img
+                    v-else-if="file.filename.includes('ppt')"
+                    src="@/static/img/ppt.svg"
+                    class="mr-1"
+                    width="18"
+                    alt="PPT"
+                  />
+                  <img
+                    v-else
+                    src="@/static/img/unknow.svg"
+                    class="mr-1"
+                    width="18"
+                    alt="Unknown"
+                  />
+                  {{ file.filename }}
+                </li>
+              </ul>
+            </el-collapse-item>
           </el-collapse-item>
-        </el-collapse-item>
         </el-collapse>
         <div
           v-else

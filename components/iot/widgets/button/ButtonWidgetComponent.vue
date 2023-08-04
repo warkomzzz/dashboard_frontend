@@ -25,10 +25,11 @@ interface Props {
   }
 }
 
-const send = ref(false)
+const send = ref<boolean | number>(false)
 const props = defineProps<Props>()
 const colorButtonOne = ref('green')
 const colorButtonTwo = ref('red')
+const { user } = useAuth()
 
 switch (props.config.fontColorOne) {
   case '#e14dca':
@@ -85,8 +86,9 @@ watch(
   }
 )
 
-onMounted(() => {
+onMounted(async () => {
   eventBus.on(topic.value, procesAdminReceivedData)
+  await getState(props.config.selectedDevice.dId, props.config.variable)
 })
 onUnmounted(() => {
   eventBus.off(topic.value)
@@ -94,6 +96,18 @@ onUnmounted(() => {
 
 const procesAdminReceivedData: Handler = (data: any) => {
   send.value = data?.value
+}
+
+const getState = async (dId: string, variable: string) => {
+  const state = await $fetch<{ value: number }>(
+    `${config.BASE_URL_API}/state?dId=${dId}&variable=${variable}`,
+    {
+      headers: {
+        token: user.value.token,
+      },
+    }
+  )
+  send.value = state?.value
 }
 
 const sendDataOne = () => {
@@ -125,7 +139,7 @@ const sendDataTwo = () => {
           size="40"
           :color="send ? props.config.fontColorOne : '#67748E'"
         />
-        <div class="flex flex-col gap-2">
+        <div v-if="user.userData.control" class="flex flex-col gap-2">
           <ButtonWidget
             class="px-3 py-2"
             :color="colorButtonOne"

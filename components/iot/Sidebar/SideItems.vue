@@ -18,7 +18,12 @@
 </template>
 
 <script setup>
-import { IconDashboard, IconDatabase, IconHome, IconBrandTelegram } from '@tabler/icons-vue'
+import {
+  IconDashboard,
+  IconDatabase,
+  IconHome,
+  IconBrandTelegram,
+} from '@tabler/icons-vue'
 import sidenavItem from '~/components/iot/Sidebar/SideItem.vue'
 </script>
 

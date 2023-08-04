@@ -29,9 +29,12 @@ const name = ref<string>(user.value.userData!.name)
 const email = ref<string>(user.value.userData!.email)
 const password = ref<string>('')
 
-watch(() => password.value, (value) => {
-  password.value = value.trim()
-})
+watch(
+  () => password.value,
+  (value) => {
+    password.value = value.trim()
+  }
+)
 
 const submitForm = async (formEl: FormInstance | undefined) => {
   if (!formEl) return

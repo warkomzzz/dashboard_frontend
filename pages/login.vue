@@ -27,7 +27,6 @@ useHead({
   ],
 })
 
-
 const credential = reactive({
   email: '',
   password: '',

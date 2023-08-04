@@ -11,6 +11,7 @@ export interface UserData {
   role: string
   hasIOT: boolean
   stream?: boolean
+  control?: boolean
   name: string
   email: string
   cellphone: number
