@@ -6,7 +6,6 @@ import { Average } from '@/interfaces/data'
 import { useData } from '@/composables/useData'
 import LineChart from '@/components/iot/Chart/LineChart.vue'
 import { formatDate, downloadFile } from '@/utils/functions'
-import eventBus from '@/utils/eventBus'
 import DataTable from '@/components/iot/DataTable.vue'
 import CardContainer from '@/components/shared/CardContainer.vue'
 import BaseButton from '@/components/shared/BaseButton.vue'
@@ -99,10 +98,8 @@ const configs = computed(() => {
 const reset = ref(false)
 const resetFunction = () => {
   reset.value = true
-  eventBus.emit(`reset/${widget.value?.variable}`, reset.value)
   setTimeout(() => {
     reset.value = false
-    eventBus.emit(`reset/${widget.value?.variable}`, reset.value)
   }, 100)
 }
 
@@ -214,13 +211,13 @@ onUnmounted(() => {
       <CardContainer class="mt-4 h-[500px]" title="Datos historicos">
         <template #main>
           <div class="flex justify-end">
-            <BaseButton class="p-2" @click="resetFunction()">
+            <BaseButton class="p-2" @click="resetFunction">
               <template #name>
                 <span>Resetear</span>
               </template>
             </BaseButton>
           </div>
-          <LineChart :ncconfig="configs" :datas="datas" class="max-h-[400px]" />
+          <LineChart :ncconfig="configs" :datas="datas" class="max-h-[400px]" :reset="reset" />
         </template>
       </CardContainer>
       <DataTable :columns="COLUMNS" :table-average="tableAverage" />

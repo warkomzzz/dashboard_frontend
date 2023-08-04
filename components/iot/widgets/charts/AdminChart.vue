@@ -14,10 +14,6 @@ type Data = {
   x: string
   y: number
 }
-type Payload = {
-  value: number
-  save: number
-}
 
 interface Props {
   config: {
@@ -37,11 +33,9 @@ interface Props {
   }
 }
 
-const { logout } = useAuth()
 const props = defineProps<Props>()
 const value = ref(0)
 const hour = computed(() => useHoursStore().hours)
-const isMounted = ref(true)
 const nowTime = ref(Date.now())
 const time = ref(Date.now())
 const topic = ref(
@@ -55,7 +49,6 @@ watch(
 )
 const datas = ref<Data[]>([])
 const Totalizator = ref()
-const { user } = useAuth()
 
 onMounted(async () => {
   eventBus.on(topic.value, procesAdminReceivedData)
@@ -71,67 +64,46 @@ watch(hour, async () => {
 })
 
 const getUserData = async () => {
-  if (props.config.demo) {
-    datas.value = [
-      {
-        x: '2021-11-06 23:39:30',
-        y: 50,
-      },
-      {
-        x: '2021-11-07 01:15:28',
-        y: 60,
-      },
-      {
-        x: '2021-11-08 09:00:28',
-        y: 20,
-      },
-    ]
-  } else {
-    const params = {
-      dId: props.config.selectedDevice.dId,
-      variable: props.config.variable,
-      chartTimeAgo: hour.value,
+  const params = {
+    dId: props.config.selectedDevice.dId,
+    variable: props.config.variable,
+    chartTimeAgo: hour.value,
+  }
+  try {
+    const { data, totalizator } = await fetchData(params)
+    Totalizator.value = totalizator?.value
+    const aux = data.slice(-5)
+    const sum = aux.reduce((a: number, b: { value: number }) => a + b.value, 0)
+    const promedio = sum / aux.length
+    value.value = +promedio.toFixed(2)
+    if (
+      props.config.selectedDevice.dId === 'SALMONESAYSEN_ROLLIZO' &&
+      props.config.variable === 'NfH9f8fRSh'
+    ) {
+      value.value = aux[aux.length - 1]?.value
     }
-    try {
-      const { data, totalizator } = await fetchData(params)
-      Totalizator.value = totalizator?.value
-      const aux = data.slice(-5)
-      const sum = aux.reduce(
-        (a: number, b: { value: number }) => a + b.value,
-        0
-      )
-      const promedio = sum / aux.length
-      value.value = +promedio.toFixed(2)
-      if (
-        props.config.selectedDevice.dId === 'SALMONESAYSEN_ROLLIZO' &&
-        props.config.variable === 'NfH9f8fRSh'
-      ) {
-        value.value = aux[aux.length - 1]?.value
-      }
-      datas.value = []
-      data.forEach((element) => {
-        const aux = []
+    datas.value = []
+    data.forEach((element) => {
+      const aux = []
 
-        aux.push({
-          x: formatDate(new Date(element.time).getTime()),
-          y: +element.value.toFixed(2),
-        })
-
-        datas.value.push(...aux)
+      aux.push({
+        x: formatDate(new Date(element.time).getTime()),
+        y: +element.value.toFixed(2),
       })
-    } catch (error) {
-      console.log('Reconectando...')
-    }
+
+      datas.value.push(...aux)
+    })
+  } catch (error) {
+    console.log('Reconectando...')
   }
 }
 const reset = ref(false)
 const resetFunction: Handler = () => {
   reset.value = true
-  eventBus.emit(`reset/${props.config.variable}`, reset.value)
   setTimeout(() => {
     reset.value = false
-    eventBus.emit('reset', reset.value)
-  }, 100)
+  }, 100);
+
 }
 
 const procesAdminReceivedData: Handler = (data) => {
@@ -190,6 +162,7 @@ const getNow = () => {
       <LineChart
         :ncconfig="props.config"
         :datas="datas"
+        :reset="reset"
         class="max-h-[300px]"
       />
       <div

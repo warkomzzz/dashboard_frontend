@@ -18,19 +18,22 @@ import { Line } from 'vue-chartjs'
 import { toDate } from 'date-fns'
 import 'chartjs-adapter-date-fns'
 import zoomPlugin from 'chartjs-plugin-zoom'
-import { Handler } from 'mitt'
-import eventBus from '~~/utils/eventBus'
-const props = defineProps({
+interface Props {
   ncconfig: {
-    type: Object,
-    default: () => {},
-  },
+    variable: string
+    fontColor: string
+    unit: string
+    yAxismin: string
+    yAxismax: string
+  }
   datas: {
-    type: Array,
-    default: () => [],
-  },
-})
-const { ncconfig, datas } = toRefs(props)
+    x: string
+    y: number
+  }[]
+  reset: boolean
+}
+const props = defineProps<Props>()
+
 const myChart = ref()
 ChartJS.register(
   CategoryScale,
@@ -43,26 +46,21 @@ ChartJS.register(
   TimeScale,
   zoomPlugin
 )
-const resetFunction: Handler = (reset) => {
-  if (reset) {
+
+watch(() => props.reset, () => {
+  if (props.reset) {
     myChart.value.chart.resetZoom()
   }
-}
-onMounted(() => {
-  eventBus.on(`reset/${ncconfig.value.variable}`, resetFunction)
-})
-onBeforeUnmount(() => {
-  eventBus.off(`reset/${ncconfig.value.variable}`)
-})
+}, { immediate: true })
 const data = computed(() => ({
   datasets: [
     {
       label: false,
-      backgroundColor: ncconfig.value.fontColor,
-      borderColor: ncconfig.value.fontColor,
+      backgroundColor: props.ncconfig.fontColor,
+      borderColor: props.ncconfig.fontColor,
       hoverBackgroundColor: '#cc0000',
       hoverBorderColor: '#cc0000',
-      data: datas.value,
+      data: props.datas,
       tension: 0.1,
       fill: false,
       borderWidth: 1,
@@ -106,8 +104,8 @@ const options = computed(() => ({
       },
     },
     y: {
-      min: Number(ncconfig.value.yAxismin),
-      max: Number(ncconfig.value.yAxismax),
+      min: Number(props.ncconfig.yAxismin),
+      max: Number(props.ncconfig.yAxismax),
     },
   },
   plugins: {
@@ -128,9 +126,9 @@ const options = computed(() => ({
         }) => {
           const label = context.dataset.label || ''
           if (label) {
-            return `${label}: ${context.formattedValue} : ${ncconfig.value.unit}`
+            return `${label}: ${context.formattedValue} : ${props.ncconfig.unit}`
           }
-          return `${context.formattedValue} ${ncconfig.value.unit}`
+          return `${context.formattedValue} ${props.ncconfig.unit}`
         },
       },
     },

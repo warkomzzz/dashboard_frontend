@@ -54,8 +54,6 @@ interface Props {
   widgets: Config[]
 }
 
-/* const { logout } = useAuth() */
-
 const props = defineProps<Props>()
 const value = ref(0)
 
@@ -229,10 +227,8 @@ const getUserData = async (
 const reset = ref(false)
 const resetFunction = () => {
   reset.value = true
-  eventBus.emit(`reset/${props.config.variable}`, reset.value)
   setTimeout(() => {
     reset.value = false
-    eventBus.emit('reset', reset.value)
   }, 100)
 }
 
@@ -290,7 +286,7 @@ const getNow = () => {
         </span>
       </div>
       <div class="flex w-full justify-end mr-4">
-        <BaseButton class="p-2" @click="resetFunction()">
+        <BaseButton class="p-2" @click="resetFunction">
           <template #name>
             <span>Resetear</span>
           </template>
@@ -300,6 +296,7 @@ const getNow = () => {
         v-if="isMounted"
         :ncconfig="props.config"
         :charts="charts"
+        :reset="reset"
         class="max-h-[300px]"
       />
       <div

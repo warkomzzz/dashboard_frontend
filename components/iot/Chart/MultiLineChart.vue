@@ -18,8 +18,6 @@ import { Line } from 'vue-chartjs'
 import { toDate } from 'date-fns'
 import 'chartjs-adapter-date-fns'
 import zoomPlugin from 'chartjs-plugin-zoom'
-import { Handler } from 'mitt'
-import eventBus from '@/utils/eventBus'
 
 type Data = {
   x: string
@@ -47,6 +45,7 @@ interface Props {
     unit: string
   }
   charts: Chart[]
+  reset: boolean
 }
 
 const props = defineProps<Props>()
@@ -62,17 +61,12 @@ ChartJS.register(
   TimeScale,
   zoomPlugin
 )
-const resetFunction: Handler = (reset) => {
-  if (reset) {
+watch(() => props.reset, () => {
+  if (props.reset) {
     myChart.value.chart.resetZoom()
   }
-}
-onMounted(() => {
-  eventBus.on(`reset/${props.ncconfig.variable}`, resetFunction)
-})
-onBeforeUnmount(() => {
-  eventBus.off(`reset/${props.ncconfig.variable}`)
-})
+}, { immediate: true })
+
 const data = computed(() => ({
   datasets: props.charts.map((chart) => ({
     label: chart.ncconfig.variableFullName,
