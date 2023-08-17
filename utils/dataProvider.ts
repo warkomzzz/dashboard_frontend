@@ -4,7 +4,7 @@ import { Data } from '@/interfaces/data'
 
 const { user } = useAuth()
 const fetchData = async (params: Object) => {
-  const res = await $fetch<Data>(`${config.BASE_URL_API}/data`, {
+  const res = await $fetch<Data>(`${config.BASE_URL_API}/datas/users/data`, {
     headers: {
       token: user.value.token,
     },

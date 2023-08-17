@@ -14,7 +14,7 @@ export const useAuth = () => {
 
   const { user, authDefault } = storeToRefs(store)
   const editUser = async (userEdited: credential) => {
-    const res = await $fetch<UserData>(`${config.BASE_URL_API}/user`, {
+    const res = await $fetch<UserData>(`${config.BASE_URL_API}/auth/user`, {
       method: 'PATCH',
       headers: {
         token: user.value.token,
@@ -42,7 +42,7 @@ export const useAuth = () => {
 
   const validateJWT = async () => {
     try {
-      const res = await $fetch<Auth>(`${config.BASE_URL_API}/token`, {
+      const res = await $fetch<Auth>(`${config.BASE_URL_API}/auth/token`, {
         headers: {
           token: user.value.token,
         },

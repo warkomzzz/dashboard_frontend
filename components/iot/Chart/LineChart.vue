@@ -30,7 +30,8 @@ interface Props {
     x: string
     y: number
   }[]
-  reset: boolean
+  reset: boolean,
+
 }
 const props = defineProps<Props>()
 
@@ -74,27 +75,28 @@ const options = computed(() => ({
     x: {
       type: 'time',
       time: {
-        unit: 'minute',
         displayFormats: {
           hour: 'HH:mm',
         },
         tooltipFormat: 'dd MMMM',
-        /* minUnit: 'hour' */
       },
       ticks: {
         callback: (value: number) => {
           const dateValue = new Date(value)
+          if (dateValue.getHours() === 0) {
+            return new Intl.DateTimeFormat('es-ES', {
+              dateStyle: 'short',
+              timeStyle: 'short',
+            }).format(dateValue)
+          }
           return new Intl.DateTimeFormat('es-ES', {
-            dateStyle:
-              dateValue.getDate() === new Date().getDate() ? 'short' : 'medium',
-            timeStyle: 'medium',
+            timeStyle: 'short',
           }).format(dateValue)
         },
         includeBounds: true,
         maxRotation: 0,
         minRotation: 0,
         autoSkip: true,
-        maxTicksLimit: 7,
       },
       grid: {
         display: false,
@@ -110,7 +112,7 @@ const options = computed(() => ({
   },
   plugins: {
     tooltip: {
-      mode: 'index',
+      mode: 'nearest',
       intersect: false,
       callbacks: {
         title: (context: { parsed: { x: number | Date } }[]) => {
@@ -134,7 +136,7 @@ const options = computed(() => ({
     },
     zoom: {
       zoom: {
-        drag: {
+        wheel: {
           enabled: true,
         },
         pinch: {
@@ -142,7 +144,13 @@ const options = computed(() => ({
         },
         mode: 'xy',
       },
-      resetZoom: true,
+      pan: {
+        enabled: true,
+        mode: 'xy',
+      },
+      reset: {
+        enabled: true,
+      },
     },
     legend: {
       display: false,

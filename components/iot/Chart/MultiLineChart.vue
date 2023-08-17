@@ -153,7 +153,7 @@ const options = computed(() => ({
     },
     zoom: {
       zoom: {
-        drag: {
+        wheel: {
           enabled: true,
         },
         pinch: {
@@ -161,7 +161,13 @@ const options = computed(() => ({
         },
         mode: 'xy',
       },
-      resetZoom: true,
+      pan: {
+        enabled: true,
+        mode: 'xy',
+      },
+      reset: {
+        enabled: true,
+      },
     },
     legend: {
       display: false,

@@ -37,9 +37,8 @@ interface Datas {
 
 const { deviceSelected } = useDevice()
 const pending = ref(false)
-
 const date = ref<Date[]>([])
-const disabledDate = (time: any) => {
+  const disabledDate = (time: any) => {
   return time.getTime() < new Date(new Date().getTime() - 3600 * 1000 * 24 * 31)
 }
 const array = ref<Widget[]>()
@@ -59,7 +58,7 @@ const fetchHistoryData = async () => {
     if (!variable.value || date.value.length === 0) return
     pending.value = true
     const data = await fetchHistory(
-      '/user-history-data',
+      '/datas/users/report',
       deviceSelected.value!,
       date.value[0],
       date.value[1],
@@ -69,12 +68,6 @@ const fetchHistoryData = async () => {
     pending.value = false
   } catch (error) {
     pending.value = false
-    Swal.fire({
-      icon: 'error',
-      title: 'Oops...',
-      text: 'Algo salio mal!',
-    })
-    console.log(error)
   }
 }
 
@@ -104,26 +97,26 @@ const resetFunction = () => {
 }
 
 const addDatatoChart = (data: Average[]) => {
-  datas.value = data.flatMap((element) => {
-    return {
-      y: Number(element?.value.toFixed(2)),
-      x: formatDate(new Date(element.time).getTime()),
-    }
-  })
-  data?.forEach((element, index) => {
-    tableData.value[index].time = new Date(
-      new Date(element.time).getTime()
-    ).toLocaleDateString('es-ES', {
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
+    datas.value = data.flatMap((element) => {
+      return {
+        y: +element?.value.toFixed(2),
+        x: formatDate(new Date(element.time).getTime()),
+      }
     })
-    tableData.value[index].value = Number(element.value.toFixed(2))
-    tableData.value[index]._id = index
-  })
+    data?.forEach((element, index) => {
+      tableData.value[index].time = new Date(
+        new Date(element.time).getTime()
+      ).toLocaleDateString('es-ES', {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+      })
+      tableData.value[index].value = Number(element.value.toFixed(2))
+      tableData.value[index]._id = index
+    })
 }
 const COLUMNS = [
   {
