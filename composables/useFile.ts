@@ -5,7 +5,7 @@ import { File } from '@/interfaces/files'
 
 const { user } = useAuth()
 const getManual = async (): Promise<File[]> => {
-  const res = await $fetch<File[]>(`${config.BASE_URL_API}/manuals`, {
+  const res = await $fetch<File[]>(`${config.BASE_URL_API}/users/manuals`, {
     headers: {
       token: user.value.token,
     },
@@ -14,7 +14,7 @@ const getManual = async (): Promise<File[]> => {
   return res
 }
 const getDocument = async (): Promise<File[]> => {
-  const res = await $fetch<File[]>(`${config.BASE_URL_API}/documents`, {
+  const res = await $fetch<File[]>(`${config.BASE_URL_API}/users/documents`, {
     headers: {
       token: user.value.token,
     },
@@ -23,7 +23,7 @@ const getDocument = async (): Promise<File[]> => {
   return res
 }
 const getRespaldo = async (): Promise<File[]> => {
-  const res = await $fetch<File[]>(`${config.BASE_URL_API}/respaldos`, {
+  const res = await $fetch<File[]>(`${config.BASE_URL_API}/users/respaldos`, {
     headers: {
       token: user.value.token,
     },
@@ -32,7 +32,7 @@ const getRespaldo = async (): Promise<File[]> => {
   return res
 }
 const getPlan = async (): Promise<File[]> => {
-  const res = await $fetch<File[]>(`${config.BASE_URL_API}/plans`, {
+  const res = await $fetch<File[]>(`${config.BASE_URL_API}/users/plans`, {
     headers: {
       token: user.value.token,
     },
@@ -41,7 +41,7 @@ const getPlan = async (): Promise<File[]> => {
   return res
 }
 const getCertification = async (): Promise<File[]> => {
-  const res = await $fetch<File[]>(`${config.BASE_URL_API}/certifications`, {
+  const res = await $fetch<File[]>(`${config.BASE_URL_API}/users/certifications`, {
     headers: {
       token: user.value.token,
     },
