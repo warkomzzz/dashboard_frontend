@@ -8,7 +8,7 @@ const { user } = useAuth()
 const selectDevice = async () => {
   const res = await $fetch<Device>(`${config.BASE_URL_API}/devices/users/default`, {
     headers: {
-      token: user.value.token,
+      Authorization: `Bearer ${user.value.token}`,
     },
   })
   return res

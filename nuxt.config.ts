@@ -1,3 +1,7 @@
+import { NodeGlobalsPolyfillPlugin } from '@esbuild-plugins/node-globals-polyfill'
+import nodePolyfills from "rollup-plugin-polyfill-node"
+import es from 'element-plus/dist/locale/es.mjs';
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   ssr: false,
@@ -67,6 +71,35 @@ export default defineNuxtConfig({
     Sitemap: 'https://i3.ingelsa-chile.cl/sitemap.xml',
   },
 
+  // Config mqtt for browser in nuxt 3
+  //
+  vite: {
+    resolve: {
+      alias: {
+        util: 'util/',
+        url: 'url/',
+      }
+    },
+    optimizeDeps: {
+      esbuildOptions: {
+        define: {
+          global: 'globalThis',
+        },
+        plugins: [
+          NodeGlobalsPolyfillPlugin({
+            buffer: true,
+            process: true,
+          })
+        ]
+      }
+    },
+    build: {
+      rollupOptions: {
+        plugins: [nodePolyfills()],
+      }
+    }
+  },
+
   runtimeConfig: {
     public: {
       BASE_URL_API: process.env.BASE_URL_API,
@@ -77,4 +110,6 @@ export default defineNuxtConfig({
       MQTT_HOST: process.env.MQTT_HOST,
     },
   },
+
+
 })

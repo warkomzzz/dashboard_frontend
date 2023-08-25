@@ -28,14 +28,14 @@ useHead({
 })
 
 const credential = reactive({
-  email: '',
+  username: '',
   password: '',
 })
 
 watch(
-  () => credential.email,
+  () => credential.username,
   (value) => {
-    credential.email = value.trim()
+    credential.username = value.trim()
   }
 )
 watch(
@@ -49,7 +49,7 @@ const login = async () => {
     const res = await $fetch<Auth>(`${config.BASE_URL_API}/auth/login`, {
       method: 'POST',
       body: {
-        email: credential.email,
+        username: credential.username,
         password: credential.password,
       },
     })
@@ -94,8 +94,8 @@ const login = async () => {
             class="flex flex-col justify-center items-center gap-4 px-12 py-6"
           >
             <el-input
-              :id="'email'"
-              v-model="credential.email"
+              :id="'username'"
+              v-model="credential.username"
               class="w-full"
               placeholder="Nombre de usuario"
             />

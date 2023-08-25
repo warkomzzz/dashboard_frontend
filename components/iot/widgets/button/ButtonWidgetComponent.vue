@@ -100,10 +100,10 @@ const procesAdminReceivedData: Handler = (data: any) => {
 
 const getState = async (dId: string, variable: string) => {
   const state = await $fetch<{ value: number }>(
-    `${config.BASE_URL_API}/state?dId=${dId}&variable=${variable}`,
+    `${config.BASE_URL_API}/datas/users/state?dId=${dId}&variable=${variable}`,
     {
       headers: {
-        token: user.value.token,
+        Authorization: `Bearer ${user.value.token}`,
       },
     }
   )

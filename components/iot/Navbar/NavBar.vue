@@ -76,7 +76,7 @@ const toggle = inject('toggle')
           >
             <img
               class="hidden lg:inline-block lg:absolute rounded-lg w-56 h-14 object-cover left-4"
-              :src="deviceSelected?.logoImageUrl"
+              :src="deviceSelected?.client.logoImageUrl"
               alt="logo"
             />
             <div class="hidden lg:inline-block"></div>
@@ -115,7 +115,7 @@ const toggle = inject('toggle')
               :value="item.value"
             />
           </el-select>
-          <NotificationList color-icon="text-gray-500" :width="width" />
+          <!-- <NotificationList color-icon="text-gray-500" :width="width" /> -->
           <span
             class="w-full font-sans text-xs font-bold uppercase rounded-lg static lg:hidden text-slate-300 p-2 text-center cursor-pointer transition-all hover:bg-slate-500/10 active:bg-slate-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
             @click="logout()"

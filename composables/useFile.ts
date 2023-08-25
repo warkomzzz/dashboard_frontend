@@ -5,45 +5,45 @@ import { File } from '@/interfaces/files'
 
 const { user } = useAuth()
 const getManual = async (): Promise<File[]> => {
-  const res = await $fetch<File[]>(`${config.BASE_URL_API}/users/manuals`, {
+  const res = await $fetch<File[]>(`${config.BASE_URL_API}/files/users/manuals`, {
     headers: {
-      token: user.value.token,
+      Authorization: `Bearer ${user.value.token}`,
     },
   })
 
   return res
 }
 const getDocument = async (): Promise<File[]> => {
-  const res = await $fetch<File[]>(`${config.BASE_URL_API}/users/documents`, {
+  const res = await $fetch<File[]>(`${config.BASE_URL_API}/files/users/documents`, {
     headers: {
-      token: user.value.token,
+      Authorization: `Bearer ${user.value.token}`,
     },
   })
 
   return res
 }
 const getRespaldo = async (): Promise<File[]> => {
-  const res = await $fetch<File[]>(`${config.BASE_URL_API}/users/respaldos`, {
+  const res = await $fetch<File[]>(`${config.BASE_URL_API}/files/users/respaldos`, {
     headers: {
-      token: user.value.token,
+      Authorization: `Bearer ${user.value.token}`,
     },
   })
 
   return res
 }
 const getPlan = async (): Promise<File[]> => {
-  const res = await $fetch<File[]>(`${config.BASE_URL_API}/users/plans`, {
+  const res = await $fetch<File[]>(`${config.BASE_URL_API}/files/users/plans`, {
     headers: {
-      token: user.value.token,
+      Authorization: `Bearer ${user.value.token}`,
     },
   })
 
   return res
 }
 const getCertification = async (): Promise<File[]> => {
-  const res = await $fetch<File[]>(`${config.BASE_URL_API}/users/certifications`, {
+  const res = await $fetch<File[]>(`${config.BASE_URL_API}/files/users/certifications`, {
     headers: {
-      token: user.value.token,
+      Authorization: `Bearer ${user.value.token}`,
     },
   })
 
@@ -53,7 +53,7 @@ const getCertification = async (): Promise<File[]> => {
 const downloadFile = async (id: string): Promise<any> => {
   const res = await $fetch<File[]>(`${config.BASE_URL_API}/download/${id}`, {
     headers: {
-      token: user.value.token,
+      Authorization: `Bearer ${user.value.token}`,
     },
     responseType: 'blob',
   })

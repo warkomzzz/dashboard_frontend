@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import draggabble from 'vuedraggable'
 import { IconDragDrop } from '@tabler/icons-vue'
-import { connect, MqttClient } from 'mqtt-browser'
 import Swal from 'sweetalert2'
 import { Widget } from '@/interfaces/device'
 import { useDevice } from '@/composables/useDevice'
@@ -11,7 +10,7 @@ import indicatorWidget from '@/components/iot/widgets/indicator/IndicatorWidget.
 import SwitchWidget from '@/components/iot/widgets/switch/SwitchWidget.vue'
 import ButtonWidgetComponent from '@/components/iot/widgets/button/ButtonWidgetComponent.vue'
 import CardContainer from '@/components/shared/CardContainer.vue'
-import { useAuth } from '@/composables/useAuth'
+
 
 definePageMeta({
   layout: 'iot',
@@ -35,28 +34,16 @@ useHead({
   ],
 })
 
-const { user } = useAuth()
 const { deviceSelected } = useDevice()
 const array = ref<Widget[]>()
 
-onMounted(() => {
-  startMqttClient()
-})
-
-onUnmounted(() => {
-  eventBus.off('mqtt-send')
-  client.value!.end(false, () => {
-    console.log('MQTT client disconnected')
-  })
-})
-
 watch(
-  () => deviceSelected.value?.template.widgets,
+  () => deviceSelected.value?.template?.widgets,
   () => {
     array.value = deviceSelected.value?.template.widgets.filter((w) => !w.multi)
   },
   { immediate: true }
-)
+  )
 
 const fixWidget = (widget: Widget) => {
   const widgetCopy = JSON.parse(JSON.stringify(widget))
@@ -74,111 +61,6 @@ const fixWidget = (widget: Widget) => {
   return widgetCopy
 }
 
-interface Connection {
-  host: string
-  port: any
-  prefix: string
-  username: string
-  password: string
-  endpoint: string
-  clean: boolean
-  connectTimeout: number
-  reconnectPeriod: number
-  clientId: string
-}
-
-const connection = ref<Connection>({
-  host: config.MQTT_HOST,
-  port: config.MQTT_PORT,
-  prefix: config.MQTT_PREFIX,
-  username: '',
-  password: '',
-  endpoint: '/mqtt',
-  clean: true,
-  connectTimeout: 4000,
-  reconnectPeriod: 4000,
-  clientId: `web_${user.value.userData.name}_${Math.random()
-    .toString(16)
-    .substring(2, 8)}`,
-})
-
-const retryTimes = ref(0)
-
-const client = ref<MqttClient>()
-
-const connectUrl = `${connection.value.prefix}${connection.value.host}`
-const startMqttClient = async () => {
-  try {
-    const credentials: any = await getMqttCredentials()
-    connection.value = {
-      ...connection.value,
-      username: credentials.username,
-      password: credentials.password,
-    }
-    client.value = connect(connectUrl, connection.value)
-
-    // MQTT CONNECTION SUCCESS
-    client.value.on('connect', () => {
-      // SDATA SUBSCRIBE
-      console.log('MQTT connected')
-      client.value!.subscribe(`${user.value.userData.plantId}/+/+/indicator`, {
-        qos: 0,
-      })
-    })
-
-    client.value.on('error', (error: any) => {
-      console.log('Connection failed', error)
-    })
-
-    client.value.on('reconnect', handleOnReConnect)
-
-    client.value.on('disconnect', (error: any) => {
-      console.log('MQTT disconnect EVENT FIRED:', error)
-    })
-
-    client.value.on('message', (topic: string, payload: any) => {
-      const topicArray = topic.split('/')
-      const plantId = topicArray[0]
-      const dId = topicArray[1]
-      const variable = topicArray[2]
-      const value = JSON.parse(payload.toString())
-      const deviceName = topicArray[3]
-
-      const data = {
-        plantId,
-        dId,
-        variable,
-        value,
-        deviceName,
-      }
-      eventBus.emit(
-        `${data.plantId}/${data.dId}/${data.variable}/sdata`,
-        data.value
-      )
-    })
-
-    eventBus.on('mqtt-send', (toSend: any) => {
-      client.value!.publish(toSend.topic, toSend.payload.value)
-    })
-  } catch (error) {
-    console.log('Reconectando...')
-  }
-
-  function handleOnReConnect() {
-    console.log('reconnecting')
-    retryTimes.value += 1
-    const MAX_RETRY_TIMES = 5
-    if (retryTimes.value > MAX_RETRY_TIMES) {
-      try {
-        client.value!.end()
-        startMqttClient()
-      } catch (error) {
-        console.log('error', error)
-      }
-    }
-  }
-}
-
 const { socket } = useSocket()
 
 onUnmounted(() => {
@@ -194,7 +76,7 @@ onUnmounted(() => {
         <h1
           class="text-2xl text-center text-gray-500 dark:text-white font-bold"
         >
-          {{ deviceSelected?.plantName }}
+          {{ deviceSelected?.client.plants[0].name }}
         </h1>
       </template>
     </CardContainer>
