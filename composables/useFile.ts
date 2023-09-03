@@ -51,7 +51,7 @@ const getCertification = async (): Promise<File[]> => {
 }
 
 const downloadFile = async (id: string): Promise<any> => {
-  const res = await $fetch<File[]>(`${config.BASE_URL_API}/download/${id}`, {
+  const res = await $fetch<File[]>(`${config.BASE_URL_API}/files/users/${id}`, {
     headers: {
       Authorization: `Bearer ${user.value.token}`,
     },

@@ -70,8 +70,8 @@ const getUserData = async () => {
     chartTimeAgo: hour.value,
   }
   try {
-    const { data, totalizator } = await fetchData(params)
-    Totalizator.value = totalizator?.value
+    const { data } = await fetchData(params)
+    Totalizator.value = data[data.length - 1].totalizator
     const aux = data.slice(-5)
     const sum = aux.reduce((a: number, b: { value: number }) => a + b.value, 0)
     const promedio = sum / aux.length

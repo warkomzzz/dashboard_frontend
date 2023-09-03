@@ -70,7 +70,6 @@ export default defineNuxtConfig({
     Disallow: '',
     Sitemap: 'https://i3.ingelsa-chile.cl/sitemap.xml',
   },
-
   // Config mqtt for browser in nuxt 3
   //
   vite: {
@@ -98,6 +97,10 @@ export default defineNuxtConfig({
         plugins: [nodePolyfills()],
       }
     }
+  },
+
+  devServer: {
+    port: 3001,
   },
 
   runtimeConfig: {
