@@ -10,7 +10,6 @@ interface Props {
   files: File[] | [] | undefined
   title?: string
 }
-const activeName = ref(0)
 const props = defineProps<Props>()
 const { fileDownloadMutation } = useFile()
 
@@ -89,7 +88,7 @@ const donwloadFile = async (id: string, filename: string) => {
     </div>
     <CardContainer class="w-[80%] mx-auto" :title="props.title">
       <template #main>
-        <el-collapse v-if="props.files?.length > 0" v-model="activeName">
+        <el-collapse v-if="props.files?.length > 0">
           <el-collapse-item
             v-for="(category, idx) in categories"
             :key="category"
