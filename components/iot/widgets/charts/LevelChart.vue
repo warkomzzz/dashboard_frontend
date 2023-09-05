@@ -3,7 +3,7 @@
 class="px-0 bg-slate-500 h-min flex flex-col items-center justify-center"
     :title="`${props.config.variableFullName}`">
     <template #main>
-  <v-chart class="h-80 w-[300px]" :option="option" autoresize />
+  <v-chart class="h-60 w-[175px]" :option="option" autoresize />
   </template>
   </CardContainer>
 </template>
@@ -73,7 +73,6 @@ onUnmounted(() => {
 })
 
 const updateChart: Handler = (value) => {
-  console.log('updateChart', value)
   option.value.series[0].data[0].value = value.value
 }
 
@@ -135,8 +134,8 @@ const option = ref({
   grid: {
     top: 'center',
     show: false,
-    width: 250,
-    height: 250
+    width: 150,
+    height: 150
   },
   markLine: {
     z: -100
@@ -154,7 +153,7 @@ const option = ref({
 
       data: [
         {
-          value: 144,
+          value: null,
           symbol: symbols[0]
         }
       ],
@@ -181,7 +180,7 @@ const option = ref({
 watch(props.config, () => {
   bodyMax.value = +props.config.yAxismax
   option.value.legend.data = [props.config.variableFullName]
-  option.value.xAxis.data = [props.config.unit]
+  option.value.xAxis.data = [+props.config.unit]
 }, { immediate: true })
 
 </script>

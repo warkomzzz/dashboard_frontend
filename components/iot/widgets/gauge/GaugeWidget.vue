@@ -8,6 +8,7 @@ import {
   LegendComponent,
 } from 'echarts/components';
 import VChart, { THEME_KEY } from 'vue-echarts';
+import { Handler } from 'mitt';
 import CardContainer from '~~/components/shared/CardContainer.vue';
 
 use([
@@ -59,7 +60,6 @@ onUnmounted(() => {
 })
 
 const updateChart: Handler = (value) => {
-  console.log('updateChart', value)
   option.value.series[0].data[0].value = value.value
 }
 
@@ -93,11 +93,12 @@ const option = ref({
       },
       detail: {
         valueAnimation: true,
-        formatter: '{value}'
+        formatter: '{value}',
+        fontSize: 20,
       },
       data: [
         {
-          value: 50,
+          value: null,
           name: props.config.unit
         }
       ],
@@ -115,7 +116,7 @@ const option = ref({
 class="px-0 bg-slate-500 h-min flex flex-col items-center justify-center"
     :title="`${props.config.variableFullName}`">
     <template #main>
-      <v-chart class="h-80" :option="option" autoresize/>
+      <v-chart class="h-60" :option="option" autoresize/>
     </template>
   </CardContainer>
 </template>
