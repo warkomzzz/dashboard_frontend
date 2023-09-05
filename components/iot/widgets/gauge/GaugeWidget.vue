@@ -60,7 +60,7 @@ onUnmounted(() => {
 })
 
 const updateChart: Handler = (value) => {
-  option.value.series[0].data[0].value = value.value
+  option.value.series[0].data[0].value = (+value.value).toFixed(1)
 }
 
 const getUserData = async () => {
@@ -72,7 +72,7 @@ const getUserData = async () => {
   try {
     const { data } = await fetchData(params)
     data.forEach((item: any) => {
-      option.value.series[0].data[0].value = item.value
+      option.value.series[0].data[0].value = item.value.toFixed(1)
     })
   } catch (error) {
     console.log('Reconectando...')
