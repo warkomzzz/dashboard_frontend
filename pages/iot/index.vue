@@ -210,7 +210,7 @@ onUnmounted(() => {
           class="relative"
           :class="
             widget.widget === 'numberchart' ||
-            widget.widget === 'multinumberchart'
+            widget.widget === 'multinumberchart' || widget.widget === 'gauge' || widget.widget === 'value' || widget.widget === 'level'
               ? width
               : widget.widget === 'button'
               ? 'col-span-2'
@@ -228,6 +228,18 @@ onUnmounted(() => {
             v-if="widget.widget === 'multinumberchart'"
             :config="fixWidget(widget)"
             :widgets="widget.array"
+          />
+          <IotWidgetsGaugeWidget
+            v-if="widget.widget === 'gauge'"
+            :config="fixWidget(widget)"
+          />
+          <IotWidgetsChartsLevelChart
+            v-if="widget.widget === 'level'"
+            :config="fixWidget(widget)"
+          />
+          <IotWidgetsValueWidget
+            v-if="widget.widget === 'value'"
+            :config="fixWidget(widget)"
           />
           <indicatorWidget
             v-if="widget.widget === 'indicator'"
