@@ -73,7 +73,7 @@ onUnmounted(() => {
 })
 
 const updateChart: Handler = (value) => {
-  option.value.series[0].data[0].value = (+value.value).toFixed(2)
+  option.value.series[0].data[0].value = value.value.toFixed(2)
 }
 
 const getUserData = async () => {
