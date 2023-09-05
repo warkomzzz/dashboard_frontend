@@ -18,8 +18,6 @@ definePageMeta({
   middleware: ['authentication', 'has-iot'],
 })
 
-const width = ref('col-span-2 row-span-2')
-
 useHead({
   title: 'IoT',
   meta: [
@@ -103,7 +101,24 @@ const connection = ref<Connection>({
 })
 
 const retryTimes = ref(0)
-
+const screens = [
+  {
+    name: 'Pantalla 1',
+    value: '1',
+  },
+  {
+    name: 'Pantalla 2',
+    value: '2',
+  },
+  {
+    name: 'Pantalla 3',
+    value: '3',
+  },
+  {
+    name: 'Pantalla 4',
+    value: '4',
+  }
+]
 const client = ref<MqttClient>()
 
 const connectUrl = `${connection.value.prefix}${connection.value.host}`
@@ -189,19 +204,24 @@ onUnmounted(() => {
 
 <template>
   <div class="w-full flex flex-col">
-    <CardContainer class="pt-1">
-      <template #main>
-        <h1
-          class="text-2xl text-center text-gray-500 dark:text-white font-bold"
-        >
-          {{ deviceSelected?.plantName }}
-        </h1>
-      </template>
-    </CardContainer>
+    <div v-if="user.userData.barco" class="bg-darkCard mb-4 p-2 rounded-xl">
+      <el-select
+        filterable
+        placeholder="Seleccione Pantalla"
+        class="w-full"
+      >
+        <el-option
+          v-for="item in screens"
+          :key="item.value"
+          :label="item.name"
+          :value="item"
+        />
+      </el-select>
+    </div>
     <draggabble
       v-model="array"
       tag="div"
-      class="w-full grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-6 auto-rows-auto gap-4 mt-4"
+      class="w-full grid grid-cols-2 sm:grid-cols-9 xl:grid-cols-12 auto-rows-auto gap-4"
       item-key="variable"
       handle=".handle"
     >
@@ -210,10 +230,12 @@ onUnmounted(() => {
           class="relative"
           :class="
             widget.widget === 'numberchart' ||
-            widget.widget === 'multinumberchart' || widget.widget === 'gauge' || widget.widget === 'level'
-              ? width
+            widget.widget === 'multinumberchart'
+              ? 'col-span-4 row-span-3'
+              : widget.widget === 'gauge' || widget.widget === 'level'
+              ? 'col-span-4 sm:col-span-3  xl:col-span-3 row-span-2'
               : widget.widget === 'button' || widget.widget === 'value'
-              ? 'col-span-2 row-span-1'
+              ? 'col-span-4 sm:col-span-2 row-span-1'
               : widget.widget === 'video'
               ? 'col-span-2 xl:col-start-2 xl:col-span-4'
               : null
