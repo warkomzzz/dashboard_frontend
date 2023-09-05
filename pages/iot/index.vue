@@ -18,7 +18,7 @@ definePageMeta({
   middleware: ['authentication', 'has-iot'],
 })
 
-const width = ref('col-span-2')
+const width = ref('col-span-2 row-span-2')
 
 useHead({
   title: 'IoT',
@@ -201,7 +201,7 @@ onUnmounted(() => {
     <draggabble
       v-model="array"
       tag="div"
-      class="w-full grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-6 gap-4 mt-4"
+      class="w-full grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-6 auto-rows-auto gap-4 mt-4"
       item-key="variable"
       handle=".handle"
     >
@@ -210,10 +210,10 @@ onUnmounted(() => {
           class="relative"
           :class="
             widget.widget === 'numberchart' ||
-            widget.widget === 'multinumberchart'
+            widget.widget === 'multinumberchart' || widget.widget === 'gauge' || widget.widget === 'level'
               ? width
-              : widget.widget === 'button'
-              ? 'col-span-2'
+              : widget.widget === 'button' || widget.widget === 'value'
+              ? 'col-span-2 row-span-1'
               : widget.widget === 'video'
               ? 'col-span-2 xl:col-start-2 xl:col-span-4'
               : null
@@ -228,6 +228,18 @@ onUnmounted(() => {
             v-if="widget.widget === 'multinumberchart'"
             :config="fixWidget(widget)"
             :widgets="widget.array"
+          />
+          <IotWidgetsGaugeWidget
+            v-if="widget.widget === 'gauge'"
+            :config="fixWidget(widget)"
+          />
+          <IotWidgetsChartsLevelChart
+            v-if="widget.widget === 'level'"
+            :config="fixWidget(widget)"
+          />
+          <IotWidgetsValueWidget
+            v-if="widget.widget === 'value'"
+            :config="fixWidget(widget)"
           />
           <indicatorWidget
             v-if="widget.widget === 'indicator'"

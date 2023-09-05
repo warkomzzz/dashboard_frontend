@@ -30,7 +30,6 @@ const props = defineProps<Props>()
 const colorButtonOne = ref('green')
 const colorButtonTwo = ref('red')
 const { user } = useAuth()
-
 switch (props.config.fontColorOne) {
   case '#e14dca':
     colorButtonOne.value = 'red'
