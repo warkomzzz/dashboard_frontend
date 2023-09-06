@@ -9,7 +9,7 @@
       >
           {{ value?.toFixed(2) ?? '---' }}
         </h1>
-      <span class="text-2xl font-semibold text-transparent bg-clip-text bg-gradient-to-r text-slate-400 mb-4">{{ props.config.unit }}</span>
+      <span class="text-2xl font-semibold text-slate-400 mb-4">{{ props.config.unit }}</span>
     </template>
   </CardContainer>
 </template>

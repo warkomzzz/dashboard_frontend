@@ -204,7 +204,7 @@ onUnmounted(() => {
 
 <template>
   <div class="w-full flex flex-col">
-    <div v-if="user.userData.barco" class="bg-darkCard mb-4 p-2 rounded-xl">
+    <div v-if="user.userData.barco" class="bg-white dark:bg-darkCard mb-4 p-2 rounded-xl">
       <el-select
         filterable
         placeholder="Seleccione Pantalla"
