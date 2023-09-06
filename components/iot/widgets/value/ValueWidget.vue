@@ -5,11 +5,11 @@
   >
     <template #main>
       <h1
-        class="text-4xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-[#026688] to-[#f3c675] mb-4"
+        class="text-4xl font-semibold text-slate-400 mb-4"
       >
-          {{ value ?? '---' }}
+          {{ value?.toFixed(2) ?? '---' }}
         </h1>
-      <span class="text-2xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-[#026688] to-[#f3c675] mb-4">{{ props.config.unit }}</span>
+      <span class="text-2xl font-semibold text-transparent bg-clip-text bg-gradient-to-r text-slate-400 mb-4">{{ props.config.unit }}</span>
     </template>
   </CardContainer>
 </template>
@@ -59,7 +59,7 @@ onUnmounted(() => {
 })
 
 const updateChart: Handler = (data) => {
-  value.value = data.value
+  value.value = +data.value.toFixed(2)
 }
 
 const getUserData = async () => {
@@ -70,9 +70,7 @@ const getUserData = async () => {
   }
   try {
     const { data } = await fetchData(params)
-    data.forEach((item: any) => {
-      value.value = item.value
-    })
+    value.value = +data[data.length -1].value.toFixed(2)
   } catch (error) {
     console.log('Reconectando...')
   }
