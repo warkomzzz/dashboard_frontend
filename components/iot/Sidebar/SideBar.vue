@@ -14,7 +14,7 @@
       <ul class="mt-5 block list-none">
         <sidenav-items />
       </ul>
-      <div class="self-center absolute bottom-3">
+      <div class="self-center absolute bottom-9">
         <el-switch
           v-model:model-value="theme"
           :active-icon="Moon"
@@ -25,6 +25,9 @@
           style="--el-switch-on-color: #000; --el-switch-off-color: none"
         />
       </div>
+      <span class="absolute bottom-0 right-11 mb-3 text-xs text-gray-500">
+        INGELSA DATA I3 v2.1.0
+      </span>
     </div>
   </aside>
 </template>

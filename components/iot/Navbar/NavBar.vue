@@ -83,7 +83,7 @@ const toggle = inject('toggle')
             <h3
               class="text-xl dark:text-white text-gray-500 font-extrabold text-center"
             >
-              INGELSA DATA I3 V2.1
+              {{ deviceSelected?.plantName.toUpperCase() }}
             </h3>
           </div>
         </div>

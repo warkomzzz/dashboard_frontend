@@ -1,8 +1,7 @@
-import { NodeGlobalsPolyfillPlugin } from '@esbuild-plugins/node-globals-polyfill'
-import nodePolyfills from "rollup-plugin-polyfill-node"
-import es from 'element-plus/dist/locale/es.mjs';
-
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { NodeGlobalsPolyfillPlugin } from '@esbuild-plugins/node-globals-polyfill'
+import nodePolyfills from "rollup-plugin-polyfill-node"// https://nuxt.com/docs/api/configuration/nuxt-config
+
 export default defineNuxtConfig({
   ssr: false,
   // Global page headers: https://go.nuxtjs.dev/config-head
@@ -70,8 +69,7 @@ export default defineNuxtConfig({
     Disallow: '',
     Sitemap: 'https://i3.ingelsa-chile.cl/sitemap.xml',
   },
-  // Config mqtt for browser in nuxt 3
-  //
+
   vite: {
     resolve: {
       alias: {
@@ -96,11 +94,7 @@ export default defineNuxtConfig({
       rollupOptions: {
         plugins: [nodePolyfills()],
       }
-    }
-  },
-
-  devServer: {
-    port: 3001,
+    },
   },
 
   runtimeConfig: {

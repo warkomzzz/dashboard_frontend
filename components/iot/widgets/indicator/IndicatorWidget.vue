@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Handler } from 'mitt';
 import CardContainer from '@/components/shared/CardContainer.vue'
 import eventBus from '~~/utils/eventBus'
 import IconComponent from '@/components/iot/IconComponent.vue'
@@ -20,19 +21,32 @@ interface Props {
 }
 
 const props = defineProps<Props>()
-
+const { user } = useAuth()
 const topic = `${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`
 const value = ref(false)
-const handleEvent = (event) => {
-  value.value = event
+const handleEvent: Handler = (data: any) => {
+  console.log(data)
+  value.value = data?.value
 }
 
-onMounted(() => {
+onMounted(async () => {
   eventBus.on(topic, handleEvent)
+  await getState(props.config.selectedDevice.dId, props.config.variable)
 })
 onUnmounted(() => {
   eventBus.off(topic)
 })
+const getState = async (dId: string, variable: string) => {
+  const state = await $fetch<{ value: number }>(
+    `${config.BASE_URL_API}/datas/users/state?dId=${dId}&variable=${variable}`,
+    {
+      headers: {
+        token: user.value.token,
+      },
+    }
+  )
+  value.value = state?.value === 1
+}
 </script>
 
 <template>
@@ -45,7 +59,7 @@ onUnmounted(() => {
       <IconComponent
         :icon="props.config.icon"
         size="40"
-        :color="props.config.fontColor"
+        :color="value ? props.config.fontColor : '#67748E'"
       />
     </template>
   </CardContainer>

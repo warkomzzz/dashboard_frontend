@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import draggabble from 'vuedraggable'
 import { IconDragDrop } from '@tabler/icons-vue'
-import Swal from 'sweetalert2'
 import { Widget } from '@/interfaces/device'
 import { useDevice } from '@/composables/useDevice'
 import rtnumberchart from '@/components/iot/widgets/charts/AdminChart.vue'
@@ -9,15 +8,12 @@ import MultiChart from '@/components/iot/widgets/charts/MultiChart.vue'
 import indicatorWidget from '@/components/iot/widgets/indicator/IndicatorWidget.vue'
 import SwitchWidget from '@/components/iot/widgets/switch/SwitchWidget.vue'
 import ButtonWidgetComponent from '@/components/iot/widgets/button/ButtonWidgetComponent.vue'
-import CardContainer from '@/components/shared/CardContainer.vue'
-
+import { useAuth } from '@/composables/useAuth'
 
 definePageMeta({
   layout: 'iot',
   middleware: ['authentication', 'has-iot'],
 })
-
-const width = ref('col-span-2')
 
 useHead({
   title: 'IoT',
@@ -61,6 +57,25 @@ const fixWidget = (widget: Widget) => {
   return widgetCopy
 }
 
+const screens = [
+  {
+    name: 'Pantalla 1',
+    value: '1',
+  },
+  {
+    name: 'Pantalla 2',
+    value: '2',
+  },
+  {
+    name: 'Pantalla 3',
+    value: '3',
+  },
+  {
+    name: 'Pantalla 4',
+    value: '4',
+  }
+]
+
 const { socket } = useSocket()
 
 onUnmounted(() => {
@@ -71,19 +86,24 @@ onUnmounted(() => {
 
 <template>
   <div class="w-full flex flex-col">
-    <CardContainer class="pt-1">
-      <template #main>
-        <h1
-          class="text-2xl text-center text-gray-500 dark:text-white font-bold"
-        >
-          {{ deviceSelected?.client.plants[0].name }}
-        </h1>
-      </template>
-    </CardContainer>
+    <div v-if="user.userData.barco" class="bg-white dark:bg-darkCard mb-4 p-2 rounded-xl">
+      <el-select
+        filterable
+        placeholder="Seleccione Pantalla"
+        class="w-full"
+      >
+        <el-option
+          v-for="item in screens"
+          :key="item.value"
+          :label="item.name"
+          :value="item"
+        />
+      </el-select>
+    </div>
     <draggabble
       v-model="array"
       tag="div"
-      class="w-full grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-6 gap-4 mt-4"
+      class="w-full grid grid-cols-4 sm:grid-cols-9 xl:grid-cols-12 auto-rows-auto gap-4"
       item-key="variable"
       handle=".handle"
     >
@@ -93,11 +113,13 @@ onUnmounted(() => {
           :class="
             widget.widget === 'numberchart' ||
             widget.widget === 'multinumberchart'
-              ? width
-              : widget.widget === 'button'
-              ? 'col-span-2'
+              ? 'col-span-4 row-span-3'
+              : widget.widget === 'gauge' || widget.widget === 'level'
+              ? 'col-span-4 sm:col-span-3  xl:col-span-3 row-span-2'
+              : widget.widget === 'button' || widget.widget === 'value' || widget.widget === 'indicator' || widget.widget === 'switch'
+              ? 'col-span-4 sm:col-span-2 row-span-1'
               : widget.widget === 'video'
-              ? 'col-span-2 xl:col-start-2 xl:col-span-4'
+              ? 'col-span-4 sm:col-span-9 xl:col-start-3 xl:col-span-8'
               : null
           "
         >
@@ -111,11 +133,23 @@ onUnmounted(() => {
             :config="fixWidget(widget)"
             :widgets="widget.array"
           />
+          <IotWidgetsGaugeWidget
+            v-if="widget.widget === 'gauge'"
+            :config="fixWidget(widget)"
+          />
+          <IotWidgetsChartsLevelChart
+            v-if="widget.widget === 'level'"
+            :config="fixWidget(widget)"
+          />
+          <IotWidgetsValueWidget
+            v-if="widget.widget === 'value'"
+            :config="fixWidget(widget)"
+          />
           <indicatorWidget
             v-if="widget.widget === 'indicator'"
             :config="fixWidget(widget)"
           />
-          <SwitchWidget v-if="widget.widget === 'switch'" :config="widget" />
+          <SwitchWidget v-if="widget.widget === 'switch'" :config="fixWidget(widget)" />
           <ButtonWidgetComponent
             v-if="widget.widget === 'button'"
             :config="fixWidget(widget)"

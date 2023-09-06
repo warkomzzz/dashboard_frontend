@@ -3,8 +3,22 @@ import es from 'element-plus/dist/locale/es.mjs'
 import 'element-plus/theme-chalk/dark/css-vars.css'
 import { connect } from 'mqtt'
 import DashboardLayout from '@/components/iot/Layout.vue'
+import { useSocket } from '@/composables/useSocket'
 import { useAuth } from '@/composables/useAuth'
 const { user } = useAuth()
+
+interface Connection {
+  host: string
+  port: any
+  prefix: string
+  username: string
+  password: string
+  endpoint: string
+  clean: boolean
+  connectTimeout: number
+  reconnectPeriod: number
+  clientId: string
+}
 
 onMounted(() => {
   startMqttClient()
@@ -17,23 +31,35 @@ onUnmounted(() => {
   })
 })
 
-const connection = ref<any>({
-  username: 'user',
-  password: '1234',
+const connection = ref<Connection>({
+  host: config.MQTT_HOST,
+  port: config.MQTT_PORT,
+  prefix: config.MQTT_PREFIX,
+  username: '',
+  password: '',
+  endpoint: '/mqtt',
+  clean: true,
+  connectTimeout: 4000,
+  reconnectPeriod: 4000,
   clientId: `web_${user.value.userData.name}_${Math.random()
     .toString(16)
-    .substr(2, 8)}`,
+    .substring(2, 8)}`,
 })
 
 const retryTimes = ref(0)
 
-const client = ref<any>()
+const client = ref<MqttClient>()
 
-const connectUrl = 'wss://b01cec7e.ala.us-east-1.emqxsl.com:8084/mqtt'
+const connectUrl = `${connection.value.prefix}${connection.value.host}`
 
-const startMqttClient = () => {
+const startMqttClient = async () => {
   try {
-    /* const credentials: any = await getMqttCredentials() */
+    const credentials: any = await getMqttCredentials()
+    connection.value = {
+      ...connection.value,
+      username: credentials.username,
+      password: credentials.password,
+    }
     client.value = connect(connectUrl, connection.value)
 
     // MQTT CONNECTION SUCCESS
@@ -77,11 +103,9 @@ const startMqttClient = () => {
     })
 
     eventBus.on('mqtt-send', (toSend: any) => {
-      console.log('toSend', toSend)
       client.value!.publish(toSend.topic, toSend.payload.value)
     })
   } catch (error) {
-    console.log('error', error)
     console.log('Reconectando...')
   }
 
@@ -99,6 +123,7 @@ const startMqttClient = () => {
     }
   }
 }
+
 </script>
 
 <template>
