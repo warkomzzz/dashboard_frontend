@@ -1,4 +1,6 @@
-// https://nuxt.com/docs/api/configuration/nuxt-config
+import { NodeGlobalsPolyfillPlugin } from '@esbuild-plugins/node-globals-polyfill'
+import nodePolyfills from "rollup-plugin-polyfill-node"// https://nuxt.com/docs/api/configuration/nuxt-config
+
 export default defineNuxtConfig({
   ssr: false,
   // Global page headers: https://go.nuxtjs.dev/config-head
@@ -66,6 +68,34 @@ export default defineNuxtConfig({
     Disallow: '',
     Sitemap: 'https://i3.ingelsa-chile.cl/sitemap.xml',
   },
+
+  vite: {
+    resolve: {
+      alias: {
+        util: 'util/',
+        url: 'url/',
+      }
+    },
+    optimizeDeps: {
+      esbuildOptions: {
+        define: {
+          global: 'globalThis',
+        },
+        plugins: [
+          NodeGlobalsPolyfillPlugin({
+            buffer: true,
+            process: true,
+          })
+        ]
+      }
+    },
+    build: {
+      rollupOptions: {
+        plugins: [nodePolyfills()],
+      }
+    }
+  },
+
 
   runtimeConfig: {
     public: {
