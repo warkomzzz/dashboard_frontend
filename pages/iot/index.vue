@@ -118,7 +118,7 @@ onUnmounted(() => {
               ? 'col-span-4 row-span-3'
               : widget.widget === 'gauge' || widget.widget === 'level'
               ? 'col-span-4 sm:col-span-3  xl:col-span-3 row-span-2'
-              : widget.widget === 'button' || widget.widget === 'value'
+              : widget.widget === 'button' || widget.widget === 'value' || widget.widget === 'indicator' || widget.widget === 'switch'
               ? 'col-span-4 sm:col-span-2 row-span-1'
               : widget.widget === 'video'
               ? 'col-span-4 sm:col-span-9 xl:col-start-3 xl:col-span-8'
@@ -151,7 +151,7 @@ onUnmounted(() => {
             v-if="widget.widget === 'indicator'"
             :config="fixWidget(widget)"
           />
-          <SwitchWidget v-if="widget.widget === 'switch'" :config="widget" />
+          <SwitchWidget v-if="widget.widget === 'switch'" :config="fixWidget(widget)" />
           <ButtonWidgetComponent
             v-if="widget.widget === 'button'"
             :config="fixWidget(widget)"
