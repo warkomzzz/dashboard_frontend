@@ -83,7 +83,7 @@ const toggle = inject('toggle')
             <h3
               class="text-xl dark:text-white text-gray-500 font-extrabold text-center"
             >
-              {{ deviceSelected?.plantName.toUpperCase() }}
+              {{ deviceSelected?.client.plants[0].name.toUpperCase() }}
             </h3>
           </div>
         </div>

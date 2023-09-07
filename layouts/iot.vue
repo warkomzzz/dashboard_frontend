@@ -3,7 +3,6 @@ import es from 'element-plus/dist/locale/es.mjs'
 import 'element-plus/theme-chalk/dark/css-vars.css'
 import { connect } from 'mqtt'
 import DashboardLayout from '@/components/iot/Layout.vue'
-import { useSocket } from '@/composables/useSocket'
 import { useAuth } from '@/composables/useAuth'
 const { user } = useAuth()
 
@@ -52,13 +51,12 @@ const client = ref<MqttClient>()
 
 const connectUrl = `${connection.value.prefix}${connection.value.host}`
 
-const startMqttClient = async () => {
+const startMqttClient = () => {
   try {
-    const credentials: any = await getMqttCredentials()
     connection.value = {
       ...connection.value,
-      username: credentials.username,
-      password: credentials.password,
+      username: user.value.userData.client.plants[0].username,
+      password: user.value.userData.client.plants[0].password,
     }
     client.value = connect(connectUrl, connection.value)
 

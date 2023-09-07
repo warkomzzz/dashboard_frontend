@@ -53,7 +53,7 @@ export const useAuth = () => {
         user.value = { token, userData }
       }
     } catch (error) {
-      console.log(error)
+      logout()
     }
   }
 

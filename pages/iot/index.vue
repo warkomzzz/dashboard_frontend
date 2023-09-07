@@ -33,6 +33,7 @@ useHead({
 const { deviceSelected } = useDevice()
 const array = ref<Widget[]>()
 
+const { user } = useAuth()
 watch(
   () => deviceSelected.value?.template?.widgets,
   () => {
