@@ -17,7 +17,7 @@ export const useAuth = () => {
     const res = await $fetch<UserData>(`${config.BASE_URL_API}/auth/user`, {
       method: 'PATCH',
       headers: {
-        token: user.value.token,
+        Authorization: `Bearer ${user.value.token}`,
       },
       body: userEdited,
     })
@@ -44,7 +44,7 @@ export const useAuth = () => {
     try {
       const res = await $fetch<Auth>(`${config.BASE_URL_API}/auth/token`, {
         headers: {
-          token: user.value.token,
+          Authorization: `Bearer ${user.value.token}`,
         },
       })
       if (res) {

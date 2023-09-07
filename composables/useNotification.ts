@@ -11,7 +11,7 @@ const getNotifications = async (): Promise<Notification[]> => {
     `${config.BASE_URL_API}/notifications`,
     {
       headers: {
-        token: user.value.token,
+        Authorization: `Bearer ${user.value.token}`,
       },
     }
   )
@@ -24,7 +24,7 @@ const readNotification = async (nId: ID): Promise<Notification> => {
     {
       method: 'PATCH',
       headers: {
-        token: user.value.token,
+        Authorization: `Bearer ${user.value.token}`,
       },
       body: { notifId: nId },
     }

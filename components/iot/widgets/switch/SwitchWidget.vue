@@ -2,7 +2,6 @@
 import { Handler } from 'mitt';
 import CardContainer from '@/components/shared/CardContainer.vue'
 import IconComponent from '@/components/iot/IconComponent.vue'
-import { ref } from 'vue';
 interface Props {
   config: {
     selectedDevice: {
@@ -54,7 +53,7 @@ const getState = async (dId: string, variable: string) => {
     `${config.BASE_URL_API}/datas/users/state?dId=${dId}&variable=${variable}`,
     {
       headers: {
-        token: user.value.token,
+        Authorization: `Bearer ${user.value.token}`,
       },
     }
   )

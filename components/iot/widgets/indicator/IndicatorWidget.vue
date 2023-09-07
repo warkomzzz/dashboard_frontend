@@ -41,7 +41,7 @@ const getState = async (dId: string, variable: string) => {
     `${config.BASE_URL_API}/datas/users/state?dId=${dId}&variable=${variable}`,
     {
       headers: {
-        token: user.value.token,
+        Authorization: `Bearer ${user.value.token}`,
       },
     }
   )

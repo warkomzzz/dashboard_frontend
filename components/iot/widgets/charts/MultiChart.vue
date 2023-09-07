@@ -189,9 +189,9 @@ const getUserData = async (
       chartTimeAgo,
     }
     try {
-      const { data, totalizator } = await fetchData(params)
+      const { data } = await fetchData(params)
       if (variable === 'multi') {
-        Totalizator.value = totalizator.value
+        Totalizator.value = data[data.length - 1].totalizator
         const aux = data.slice(-5)
         const sum = aux.reduce(
           (a: number, b: { value: number }) => a + b.value,

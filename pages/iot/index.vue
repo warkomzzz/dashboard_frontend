@@ -30,18 +30,17 @@ useHead({
   ],
 })
 
-const { user } = useAuth()
 const { deviceSelected } = useDevice()
 const array = ref<Widget[]>()
 
-
+const { user } = useAuth()
 watch(
-  () => deviceSelected.value?.template.widgets,
+  () => deviceSelected.value?.template?.widgets,
   () => {
     array.value = deviceSelected.value?.template.widgets.filter((w) => !w.multi)
   },
   { immediate: true }
-)
+  )
 
 const fixWidget = (widget: Widget) => {
   const widgetCopy = JSON.parse(JSON.stringify(widget))

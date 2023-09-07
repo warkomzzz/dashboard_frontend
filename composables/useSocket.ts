@@ -17,7 +17,7 @@ interface Data {
 export const useSocket = () => {
   const socket = io(config.BASE_URL, {
     extraHeaders: {
-      'x-token': `${user.value.token}`,
+      authorization: `${user.value.token}`,
     },
   })
 

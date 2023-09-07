@@ -114,10 +114,10 @@ const donwloadFile = async (id: string, filename: string) => {
                   {{ item }}
                 </h1>
               </template>
-              <ul v-for="file in subCategoryFilter(idx, index)" :key="file.id">
+              <ul v-for="file in subCategoryFilter(idx, index)" :key="file._id">
                 <li
                   class="cursor-pointer flex items-center hover:underline active:text-slate-600 ml-8"
-                  @click="donwloadFile(file.id, file.filename)"
+                  @click="donwloadFile(file._id, file.filename)"
                 >
                   <img
                     v-if="file.filename.includes('pdf')"

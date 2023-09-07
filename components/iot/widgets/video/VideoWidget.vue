@@ -11,6 +11,7 @@
 </template>
 
 <script setup lang="ts">
+import { Handler } from 'mitt';
 import CardContainer from '@/components/shared/CardContainer.vue'
 interface Props {
   config: {
@@ -27,14 +28,12 @@ interface Props {
   }
 }
 
-const { socket } = useSocket()
-onUnmounted(() => {
-  socket.disconnect()
+onMounted(() => {
+  eventBus.on(`${user.value.userData.plantId}/stream`, insertUrlVideoStream)
 })
+
+const insertUrlVideoStream: Handler = (data: any) => { urlStream.value = data }
 const { user } = useAuth()
 const props = defineProps<Props>()
 const urlStream = ref<string>('')
-socket.on(`${user.value.userData.plantId}/stream`, (data: string) => {
-  urlStream.value = data
-})
 </script>

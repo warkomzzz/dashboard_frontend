@@ -27,7 +27,7 @@ export const useData = () => {
         `${config.BASE_URL_API}${endpoint}`,
         {
           headers: {
-            token: user.value.token,
+            Authorization: `Bearer ${user.value.token}`,
           },
           params: {
             startTime: startTime.getTime(),
@@ -71,14 +71,14 @@ export const useData = () => {
         icon: 'error',
         confirmButtonText: 'Aceptar',
       }).then(() => {
-        logout()
+        console.log(error)
       })
     }
   }
   const fetchData = async (params: FetchDataParams) => {
     const res = await $fetch(`${config.BASE_URL_API}/data`, {
       headers: {
-        token: user.value.token,
+        Authorization: `Bearer ${user.value.token}`,
       },
       params,
     })

@@ -103,7 +103,7 @@ const logout = () => {
         style="--el-switch-on-color: #000; --el-switch-off-color: none"
       />
 
-      <NotificationList color-icon="text-white" :width="width" />
+   <!--    <NotificationList color-icon="text-white" :width="width" /> -->
 
       <span
         class="w-full rounded-lg static lg:hidden text-slate-300 p-2 text-center cursor-pointer transition-all hover:bg-slate-500/10 active:bg-slate-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"

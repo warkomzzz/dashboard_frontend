@@ -6,7 +6,7 @@ async function getMqttCredentials() {
   const res = await $fetch(`${config.BASE_URL_API}/getmqttcredentials`, {
     method: 'POST',
     headers: {
-      token: user.value.token,
+      Authorization: `Bearer ${user.value.token}`,
     },
   })
   return res
