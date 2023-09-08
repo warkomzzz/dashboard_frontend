@@ -32,6 +32,10 @@ onMounted(() => {
   eventBus.on(`${user.value.userData.plantId}/stream`, insertUrlVideoStream)
 })
 
+onUnmounted(() => {
+  eventBus.off(`${user.value.userData.plantId}/stream`, insertUrlVideoStream)
+})
+
 const insertUrlVideoStream: Handler = (data: any) => { urlStream.value = data }
 const { user } = useAuth()
 const props = defineProps<Props>()

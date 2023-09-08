@@ -1,6 +1,7 @@
 <script setup>
 import CardContainer from '@/components/shared/CardContainer.vue'
 import BaseButton from '@/components/shared/BaseButton.vue'
+import { useSocket } from '~~/composables/useSocket';
 
 definePageMeta({
   layout: 'auth',
@@ -18,7 +19,6 @@ onMounted(() => {
 })
 
 const { socket } = useSocket()
-const { user } = useAuth()
 const loadVideo = (stream) => {
   video.value.srcObject = stream
   video.value.onloadedmetadata = () => {
@@ -35,8 +35,7 @@ const showVideo = () => {
       preview.value.width,
       preview.value.height
     )
-    socket.emit(
-      `${user.value.userData.plantId}/emit/stream`,
+    socket.emit('video-stream',
       preview.value.toDataURL('image/webp')
     )
   }
@@ -46,7 +45,7 @@ const handleButton = () => {
     loadVideo(stream)
     setInterval(() => {
       showVideo()
-    }, 150)
+    }, 100)
   })
 }
 </script>
