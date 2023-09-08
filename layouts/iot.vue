@@ -56,6 +56,7 @@ const handleOnReConnect = () => {
     try {
       client.value.end();
       initData();
+      startMqttClient();
       console.log("connection maxReconnectTimes limit, stop retry");
     } catch (error) {
       console.log("handleOnReConnect catch error:", error);
