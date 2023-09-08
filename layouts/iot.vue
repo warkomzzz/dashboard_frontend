@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import es from 'element-plus/dist/locale/es.mjs'
 import 'element-plus/theme-chalk/dark/css-vars.css'
-import { connect } from 'mqtt'
+import { connect, MqttClient } from 'mqtt'
 import DashboardLayout from '@/components/iot/Layout.vue'
 import { useAuth } from '@/composables/useAuth'
 const { user } = useAuth()
@@ -19,17 +19,6 @@ interface Connection {
   clientId: string
 }
 
-onMounted(() => {
-  startMqttClient()
-})
-
-onUnmounted(() => {
-  eventBus.off('mqtt-send')
-  client.value!.end(false, () => {
-    console.log('MQTT client disconnected')
-  })
-})
-
 const connection = ref<Connection>({
   host: config.MQTT_HOST,
   port: config.MQTT_PORT,
@@ -45,14 +34,40 @@ const connection = ref<Connection>({
     .substring(2, 8)}`,
 })
 
-const retryTimes = ref(0)
+const connecting = ref(false);
+const client = ref({
+  connected: false,
+} as MqttClient);
+const subscribedSuccess = ref(false);
+const retryTimes = ref(0);
 
-const client = ref<MqttClient>()
+const initData = () => {
+  client.value = {
+    connected: false,
+  } as MqttClient;
+  retryTimes.value = 0;
+  connecting.value = false;
+  subscribedSuccess.value = false;
+};
+
+const handleOnReConnect = () => {
+  retryTimes.value += 1;
+  if (retryTimes.value > 5) {
+    try {
+      client.value.end();
+      initData();
+      console.log("connection maxReconnectTimes limit, stop retry");
+    } catch (error) {
+      console.log("handleOnReConnect catch error:", error);
+    }
+  }
+};
 
 const connectUrl = `${connection.value.prefix}${connection.value.host}`
 
 const startMqttClient = () => {
   try {
+    connecting.value = true
     connection.value = {
       ...connection.value,
       username: user.value.userData.client.plants[0].username,
@@ -60,15 +75,15 @@ const startMqttClient = () => {
     }
     client.value = connect(connectUrl, connection.value)
 
-    // MQTT CONNECTION SUCCESS
-    client.value.on('connect', () => {
+    if (client.value.on) {
+      connecting.value = false
+      client.value.on('connect', () => {
       // SDATA SUBSCRIBE
       console.log('MQTT connected')
       client.value!.subscribe(`${user.value.userData.plantId}/+/+/indicator`, {
         qos: 0,
       })
     })
-
     client.value.on('error', (error: any) => {
       console.log('Connection failed', error)
     })
@@ -103,24 +118,31 @@ const startMqttClient = () => {
     eventBus.on('mqtt-send', (toSend: any) => {
       client.value!.publish(toSend.topic, toSend.payload.value)
     })
+  }
   } catch (error) {
+    connecting.value = false;
     console.log('Reconectando...')
   }
+}
 
-  function handleOnReConnect() {
-    console.log('reconnecting')
-    retryTimes.value += 1
-    const MAX_RETRY_TIMES = 5
-    if (retryTimes.value > MAX_RETRY_TIMES) {
-      try {
-        client.value!.end()
-        startMqttClient()
-      } catch (error) {
-        console.log('error', error)
-      }
+
+onMounted(() => {
+  startMqttClient()
+})
+
+onUnmounted(() => {
+  if (client.value.connected) {
+    try {
+      eventBus.off('mqtt-send')
+      client.value!.end(false, () => {
+        initData()
+        console.log('MQTT client disconnected')
+      })
+    } catch (error) {
+      console.log('Disconnected Failed')
     }
   }
-}
+})
 
 </script>
 
