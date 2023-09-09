@@ -173,7 +173,7 @@ const getNow = () => {
       >
         <span>Totalizador</span>
         <span class="text-[#67748E] dark:text-slate-300"
-          >{{ Totalizator.toFixed(2) }} m<sup>3</sup></span
+          >{{ Totalizator.toFixed(2) ?? '---' }} m<sup>3</sup></span
         >
       </div>
     </template>
