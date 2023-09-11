@@ -37,16 +37,16 @@ watch(
   () => deviceSelected.value?.template?.widgets,
   () => {
     array.value = deviceSelected.value?.template.widgets.filter((w) => !w.multi)
+
   },
   { immediate: true }
   )
-
 const fixWidget = (widget: Widget) => {
   const widgetCopy = JSON.parse(JSON.stringify(widget))
+  widgetCopy.selectedDevice = {}
   widgetCopy.selectedDevice.dId = deviceSelected.value?.dId
   widgetCopy.selectedDevice.name = deviceSelected.value?.name
   widgetCopy.selectedDevice.plantId = deviceSelected.value?.plantId
-
   if (
     widgetCopy.widget === 'numberchart' ||
     widgetCopy.widget === 'multinumberchart'
