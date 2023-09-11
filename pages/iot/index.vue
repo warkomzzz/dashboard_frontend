@@ -103,7 +103,7 @@ onUnmounted(() => {
     <draggabble
       v-model="array"
       tag="div"
-      class="w-full grid grid-cols-4 sm:grid-cols-9 xl:grid-cols-12 auto-rows-auto gap-4"
+      class="w-full grid grid-cols-4 sm:grid-cols-12 auto-rows-auto gap-4"
       item-key="variable"
       handle=".handle"
     >
@@ -113,11 +113,11 @@ onUnmounted(() => {
           :class="
             widget.widget === 'numberchart' ||
             widget.widget === 'multinumberchart'
-              ? 'col-span-4 row-span-3'
+              ? 'col-span-4 sm:col-span-6 xl:col-span-4 row-span-3'
               : widget.widget === 'gauge' || widget.widget === 'level'
-              ? 'col-span-4 sm:col-span-3  xl:col-span-3 row-span-2'
+              ? 'col-span-4 sm:col-span-4  xl:col-span-3 row-span-2'
               : widget.widget === 'button' || widget.widget === 'value' || widget.widget === 'indicator' || widget.widget === 'switch'
-              ? 'col-span-4 sm:col-span-2 row-span-1'
+              ? 'col-span-4 sm:col-span-3 xl:col-span-2 row-span-1'
               : widget.widget === 'video'
               ? 'col-span-4 sm:col-span-9 xl:col-start-3 xl:col-span-8'
               : null

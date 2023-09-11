@@ -78,10 +78,10 @@ const sendValue = () => {
   <CardContainer
     :title="props.config.variableFullName"
     :widget="true"
-    class="h-min"
+    class="h-min items-center"
   >
     <template #main>
-      <div class="flex justify-between px-4 items-center">
+      <div class="flex justify-between px-4 items-center w-full">
 
         <IconComponent :icon="props.config.icon" size=40 :color="send ? '#08f0c1' : '#67748E'" />
         <el-switch v-model="power" :loading="loading" @change="sendValue()"/>

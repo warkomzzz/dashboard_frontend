@@ -52,8 +52,8 @@ const getState = async (dId: string, variable: string) => {
 <template>
   <CardContainer
     :title="props.config.variableFullName"
-    :widget="true"
-    class="h-min"
+    class="h-min justify-center items-center"
+
   >
     <template #main>
       <IconComponent
