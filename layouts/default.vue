@@ -31,7 +31,7 @@ onUnmounted(() => {
       <footer class="from-blue-800 h-auto w-full">
         <hr class="mb-4 border-b-1 border-blueGray-200" />
         <h3 class="pb-4 text-[#64748b] dark:text-white text-center">
-          Copyright © 2023 Ingelsa Chile 2023
+          Copyright © 2023 Ingelsa Chile.
         </h3>
       </footer>
     </div>

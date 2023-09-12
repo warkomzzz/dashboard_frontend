@@ -43,7 +43,7 @@ const total = computed(() => {
 </script>
 
 <template>
-  <CardContainer class="mt-4" title="Caudal Promedio">
+  <CardContainer class="mt-4" title="Promedio Diario">
     <template #main>
       <label class="text-sm text-gray-500"> Datos por pagina </label>
       <el-select
