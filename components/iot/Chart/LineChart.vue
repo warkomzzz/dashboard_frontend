@@ -1,160 +1,126 @@
-<template>
-  <Line ref="myChart" :data="data" :options="options" />
-</template>
-
 <script setup lang="ts">
+import { use } from 'echarts/core';
+import { CanvasRenderer } from 'echarts/renderers';
 import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Title,
-  Tooltip,
-  Legend,
-  TimeScale,
-} from 'chart.js'
-import { Line } from 'vue-chartjs'
-import { toDate } from 'date-fns'
-import 'chartjs-adapter-date-fns'
-import zoomPlugin from 'chartjs-plugin-zoom'
-interface Props {
-  ncconfig: {
-    variable: string
-    fontColor: string
-    unit: string
-    yAxismin: string
-    yAxismax: string
-  }
-  datas: {
-    x: string
-    y: number
-  }[]
-  reset: boolean,
+  TitleComponent,
+  TooltipComponent,
+  LegendComponent,
+} from 'echarts/components';
+import VChart, { THEME_KEY } from 'vue-echarts';
+import * as echarts from 'echarts';
 
+
+use([
+  CanvasRenderer,
+  TitleComponent,
+  TooltipComponent,
+  LegendComponent,
+]);
+
+interface Props {
+  config: {
+    selectedDevice: {
+      dId: string
+      name: string
+      plantId: string
+    }
+    variable: string
+    variableFullName: string
+    unit: string
+    decimalPlaces: number
+    demo: boolean,
+    yAxismin: number,
+    yAxismax: number,
+    fontColor: string,
+  },
+  datas: any
 }
+
+
 const props = defineProps<Props>()
 
-const myChart = ref()
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Title,
-  Tooltip,
-  Legend,
-  TimeScale,
-  zoomPlugin
-)
+const option = ref({
+  tooltip: {
+    trigger: 'axis',
+    axisPointer: {
+      type: 'cross',
+      snap: true,
+    },
+    position: function (pt: any) {
+      return [pt[0], '10%'];
+    }
+  },
 
-watch(() => props.reset, () => {
-  if (props.reset) {
-    myChart.value.chart.resetZoom()
-  }
-}, { immediate: true })
-const data = computed(() => ({
-  datasets: [
+  title: {
+    show: false,
+  },
+  toolbox: {
+    feature: {
+      dataZoom: {
+        yAxisIndex: 'none'
+      },
+      restore: {
+        show: false
+      },
+      saveAsImage: {
+        title: 'Guardar imagen',
+      }
+    }
+  },
+  xAxis: {
+    type: 'category',
+    boundaryGap: false,
+    data: props.datas.map((data: any) => data.x)
+  },
+  yAxis: {
+    type: 'value',
+    boundaryGap: [0, '100%']
+  },
+  dataZoom: [
     {
-      label: false,
-      backgroundColor: props.ncconfig.fontColor,
-      borderColor: props.ncconfig.fontColor,
-      hoverBackgroundColor: '#cc0000',
-      hoverBorderColor: '#cc0000',
-      data: props.datas,
-      tension: 0.1,
-      fill: false,
-      borderWidth: 1,
-      pointRadius: 1,
+      type: 'inside',
+      start: 100,
+      end: 0
     },
+    {
+      start: 10,
+      end: 0
+    }
   ],
-}))
-const options = computed(() => ({
-  maintainAspectRatio: false,
-  scales: {
-    x: {
-      type: 'time',
-      time: {
-        displayFormats: {
-          hour: 'HH:mm',
-        },
-        tooltipFormat: 'dd MMMM',
+  series: [
+    {
+      name: props.config.variableFullName,
+      type: 'line',
+      symbol: 'none',
+      sampling: 'lttb',
+      itemStyle: {
+        color: props.config.fontColor
       },
-      ticks: {
-        callback: (value: number) => {
-          const dateValue = new Date(value)
-          if (dateValue.getHours() === 0) {
-            return new Intl.DateTimeFormat('es-ES', {
-              dateStyle: 'short',
-              timeStyle: 'short',
-            }).format(dateValue)
+      areaStyle: {
+        // eslint-disable-next-line import/namespace
+        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+          {
+            offset: 0,
+            color: 'rgb(255, 158, 68)'
+          },
+          {
+            offset: 1,
+            color: props.config.fontColor
           }
-          return new Intl.DateTimeFormat('es-ES', {
-            timeStyle: 'short',
-          }).format(dateValue)
-        },
-        includeBounds: true,
-        maxRotation: 0,
-        minRotation: 0,
-        autoSkip: true,
+        ])
       },
-      grid: {
-        display: false,
-      },
-      title: {
-        display: false,
-      },
-    },
-    y: {
-      min: Number(props.ncconfig.yAxismin),
-      max: Number(props.ncconfig.yAxismax),
-    },
-  },
-  plugins: {
-    tooltip: {
-      mode: 'nearest',
-      intersect: false,
-      callbacks: {
-        title: (context: { parsed: { x: number | Date } }[]) => {
-          const dateValue = toDate(context[0].parsed.x)
-          return new Intl.DateTimeFormat('es-ES', {
-            dateStyle: 'short',
-            timeStyle: 'short',
-          }).format(dateValue)
-        },
-        label: (context: {
-          dataset: { label: string }
-          formattedValue: any
-        }) => {
-          const label = context.dataset.label || ''
-          if (label) {
-            return `${label}: ${context.formattedValue} : ${props.ncconfig.unit}`
-          }
-          return `${context.formattedValue} ${props.ncconfig.unit}`
-        },
-      },
-    },
-    zoom: {
-      zoom: {
-        wheel: {
-          enabled: true,
-        },
-        pinch: {
-          enabled: true,
-        },
-        mode: 'xy',
-      },
-      pan: {
-        enabled: true,
-        mode: 'xy',
-      },
-      reset: {
-        enabled: true,
-      },
-    },
-    legend: {
-      display: false,
-    },
-  },
-}))
+      data: props.datas.map((data: any) => data.y)
+    }
+  ]
+})
+
+watch(props, () => {
+  option.value.series[0].data = props.datas.map((data: any) => data.y)
+  option.value.xAxis.data = props.datas.map((data: any) => data.x)
+  console.log(option.value.series[0].data)
+}, { immediate: true })
 </script>
+
+<template>
+  <v-chart class="h-96" :option="option" autoresize/>
+</template>
