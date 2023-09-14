@@ -93,17 +93,10 @@ const getUserData = async () => {
 
       datas.value.push(...aux)
     })
+
   } catch (error) {
     console.log('Reconectando...')
   }
-}
-const reset = ref(false)
-const resetFunction: Handler = () => {
-  reset.value = true
-  setTimeout(() => {
-    reset.value = false
-  }, 100);
-
 }
 
 const procesAdminReceivedData: Handler = (data) => {
@@ -152,18 +145,9 @@ const getNow = () => {
           Hace {{ getTimeAgo((nowTime - time) / 1000) }}
         </span>
       </div>
-      <div class="flex w-full justify-end mr-4">
-        <BaseButton class="p-2" @click="resetFunction">
-          <template #name>
-            <span>Resetear</span>
-          </template>
-        </BaseButton>
-      </div>
       <LineChart
-        :ncconfig="props.config"
+        :config="props.config"
         :datas="datas"
-        :reset="reset"
-        class="max-h-[300px]"
       />
       <div
         class="justify-between items-center w-full text-[#67748E] dark:text-slate-300 px-4 py-2"

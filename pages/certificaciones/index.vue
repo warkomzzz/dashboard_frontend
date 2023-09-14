@@ -1,9 +1,9 @@
 <template>
-  <FileComponent :files="certifications" title="Certificaciones" />
+  <FileComponent :files="certifications" title="Certificaciones" :loading="isLoading" />
 </template>
 
 <script lang="ts" setup>
-import { useFile } from '@/composables/useFile'
+import { useCertification } from '@/composables/useCertification';
 
 definePageMeta({
   middleware: ['authentication'],
@@ -24,5 +24,5 @@ useHead({
   ],
 })
 
-const { certifications } = useFile()
+const { certifications, isLoading } = useCertification()
 </script>

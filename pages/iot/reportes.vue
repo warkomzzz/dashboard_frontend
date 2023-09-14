@@ -83,6 +83,7 @@ const configs = computed(() => {
     yAxismin: widget.value ? widget.value.yAxismin : 0,
     yAxismax: widget.value ? widget.value.yAxismax : 1000,
     unit: widget.value ? widget.value.unit : '',
+    variableFullName: widget.value ? widget.value.variableFullName : '',
     variable: widget.value ? widget.value.variable : '',
     fontColor: '#F56565',
   }
@@ -203,14 +204,7 @@ onUnmounted(() => {
       </div>
       <CardContainer class="mt-4 h-[500px]" title="Datos historicos">
         <template #main>
-          <div class="flex justify-end">
-            <BaseButton class="p-2" @click="resetFunction">
-              <template #name>
-                <span>Resetear</span>
-              </template>
-            </BaseButton>
-          </div>
-          <LineChart :ncconfig="configs" :datas="datas" class="max-h-[400px]" :reset="reset" />
+          <LineChart :config="configs" :datas="datas" class="h-[450px]" />
         </template>
       </CardContainer>
       <DataTable :columns="COLUMNS" :table-average="tableAverage" />

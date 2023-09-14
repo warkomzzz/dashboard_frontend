@@ -1,9 +1,9 @@
 <template>
-  <FileComponent :files="respaldos" title="Respaldos" />
+  <FileComponent :files="respaldos" title="Respaldos" :loading="isLoading" />
 </template>
 
 <script lang="ts" setup>
-import { useFile } from '@/composables/useFile'
+import { useRespaldo } from '@/composables/useRespaldo';
 
 definePageMeta({
   middleware: ['authentication'],
@@ -21,5 +21,5 @@ useHead({
   ],
 })
 
-const { respaldos } = useFile()
+const { respaldos, isLoading } = useRespaldo()
 </script>

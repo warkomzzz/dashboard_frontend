@@ -7,7 +7,6 @@ import MultiLineChart from '@/components/iot/Chart/MultiLineChart.vue'
 import { fetchData } from '@/utils/dataProvider'
 import { formatDate, getTimeAgo } from '@/utils/functions'
 import { useHoursStore } from '@/store/hours'
-import BaseButton from '@/components/shared/BaseButton.vue'
 import IconComponent from '@/components/iot/IconComponent.vue'
 
 type Data = {
@@ -131,58 +130,6 @@ const getUserData = async (
   variable: string,
   chartTimeAgo: number
 ) => {
-  if (props.config.demo) {
-    charts.value = [
-      {
-        ncconfig: {
-          variable: 'caudal',
-          variableFullName: 'Caudal',
-          fontColor: '#08f0c1',
-          yAxismin: '0',
-          yAxismax: '100',
-          unit: 'm3/h',
-        },
-        datas: [
-          {
-            x: '2021-11-06 23:39:30',
-            y: 50,
-          },
-          {
-            x: '2021-11-07 01:15:28',
-            y: 60,
-          },
-          {
-            x: '2021-11-08 09:00:28',
-            y: 20,
-          },
-        ],
-      },
-      {
-        ncconfig: {
-          variable: 'caudal',
-          variableFullName: 'Caudal',
-          fontColor: '#4f46e5',
-          yAxismin: '0',
-          yAxismax: '100',
-          unit: 'm3/h',
-        },
-        datas: [
-          {
-            x: '2021-11-06 23:39:30',
-            y: 12,
-          },
-          {
-            x: '2021-11-07 01:15:28',
-            y: 43,
-          },
-          {
-            x: '2021-11-08 09:00:28',
-            y: 78,
-          },
-        ],
-      },
-    ]
-  } else {
     const params = {
       dId,
       variable,
@@ -223,14 +170,6 @@ const getUserData = async (
       })
     }
   }
-}
-const reset = ref(false)
-const resetFunction = () => {
-  reset.value = true
-  setTimeout(() => {
-    reset.value = false
-  }, 100)
-}
 
 const procesAdminReceivedData: Handler = (data) => {
   time.value = Date.now()
@@ -285,19 +224,10 @@ const getNow = () => {
           Hace {{ getTimeAgo((nowTime - time) / 1000) }}
         </span>
       </div>
-      <div class="flex w-full justify-end mr-4">
-        <BaseButton class="p-2" @click="resetFunction">
-          <template #name>
-            <span>Resetear</span>
-          </template>
-        </BaseButton>
-      </div>
       <MultiLineChart
         v-if="isMounted"
-        :ncconfig="props.config"
+        :config="props.config"
         :charts="charts"
-        :reset="reset"
-        class="max-h-[300px]"
       />
       <div
         class="justify-between items-center w-full text-[#67748E] dark:text-slate-300 px-4 py-2"
@@ -311,7 +241,7 @@ const getNow = () => {
       >
         <span>Totalizador</span>
         <span class="text-[#67748E] dark:text-slate-300"
-          >{{ Totalizator.toFixed(2) ?? '---' }} m<sup>3</sup></span
+          >{{ Totalizator?.toFixed(2) ?? '---' }} m<sup>3</sup></span
         >
       </div>
     </template>
