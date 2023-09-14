@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { useFile } from '@/composables/useFile'
+import { useDocument } from '@/composables/useDocument';
 
 definePageMeta({
   middleware: ['authentication'],
@@ -18,9 +18,9 @@ useHead({
     },
   ],
 })
-const { documents } = useFile()
+const { documents, isLoading } = useDocument()
 </script>
 
 <template>
-  <FileComponent :files="documents" title="Documentos" />
+  <FileComponent :files="documents" title="Documentos" :loading="isLoading" />
 </template>

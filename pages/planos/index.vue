@@ -1,9 +1,9 @@
 <template>
-  <FileComponent :files="plans" title="Planos" />
+  <FileComponent :files="plans" title="Planos" :loading="isLoading" />
 </template>
 
 <script lang="ts" setup>
-import { useFile } from '@/composables/useFile'
+import { usePlan } from '@/composables/usePlans';
 
 definePageMeta({
   middleware: ['authentication'],
@@ -21,5 +21,5 @@ useHead({
   ],
 })
 
-const { plans } = useFile()
+const { plans, isLoading } = usePlan()
 </script>

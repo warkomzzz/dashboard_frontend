@@ -9,6 +9,7 @@ import BaseButton from '@/components/shared/BaseButton.vue'
 interface Props {
   files: File[] | [] | undefined
   title?: string
+  loading: boolean
 }
 const props = defineProps<Props>()
 const { fileDownloadMutation } = useFile()
@@ -62,7 +63,7 @@ const donwloadFile = async (id: string, filename: string) => {
 
 <template>
   <div
-    v-if="loading"
+    v-if="props.loading || loading"
     class="min-h-[calc(100vh-154px)] h-auto pb-4 flex items-center justify-center"
   >
     <img
