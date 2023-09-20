@@ -8,43 +8,37 @@ import {
 } from 'echarts/components';
 import VChart, { THEME_KEY } from 'vue-echarts';
 
-
-use([
-  CanvasRenderer,
-  TitleComponent,
-  TooltipComponent,
-  LegendComponent,
-]);
+use([CanvasRenderer, TitleComponent, TooltipComponent, LegendComponent]);
 
 type Data = {
-  x: string
-  y: number
-}
+  x: string;
+  y: number;
+};
 
 type Chart = {
   ncconfig: {
-    variable: string
-    variableFullName: string
-    fontColor: string
-    yAxismin: string
-    yAxismax: string
-    unit: string
-  }
-  datas: Data[]
-}
+    variable: string;
+    variableFullName: string;
+    fontColor: string;
+    yAxismin: string;
+    yAxismax: string;
+    unit: string;
+  };
+  datas: Data[];
+};
 
 interface Props {
   config: {
-    variable: string
-    fontColor: string
-    yAxismin: string
-    yAxismax: string
-    unit: string
-  }
-  charts: Chart[]
+    variable: string;
+    fontColor: string;
+    yAxismin: string;
+    yAxismax: string;
+    unit: string;
+  };
+  charts: Chart[];
 }
 
-const props = defineProps<Props>()
+const props = defineProps<Props>();
 
 const option = ref({
   tooltip: {
@@ -62,35 +56,35 @@ const option = ref({
   toolbox: {
     feature: {
       dataZoom: {
-        yAxisIndex: 'none'
+        yAxisIndex: 'none',
       },
       restore: {
-        show: false
+        show: false,
       },
       saveAsImage: {
         title: 'Guardar imagen',
-      }
-    }
+      },
+    },
   },
   xAxis: {
     type: 'category',
     boundaryGap: false,
-    data: props.charts[0].datas.map((data: any) => data.x)
+    data: props.charts[0].datas.map((data: any) => data.x),
   },
   yAxis: {
     type: 'value',
-    boundaryGap: [0, '100%']
+    boundaryGap: [0, '100%'],
   },
   dataZoom: [
     {
       type: 'inside',
       start: 100,
-      end: 0
+      end: 0,
     },
     {
       start: 10,
-      end: 0
-    }
+      end: 0,
+    },
   ],
   series: [
     {
@@ -99,9 +93,9 @@ const option = ref({
       symbol: 'none',
       sampling: 'lttb',
       itemStyle: {
-        color: props.charts[0].ncconfig.fontColor
+        color: props.charts[0].ncconfig.fontColor,
       },
-      data: props.charts.map((data: any) => data.datas.y)
+      data: props.charts.map((data: any) => data.datas.y),
     },
     {
       name: props.charts[1].ncconfig.variableFullName,
@@ -109,9 +103,9 @@ const option = ref({
       symbol: 'none',
       sampling: 'lttb',
       itemStyle: {
-        color: props.charts[1].ncconfig.fontColor
+        color: props.charts[1].ncconfig.fontColor,
       },
-      data: []
+      data: [],
     },
     {
       name: props.charts[2].ncconfig.variableFullName,
@@ -119,9 +113,9 @@ const option = ref({
       symbol: 'none',
       sampling: 'lttb',
       itemStyle: {
-        color: props.charts[2].ncconfig.fontColor
+        color: props.charts[2].ncconfig.fontColor,
       },
-      data: []
+      data: [],
     },
     {
       name: props.charts[3].ncconfig.variableFullName,
@@ -129,22 +123,25 @@ const option = ref({
       symbol: 'none',
       sampling: 'lttb',
       itemStyle: {
-        color: props.charts[3].ncconfig.fontColor
+        color: props.charts[3].ncconfig.fontColor,
       },
-      data: []
-    }
-  ]
-})
+      data: [],
+    },
+  ],
+});
 
-watch(props, () => {
-  option.value.xAxis.data = props.charts[0].datas.map((data: any) => data.x)
-  props.charts.forEach((chart: any, index: number) => {
-    option.value.series[index].data = chart.datas.map((data: any) => data.y)
-  })
-  console.log(option.value.series)
-}, { immediate: true })
+watch(
+  props,
+  () => {
+    option.value.xAxis.data = props.charts[0].datas.map((data: any) => data.x);
+    props.charts.forEach((chart: any, index: number) => {
+      option.value.series[index].data = chart.datas.map((data: any) => data.y);
+    });
+  },
+  { immediate: true },
+);
 </script>
 
 <template>
-  <v-chart class="h-96" :option="option" autoresize/>
+  <v-chart class="h-96" :option="option" autoresize />
 </template>

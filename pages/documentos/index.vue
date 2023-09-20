@@ -3,7 +3,7 @@ import { useDocument } from '@/composables/useDocument';
 
 definePageMeta({
   middleware: ['authentication'],
-})
+});
 useHead({
   title: 'Documentos',
   meta: [
@@ -17,8 +17,8 @@ useHead({
       content: 'Documentos, electrónica, IoT, ingelsa chile',
     },
   ],
-})
-const { documents, isLoading } = useDocument()
+});
+const { documents, isLoading } = useDocument();
 </script>
 
 <template>

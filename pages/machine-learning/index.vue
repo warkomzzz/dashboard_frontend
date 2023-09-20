@@ -1,9 +1,9 @@
 <script lang="ts" setup>
-import { IconArrowBack } from '@tabler/icons-vue'
-import BaseButton from '@/components/shared/BaseButton.vue'
+import { IconArrowBack } from '@tabler/icons-vue';
+import BaseButton from '@/components/shared/BaseButton.vue';
 definePageMeta({
   middleware: ['authentication', 'has-iot'],
-})
+});
 useHead({
   title: 'Machine Learning',
   meta: [
@@ -14,7 +14,7 @@ useHead({
         'Machine Learning, Inteligencia artificial, electrónica, IoT, ingelsa chile',
     },
   ],
-})
+});
 </script>
 
 <template>

@@ -1,64 +1,64 @@
 <script setup lang="ts">
-import { IconArrowBack } from '@tabler/icons-vue'
-import Swal from 'sweetalert2'
-import { File } from '@/interfaces/files'
-import CardContainer from '@/components/shared/CardContainer.vue'
-import { useFile } from '~~/composables/useFile'
-import BaseButton from '@/components/shared/BaseButton.vue'
+import { IconArrowBack } from '@tabler/icons-vue';
+import Swal from 'sweetalert2';
+import { File } from '@/interfaces/files';
+import CardContainer from '@/components/shared/CardContainer.vue';
+import { useFile } from '~~/composables/useFile';
+import BaseButton from '@/components/shared/BaseButton.vue';
 
 interface Props {
-  files: File[] | [] | undefined
-  title?: string
-  loading: boolean
+  files: File[] | [] | undefined;
+  title?: string;
+  loading: boolean;
 }
-const props = defineProps<Props>()
-const { fileDownloadMutation } = useFile()
+const props = defineProps<Props>();
+const { fileDownloadMutation } = useFile();
 
 const categories = computed(() => {
-  return Array.from(new Set(props.files?.map((item: any) => item.category)))
-})
+  return Array.from(new Set(props.files?.map((item: any) => item.category)));
+});
 
 const categoriesFilter = (index: number) => {
   return props.files?.filter(
-    (item: any) => item.category === categories.value[index]
-  )
-}
+    (item: any) => item.category === categories.value[index],
+  );
+};
 
 const subcategories = (index: number) => {
   return Array.from(
-    new Set(categoriesFilter(index)?.map((item: any) => item.subName))
-  )
-}
+    new Set(categoriesFilter(index)?.map((item: any) => item.subName)),
+  );
+};
 
 const subCategoryFilter = (indexCat: number, indexSub: number) => {
   return props.files?.filter(
-    (item: File) => item.subName === subcategories(indexCat)[indexSub]
-  )
-}
+    (item: File) => item.subName === subcategories(indexCat)[indexSub],
+  );
+};
 
-const loading = ref(false)
+const loading = ref(false);
 
 const donwloadFile = async (id: string, filename: string) => {
   try {
-    loading.value = true
-    const res = await fileDownloadMutation.mutateAsync(id)
-    const url = window.URL.createObjectURL(new Blob([res]))
-    const link = document.createElement('a')
-    link.href = url
-    link.setAttribute('download', filename)
-    document.body.appendChild(link)
-    link.click()
-    loading.value = false
+    loading.value = true;
+    const res = await fileDownloadMutation.mutateAsync(id);
+    const url = window.URL.createObjectURL(new Blob([res]));
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', filename);
+    document.body.appendChild(link);
+    link.click();
+    loading.value = false;
   } catch (error) {
-    loading.value = false
+    loading.value = false;
     Swal.fire({
       title: 'Error!',
       text: 'Error downloading file',
       icon: 'error',
       confirmButtonText: 'Ok',
-    })
+    });
   }
-}
+};
 </script>
 
 <template>

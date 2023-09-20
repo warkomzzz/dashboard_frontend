@@ -7,7 +7,7 @@ import { useRespaldo } from '@/composables/useRespaldo';
 
 definePageMeta({
   middleware: ['authentication'],
-})
+});
 
 useHead({
   title: 'Respaldos',
@@ -19,7 +19,7 @@ useHead({
     },
     { name: 'keywords', content: 'Respaldos, electrónica, IoT, ingelsa chile' },
   ],
-})
+});
 
-const { respaldos, isLoading } = useRespaldo()
+const { respaldos, isLoading } = useRespaldo();
 </script>

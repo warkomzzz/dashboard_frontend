@@ -1,4 +1,4 @@
 <!-- eslint-disable vue/multi-word-component-names -->
 <script setup>
-clearError({ redirect: '/' })
+clearError({ redirect: '/' });
 </script>

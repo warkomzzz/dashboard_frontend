@@ -1,5 +1,5 @@
-import { useAuth } from './useAuth'
+import { useAuth } from './useAuth';
 export const useGlobal = () => {
-  const { validateJWT } = useAuth()
-  validateJWT()
-}
+  const { validateJWT } = useAuth();
+  validateJWT();
+};

@@ -1,7 +1,7 @@
-import { useMutation } from '@tanstack/vue-query'
-import { File } from '@/interfaces/files'
+import { useMutation } from '@tanstack/vue-query';
+import { File } from '@/interfaces/files';
 
-const { user } = useAuth()
+const { user } = useAuth();
 
 const downloadFile = async (id: string): Promise<any> => {
   const res = await $fetch<File[]>(`${config.BASE_URL_API}/files/users/${id}`, {
@@ -9,15 +9,15 @@ const downloadFile = async (id: string): Promise<any> => {
       Authorization: `Bearer ${user.value.token}`,
     },
     responseType: 'blob',
-  })
+  });
 
-  return res
-}
+  return res;
+};
 
 export const useFile = () => {
-  const fileDownloadMutation = useMutation(downloadFile)
+  const fileDownloadMutation = useMutation(downloadFile);
 
   return {
     fileDownloadMutation,
-  }
-}
+  };
+};

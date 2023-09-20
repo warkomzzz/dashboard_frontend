@@ -33,22 +33,22 @@
 </template>
 
 <script setup>
-import { Sunny, Moon } from '@element-plus/icons-vue'
-import sidenavItems from '~/components/iot/Sidebar/SideItems.vue'
+import { Sunny, Moon } from '@element-plus/icons-vue';
+import sidenavItems from '~/components/iot/Sidebar/SideItems.vue';
 
 const props = defineProps({
   mobilePosition: {
     type: String,
     default: '',
   },
-})
-const { mobilePosition } = ref(props)
-const state = inject('state')
+});
+const { mobilePosition } = ref(props);
+const state = inject('state');
 const style = {
   left: 'left-0',
   right: 'right-0',
-}
-const theme = useDark()
+};
+const theme = useDark();
 </script>
 
 <style scoped>

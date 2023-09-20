@@ -1,27 +1,27 @@
 <script setup lang="ts">
-import { IconBellFilled, IconTrash } from '@tabler/icons-vue'
-import { useNotification } from '@/composables/useNotification'
-import { unixToDate } from '~~/utils/functions'
-import BaseButton from '@/components/shared/BaseButton.vue'
+import { IconBellFilled, IconTrash } from '@tabler/icons-vue';
+import { useNotification } from '@/composables/useNotification';
+import { unixToDate } from '~~/utils/functions';
+import BaseButton from '@/components/shared/BaseButton.vue';
 
-const { notifications, readNotification } = useNotification()
-const showNotifications = ref(false)
+const { notifications, readNotification } = useNotification();
+const showNotifications = ref(false);
 
 interface Props {
-  colorIcon?: string
-  width: number
+  colorIcon?: string;
+  width: number;
 }
 
 watch(
   () => readNotification.isSuccess.value,
   (isSuccess) => {
     if (isSuccess) {
-      readNotification.reset()
+      readNotification.reset();
     }
-  }
-)
+  },
+);
 
-const props = defineProps<Props>()
+const props = defineProps<Props>();
 </script>
 
 <template>

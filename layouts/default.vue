@@ -1,24 +1,24 @@
 <script setup lang="ts">
-import es from 'element-plus/dist/locale/es.mjs'
-import 'element-plus/theme-chalk/dark/css-vars.css'
-import { useSocket } from '@/composables/useSocket'
-import NavBar from '@/components/NavBar.vue'
+import es from 'element-plus/dist/locale/es.mjs';
+import 'element-plus/theme-chalk/dark/css-vars.css';
+import { useSocket } from '@/composables/useSocket';
+import NavBar from '@/components/NavBar.vue';
 
-const { socket } = useSocket()
+const { socket } = useSocket();
 
 useHead({
   titleTemplate: (productCategory) => {
     return productCategory
       ? `${productCategory} - Ingelsa Chile`
-      : 'Ingelsa Chile'
+      : 'Ingelsa Chile';
   },
-})
+});
 
-useGlobal()
+useGlobal();
 
 onUnmounted(() => {
-  socket.disconnect()
-})
+  socket.disconnect();
+});
 </script>
 
 <template>

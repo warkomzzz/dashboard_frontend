@@ -1,38 +1,38 @@
 <script setup lang="ts">
-import { IconUserCircle } from '@tabler/icons-vue'
-import { Sunny, Moon, ArrowDown } from '@element-plus/icons-vue'
-import Swal from 'sweetalert2'
-import NotificationList from '@/components/shared/notification/NotificationList.vue'
-import MenuIcon from '@/components/assets/icons/MenuIcon.vue'
-const theme = useDark()
-const { user } = useAuth()
-const menu = ref(false)
+import { IconUserCircle } from '@tabler/icons-vue';
+import { Sunny, Moon, ArrowDown } from '@element-plus/icons-vue';
+import Swal from 'sweetalert2';
+import NotificationList from '@/components/shared/notification/NotificationList.vue';
+import MenuIcon from '@/components/assets/icons/MenuIcon.vue';
+const theme = useDark();
+const { user } = useAuth();
+const menu = ref(false);
 
-const width = ref(window.innerWidth)
-const height = ref(window.innerHeight)
+const width = ref(window.innerWidth);
+const height = ref(window.innerHeight);
 
 const updateDimensions = () => {
-  width.value = window.innerWidth
-  height.value = window.innerHeight
-}
+  width.value = window.innerWidth;
+  height.value = window.innerHeight;
+};
 
 watchEffect(() => {
   if (width.value > 1024) {
-    menu.value = false
+    menu.value = false;
   }
-})
+});
 
 watch(menu, (value) => {
   if (value) {
-    window.scrollTo(0, 0)
-    document.body.style.overflow = 'hidden'
+    window.scrollTo(0, 0);
+    document.body.style.overflow = 'hidden';
   } else {
-    document.body.style.overflow = 'auto'
+    document.body.style.overflow = 'auto';
   }
-})
+});
 
-onMounted(() => window.addEventListener('resize', updateDimensions))
-onUnmounted(() => window.removeEventListener('resize', updateDimensions))
+onMounted(() => window.addEventListener('resize', updateDimensions));
+onUnmounted(() => window.removeEventListener('resize', updateDimensions));
 
 const logout = () => {
   Swal.fire({
@@ -44,11 +44,11 @@ const logout = () => {
     cancelButtonText: 'No, cancelar',
   }).then((result) => {
     if (result.isConfirmed) {
-      localStorage.clear()
-      window.location.href = '/'
+      localStorage.clear();
+      window.location.href = '/';
     }
-  })
-}
+  });
+};
 </script>
 
 <template>
@@ -103,7 +103,7 @@ const logout = () => {
         style="--el-switch-on-color: #000; --el-switch-off-color: none"
       />
 
-   <!--    <NotificationList color-icon="text-white" :width="width" /> -->
+      <!--    <NotificationList color-icon="text-white" :width="width" /> -->
 
       <span
         class="w-full rounded-lg static lg:hidden text-slate-300 p-2 text-center cursor-pointer transition-all hover:bg-slate-500/10 active:bg-slate-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"

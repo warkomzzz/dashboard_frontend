@@ -1,19 +1,19 @@
 <script setup lang="ts">
-import Swal from 'sweetalert2'
-import { Widget } from '@/interfaces/device'
-import { useDevice } from '@/composables/useDevice'
-import { Average } from '@/interfaces/data'
-import { useData } from '@/composables/useData'
-import LineChart from '@/components/iot/Chart/LineChart.vue'
-import { formatDate, downloadFile } from '@/utils/functions'
-import DataTable from '@/components/iot/DataTable.vue'
-import CardContainer from '@/components/shared/CardContainer.vue'
-import BaseButton from '@/components/shared/BaseButton.vue'
+import Swal from 'sweetalert2';
+import { Widget } from '@/interfaces/device';
+import { useDevice } from '@/composables/useDevice';
+import { Average } from '@/interfaces/data';
+import { useData } from '@/composables/useData';
+import LineChart from '@/components/iot/Chart/LineChart.vue';
+import { formatDate, downloadFile } from '@/utils/functions';
+import DataTable from '@/components/iot/DataTable.vue';
+import CardContainer from '@/components/shared/CardContainer.vue';
+import BaseButton from '@/components/shared/BaseButton.vue';
 
 definePageMeta({
   layout: 'iot',
   middleware: ['authentication'],
-})
+});
 
 useHead({
   title: 'IoT',
@@ -28,56 +28,58 @@ useHead({
       content: 'Telemetría, electrónica, IoT, datos, ingelsa chile',
     },
   ],
-})
+});
 
 interface Datas {
-  x: string
-  y: number
+  x: string;
+  y: number;
 }
 
-const { deviceSelected } = useDevice()
-const pending = ref(false)
-const date = ref<Date[]>([])
-  const disabledDate = (time: any) => {
-  return time.getTime() < new Date(new Date().getTime() - 3600 * 1000 * 24 * 31)
-}
-const array = ref<Widget[]>()
+const { deviceSelected } = useDevice();
+const pending = ref(false);
+const date = ref<Date[]>([]);
+const disabledDate = (time: any) => {
+  return (
+    time.getTime() < new Date(new Date().getTime() - 3600 * 1000 * 24 * 31)
+  );
+};
+const array = ref<Widget[]>();
 watch(
   () => deviceSelected.value?.template.widgets,
   () => {
     array.value = deviceSelected.value?.template.widgets.filter(
-      (w) => !w.multi && w.variableType === 'input'
-    )
+      (w) => !w.multi && w.variableType === 'input',
+    );
   },
-  { immediate: true }
-)
+  { immediate: true },
+);
 
-const { fetchHistory, tableData, tableAverage } = useData()
+const { fetchHistory, tableData, tableAverage } = useData();
 const fetchHistoryData = async () => {
   try {
-    if (!variable.value || date.value.length === 0) return
-    pending.value = true
+    if (!variable.value || date.value.length === 0) return;
+    pending.value = true;
     const data = await fetchHistory(
       '/datas/users/report',
       deviceSelected.value!,
       date.value[0],
       date.value[1],
-      variable.value
-    )
-    addDatatoChart(data!.data)
-    pending.value = false
+      variable.value,
+    );
+    addDatatoChart(data!.data);
+    pending.value = false;
   } catch (error) {
-    pending.value = false
+    pending.value = false;
   }
-}
+};
 
-const datas = ref<Datas[]>([])
-const variable = ref<string>()
+const datas = ref<Datas[]>([]);
+const variable = ref<string>();
 const widget = computed(() => {
   return deviceSelected.value?.template.widgets.find((element) => {
-    return element.variable === variable.value
-  })
-})
+    return element.variable === variable.value;
+  });
+});
 const configs = computed(() => {
   return {
     yAxismin: widget.value ? widget.value.yAxismin : 0,
@@ -86,39 +88,39 @@ const configs = computed(() => {
     variableFullName: widget.value ? widget.value.variableFullName : '',
     variable: widget.value ? widget.value.variable : '',
     fontColor: '#F56565',
-  }
-})
+  };
+});
 // Activar funcion en componente hijo line chart
-const reset = ref(false)
+const reset = ref(false);
 const resetFunction = () => {
-  reset.value = true
+  reset.value = true;
   setTimeout(() => {
-    reset.value = false
-  }, 100)
-}
+    reset.value = false;
+  }, 100);
+};
 
 const addDatatoChart = (data: Average[]) => {
-    datas.value = data.flatMap((element) => {
-      return {
-        y: +element?.value.toFixed(2),
-        x: formatDate(new Date(element.time).getTime()),
-      }
-    })
-    data?.forEach((element, index) => {
-      tableData.value[index].time = new Date(
-        new Date(element.time).getTime()
-      ).toLocaleDateString('es-ES', {
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-      })
-      tableData.value[index].value = Number(element.value.toFixed(2))
-      tableData.value[index]._id = index
-    })
-}
+  datas.value = data.flatMap((element) => {
+    return {
+      y: +element?.value.toFixed(2),
+      x: formatDate(new Date(element.time).getTime()),
+    };
+  });
+  data?.forEach((element, index) => {
+    tableData.value[index].time = new Date(
+      new Date(element.time).getTime(),
+    ).toLocaleDateString('es-ES', {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+    });
+    tableData.value[index].value = Number(element.value.toFixed(2));
+    tableData.value[index]._id = index;
+  });
+};
 const COLUMNS = [
   {
     label: 'ID',
@@ -140,13 +142,13 @@ const COLUMNS = [
     label: 'Fecha',
     prop: 'time',
   },
-]
+];
 
-const { socket } = useSocket()
+const { socket } = useSocket();
 
 onUnmounted(() => {
-  socket.disconnect()
-})
+  socket.disconnect();
+});
 </script>
 
 <template>

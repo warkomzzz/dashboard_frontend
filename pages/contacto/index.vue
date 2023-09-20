@@ -5,17 +5,17 @@ import {
   IconDeviceMobile,
   IconMail,
   IconArrowBack,
-} from '@tabler/icons-vue'
-import { ref, reactive } from 'vue'
-import type { FormInstance, FormRules } from 'element-plus'
-import Swal from 'sweetalert2'
-import { sendMessage } from '@/utils/functions'
-import CardContainer from '@/components/shared/CardContainer.vue'
-import BaseButton from '@/components/shared/BaseButton.vue'
+} from '@tabler/icons-vue';
+import { ref, reactive } from 'vue';
+import type { FormInstance, FormRules } from 'element-plus';
+import Swal from 'sweetalert2';
+import { sendMessage } from '@/utils/functions';
+import CardContainer from '@/components/shared/CardContainer.vue';
+import BaseButton from '@/components/shared/BaseButton.vue';
 
 definePageMeta({
   middleware: ['authentication'],
-})
+});
 
 useHead({
   title: 'Contacto',
@@ -27,16 +27,16 @@ useHead({
     },
     { name: 'keywords', content: 'Contacto, electrónica, IoT, ingelsa chile' },
   ],
-})
+});
 
-const ruleFormRef = ref<FormInstance>()
+const ruleFormRef = ref<FormInstance>();
 const ruleForm = reactive({
   name: '',
   email: '',
   business: '',
   topic: '',
   message: '',
-})
+});
 
 const rules = reactive<FormRules>({
   name: [
@@ -85,21 +85,21 @@ const rules = reactive<FormRules>({
       trigger: 'blur',
     },
   ],
-})
+});
 
 const submitForm = async (formEl: FormInstance | undefined) => {
-  if (!formEl) return
+  if (!formEl) return;
   await formEl.validate((valid, fields) => {
     if (valid) {
       sendMessage(ruleForm)
         .then(() => {
-          resetForm(formEl)
+          resetForm(formEl);
           Swal.fire({
             title: 'Mensaje enviado',
             text: 'Su mensaje ha sido enviado con éxito, nos pondremos en contacto con usted lo antes posible.',
             icon: 'success',
             confirmButtonText: 'Aceptar',
-          })
+          });
         })
         .catch(() => {
           Swal.fire({
@@ -107,19 +107,19 @@ const submitForm = async (formEl: FormInstance | undefined) => {
             text: 'Ha ocurrido un error al enviar su mensaje, por favor intente nuevamente.',
             icon: 'error',
             confirmButtonText: 'Aceptar',
-          })
-          window.location.reload()
-        })
+          });
+          window.location.reload();
+        });
     } else {
-      console.log('error submit!', fields)
+      console.log('error submit!', fields);
     }
-  })
-}
+  });
+};
 
 const resetForm = (formEl: FormInstance | undefined) => {
-  if (!formEl) return
-  formEl.resetFields()
-}
+  if (!formEl) return;
+  formEl.resetFields();
+};
 </script>
 
 <template>

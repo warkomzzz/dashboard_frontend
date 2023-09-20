@@ -23,8 +23,8 @@ import {
   IconDatabase,
   IconHome,
   IconBrandTelegram,
-} from '@tabler/icons-vue'
-import sidenavItem from '~/components/iot/Sidebar/SideItem.vue'
+} from '@tabler/icons-vue';
+import sidenavItem from '~/components/iot/Sidebar/SideItem.vue';
 </script>
 
 <style></style>

@@ -7,7 +7,7 @@ import { usePlan } from '@/composables/usePlans';
 
 definePageMeta({
   middleware: ['authentication'],
-})
+});
 
 useHead({
   title: 'Planos',
@@ -19,7 +19,7 @@ useHead({
     },
     { name: 'keywords', content: 'Planos, electrónica, IoT, ingelsa chile' },
   ],
-})
+});
 
-const { plans, isLoading } = usePlan()
+const { plans, isLoading } = usePlan();
 </script>

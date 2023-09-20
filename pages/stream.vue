@@ -1,30 +1,30 @@
 <script setup>
-import CardContainer from '@/components/shared/CardContainer.vue'
-import BaseButton from '@/components/shared/BaseButton.vue'
+import CardContainer from '@/components/shared/CardContainer.vue';
+import BaseButton from '@/components/shared/BaseButton.vue';
 import { useSocket } from '~~/composables/useSocket';
 
 definePageMeta({
   layout: 'auth',
   middleware: ['authentication', 'stream'],
-})
+});
 
-const video = ref(null)
-const preview = ref(null)
-const context = ref(null)
+const video = ref(null);
+const preview = ref(null);
+const context = ref(null);
 
 onMounted(() => {
-  context.value = preview.value.getContext('2d')
-  preview.value.width = 512
-  preview.value.height = 384
-})
+  context.value = preview.value.getContext('2d');
+  preview.value.width = 512;
+  preview.value.height = 384;
+});
 
-const { socket } = useSocket()
+const { socket } = useSocket();
 const loadVideo = (stream) => {
-  video.value.srcObject = stream
+  video.value.srcObject = stream;
   video.value.onloadedmetadata = () => {
-    video.value.play()
-  }
-}
+    video.value.play();
+  };
+};
 
 const showVideo = () => {
   if (video.value.readyState === video.value.HAVE_ENOUGH_DATA) {
@@ -33,21 +33,19 @@ const showVideo = () => {
       0,
       0,
       preview.value.width,
-      preview.value.height
-    )
-    socket.emit('video-stream',
-      preview.value.toDataURL('image/webp')
-    )
+      preview.value.height,
+    );
+    socket.emit('video-stream', preview.value.toDataURL('image/webp'));
   }
-}
+};
 const handleButton = () => {
   navigator.mediaDevices.getUserMedia({ video: true }).then((stream) => {
-    loadVideo(stream)
+    loadVideo(stream);
     setInterval(() => {
-      showVideo()
-    }, 100)
-  })
-}
+      showVideo();
+    }, 100);
+  });
+};
 </script>
 
 <template>

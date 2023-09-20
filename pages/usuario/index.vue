@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import { IconArrowBack } from '@tabler/icons-vue'
-import Swal from 'sweetalert2'
-import type { FormInstance, FormRules } from 'element-plus'
-import CardContainer from '@/components/shared/CardContainer.vue'
-import { useAuth } from '@/composables/useAuth'
-import BaseButton from '@/components/shared/BaseButton.vue'
+import { IconArrowBack } from '@tabler/icons-vue';
+import Swal from 'sweetalert2';
+import type { FormInstance, FormRules } from 'element-plus';
+import CardContainer from '@/components/shared/CardContainer.vue';
+import { useAuth } from '@/composables/useAuth';
+import BaseButton from '@/components/shared/BaseButton.vue';
 
 definePageMeta({
   middleware: ['authentication'],
-})
+});
 
 useHead({
   title: 'Editar Usuario',
@@ -20,29 +20,29 @@ useHead({
     },
     { name: 'keywords', content: 'Editar Usuario, IoT, ingelsa chile' },
   ],
-})
+});
 
-const { user, editUser } = useAuth()
+const { user, editUser } = useAuth();
 
-const cellphone = ref<number>(user.value.userData!.cellphone)
-const name = ref<string>(user.value.userData!.name)
-const email = ref<string>(user.value.userData!.email)
-const password = ref<string>('')
+const cellphone = ref<number>(user.value.userData!.cellphone);
+const name = ref<string>(user.value.userData!.name);
+const username = ref<string>(user.value.userData!.username);
+const password = ref<string>('');
 
 watch(
   () => password.value,
   (value) => {
-    password.value = value.trim()
-  }
-)
+    password.value = value.trim();
+  },
+);
 
 const submitForm = async (formEl: FormInstance | undefined) => {
-  if (!formEl) return
+  if (!formEl) return;
   await formEl.validate((valid) => {
     if (valid) {
       editUser({
         name: name.value,
-        email: email.value,
+        username: username.value,
         cellphone: cellphone.value,
         password: password.value,
       })
@@ -54,9 +54,9 @@ const submitForm = async (formEl: FormInstance | undefined) => {
             confirmButtonText: 'Aceptar',
           }).then((result) => {
             if (result.isConfirmed) {
-              window.location.href = '/'
+              window.location.href = '/';
             }
-          })
+          });
         })
         .catch(() => {
           Swal.fire({
@@ -64,20 +64,20 @@ const submitForm = async (formEl: FormInstance | undefined) => {
             text: 'Ocurrio un error al editar el usuario',
             icon: 'error',
             confirmButtonText: 'Aceptar',
-          })
-        })
+          });
+        });
     } else {
       Swal.fire({
         title: 'Error',
         text: 'Ocurrio un error al editar el usuario',
         icon: 'error',
         confirmButtonText: 'Aceptar',
-      })
+      });
     }
-  })
-}
+  });
+};
 
-const ruleFormRef = ref<FormInstance>()
+const ruleFormRef = ref<FormInstance>();
 
 const rules = reactive<FormRules>({
   name: [
@@ -93,7 +93,7 @@ const rules = reactive<FormRules>({
       trigger: 'blur',
     },
   ],
-  email: [
+  username: [
     {
       required: true,
       message: 'Por favor, ingrese un nombre de usuario',
@@ -121,7 +121,7 @@ const rules = reactive<FormRules>({
       trigger: 'blur',
     },
   ],
-})
+});
 </script>
 
 <template>
@@ -145,7 +145,7 @@ const rules = reactive<FormRules>({
       <template #main>
         <el-form
           ref="ruleFormRef"
-          :model="{ name, email, cellphone, password }"
+          :model="{ name, username, cellphone, password }"
           :rules="rules"
           label-width="120px"
           label-position="top"
@@ -162,15 +162,15 @@ const rules = reactive<FormRules>({
           </el-form-item>
           <el-form-item
             label="Nombre de usuario"
-            prop="email"
+            prop="username"
             class="md:w-[48%]"
           >
             <el-input
-              id="email"
-              v-model="email"
-              input-type="email"
-              label="Email"
-              placeholder="Ingrese su email"
+              id="username"
+              v-model="username"
+              input-type="username"
+              label="Nombre de Usuario"
+              placeholder="Ingrese su nombre de usuario"
             />
           </el-form-item>
           <el-form-item label="Celular" prop="cellphone" class="md:w-[48%]">

@@ -10,50 +10,50 @@ import {
   IconRipple,
   IconBulb,
   IconBolt,
-} from '@tabler/icons-vue'
+} from '@tabler/icons-vue';
 
 interface Props {
-  icon: string
-  size: string
-  color: string
+  icon: string;
+  size: string;
+  color: string;
 }
 
-const props = defineProps<Props>()
-const icon = ref()
+const props = defineProps<Props>();
+const icon = ref();
 
 switch (props.icon) {
   case 'ruler-measure':
-    icon.value = IconRulerMeasure
-    break
+    icon.value = IconRulerMeasure;
+    break;
   case 'droplet':
-    icon.value = IconDropletFilled
-    break
+    icon.value = IconDropletFilled;
+    break;
   case 'cloudrain':
-    icon.value = IconCloudRain
-    break
+    icon.value = IconCloudRain;
+    break;
   case 'wind':
-    icon.value = IconWind
-    break
+    icon.value = IconWind;
+    break;
   case 'temperature':
-    icon.value = IconTemperature
-    break
+    icon.value = IconTemperature;
+    break;
   case 'sun':
-    icon.value = IconSunHigh
-    break
+    icon.value = IconSunHigh;
+    break;
   case 'windmill':
-    icon.value = IconWindmillFilled
-    break
+    icon.value = IconWindmillFilled;
+    break;
   case 'ripple':
-    icon.value = IconRipple
-    break
+    icon.value = IconRipple;
+    break;
   case 'bulb':
-    icon.value = IconBulb
-    break
+    icon.value = IconBulb;
+    break;
   case 'bolt':
-    icon.value = IconBolt
-    break
+    icon.value = IconBolt;
+    break;
   default:
-    break
+    break;
 }
 </script>
 
