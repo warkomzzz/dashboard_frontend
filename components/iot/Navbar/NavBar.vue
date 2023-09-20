@@ -1,39 +1,39 @@
 <script setup lang="ts">
-import { IconMenu2, IconLogout } from '@tabler/icons-vue'
-import Swal from 'sweetalert2'
-import { useDevice } from '@/composables/useDevice'
-import { useHoursStore } from '@/store/hours'
-import BaseButton from '@/components/shared/BaseButton.vue'
-import NotificationList from '@/components/shared/notification/NotificationList.vue'
+import { IconMenu2, IconLogout } from '@tabler/icons-vue';
+import Swal from 'sweetalert2';
+import { useDevice } from '@/composables/useDevice';
+import { useHoursStore } from '@/store/hours';
+import BaseButton from '@/components/shared/BaseButton.vue';
+import NotificationList from '@/components/shared/notification/NotificationList.vue';
 
-import { HOURS } from '@/utils/constant'
-import MenuIcon from '@/components/assets/icons/MenuIcon.vue'
+import { HOURS } from '@/utils/constant';
+import MenuIcon from '@/components/assets/icons/MenuIcon.vue';
 
-const { deviceSelected } = useDevice()
+const { deviceSelected } = useDevice();
 
-const menu = ref(false)
+const menu = ref(false);
 
-const width = ref(window.innerWidth)
-const height = ref(window.innerHeight)
+const width = ref(window.innerWidth);
+const height = ref(window.innerHeight);
 
 const updateDimensions = () => {
-  width.value = window.innerWidth
-  height.value = window.innerHeight
-}
+  width.value = window.innerWidth;
+  height.value = window.innerHeight;
+};
 
-onMounted(() => window.addEventListener('resize', updateDimensions))
-onUnmounted(() => window.removeEventListener('resize', updateDimensions))
+onMounted(() => window.addEventListener('resize', updateDimensions));
+onUnmounted(() => window.removeEventListener('resize', updateDimensions));
 
 watch(menu, (value) => {
   if (value) {
-    window.scrollTo(0, 0)
-    document.body.style.overflow = 'hidden'
+    window.scrollTo(0, 0);
+    document.body.style.overflow = 'hidden';
   } else {
-    document.body.style.overflow = 'auto'
+    document.body.style.overflow = 'auto';
   }
-})
+});
 
-const hourValue = ref<number>(60)
+const hourValue = ref<number>(60);
 
 const logout = () => {
   Swal.fire({
@@ -45,13 +45,13 @@ const logout = () => {
     cancelButtonText: 'No, cancelar',
   }).then((result) => {
     if (result.isConfirmed) {
-      localStorage.clear()
-      window.location.href = '/'
+      localStorage.clear();
+      window.location.href = '/';
     }
-  })
-}
+  });
+};
 
-const toggle = inject('toggle')
+const toggle = inject<any>('toggle');
 </script>
 
 <template>
@@ -87,19 +87,25 @@ const toggle = inject('toggle')
             </h3>
           </div>
         </div>
-        <input id="menu" v-model="menu" hidden type="checkbox" class="peer" />
+        <input
+          id="menu"
+          v-model="menu"
+          hidden
+          type="checkbox"
+          class="hidden peer"
+        />
         <label
           for="menu"
           class="relative z-50 lg:hidden peer-checked:[&>div>.first]:hidden peer-checked:[&>div>.last]:block [&>div>.first]:stroke-[#0f182c] dark:[&>div>.first]:stroke-slate-300"
         >
-          <MenuIcon />
+          <MenuIcon class="p-3" />
         </label>
         <nav
           class="absolute top-0 left-0 right-0 z-40 min-h-screen py-24 hidden flex-col items-center peer-checked:flex peer-checked:overflow-y-hidden lg:flex lg:flex-row gap-4 lg:static lg:bg-inherit lg:py-0 lg:min-h-0 bg-slate-800/50 backdrop-blur-lg lg:backdrop-blur-0"
         >
           <img
             class="inline-block lg:hidden rounded-lg w-56 h-14 object-cover"
-            :src="deviceSelected?.logoImageUrl"
+            :src="deviceSelected?.client.logoImageUrl"
             alt="logo"
           />
           <el-select

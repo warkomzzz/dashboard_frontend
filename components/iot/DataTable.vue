@@ -1,45 +1,45 @@
 <script setup lang="ts">
-import CardContainer from '@/components/shared/CardContainer.vue'
+import CardContainer from '@/components/shared/CardContainer.vue';
 interface Props {
   tableAverage: {
-    _id?: string
-    dId: string
-    variableFullName: string
-    value: number
-    unit?: string
-    time: string
-  }[]
+    _id?: string;
+    dId: string;
+    variableFullName: string;
+    value: number;
+    unit?: string;
+    time: string;
+  }[];
   columns: {
-    label: string
-    prop: string
-  }[]
+    label: string;
+    prop: string;
+  }[];
 }
 
-const props = defineProps<Props>()
+const props = defineProps<Props>();
 
 const pagination = ref({
   perPage: 5,
   currentPage: 1,
   perPageOptions: [5, 10, 25, 50],
   total: 0,
-})
+});
 const queriedData = computed(() => {
-  const result = props.tableAverage
-  return result.slice(from.value, to.value)
-})
+  const result = props.tableAverage;
+  return result.slice(from.value, to.value);
+});
 const to = computed(() => {
-  let highBound = from.value + pagination.value.perPage
+  let highBound = from.value + pagination.value.perPage;
   if (total.value < highBound) {
-    highBound = total.value
+    highBound = total.value;
   }
-  return highBound
-})
+  return highBound;
+});
 const from = computed(() => {
-  return pagination.value.perPage * (pagination.value.currentPage - 1)
-})
+  return pagination.value.perPage * (pagination.value.currentPage - 1);
+});
 const total = computed(() => {
-  return props.tableAverage.length
-})
+  return props.tableAverage.length;
+});
 </script>
 
 <template>

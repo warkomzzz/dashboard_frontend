@@ -19,9 +19,9 @@
 </template>
 
 <script>
-import SideNavigation from '~/components/iot/Sidebar/SideBar.vue'
-import TopNavigation from '~/components/iot/Navbar/NavBar.vue'
-import DashboardProvider from '~/components/iot/provider/Provider.vue'
+import SideNavigation from '~/components/iot/Sidebar/SideBar.vue';
+import TopNavigation from '~/components/iot/Navbar/NavBar.vue';
+import DashboardProvider from '~/components/iot/provider/Provider.vue';
 export default {
   name: 'DashboardLayout',
   components: {
@@ -29,5 +29,5 @@ export default {
     TopNavigation,
     DashboardProvider,
   },
-}
+};
 </script>

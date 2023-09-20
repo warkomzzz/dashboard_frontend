@@ -1,19 +1,19 @@
 <script setup lang="ts">
-import draggabble from 'vuedraggable'
-import { IconDragDrop } from '@tabler/icons-vue'
-import { Widget } from '@/interfaces/device'
-import { useDevice } from '@/composables/useDevice'
-import rtnumberchart from '@/components/iot/widgets/charts/AdminChart.vue'
-import MultiChart from '@/components/iot/widgets/charts/MultiChart.vue'
-import indicatorWidget from '@/components/iot/widgets/indicator/IndicatorWidget.vue'
-import SwitchWidget from '@/components/iot/widgets/switch/SwitchWidget.vue'
-import ButtonWidgetComponent from '@/components/iot/widgets/button/ButtonWidgetComponent.vue'
-import { useAuth } from '@/composables/useAuth'
+import draggabble from 'vuedraggable';
+import { IconDragDrop } from '@tabler/icons-vue';
+import { Widget } from '@/interfaces/device';
+import { useDevice } from '@/composables/useDevice';
+import rtnumberchart from '@/components/iot/widgets/charts/AdminChart.vue';
+import MultiChart from '@/components/iot/widgets/charts/MultiChart.vue';
+import indicatorWidget from '@/components/iot/widgets/indicator/IndicatorWidget.vue';
+import SwitchWidget from '@/components/iot/widgets/switch/SwitchWidget.vue';
+import ButtonWidgetComponent from '@/components/iot/widgets/button/ButtonWidgetComponent.vue';
+import { useAuth } from '@/composables/useAuth';
 
 definePageMeta({
   layout: 'iot',
   middleware: ['authentication', 'has-iot'],
-})
+});
 
 useHead({
   title: 'IoT',
@@ -28,34 +28,35 @@ useHead({
       content: 'Telemetría, electrónica, IoT, ingelsa chile',
     },
   ],
-})
+});
 
-const { deviceSelected } = useDevice()
-const array = ref<Widget[]>()
-const { user } = useAuth()
+const { deviceSelected } = useDevice();
+const array = ref<Widget[]>();
+const { user } = useAuth();
 watch(
   () => deviceSelected.value?.template?.widgets,
   () => {
-    array.value = deviceSelected.value?.template.widgets.filter((w) => !w.multi)
-
+    array.value = deviceSelected.value?.template.widgets.filter(
+      (w) => !w.multi,
+    );
   },
-  { immediate: true }
-  )
+  { immediate: true },
+);
 const fixWidget = (widget: Widget) => {
-  const widgetCopy = JSON.parse(JSON.stringify(widget))
-  widgetCopy.selectedDevice = {}
-  widgetCopy.selectedDevice.dId = deviceSelected.value?.dId
-  widgetCopy.selectedDevice.name = deviceSelected.value?.name
-  widgetCopy.selectedDevice.plantId = deviceSelected.value?.plantId
+  const widgetCopy = JSON.parse(JSON.stringify(widget));
+  widgetCopy.selectedDevice = {};
+  widgetCopy.selectedDevice.dId = deviceSelected.value?.dId;
+  widgetCopy.selectedDevice.name = deviceSelected.value?.name;
+  widgetCopy.selectedDevice.plantId = deviceSelected.value?.plantId;
   if (
     widgetCopy.widget === 'numberchart' ||
     widgetCopy.widget === 'multinumberchart'
   ) {
-    widgetCopy.demo = false
+    widgetCopy.demo = false;
   }
 
-  return widgetCopy
-}
+  return widgetCopy;
+};
 
 const screens = [
   {
@@ -73,25 +74,23 @@ const screens = [
   {
     name: 'Pantalla 4',
     value: '4',
-  }
-]
+  },
+];
 
-const { socket } = useSocket()
+const { socket } = useSocket();
 
 onUnmounted(() => {
-  socket.disconnect()
-})
-
+  socket.disconnect();
+});
 </script>
 
 <template>
   <div class="w-full flex flex-col">
-    <div v-if="user.userData.barco" class="bg-white dark:bg-darkCard mb-4 p-2 rounded-xl">
-      <el-select
-        filterable
-        placeholder="Seleccione Pantalla"
-        class="w-full"
-      >
+    <div
+      v-if="user.userData.barco"
+      class="bg-white dark:bg-darkCard mb-4 p-2 rounded-xl"
+    >
+      <el-select filterable placeholder="Seleccione Pantalla" class="w-full">
         <el-option
           v-for="item in screens"
           :key="item.value"
@@ -116,7 +115,10 @@ onUnmounted(() => {
               ? 'col-span-4 sm:col-span-6 xl:col-span-4 row-span-3'
               : widget.widget === 'gauge' || widget.widget === 'level'
               ? 'col-span-4 sm:col-span-4  xl:col-span-3 row-span-2'
-              : widget.widget === 'button' || widget.widget === 'value' || widget.widget === 'indicator' || widget.widget === 'switch'
+              : widget.widget === 'button' ||
+                widget.widget === 'value' ||
+                widget.widget === 'indicator' ||
+                widget.widget === 'switch'
               ? 'col-span-4 sm:col-span-3 xl:col-span-2 row-span-1'
               : widget.widget === 'video'
               ? 'col-span-4 sm:col-span-9 xl:col-start-3 xl:col-span-8'
@@ -149,7 +151,10 @@ onUnmounted(() => {
             v-if="widget.widget === 'indicator'"
             :config="fixWidget(widget)"
           />
-          <SwitchWidget v-if="widget.widget === 'switch'" :config="fixWidget(widget)" />
+          <SwitchWidget
+            v-if="widget.widget === 'switch'"
+            :config="fixWidget(widget)"
+          />
           <ButtonWidgetComponent
             v-if="widget.widget === 'button'"
             :config="fixWidget(widget)"

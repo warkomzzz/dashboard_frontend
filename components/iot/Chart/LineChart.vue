@@ -9,35 +9,28 @@ import {
 import VChart, { THEME_KEY } from 'vue-echarts';
 import * as echarts from 'echarts';
 
-
-use([
-  CanvasRenderer,
-  TitleComponent,
-  TooltipComponent,
-  LegendComponent,
-]);
+use([CanvasRenderer, TitleComponent, TooltipComponent, LegendComponent]);
 
 interface Props {
   config: {
-    selectedDevice: {
-      dId: string
-      name: string
-      plantId: string
-    }
-    variable: string
-    variableFullName: string
-    unit: string
-    decimalPlaces: number
-    demo: boolean,
-    yAxismin: number,
-    yAxismax: number,
-    fontColor: string,
-  },
-  datas: any
+    selectedDevice?: {
+      dId: string;
+      name: string;
+      plantId: string;
+    };
+    variable: string;
+    variableFullName: string;
+    unit: string;
+    icon?: string;
+    font?: string;
+    decimalPlaces?: number;
+    demo?: boolean;
+    fontColor: string;
+  };
+  datas: any;
 }
 
-
-const props = defineProps<Props>()
+const props = defineProps<Props>();
 
 const option = ref({
   tooltip: {
@@ -48,7 +41,7 @@ const option = ref({
     },
     position: function (pt: any) {
       return [pt[0], '10%'];
-    }
+    },
   },
 
   title: {
@@ -57,35 +50,35 @@ const option = ref({
   toolbox: {
     feature: {
       dataZoom: {
-        yAxisIndex: 'none'
+        yAxisIndex: 'none',
       },
       restore: {
-        show: false
+        show: false,
       },
       saveAsImage: {
         title: 'Guardar imagen',
-      }
-    }
+      },
+    },
   },
   xAxis: {
     type: 'category',
     boundaryGap: false,
-    data: props.datas.map((data: any) => data.x)
+    data: props.datas.map((data: any) => data.x),
   },
   yAxis: {
     type: 'value',
-    boundaryGap: [0, '100%']
+    boundaryGap: [0, '100%'],
   },
   dataZoom: [
     {
       type: 'inside',
       start: 100,
-      end: 0
+      end: 0,
     },
     {
       start: 10,
-      end: 0
-    }
+      end: 0,
+    },
   ],
   series: [
     {
@@ -94,33 +87,36 @@ const option = ref({
       symbol: 'none',
       sampling: 'lttb',
       itemStyle: {
-        color: props.config.fontColor
+        color: props.config.fontColor,
       },
       areaStyle: {
         // eslint-disable-next-line import/namespace
         color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
           {
             offset: 0,
-            color: 'rgb(255, 158, 68)'
+            color: 'rgb(255, 158, 68)',
           },
           {
             offset: 1,
-            color: props.config.fontColor
-          }
-        ])
+            color: props.config.fontColor,
+          },
+        ]),
       },
-      data: props.datas.map((data: any) => data.y)
-    }
-  ]
-})
+      data: props.datas.map((data: any) => data.y),
+    },
+  ],
+});
 
-watch(props, () => {
-  option.value.series[0].data = props.datas.map((data: any) => data.y)
-  option.value.xAxis.data = props.datas.map((data: any) => data.x)
-  console.log(option.value.series[0].data)
-}, { immediate: true })
+watch(
+  props,
+  () => {
+    option.value.series[0].data = props.datas.map((data: any) => data.y);
+    option.value.xAxis.data = props.datas.map((data: any) => data.x);
+  },
+  { immediate: true },
+);
 </script>
 
 <template>
-  <v-chart class="h-96" :option="option" autoresize/>
+  <v-chart class="h-96" :option="option" autoresize />
 </template>

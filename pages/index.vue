@@ -1,18 +1,18 @@
 <script setup lang="ts">
-import 'element-plus/theme-chalk/dark/css-vars.css'
-import ManualIcon from '@/components/assets/icons/ManualIcon.vue'
-import DocumentIcon from '@/components/assets/icons/DocumentIcon.vue'
-import CardContainer from '@/components/shared/CardContainer.vue'
-import PlansIcon from '@/components/assets/icons/PlansIcon.vue'
-import RespaldoIcon from '@/components/assets/icons/RespaldoIcon.vue'
-import IotIcon from '@/components/assets/icons/IotIcon.vue'
-import CertificationIcon from '@/components/assets/icons/CertificationIcon.vue'
-import ContactIcon from '@/components/assets/icons/ContactIcon.vue'
-import MachineLearningIcon from '@/components/assets/icons/MachineLearning.vue'
+import 'element-plus/theme-chalk/dark/css-vars.css';
+import ManualIcon from '@/components/assets/icons/ManualIcon.vue';
+import DocumentIcon from '@/components/assets/icons/DocumentIcon.vue';
+import CardContainer from '@/components/shared/CardContainer.vue';
+import PlansIcon from '@/components/assets/icons/PlansIcon.vue';
+import RespaldoIcon from '@/components/assets/icons/RespaldoIcon.vue';
+import IotIcon from '@/components/assets/icons/IotIcon.vue';
+import CertificationIcon from '@/components/assets/icons/CertificationIcon.vue';
+import ContactIcon from '@/components/assets/icons/ContactIcon.vue';
+import MachineLearningIcon from '@/components/assets/icons/MachineLearning.vue';
 
 definePageMeta({
   middleware: ['authentication'],
-})
+});
 
 useHead({
   title: 'Plataforma Digital',
@@ -23,7 +23,7 @@ useHead({
         'control y automatización, IoT, electronica, digital, ingelsa chile',
     },
   ],
-})
+});
 
 const cardData = [
   {
@@ -66,7 +66,7 @@ const cardData = [
     icon: MachineLearningIcon,
     route: '/machine-learning',
   },
-]
+];
 </script>
 
 <template>

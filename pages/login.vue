@@ -1,17 +1,17 @@
 <script setup lang="ts">
-import { IconLock } from '@tabler/icons-vue'
-import Sweet from 'sweetalert2'
-import { useRouter } from 'vue-router'
-import CardContainer from '@/components/shared/CardContainer.vue'
-import config from '@/utils/config'
-import BaseButton from '@/components/shared/BaseButton.vue'
-import { Auth } from '@/interfaces/auth'
-const route = useRoute()
-const router = useRouter()
+import { IconLock } from '@tabler/icons-vue';
+import Sweet from 'sweetalert2';
+import { useRouter } from 'vue-router';
+import CardContainer from '@/components/shared/CardContainer.vue';
+import config from '@/utils/config';
+import BaseButton from '@/components/shared/BaseButton.vue';
+import { Auth } from '@/interfaces/auth';
+const route = useRoute();
+const router = useRouter();
 definePageMeta({
   layout: 'auth',
   middleware: ['not-authentication'],
-})
+});
 useHead({
   title: 'Inicio de sesión',
   meta: [
@@ -25,25 +25,25 @@ useHead({
       href: `${useRuntimeConfig().siteUrl}${route.fullPath}`,
     },
   ],
-})
+});
 
 const credential = reactive({
   username: '',
   password: '',
-})
+});
 
 watch(
   () => credential.username,
   (value) => {
-    credential.username = value.trim()
-  }
-)
+    credential.username = value.trim();
+  },
+);
 watch(
   () => credential.password,
   (value) => {
-    credential.password = value.trim()
-  }
-)
+    credential.password = value.trim();
+  },
+);
 const login = async () => {
   try {
     const res = await $fetch<Auth>(`${config.BASE_URL_API}/auth/login`, {
@@ -52,27 +52,27 @@ const login = async () => {
         username: credential.username,
         password: credential.password,
       },
-    })
+    });
     const authData = {
       token: res.token,
       userData: res.userData,
-    }
-    window.localStorage.setItem('auth', JSON.stringify(authData))
+    };
+    window.localStorage.setItem('auth', JSON.stringify(authData));
     Sweet.fire({
       icon: 'success',
       title: 'Bienvenido',
       text: `Hola ${res.userData.name}`,
     }).then(() => {
-      router.push('/')
-    })
+      router.push('/');
+    });
   } catch (error) {
     Sweet.fire({
       icon: 'error',
       title: 'Error de inicio de sesión',
       text: 'El correo o la contraseña son incorrectos',
-    })
+    });
   }
-}
+};
 </script>
 
 <template>

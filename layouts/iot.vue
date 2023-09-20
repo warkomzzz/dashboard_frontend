@@ -1,22 +1,22 @@
 <script setup lang="ts">
-import es from 'element-plus/dist/locale/es.mjs'
-import 'element-plus/theme-chalk/dark/css-vars.css'
-import { connect, MqttClient } from 'mqtt'
-import DashboardLayout from '@/components/iot/Layout.vue'
-import { useAuth } from '@/composables/useAuth'
-const { user } = useAuth()
+import es from 'element-plus/dist/locale/es.mjs';
+import 'element-plus/theme-chalk/dark/css-vars.css';
+import { connect, MqttClient } from 'mqtt';
+import DashboardLayout from '@/components/iot/Layout.vue';
+import { useAuth } from '@/composables/useAuth';
+const { user } = useAuth();
 
 interface Connection {
-  host: string
-  port: any
-  prefix: string
-  username: string
-  password: string
-  endpoint: string
-  clean: boolean
-  connectTimeout: number
-  reconnectPeriod: number
-  clientId: string
+  host: string;
+  port: any;
+  prefix: string;
+  username: string;
+  password: string;
+  endpoint: string;
+  clean: boolean;
+  connectTimeout: number;
+  reconnectPeriod: number;
+  clientId: string;
 }
 
 const connection = ref<Connection>({
@@ -32,7 +32,7 @@ const connection = ref<Connection>({
   clientId: `web_${user.value.userData.name}_${Math.random()
     .toString(16)
     .substring(2, 8)}`,
-})
+});
 
 const connecting = ref(false);
 const client = ref({
@@ -57,94 +57,95 @@ const handleOnReConnect = () => {
       client.value.end();
       initData();
       startMqttClient();
-      console.log("connection maxReconnectTimes limit, stop retry");
+      console.log('connection maxReconnectTimes limit, stop retry');
     } catch (error) {
-      console.log("handleOnReConnect catch error:", error);
+      console.log('handleOnReConnect catch error:', error);
     }
   }
 };
 
-const connectUrl = `${connection.value.prefix}${connection.value.host}`
+const connectUrl = `${connection.value.prefix}${connection.value.host}`;
 
 const startMqttClient = () => {
   try {
-    connecting.value = true
+    connecting.value = true;
     connection.value = {
       ...connection.value,
       username: user.value.userData.client.plants[0].username,
       password: user.value.userData.client.plants[0].password,
-    }
-    client.value = connect(connectUrl, connection.value)
+    };
+    client.value = connect(connectUrl, connection.value);
 
     if (client.value.on) {
-      connecting.value = false
+      connecting.value = false;
       client.value.on('connect', () => {
-      // SDATA SUBSCRIBE
-      console.log('MQTT connected')
-      client.value!.subscribe(`${user.value.userData.plantId}/+/+/indicator`, {
-        qos: 0,
-      })
-    })
-    client.value.on('error', (error: any) => {
-      console.log('Connection failed', error)
-    })
+        // SDATA SUBSCRIBE
+        console.log('MQTT connected');
+        client.value!.subscribe(
+          `${user.value.userData.plantId}/+/+/indicator`,
+          {
+            qos: 0,
+          },
+        );
+      });
+      client.value.on('error', (error: any) => {
+        console.log('Connection failed', error);
+      });
 
-    client.value.on('reconnect', handleOnReConnect)
+      client.value.on('reconnect', handleOnReConnect);
 
-    client.value.on('disconnect', (error: any) => {
-      console.log('MQTT disconnect EVENT FIRED:', error)
-    })
+      client.value.on('disconnect', (error: any) => {
+        console.log('MQTT disconnect EVENT FIRED:', error);
+      });
 
-    client.value.on('message', (topic: string, payload: any) => {
-      const topicArray = topic.split('/')
-      const plantId = topicArray[0]
-      const dId = topicArray[1]
-      const variable = topicArray[2]
-      const value = JSON.parse(payload.toString())
-      const deviceName = topicArray[3]
+      client.value.on('message', (topic: string, payload: any) => {
+        const topicArray = topic.split('/');
+        const plantId = topicArray[0];
+        const dId = topicArray[1];
+        const variable = topicArray[2];
+        const value = JSON.parse(payload.toString());
+        const deviceName = topicArray[3];
 
-      const data = {
-        plantId,
-        dId,
-        variable,
-        value,
-        deviceName,
-      }
-      eventBus.emit(
-        `${data.plantId}/${data.dId}/${data.variable}/sdata`,
-        data.value
-      )
-    })
+        const data = {
+          plantId,
+          dId,
+          variable,
+          value,
+          deviceName,
+        };
+        eventBus.emit(
+          `${data.plantId}/${data.dId}/${data.variable}/sdata`,
+          data.value,
+        );
+      });
 
-    eventBus.on('mqtt-send', (toSend: any) => {
-      client.value!.publish(toSend.topic, toSend.payload.value)
-    })
-  }
+      eventBus.on('mqtt-send', (toSend: any) => {
+        client.value!.publish(toSend.topic, toSend.payload.value);
+      });
+    }
   } catch (error) {
     connecting.value = false;
-    console.log('Reconectando...')
+    console.log('Reconectando...');
   }
-}
-
+};
 
 onMounted(() => {
-  startMqttClient()
-})
+  startMqttClient();
+});
 
 onUnmounted(() => {
   if (client.value.connected) {
     try {
-      eventBus.off('mqtt-send')
+      eventBus.off('mqtt-send');
       client.value!.end(false, () => {
-        initData()
-        console.log('MQTT client disconnected')
-      })
+        initData();
+        console.log('MQTT client disconnected');
+      });
     } catch (error) {
-      console.log('Disconnected Failed')
+      console.log('Disconnected Failed');
     }
   }
-})
-
+});
 </script>
 
 <template>

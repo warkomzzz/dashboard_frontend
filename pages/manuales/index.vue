@@ -6,7 +6,7 @@
 import { useManual } from '@/composables/useManual';
 definePageMeta({
   middleware: ['authentication'],
-})
+});
 
 useHead({
   title: 'Manuales',
@@ -18,7 +18,7 @@ useHead({
     },
     { name: 'keywords', content: 'Manuales, electrónica, IoT, ingelsa chile' },
   ],
-})
+});
 
-const { manuals, isLoading } = useManual()
+const { manuals, isLoading } = useManual();
 </script>

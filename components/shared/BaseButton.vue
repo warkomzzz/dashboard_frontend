@@ -8,11 +8,11 @@
 </template>
 
 <script setup lang="ts">
-import { ButtonHTMLAttributes } from 'nuxt/dist/app/compat/capi'
+import { ButtonHTMLAttributes } from 'nuxt/dist/app/compat/capi';
 
 interface Props {
-  type?: ButtonHTMLAttributes['type']
-  color?: string
+  type?: ButtonHTMLAttributes['type'];
+  color?: string;
 }
-const props = defineProps<Props>()
+const props = defineProps<Props>();
 </script>

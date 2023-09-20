@@ -1,6 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
-import { NodeGlobalsPolyfillPlugin } from '@esbuild-plugins/node-globals-polyfill'
-import nodePolyfills from "rollup-plugin-polyfill-node"// https://nuxt.com/docs/api/configuration/nuxt-config
+import { NodeGlobalsPolyfillPlugin } from '@esbuild-plugins/node-globals-polyfill';
+import nodePolyfills from 'rollup-plugin-polyfill-node'; // https://nuxt.com/docs/api/configuration/nuxt-config
 
 export default defineNuxtConfig({
   ssr: false,
@@ -75,7 +75,7 @@ export default defineNuxtConfig({
       alias: {
         util: 'util/',
         url: 'url/',
-      }
+      },
     },
     optimizeDeps: {
       esbuildOptions: {
@@ -86,14 +86,14 @@ export default defineNuxtConfig({
           NodeGlobalsPolyfillPlugin({
             buffer: true,
             process: true,
-          })
-        ]
-      }
+          }),
+        ],
+      },
     },
     build: {
       rollupOptions: {
         plugins: [nodePolyfills()],
-      }
+      },
     },
   },
 
@@ -107,6 +107,4 @@ export default defineNuxtConfig({
       MQTT_HOST: process.env.MQTT_HOST,
     },
   },
-
-
-})
+});

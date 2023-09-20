@@ -16,8 +16,8 @@
 
 <script setup lang="ts">
 interface Props {
-  title?: string
-  widget?: boolean
+  title?: string;
+  widget?: boolean;
 }
-const props = defineProps<Props>()
+const props = defineProps<Props>();
 </script>

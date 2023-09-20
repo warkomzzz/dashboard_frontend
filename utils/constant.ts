@@ -1,6 +1,6 @@
 interface Hours {
-  value: number
-  label: string
+  value: number;
+  label: string;
 }
 
 export const HOURS: Hours[] = [
@@ -28,4 +28,4 @@ export const HOURS: Hours[] = [
   { value: 1320, label: '22 horas' },
   { value: 1380, label: '23 horas' },
   { value: 1440, label: '24 horas' },
-]
+];

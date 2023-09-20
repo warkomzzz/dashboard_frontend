@@ -36,4 +36,4 @@ module.exports = {
     h: 'readonly',
     inject: 'readonly',
   },
-}
+};

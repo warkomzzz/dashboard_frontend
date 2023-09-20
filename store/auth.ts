@@ -1,31 +1,39 @@
-import { defineStore } from 'pinia'
-import { ref } from 'vue'
-import { Auth } from '../interfaces/auth'
+import { defineStore } from 'pinia';
+import { ref } from 'vue';
+import { Auth } from '../interfaces/auth';
 
 export const useAuthStore = defineStore('Auth', () => {
   const authDefault = {
     token: '',
     userData: {
-      recoveryToken: null,
       role: '',
       name: '',
-      email: '',
+      username: '',
       cellphone: 0,
-      clientId: '',
+      client: {
+        plants: [],
+        _id: '',
+        name: '',
+        logoImageUrl: '',
+        address: '',
+        cellphone: 0,
+      },
       plantId: '',
-      clientName: '',
-      uid: '',
       hasIOT: false,
+      barco: false,
+      control: false,
+      stream: false,
+      _id: '',
     },
-  }
-  const user = ref<Auth>(authDefault)
+  };
+  const user = ref<Auth>(authDefault);
 
   return {
     user,
     authDefault,
 
     setUser(auth: Auth) {
-      user.value = auth
+      user.value = auth;
     },
-  }
-})
+  };
+});

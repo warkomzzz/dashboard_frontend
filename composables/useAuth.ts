@@ -1,18 +1,18 @@
-import { storeToRefs } from 'pinia'
-import type { Auth, UserData } from '@/interfaces/auth'
-import { useAuthStore } from '@/store/auth'
+import { storeToRefs } from 'pinia';
+import type { Auth, UserData } from '@/interfaces/auth';
+import { useAuthStore } from '@/store/auth';
 
 interface credential {
-  name: string
-  email: string
-  password: string
-  cellphone: number
+  name: string;
+  username: string;
+  password: string;
+  cellphone: number;
 }
 
 export const useAuth = () => {
-  const store = useAuthStore()
+  const store = useAuthStore();
 
-  const { user, authDefault } = storeToRefs(store)
+  const { user, authDefault } = storeToRefs(store);
   const editUser = async (userEdited: credential) => {
     const res = await $fetch<UserData>(`${config.BASE_URL_API}/auth/user`, {
       method: 'PATCH',
@@ -20,25 +20,25 @@ export const useAuth = () => {
         Authorization: `Bearer ${user.value.token}`,
       },
       body: userEdited,
-    })
-    return res
-  }
+    });
+    return res;
+  };
 
   const readToken = () => {
-    let auth = null
+    let auth = null;
     if (typeof window !== 'undefined') {
-      auth = JSON.parse(window.localStorage.getItem('auth') as string)
+      auth = JSON.parse(window.localStorage.getItem('auth') as string);
     }
-    user.value = auth
-  }
+    user.value = auth;
+  };
 
   const logout = () => {
     if (typeof window !== 'undefined') {
-      window.localStorage.clear()
-      window.location.reload()
+      window.localStorage.clear();
+      window.location.reload();
     }
-    user.value = authDefault.value
-  }
+    user.value = authDefault.value;
+  };
 
   const validateJWT = async () => {
     try {
@@ -46,16 +46,16 @@ export const useAuth = () => {
         headers: {
           Authorization: `Bearer ${user.value.token}`,
         },
-      })
+      });
       if (res) {
-        const { token, userData } = res
-        localStorage.setItem('auth', JSON.stringify({ token, userData }))
-        user.value = { token, userData }
+        const { token, userData } = res;
+        localStorage.setItem('auth', JSON.stringify({ token, userData }));
+        user.value = { token, userData };
       }
     } catch (error) {
-      logout()
+      logout();
     }
-  }
+  };
 
   return {
     readToken,
@@ -63,5 +63,5 @@ export const useAuth = () => {
     logout,
     editUser,
     user,
-  }
-}
+  };
+};

@@ -22,74 +22,73 @@ use([
 interface Props {
   config: {
     selectedDevice: {
-      dId: string
-      name: string
-      plantId: string
-    }
-    variable: string
-    variableFullName: string
-    unit: string
-    decimalPlaces: number
-    demo: boolean,
-    yAxismin: number,
-    yAxismax: number,
-    fontColor: string
-  }
+      dId: string;
+      name: string;
+      plantId: string;
+    };
+    variable: string;
+    variableFullName: string;
+    unit: string;
+    decimalPlaces: number;
+    demo: boolean;
+    yAxismin: number;
+    yAxismax: number;
+    fontColor: string;
+  };
 }
 
-
-const props = defineProps<Props>()
+const props = defineProps<Props>();
 
 const topic = ref(
-  `${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`
-)
+  `${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`,
+);
 watch(
   () => props.config,
   () => {
-    topic.value = `${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`
-  }
-)
+    topic.value = `${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`;
+  },
+);
 
 onMounted(async () => {
-  eventBus.on(topic.value, updateChart)
-  await getUserData()
-})
+  eventBus.on(topic.value, updateChart);
+  await getUserData();
+});
 
 onUnmounted(() => {
-  eventBus.off(topic.value)
-})
+  eventBus.off(topic.value);
+});
 
-const updateChart: Handler = (value) => {
-  option.value.series[0].data[0].value = (+value.value).toFixed(1)
-}
+const updateChart: Handler = (value: any) => {
+  option.value.series[0].data[0].value = value.value.toFixed(1);
+};
 
 const getUserData = async () => {
   const params = {
     dId: props.config.selectedDevice.dId,
     variable: props.config.variable,
     chartTimeAgo: 60,
-  }
+  };
   try {
-    const { data } = await fetchData(params)
+    const { data } = await fetchData(params);
     data.forEach((item: any) => {
-      option.value.series[0].data[0].value = item.value.toFixed(1)
-    })
+      option.value.series[0].data[0].value = item.value.toFixed(1);
+    });
   } catch (error) {
-    console.log('Reconectando...')
+    console.log('Reconectando...');
   }
-}
+};
 // simple line chart example
 const option = ref({
   color: [props.config.fontColor, '#ccc'],
   tooltip: {
-    formatter: '{a} <br/>{c}' + props.config.unit
+    formatter: '{a} <br/>{c}' + props.config.unit,
   },
   series: [
     {
       name: props.config.variableFullName,
       type: 'gauge',
       progress: {
-        show: true
+        show: true,
       },
       detail: {
         valueAnimation: true,
@@ -99,24 +98,23 @@ const option = ref({
       data: [
         {
           value: null,
-          name: props.config.unit
-        }
+          name: props.config.unit,
+        },
       ],
       min: props.config.yAxismin,
-      max: props.config.yAxismax
-    }
-  ]
+      max: props.config.yAxismax,
+    },
+  ],
 });
-
-
 </script>
 
 <template>
   <CardContainer
-class="px-0 bg-slate-500 h-min flex flex-col items-center justify-center"
-    :title="`${props.config.variableFullName}`">
+    class="px-0 bg-slate-500 h-min flex flex-col items-center justify-center"
+    :title="`${props.config.variableFullName}`"
+  >
     <template #main>
-      <v-chart class="h-60" :option="option" autoresize/>
+      <v-chart class="h-60" :option="option" autoresize />
     </template>
   </CardContainer>
 </template>
