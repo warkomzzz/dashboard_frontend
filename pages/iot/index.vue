@@ -33,15 +33,42 @@ useHead({
 const { deviceSelected } = useDevice();
 const array = ref<Widget[]>();
 const { user } = useAuth();
-watch(
-  () => deviceSelected.value?.template?.widgets,
+const screens = ref<any[]>();
+const screenSelected = ref<any>();
+
+const devices = computed(() => {
+  return Array.from(new Set(array.value?.map((item: any) => item.device)));
+});
+const deviceFilter = (index: number) => {
+  return array.value?.filter(
+    (item: any) => item.device === devices.value[index],
+  );
+};
+
+watch(() => deviceSelected.value,
   () => {
-    array.value = deviceSelected.value?.template.widgets.filter(
-      (w) => !w.multi,
+    screens.value = deviceSelected.value?.template.screens.map((screen) => {
+      return {
+        name: screen.name,
+        type: screen.type,
+        value: screen.name,
+      };
+    });
+    screenSelected.value = screens.value[0];
+    array.value = deviceSelected.value?.template.screens[0].widgets;
+  }
+);
+
+watch(() => screenSelected.value,
+  () => {
+    const screen = deviceSelected.value?.template.screens.find(
+      (screen) => screen.name === screenSelected.value.name,
     );
+    array.value = screen?.widgets;
   },
   { immediate: true },
 );
+
 const fixWidget = (widget: Widget) => {
   const widgetCopy = JSON.parse(JSON.stringify(widget));
   widgetCopy.selectedDevice = {};
@@ -58,25 +85,6 @@ const fixWidget = (widget: Widget) => {
   return widgetCopy;
 };
 
-const screens = [
-  {
-    name: 'Pantalla 1',
-    value: '1',
-  },
-  {
-    name: 'Pantalla 2',
-    value: '2',
-  },
-  {
-    name: 'Pantalla 3',
-    value: '3',
-  },
-  {
-    name: 'Pantalla 4',
-    value: '4',
-  },
-];
-
 const { socket } = useSocket();
 
 onUnmounted(() => {
@@ -90,7 +98,12 @@ onUnmounted(() => {
       v-if="user.userData.barco"
       class="bg-white dark:bg-darkCard mb-4 p-2 rounded-xl"
     >
-      <el-select filterable placeholder="Seleccione Pantalla" class="w-full">
+      <el-select
+        v-model="screenSelected"
+        filterable
+        placeholder="Seleccione Pantalla"
+        class="w-full"
+      >
         <el-option
           v-for="item in screens"
           :key="item.value"
@@ -99,7 +112,82 @@ onUnmounted(() => {
         />
       </el-select>
     </div>
+    <div
+      v-if="screenSelected?.type === 'column'"
+      class="w-full grid grid-cols-4 sm:grid-cols-12 auto-rows-auto gap-4"
+    >
+      <div
+        v-for="(deviceName, index) in devices"
+        :key="deviceName"
+        class="border-solid border-2 border-gray-300 dark:border-white rounded-xl p-2 px-4" :class="devices.length === 4 ? 'col-span-4 sm:col-span-6 md:col-span-4 lg:col-span-3' : devices.length === 3 ? 'col-span-4 sm:col-span-6 md:col-span-4' : devices.length === 2 ? 'col-span-4 sm:col-span-6' : 'col-span-12'"
+      >
+        <h1 class="text-xl font-bold text-gray-500 dark:text-white ml-4 text-center py-2">
+          {{ deviceName }}
+        </h1>
+        <div>
+          <div v-for="widget in deviceFilter(index)" :key="widget.variable">
+            <div
+              class="relative mb-2"
+              :class="
+                widget.widget === 'numberchart' ||
+                widget.widget === 'multinumberchart'
+                  ? 'col-span-4 sm:col-span-6 xl:col-span-3 row-span-3'
+                  : widget.widget === 'gauge' || widget.widget === 'level'
+                  ? 'col-span-4 sm:col-span-4  xl:col-span-3 row-span-2'
+                  : widget.widget === 'button' ||
+                    widget.widget === 'value' ||
+                    widget.widget === 'indicator' ||
+                    widget.widget === 'switch'
+                  ? 'col-span-4 sm:col-span-3 xl:col-span-2 row-span-1'
+                  : widget.widget === 'video'
+                  ? 'col-span-4 sm:col-span-9 xl:col-start-3 xl:col-span-8'
+                  : null
+              "
+            >
+              <rtnumberchart
+                v-if="widget.widget === 'numberchart'"
+                :config="fixWidget(widget)"
+              />
+              <MultiChart
+                v-if="widget.widget === 'multinumberchart'"
+                :config="fixWidget(widget)"
+                :widgets="widget.array"
+              />
+              <IotWidgetsGaugeWidget
+                v-if="widget.widget === 'gauge'"
+                :config="fixWidget(widget)"
+              />
+              <IotWidgetsChartsLevelChart
+                v-if="widget.widget === 'level'"
+                :config="fixWidget(widget)"
+              />
+              <IotWidgetsValueWidget
+                v-if="widget.widget === 'value'"
+                :config="fixWidget(widget)"
+              />
+              <indicatorWidget
+                v-if="widget.widget === 'indicator'"
+                :config="fixWidget(widget)"
+              />
+              <SwitchWidget
+                v-if="widget.widget === 'switch'"
+                :config="fixWidget(widget)"
+              />
+              <ButtonWidgetComponent
+                v-if="widget.widget === 'button'"
+                :config="fixWidget(widget)"
+              />
+              <IotWidgetsVideoWidget
+                v-if="widget.widget === 'video'"
+                :config="fixWidget(widget)"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
     <draggabble
+      v-else
       v-model="array"
       tag="div"
       class="w-full grid grid-cols-4 sm:grid-cols-12 auto-rows-auto gap-4"

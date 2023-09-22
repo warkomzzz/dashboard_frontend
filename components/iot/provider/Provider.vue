@@ -24,7 +24,7 @@ export default {
     $route() {
       // close sidenav when you click on a sidenav item or on route change. it's triggered when viewport is less than 1024px
       // set the html tag overflow to hidden
-      if (window.innerWidth < 1024) {
+      if (window.innerWidth < 1200) {
         this.toggle();
         document.documentElement.style.overflow = 'hidden';
       }
