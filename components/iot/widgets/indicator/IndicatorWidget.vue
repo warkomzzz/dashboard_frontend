@@ -49,16 +49,16 @@ const getState = async (dId: string, variable: string) => {
 </script>
 
 <template>
-  <CardContainer
-    :title="props.config.variableFullName"
-    class="h-min justify-center items-center"
-  >
-    <template #main>
-      <IconComponent
-        :icon="props.config.icon"
-        size="40"
-        :color="value ? props.config.fontColor : '#67748E'"
-      />
-    </template>
-  </CardContainer>
+  <div class="flex justify-between items-center">
+    <span
+      class="text-md text-gray-700 dark:text-gray-300 uppercase"
+    >
+      {{ props.config.variableFullName }}
+    </span>
+    <IconComponent
+      :icon="props.config.icon"
+      size="32"
+      :color="value ? props.config.fontColor : '#67748E'"
+    />
+  </div>
 </template>

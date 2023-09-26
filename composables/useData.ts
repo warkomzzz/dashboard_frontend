@@ -37,11 +37,8 @@ export const useData = () => {
           },
         },
       );
-      tableData.value = res.data;
-      tableAverage.value = res.average;
-      /* this.chartOptions.series[0].name =
-            res?.data[0]?.variableFullName + ' ' + res?.data[0]?.unit */
-      tableAverage.value = res?.average;
+      tableAverage.value = res.average ?? [];
+      tableData.value = res?.data;
       tableAverage.value.forEach((element, index) => {
         tableAverage.value[index].time = new Date(
           new Date(element.time).getTime() +

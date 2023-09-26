@@ -5,7 +5,7 @@
   >
     <template #main>
       <h1 class="text-4xl font-semibold text-slate-400 mb-4">
-        {{ value?.toFixed(2) ?? '---' }}
+        {{ value ?? '---' }}
       </h1>
       <span class="text-2xl font-semibold text-slate-400 mb-4">{{
         props.config.unit
@@ -69,8 +69,8 @@ const getUserData = async () => {
     chartTimeAgo: 60,
   };
   try {
-    const { data } = await fetchData(params);
-    value.value = +data[data.length - 1].value.toFixed(2);
+    const { data } = await fetchSingleData(params);
+    value.value = +data.value.toFixed(2);
   } catch (error) {
     console.log('Reconectando...');
   }

@@ -4,7 +4,7 @@
     :title="`${props.config.variableFullName}`"
   >
     <template #main>
-      <v-chart class="h-60" :option="option" autoresize />
+      <v-chart class="h-60 w-60" :option="option" autoresize />
     </template>
   </CardContainer>
 </template>
@@ -13,6 +13,9 @@
 import { use } from 'echarts/core';
 import { CanvasRenderer } from 'echarts/renderers';
 import { BarChart } from 'echarts/charts';
+import * as echarts from 'echarts';
+// eslint-disable-next-line import/named
+import { EChartsOption } from 'echarts';
 import {
   TitleComponent,
   TooltipComponent,
@@ -84,25 +87,23 @@ const getUserData = async () => {
     chartTimeAgo: 60,
   };
   try {
-    const { data } = await fetchData(params);
-    data.forEach((item: any) => {
-      option.value.series[0].data[0] = item.value?.toFixed(2);
-    });
+    const { data } = await fetchSingleData(params);
+    option.value.series[0].data[0] = data.value?.toFixed(2)
   } catch (error) {
     console.log('Reconectando...');
   }
 };
 
-const option = ref({
+const option = ref<EChartsOption>({
   xAxis: {
     type: 'category',
-
-    data: [props.config.variableFullName],
+    data: [props.config.variableFullName]
   },
   yAxis: {
     type: 'value',
     max: props.config.yAxismax,
-    show: false,
+    show: true,
+
   },
   grid: {
     top: 20,
@@ -112,20 +113,24 @@ const option = ref({
   },
   series: [
     {
-      data: [21],
+      data: [null],
       type: 'bar',
       label: {
         show: true,
         position: 'top',
-        // Change if dark mode
         color: props.config.fontColor,
         formatter: (params: any) => {
           return `${params.value} ${props.config.unit}`;
         },
       },
       showBackground: true,
-      backgroundStyle: {
-        color: 'rgba(180, 180, 180, 0.2)',
+      itemStyle: {
+        // eslint-disable-next-line import/namespace
+        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+          { offset: 0, color: "rgb(255, 158, 68)" },
+          { offset: 0.5, color: props.config.fontColor },
+          { offset: 1, color: props.config.fontColor }
+        ])
       },
     },
   ],

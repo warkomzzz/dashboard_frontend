@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import draggabble from 'vuedraggable';
 import { IconDragDrop } from '@tabler/icons-vue';
-import { Widget } from '@/interfaces/device';
+import { WidgetElement } from '@/interfaces/device';
 import { useDevice } from '@/composables/useDevice';
 import rtnumberchart from '@/components/iot/widgets/charts/AdminChart.vue';
 import MultiChart from '@/components/iot/widgets/charts/MultiChart.vue';
@@ -30,22 +30,65 @@ useHead({
   ],
 });
 
-const { deviceSelected } = useDevice();
-const array = ref<Widget[]>();
+const { deviceSelected, screenSelected } = useDevice();
+const array = ref<WidgetElement[]>();
 const { user } = useAuth();
 const screens = ref<any[]>();
-const screenSelected = ref<any>();
+const indicators = ref<any[]>();
 
 const devices = computed(() => {
   return Array.from(new Set(array.value?.map((item: any) => item.device)));
 });
 const deviceFilter = (index: number) => {
-  return array.value?.filter(
+  let device = array.value?.filter(
     (item: any) => item.device === devices.value[index],
   );
+
+  const indicatorTypes = Array.from(
+    new Set(
+      indicatorFilter(index)?.map((arr: any[]) =>
+        arr.map((item: any) => item.type),
+      ),
+    ),
+  );
+  indicatorTypes.forEach((type) => {
+    const indicators = indicatorFilter(index)?.filter(
+      (item: any) => item.type === type,
+    );
+
+    indicators.forEach((arr: any[]) => {
+      arr.forEach((indicator: any, index: number) => {
+        if (index > 0) {
+          device = device?.filter(
+            (item: any) => item.variable !== indicator.variable,
+          );
+        }
+      });
+    });
+  });
+  return device;
 };
 
-watch(() => deviceSelected.value,
+const indicatorFilter = (index: number) => {
+  const indicatorsFilter = indicators.value?.filter(
+    (item: any) => item.device === devices.value[index],
+  );
+  const indicatorTypes = Array.from(
+    new Set(indicatorsFilter?.map((item: any) => item.type)),
+  );
+
+  const indicatorFixed = indicatorsFilter.map((type) => {
+    return fixWidget(type);
+  });
+
+  const indicatorFixedType = indicatorTypes.map((item: any) => {
+    return indicatorFixed.filter((indicator: any) => indicator.type === item);
+  });
+  return indicatorFixedType;
+};
+
+watch(
+  () => deviceSelected.value,
   () => {
     screens.value = deviceSelected.value?.template.screens.map((screen) => {
       return {
@@ -54,22 +97,32 @@ watch(() => deviceSelected.value,
         value: screen.name,
       };
     });
-    screenSelected.value = screens.value[0];
     array.value = deviceSelected.value?.template.screens[0].widgets;
-  }
+    indicators.value =
+      deviceSelected.value?.template.screens[0].widgets?.filter(
+        (widget) => widget.widget === 'indicator',
+      );
+  },
+  {
+    immediate: true,
+  },
 );
 
-watch(() => screenSelected.value,
+watch(
+  () => screenSelected.value,
   () => {
     const screen = deviceSelected.value?.template.screens.find(
       (screen) => screen.name === screenSelected.value.name,
     );
     array.value = screen?.widgets;
+    indicators.value = array.value?.filter(
+      (widget) => widget.widget === 'indicator',
+    );
   },
   { immediate: true },
 );
 
-const fixWidget = (widget: Widget) => {
+const fixWidget = (widget: WidgetElement) => {
   const widgetCopy = JSON.parse(JSON.stringify(widget));
   widgetCopy.selectedDevice = {};
   widgetCopy.selectedDevice.dId = deviceSelected.value?.dId;
@@ -100,13 +153,13 @@ onUnmounted(() => {
     >
       <el-select
         v-model="screenSelected"
-        filterable
+        :filterable="true"
         placeholder="Seleccione Pantalla"
         class="w-full"
       >
         <el-option
           v-for="item in screens"
-          :key="item.value"
+          :key="item"
           :label="item.name"
           :value="item"
         />
@@ -119,31 +172,25 @@ onUnmounted(() => {
       <div
         v-for="(deviceName, index) in devices"
         :key="deviceName"
-        class="border-solid border-2 border-gray-300 dark:border-white rounded-xl p-2 px-4" :class="devices.length === 4 ? 'col-span-4 sm:col-span-6 md:col-span-4 lg:col-span-3' : devices.length === 3 ? 'col-span-4 sm:col-span-6 md:col-span-4' : devices.length === 2 ? 'col-span-4 sm:col-span-6' : 'col-span-12'"
+        class="border-solid border-2 border-gray-300 dark:border-white rounded-xl p-2 px-4"
+        :class="
+          devices.length === 4
+            ? 'col-span-4 sm:col-span-6 md:col-span-4 lg:col-span-3'
+            : devices.length === 3
+            ? 'col-span-4 sm:col-span-6 md:col-span-4'
+            : devices.length === 2
+            ? 'col-span-4 sm:col-span-6'
+            : 'col-span-12'
+        "
       >
-        <h1 class="text-xl font-bold text-gray-500 dark:text-white ml-4 text-center py-2">
+        <h1
+          class="text-xl font-bold text-gray-500 dark:text-white ml-4 text-center py-2"
+        >
           {{ deviceName }}
         </h1>
         <div>
           <div v-for="widget in deviceFilter(index)" :key="widget.variable">
-            <div
-              class="relative mb-2"
-              :class="
-                widget.widget === 'numberchart' ||
-                widget.widget === 'multinumberchart'
-                  ? 'col-span-4 sm:col-span-6 xl:col-span-3 row-span-3'
-                  : widget.widget === 'gauge' || widget.widget === 'level'
-                  ? 'col-span-4 sm:col-span-4  xl:col-span-3 row-span-2'
-                  : widget.widget === 'button' ||
-                    widget.widget === 'value' ||
-                    widget.widget === 'indicator' ||
-                    widget.widget === 'switch'
-                  ? 'col-span-4 sm:col-span-3 xl:col-span-2 row-span-1'
-                  : widget.widget === 'video'
-                  ? 'col-span-4 sm:col-span-9 xl:col-start-3 xl:col-span-8'
-                  : null
-              "
-            >
+            <div class="mb-2">
               <rtnumberchart
                 v-if="widget.widget === 'numberchart'"
                 :config="fixWidget(widget)"
@@ -165,10 +212,12 @@ onUnmounted(() => {
                 v-if="widget.widget === 'value'"
                 :config="fixWidget(widget)"
               />
-              <indicatorWidget
-                v-if="widget.widget === 'indicator'"
-                :config="fixWidget(widget)"
-              />
+              <div v-for="(item, idx) in indicatorFilter(index)" :key="idx">
+                <IotWidgetsIndicatorPanel
+                  v-if="widget.variable === item[0].variable"
+                  :indicators="item"
+                />
+              </div>
               <SwitchWidget
                 v-if="widget.widget === 'switch'"
                 :config="fixWidget(widget)"

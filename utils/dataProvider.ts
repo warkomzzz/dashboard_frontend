@@ -1,6 +1,6 @@
 import { useAuth } from '../composables/useAuth';
 import config from './config';
-import { Data } from '@/interfaces/data';
+import { Data, SingleData } from '@/interfaces/data';
 
 const { user } = useAuth();
 const fetchData = async (params: Object) => {
@@ -12,5 +12,14 @@ const fetchData = async (params: Object) => {
   });
   return res;
 };
+const fetchSingleData = async (params: Object) => {
+  const res = await $fetch<SingleData>(`${config.BASE_URL_API}/datas/users/data/single`, {
+    headers: {
+      Authorization: `Bearer ${user.value.token}`,
+    },
+    params,
+  });
+  return res;
+};
 
-export { fetchData };
+export { fetchData, fetchSingleData };

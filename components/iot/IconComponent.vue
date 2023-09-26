@@ -10,6 +10,7 @@ import {
   IconRipple,
   IconBulb,
   IconBolt,
+  IconCircleFilled
 } from '@tabler/icons-vue';
 
 interface Props {
@@ -51,6 +52,9 @@ switch (props.icon) {
     break;
   case 'bolt':
     icon.value = IconBolt;
+    break;
+  case 'circle':
+    icon.value = IconCircleFilled;
     break;
   default:
     break;

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import Swal from 'sweetalert2';
-import { Widget } from '@/interfaces/device';
+import { Screen, WidgetElement } from '@/interfaces/device';
 import { useDevice } from '@/composables/useDevice';
 import { Average } from '@/interfaces/data';
 import { useData } from '@/composables/useData';
@@ -38,27 +38,48 @@ interface Datas {
 const { deviceSelected } = useDevice();
 const pending = ref(false);
 const date = ref<Date[]>([]);
+  const datas = ref<Datas[]>([]);
+const variable = ref<string>();
+const widgets = computed(() => {
+  return deviceSelected.value?.template.screens.map(screen => screen.widgets.find((element) => {
+    return element.variable === variable.value;
+  }))
+});
+
+const widget = computed(() => {
+  return widgets.value?.[0];
+});
 const disabledDate = (time: any) => {
   return (
     time.getTime() < new Date(new Date().getTime() - 3600 * 1000 * 24 * 31)
   );
 };
-const array = ref<Widget[]>();
-watch(
-  () => deviceSelected.value?.template.widgets,
+const array = ref<WidgetElement[]>();
+watch(() => deviceSelected.value,
   () => {
-    array.value = deviceSelected.value?.template.widgets.filter(
-      (w) => !w.multi && w.variableType === 'input',
-    );
-  },
-  { immediate: true },
+    const screens = deviceSelected.value?.template.screens.map((screen) => {
+      return {
+        name: screen.name,
+        type: screen.type,
+        widgets: screen.widgets,
+      };
+    });
+
+    array.value = screens?.flatMap((screen: Screen ) => {
+      return screen.widgets
+    });
+    console.log(screens)
+  }, { immediate: true }
 );
+
+
 
 const { fetchHistory, tableData, tableAverage } = useData();
 const fetchHistoryData = async () => {
   try {
     if (!variable.value || date.value.length === 0) return;
     pending.value = true;
+    console.log(deviceSelected.value, date.value, variable.value)
     const data = await fetchHistory(
       '/datas/users/report',
       deviceSelected.value!,
@@ -66,20 +87,15 @@ const fetchHistoryData = async () => {
       date.value[1],
       variable.value,
     );
-    addDatatoChart(data!.data);
+    addDatatoChart(data?.data);
     pending.value = false;
   } catch (error) {
     pending.value = false;
+    console.log(error);
   }
 };
 
-const datas = ref<Datas[]>([]);
-const variable = ref<string>();
-const widget = computed(() => {
-  return deviceSelected.value?.template.widgets.find((element) => {
-    return element.variable === variable.value;
-  });
-});
+
 const configs = computed(() => {
   return {
     yAxismin: widget.value ? widget.value.yAxismin : 0,
@@ -90,16 +106,9 @@ const configs = computed(() => {
     fontColor: '#F56565',
   };
 });
-// Activar funcion en componente hijo line chart
-const reset = ref(false);
-const resetFunction = () => {
-  reset.value = true;
-  setTimeout(() => {
-    reset.value = false;
-  }, 100);
-};
 
-const addDatatoChart = (data: Average[]) => {
+
+const addDatatoChart = (data: Average[] = []) => {
   datas.value = data.flatMap((element) => {
     return {
       y: +element?.value.toFixed(2),
