@@ -112,7 +112,8 @@ const procesAdminReceivedData: Handler = (data: any) => {
       if (datas.value.length > DATA_LENGTH.value) {
         datas.value.shift();
       }
-      const sum = datas.value.reduce(
+      const auxAverage = datas.value.slice(-5);
+      const sum = auxAverage.reduce(
         (a: number, b: { y: number }) => a + b.y,
         0,
       );
@@ -145,7 +146,7 @@ const getNow = () => {
     :title="`${props.config.variableFullName}`"
   >
     <template #main>
-      <div class="flex w-full justify-between px-4 items-center">
+      <div class="flex w-full justify-between px-2 items-center">
         <div class="flex items-center">
           <IconComponent
             :icon="props.config.icon"
