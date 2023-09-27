@@ -117,7 +117,7 @@ const procesAdminReceivedData: Handler = (data: any) => {
         (a: number, b: { y: number }) => a + b.y,
         0,
       );
-      const promedio = sum / datas.value.length;
+      const promedio = sum / auxAverage.length;
       value.value = +promedio.toFixed(2);
       if (
         props.config.selectedDevice.dId === 'SALMONESAYSEN_ROLLIZO' &&
