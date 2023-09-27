@@ -94,7 +94,7 @@ watch(
       return {
         name: screen.name,
         type: screen.type,
-        value: screen.name,
+        widgets: screen.widgets,
       };
     });
     array.value = deviceSelected.value?.template.screens[0].widgets;
@@ -148,7 +148,7 @@ onUnmounted(() => {
 <template>
   <div class="w-full flex flex-col">
     <div
-      v-if="user.userData.barco"
+      v-if="screens.length > 1"
       class="bg-white dark:bg-darkCard mb-4 p-2 rounded-xl"
     >
       <el-select

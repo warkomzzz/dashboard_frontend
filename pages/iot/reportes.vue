@@ -68,18 +68,14 @@ watch(() => deviceSelected.value,
     array.value = screens?.flatMap((screen: Screen ) => {
       return screen.widgets
     });
-    console.log(screens)
   }, { immediate: true }
 );
-
-
 
 const { fetchHistory, tableData, tableAverage } = useData();
 const fetchHistoryData = async () => {
   try {
     if (!variable.value || date.value.length === 0) return;
     pending.value = true;
-    console.log(deviceSelected.value, date.value, variable.value)
     const data = await fetchHistory(
       '/datas/users/report',
       deviceSelected.value!,
@@ -91,7 +87,6 @@ const fetchHistoryData = async () => {
     pending.value = false;
   } catch (error) {
     pending.value = false;
-    console.log(error);
   }
 };
 

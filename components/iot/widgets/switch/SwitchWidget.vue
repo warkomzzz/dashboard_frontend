@@ -42,7 +42,6 @@ onUnmounted(() => {
 });
 
 const procesAdminReceivedData: Handler = (data: any) => {
-  console.log(data);
   send.value = data?.value;
   power.value = data?.value;
   loading.value = false;
