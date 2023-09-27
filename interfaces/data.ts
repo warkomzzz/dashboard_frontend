@@ -25,3 +25,7 @@ export interface Totalizator {
 export interface Data {
   data: Datum[];
 }
+
+export interface SingleData {
+  data: Datum
+}

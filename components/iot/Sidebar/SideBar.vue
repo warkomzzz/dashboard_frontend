@@ -1,6 +1,6 @@
 <template>
   <aside
-    class="bg-darkContent w-56 fixed inset-0 z-[9999] mt-20 ml-4 h-[calc(100vh-90px)] rounded-xl transition-transform duration-300 lg:translate-x-0 border-slate-300 border-2"
+    class="bg-darkContent w-56 fixed inset-0 z-[9999] mt-20 ml-4 h-[calc(100vh-90px)] rounded-xl transition-transform duration-300 xl:translate-x-0 border-slate-300 border-2"
     :class="[
       style[mobilePosition],
       state.open ? 'translate-x-0' : '-translate-x-80',

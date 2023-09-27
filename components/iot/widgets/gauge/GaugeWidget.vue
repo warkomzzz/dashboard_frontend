@@ -7,8 +7,10 @@ import {
   TooltipComponent,
   LegendComponent,
 } from 'echarts/components';
-import VChart, { THEME_KEY } from 'vue-echarts';
+import VChart from 'vue-echarts';
 import { Handler } from 'mitt';
+// eslint-disable-next-line import/named
+import { EChartsOption } from 'echarts';
 import CardContainer from '~~/components/shared/CardContainer.vue';
 
 use([
@@ -69,16 +71,13 @@ const getUserData = async () => {
     chartTimeAgo: 60,
   };
   try {
-    const { data } = await fetchData(params);
-    data.forEach((item: any) => {
-      option.value.series[0].data[0].value = item.value.toFixed(1);
-    });
+    const { data } = await fetchSingleData(params);
+    option.value.series[0].data[0].value = data.value.toFixed(1);
   } catch (error) {
     console.log('Reconectando...');
   }
 };
-// simple line chart example
-const option = ref({
+const option = ref<EChartsOption>({
   color: [props.config.fontColor, '#ccc'],
   tooltip: {
     formatter: '{a} <br/>{c}' + props.config.unit,
@@ -93,16 +92,24 @@ const option = ref({
       detail: {
         valueAnimation: true,
         formatter: '{value}',
-        fontSize: 20,
+        fontSize: 15,
+        color: '#6b7280',
+      },
+      axisLabel: {
+        distance: 15,
+        color: "#6b7280"
       },
       data: [
         {
           value: null,
           name: props.config.unit,
         },
+
       ],
       min: props.config.yAxismin,
       max: props.config.yAxismax,
+      splitNumber: 5
+
     },
   ],
 });
@@ -110,11 +117,11 @@ const option = ref({
 
 <template>
   <CardContainer
-    class="px-0 bg-slate-500 h-min flex flex-col items-center justify-center"
+    class="px-0 bg-slate-500 h-min flex flex-col items-center justify-center py-1"
     :title="`${props.config.variableFullName}`"
   >
     <template #main>
-      <v-chart class="h-60" :option="option" autoresize />
+      <v-chart class="h-56 w-56" :option="option" />
     </template>
   </CardContainer>
 </template>

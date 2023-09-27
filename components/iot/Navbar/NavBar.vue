@@ -61,7 +61,7 @@ const toggle = inject<any>('toggle');
         class="flex items-center justify-between pl-1 relative w-full sm:ml-0 sm:pr-2"
       >
         <div class="flex items-center left-0 relative w-full">
-          <div class="flex group h-full relative w-12 lg:hidden">
+          <div class="flex group h-full relative w-12 xl:hidden">
             <button
               class="middle none center flex justify-center rounded-lg p-3 font-sans text-xs font-bold uppercase dark:text-slate-300 text-[#0f182c] transition-all hover:bg-slate-500/10 active:bg-slate-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
               data-ripple-dark="true"
@@ -75,7 +75,7 @@ const toggle = inject<any>('toggle');
             class="relative flex items-center mt-2 w-full flex-1 justify-around"
           >
             <img
-              class="hidden lg:inline-block lg:absolute rounded-lg w-56 h-14 object-cover left-4"
+              class="hidden xl:inline-block lg:absolute rounded-lg w-56 h-14 object-cover left-4"
               :src="deviceSelected?.client.logoImageUrl"
               alt="logo"
             />

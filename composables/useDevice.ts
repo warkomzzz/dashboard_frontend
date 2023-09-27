@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/vue-query';
 import { storeToRefs } from 'pinia';
 import { useAuth } from './useAuth';
-import type { Device } from '@/interfaces/device';
+import type { Device, Screen } from '@/interfaces/device';
 import { useDevicesStore } from '@/store/devices';
 
 const { user } = useAuth();
@@ -19,6 +19,7 @@ const selectDevice = async () => {
 
 export const useDevice = () => {
   const store = useDevicesStore();
+  const screenSelected = ref<Screen>();
   const { deviceSelected } = storeToRefs(store);
   const defaultDevice = useQuery(['defaultDevice'], () => selectDevice(), {
     staleTime: 1000 * 60 * 5,
@@ -29,6 +30,7 @@ export const useDevice = () => {
     (device) => {
       if (device) {
         store.setDeviceSelected(device);
+        screenSelected.value = device.template.screens[0]
       }
     },
     { immediate: true },
@@ -36,6 +38,7 @@ export const useDevice = () => {
 
   return {
     deviceSelected,
+    screenSelected
   };
 };
 

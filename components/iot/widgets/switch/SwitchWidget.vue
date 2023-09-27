@@ -42,7 +42,6 @@ onUnmounted(() => {
 });
 
 const procesAdminReceivedData: Handler = (data: any) => {
-  console.log(data);
   send.value = data?.value;
   power.value = data?.value;
   loading.value = false;
@@ -83,7 +82,7 @@ const sendValue = () => {
       <div class="flex justify-between px-4 items-center w-full">
         <IconComponent
           :icon="props.config.icon"
-          size="40"
+          size="32"
           :color="send ? '#08f0c1' : '#67748E'"
         />
         <el-switch v-model="power" :loading="loading" @change="sendValue()" />
