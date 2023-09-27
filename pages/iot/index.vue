@@ -102,6 +102,7 @@ watch(
       deviceSelected.value?.template.screens[0].widgets?.filter(
         (widget) => widget.widget === 'indicator',
       );
+    array.value = array.value.filter((w) => !w.multi);
   },
   {
     immediate: true,
@@ -115,6 +116,7 @@ watch(
       (screen) => screen.name === screenSelected.value.name,
     );
     array.value = screen?.widgets;
+    array.value = array.value.filter((w) => !w.multi);
     indicators.value = array.value?.filter(
       (widget) => widget.widget === 'indicator',
     );
@@ -159,7 +161,7 @@ onUnmounted(() => {
       >
         <el-option
           v-for="item in screens"
-          :key="item"
+          :key="item.name"
           :label="item.name"
           :value="item"
         />
