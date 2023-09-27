@@ -226,7 +226,7 @@ const getNow = () => {
             {{
               props.config.variableFullName.slice(-8) === 'INACTIVO'
                 ? '---'
-                : value?.toFixed(props.config.decimalPlaces)
+                : value?.toFixed(2)
             }}
             {{ props.config.unit }}
           </span>

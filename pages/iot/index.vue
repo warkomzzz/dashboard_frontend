@@ -8,7 +8,6 @@ import MultiChart from '@/components/iot/widgets/charts/MultiChart.vue';
 import indicatorWidget from '@/components/iot/widgets/indicator/IndicatorWidget.vue';
 import SwitchWidget from '@/components/iot/widgets/switch/SwitchWidget.vue';
 import ButtonWidgetComponent from '@/components/iot/widgets/button/ButtonWidgetComponent.vue';
-import { useAuth } from '@/composables/useAuth';
 
 definePageMeta({
   layout: 'iot',
@@ -32,7 +31,6 @@ useHead({
 
 const { deviceSelected, screenSelected } = useDevice();
 const array = ref<WidgetElement[]>();
-const { user } = useAuth();
 const screens = ref<any[]>();
 const indicators = ref<any[]>();
 
