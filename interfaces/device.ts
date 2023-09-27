@@ -123,10 +123,11 @@ export interface WidgetElement {
 }
 
 export interface Screen {
-  _id:     string;
+  _id?:     string;
   name:    string;
   type:    ScreenType;
   widgets: WidgetElement[];
+  value?:   string;
 }
 
 export interface Template {

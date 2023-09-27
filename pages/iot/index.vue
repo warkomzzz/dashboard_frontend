@@ -85,22 +85,21 @@ const indicatorFilter = (index: number) => {
   return indicatorFixedType;
 };
 
-watch(
-  () => deviceSelected.value,
+watch(() => deviceSelected.value,
   () => {
     screens.value = deviceSelected.value?.template.screens.map((screen) => {
       return {
         name: screen.name,
         type: screen.type,
-        widgets: screen.widgets,
+        widgets: screen.widgets.filter((widget) => !widget.multi),
+        value: screen.name,
       };
-    });
-    array.value = deviceSelected.value?.template.screens[0].widgets;
+    })
+    array.value = screens.value?.[0].widgets;
     indicators.value =
       deviceSelected.value?.template.screens[0].widgets?.filter(
         (widget) => widget.widget === 'indicator',
       );
-    array.value = array.value.filter((w) => !w.multi);
   },
   {
     immediate: true,
@@ -114,7 +113,7 @@ watch(
       (screen) => screen.name === screenSelected.value.name,
     );
     array.value = screen?.widgets;
-    array.value = array.value.filter((w) => !w.multi);
+    array.value = array.value?.filter((w) => !w.multi);
     indicators.value = array.value?.filter(
       (widget) => widget.widget === 'indicator',
     );
@@ -148,12 +147,11 @@ onUnmounted(() => {
 <template>
   <div class="w-full flex flex-col">
     <div
-      v-if="screens.length > 1"
+      v-if="screens?.length > 1"
       class="bg-white dark:bg-darkCard mb-4 p-2 rounded-xl"
     >
       <el-select
         v-model="screenSelected"
-        :filterable="true"
         placeholder="Seleccione Pantalla"
         class="w-full"
       >
