@@ -107,7 +107,7 @@ const addDatatoChart = (data: Average[] = []) => {
   datas.value = data.flatMap((element) => {
     return {
       y: +element?.value.toFixed(2),
-      x: formatDate(new Date(element.time).getTime()),
+      x: formatDate(new Date(element.time).getTime() + 60 * 60 * 1000),
     };
   });
   data?.forEach((element, index) => {
