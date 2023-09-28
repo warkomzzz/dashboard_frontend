@@ -88,7 +88,7 @@ const getUserData = async () => {
       const aux = [];
 
       aux.push({
-        x: formatDate(new Date(element.time).getTime()),
+        x: formatDate(new Date(element.time).getTime() + 60*60*1000),
         y: +element.value.toFixed(2),
       });
 
@@ -105,7 +105,7 @@ const procesAdminReceivedData: Handler = (data: any) => {
     if (data) {
       const aux = [];
       aux.push({
-        x: formatDate(new Date(data.time).getTime()),
+        x: formatDate(new Date(data.time).getTime() + 60*60*1000),
         y: +data.value.toFixed(2),
       });
       datas.value.push(...aux);

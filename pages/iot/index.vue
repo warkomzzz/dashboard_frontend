@@ -95,9 +95,9 @@ watch(() => deviceSelected.value,
         value: screen.name,
       };
     })
-    array.value = screens.value?.[0].widgets;
+    array.value = screenSelected.value?.widgets;
     indicators.value =
-      deviceSelected.value?.template.screens[0].widgets?.filter(
+      screenSelected.value?.widgets?.filter(
         (widget) => widget.widget === 'indicator',
       );
   },
