@@ -46,6 +46,7 @@ const option = ref<echarts.EChartsOption>({
 
   grid: {
     left: 32,
+    right: 32
   },
   title: {
     show: false,
@@ -97,7 +98,7 @@ const option = ref<echarts.EChartsOption>({
         color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
           {
             offset: 0,
-            color: 'rgb(255, 158, 68)',
+            color: '#fff',
           },
           {
             offset: 1,

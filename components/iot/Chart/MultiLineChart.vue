@@ -40,7 +40,7 @@ interface Props {
 
 const props = defineProps<Props>();
 
-const option = ref({
+const option = ref<echarts.EChartsOption>({
   tooltip: {
     trigger: 'axis',
     displayMode: 'single',
@@ -49,6 +49,10 @@ const option = ref({
       type: 'cross',
       snap: true,
     },
+  },
+  grid: {
+    left: 32,
+    right: 32
   },
   title: {
     show: false,
