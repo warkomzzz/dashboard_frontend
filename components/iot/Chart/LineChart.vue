@@ -32,7 +32,7 @@ interface Props {
 
 const props = defineProps<Props>();
 
-const option = ref({
+const option = ref<echarts.EChartsOption>({
   tooltip: {
     trigger: 'axis',
     axisPointer: {
@@ -44,6 +44,9 @@ const option = ref({
     },
   },
 
+  grid: {
+    left: 32,
+  },
   title: {
     show: false,
   },
@@ -118,5 +121,5 @@ watch(
 </script>
 
 <template>
-  <v-chart class="h-96" :option="option" autoresize />
+  <v-chart class="h-80" :option="option" autoresize />
 </template>

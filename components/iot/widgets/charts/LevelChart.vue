@@ -4,7 +4,7 @@
     :title="`${props.config.variableFullName}`"
   >
     <template #main>
-      <v-chart class="h-60 w-60" :option="option" autoresize />
+      <v-chart class="h-60 w-48" :option="option" autoresize />
     </template>
   </CardContainer>
 </template>
@@ -88,7 +88,7 @@ const getUserData = async () => {
   };
   try {
     const { data } = await fetchSingleData(params);
-    option.value.series[0].data[0] = data.value?.toFixed(2)
+    option.value.series[0].data[0] = data.value?.toFixed(2);
   } catch (error) {
     console.log('Reconectando...');
   }
@@ -97,23 +97,22 @@ const getUserData = async () => {
 const option = ref<EChartsOption>({
   xAxis: {
     type: 'category',
-    data: [props.config.variableFullName]
+    data: [props.config.variableFullName],
   },
   yAxis: {
     type: 'value',
     max: props.config.yAxismax,
     show: true,
-
   },
   grid: {
     top: 20,
     bottom: 20,
-    left: 20,
-    right: 20,
+    left: 30,
+    right: 0,
   },
   series: [
     {
-      data: [null],
+      data: [0],
       type: 'bar',
       label: {
         show: true,
@@ -127,10 +126,10 @@ const option = ref<EChartsOption>({
       itemStyle: {
         // eslint-disable-next-line import/namespace
         color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-          { offset: 0, color: "rgb(255, 158, 68)" },
+          { offset: 0, color: 'rgb(255, 158, 68)' },
           { offset: 0.5, color: props.config.fontColor },
-          { offset: 1, color: props.config.fontColor }
-        ])
+          { offset: 1, color: props.config.fontColor },
+        ]),
       },
     },
   ],

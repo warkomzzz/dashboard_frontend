@@ -27,5 +27,5 @@ export interface Data {
 }
 
 export interface SingleData {
-  data: Datum
+  data: Datum;
 }

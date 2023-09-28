@@ -97,19 +97,17 @@ const option = ref<EChartsOption>({
       },
       axisLabel: {
         distance: 15,
-        color: "#6b7280"
+        color: '#6b7280',
       },
       data: [
         {
           value: null,
           name: props.config.unit,
         },
-
       ],
       min: props.config.yAxismin,
       max: props.config.yAxismax,
-      splitNumber: 5
-
+      splitNumber: 5,
     },
   ],
 });

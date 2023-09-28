@@ -10,7 +10,7 @@ import {
   IconRipple,
   IconBulb,
   IconBolt,
-  IconCircleFilled
+  IconCircleFilled,
 } from '@tabler/icons-vue';
 
 interface Props {

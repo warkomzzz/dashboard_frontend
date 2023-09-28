@@ -4,7 +4,7 @@ import CardContainer from '@/components/shared/CardContainer.vue';
 import eventBus from '@/utils/eventBus';
 import MultiLineChart from '@/components/iot/Chart/MultiLineChart.vue';
 import { fetchData } from '@/utils/dataProvider';
-import { formatDate, getTimeAgo } from '@/utils/functions';
+import { getTimeAgo } from '@/utils/functions';
 import { useHoursStore } from '@/store/hours';
 import IconComponent from '@/components/iot/IconComponent.vue';
 
@@ -66,7 +66,7 @@ watch(
 const charts = ref<Charts[]>([]);
 const Totalizator = ref();
 
-onMounted(() => {
+onMounted(async () => {
   eventBus.on(topic.value, procesAdminReceivedData);
   props.widgets.forEach(async (_w, i) => {
     await getUserData(
@@ -75,7 +75,7 @@ onMounted(() => {
       hour.value,
     );
   });
-  getUserData(props.config.selectedDevice.dId, 'multi', hour.value);
+  await getUserData(props.config.selectedDevice.dId, 'multi', hour.value);
   getNow();
 });
 onUnmounted(() => {
@@ -148,7 +148,7 @@ const getUserData = async (
       aux.push({
         y: element.value,
         x: new Intl.DateTimeFormat('es-CL', {
-          timeStyle: 'medium'
+          timeStyle: 'medium',
         }).format(new Date(element.time)),
       });
     });
@@ -177,7 +177,7 @@ const procesAdminReceivedData = (data: any[]) => {
         const aux = [];
         aux.push({
           x: new Intl.DateTimeFormat('es-CL', {
-            timeStyle: 'medium'
+            timeStyle: 'medium',
           }).format(new Date(d.time)),
           y: +d.value.toFixed(2),
         });
@@ -220,7 +220,7 @@ const getNow = () => {
         <div class="flex items-center">
           <IconComponent
             :icon="props.config.icon"
-            size="40"
+            size="32"
             :color="props.config.fontColor"
           />
           <span

@@ -38,12 +38,14 @@ interface Datas {
 const { deviceSelected } = useDevice();
 const pending = ref(false);
 const date = ref<Date[]>([]);
-  const datas = ref<Datas[]>([]);
+const datas = ref<Datas[]>([]);
 const variable = ref<string>();
 const widgets = computed(() => {
-  return deviceSelected.value?.template.screens.map(screen => screen.widgets.find((element) => {
-    return element.variable === variable.value;
-  }))
+  return deviceSelected.value?.template.screens.map((screen) =>
+    screen.widgets.find((element) => {
+      return element.variable === variable.value;
+    }),
+  );
 });
 
 const widget = computed(() => {
@@ -55,7 +57,8 @@ const disabledDate = (time: any) => {
   );
 };
 const array = ref<WidgetElement[]>();
-watch(() => deviceSelected.value,
+watch(
+  () => deviceSelected.value,
   () => {
     const screens = deviceSelected.value?.template.screens.map((screen) => {
       return {
@@ -65,10 +68,11 @@ watch(() => deviceSelected.value,
       };
     });
 
-    array.value = screens?.flatMap((screen: Screen ) => {
-      return screen.widgets
+    array.value = screens?.flatMap((screen: Screen) => {
+      return screen.widgets;
     });
-  }, { immediate: true }
+  },
+  { immediate: true },
 );
 
 const { fetchHistory, tableData, tableAverage } = useData();
@@ -90,7 +94,6 @@ const fetchHistoryData = async () => {
   }
 };
 
-
 const configs = computed(() => {
   return {
     yAxismin: widget.value ? widget.value.yAxismin : 0,
@@ -102,13 +105,12 @@ const configs = computed(() => {
   };
 });
 
-
 const addDatatoChart = (data: Average[] = []) => {
   datas.value = data.flatMap((element) => {
     return {
       y: +element?.value.toFixed(2),
       x: new Intl.DateTimeFormat('es-CL', {
-        timeStyle: 'medium'
+        timeStyle: 'medium',
       }).format(new Date(element.time)),
     };
   });

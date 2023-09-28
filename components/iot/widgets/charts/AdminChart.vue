@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import Swal from 'sweetalert2';
 import { Handler } from 'mitt';
 import CardContainer from '@/components/shared/CardContainer.vue';
 import eventBus from '@/utils/eventBus';
 import LineChart from '@/components/iot/Chart/LineChart.vue';
 import { fetchData } from '@/utils/dataProvider';
-import { formatDate, getTimeAgo } from '@/utils/functions';
+import { getTimeAgo } from '@/utils/functions';
 import { useHoursStore } from '@/store/hours';
 import IconComponent from '@/components/iot/IconComponent.vue';
 
@@ -89,7 +88,7 @@ const getUserData = async () => {
 
       aux.push({
         x: new Intl.DateTimeFormat('es-CL', {
-          timeStyle: 'medium'
+          timeStyle: 'medium',
         }).format(new Date(element.time)),
         y: +element.value.toFixed(2),
       });
@@ -108,7 +107,7 @@ const procesAdminReceivedData: Handler = (data: any) => {
       const aux = [];
       aux.push({
         x: new Intl.DateTimeFormat('es-CL', {
-          timeStyle: 'medium'
+          timeStyle: 'medium',
         }).format(new Date(data.time)),
         y: +data.value.toFixed(2),
       });
@@ -146,7 +145,7 @@ const getNow = () => {
 
 <template>
   <CardContainer
-    class="px-0 bg-slate-500 h-min flex flex-col items-center justify-center"
+    class="px-0 bg-slate-500 h-min flex flex-col items-center justify-center text-center"
     :title="`${props.config.variableFullName}`"
   >
     <template #main>
@@ -154,7 +153,7 @@ const getNow = () => {
         <div class="flex items-center">
           <IconComponent
             :icon="props.config.icon"
-            size="40"
+            size="32"
             :color="props.config.fontColor"
           />
           <span

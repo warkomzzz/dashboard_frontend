@@ -85,7 +85,8 @@ const indicatorFilter = (index: number) => {
   return indicatorFixedType;
 };
 
-watch(() => deviceSelected.value,
+watch(
+  () => deviceSelected.value,
   () => {
     screens.value = deviceSelected.value?.template.screens.map((screen) => {
       return {
@@ -94,12 +95,11 @@ watch(() => deviceSelected.value,
         widgets: screen.widgets.filter((widget) => !widget.multi),
         value: screen.name,
       };
-    })
+    });
     array.value = screenSelected.value?.widgets;
-    indicators.value =
-      screenSelected.value?.widgets?.filter(
-        (widget) => widget.widget === 'indicator',
-      );
+    indicators.value = screenSelected.value?.widgets?.filter(
+      (widget) => widget.widget === 'indicator',
+    );
   },
   {
     immediate: true,
@@ -182,7 +182,7 @@ onUnmounted(() => {
         "
       >
         <h1
-          class="text-xl font-bold text-gray-500 dark:text-white ml-4 text-center py-2"
+          class="text-lg font-bold text-gray-500 dark:text-white ml-4 text-center py-2"
         >
           {{ deviceName }}
         </h1>

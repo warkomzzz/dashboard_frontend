@@ -50,9 +50,7 @@ const getState = async (dId: string, variable: string) => {
 
 <template>
   <div class="flex justify-between items-center">
-    <span
-      class="text-md text-gray-700 dark:text-gray-300 uppercase"
-    >
+    <span class="text-md text-gray-700 dark:text-gray-300 uppercase">
       {{ props.config.variableFullName }}
     </span>
     <IconComponent

@@ -13,12 +13,15 @@ const fetchData = async (params: Object) => {
   return res;
 };
 const fetchSingleData = async (params: Object) => {
-  const res = await $fetch<SingleData>(`${config.BASE_URL_API}/datas/users/data/single`, {
-    headers: {
-      Authorization: `Bearer ${user.value.token}`,
+  const res = await $fetch<SingleData>(
+    `${config.BASE_URL_API}/datas/users/data/single`,
+    {
+      headers: {
+        Authorization: `Bearer ${user.value.token}`,
+      },
+      params,
     },
-    params,
-  });
+  );
   return res;
 };
 
