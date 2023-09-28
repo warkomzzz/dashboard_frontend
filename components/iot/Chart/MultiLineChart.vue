@@ -51,8 +51,8 @@ const option = ref<echarts.EChartsOption>({
     },
   },
   grid: {
-    left: 32,
-    right: 32
+    left: 40,
+    right: 40
   },
   title: {
     show: false,
