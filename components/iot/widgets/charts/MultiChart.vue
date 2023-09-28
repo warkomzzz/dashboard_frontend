@@ -147,7 +147,9 @@ const getUserData = async (
     data.forEach((element) => {
       aux.push({
         y: element.value,
-        x: formatDate(new Date(element.time).getTime() + 60*60*1000),
+        x: new Intl.DateTimeFormat('es-CL', {
+          timeStyle: 'medium'
+        }).format(new Date(element.time)),
       });
     });
 
@@ -174,7 +176,9 @@ const procesAdminReceivedData = (data: any[]) => {
       data.forEach((d) => {
         const aux = [];
         aux.push({
-          x: formatDate(new Date(d.time).getTime() + 60*60*1000),
+          x: new Intl.DateTimeFormat('es-CL', {
+            timeStyle: 'medium'
+          }).format(new Date(d.time)),
           y: +d.value.toFixed(2),
         });
 
