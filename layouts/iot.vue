@@ -134,9 +134,9 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
+  eventBus.off('mqtt-send');
   if (client.value.connected) {
     try {
-      eventBus.off('mqtt-send');
       client.value!.end(false, () => {
         initData();
         console.log('MQTT client disconnected');
