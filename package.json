@@ -38,6 +38,8 @@
     "@tabler/icons-vue": "2.10.0",
     "@tanstack/vue-query": "4.29.11",
     "echarts": "5.4.3",
+    "flowbite": "^1.8.1",
+    "flowbite-vue": "^0.0.17-next.13",
     "mitt": "3.0.0",
     "mqtt": "5.0.4",
     "pinia": "2.0.33",
