@@ -38,7 +38,7 @@ onUnmounted(() => {
 });
 
 const updateChart: Handler = (data: any) => {
-  value.value = data.value.toFixed(2);
+  value.value = +data.value?.toFixed(2);
 };
 
 const getUserData = async () => {
@@ -62,7 +62,7 @@ const getUserData = async () => {
       {{ props.config.variableFullName }}
     </span>
     <span class="text-[#67748E] text-sm">
-      {{ value?.toFixed(2) ?? '---' }} {{ props.config.unit }}
+      {{ value ?? '---' }} {{ props.config.unit }}
     </span>
   </div>
 </template>
