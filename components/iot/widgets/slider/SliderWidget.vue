@@ -38,7 +38,7 @@ const handleSlider = (value: number) => {
 </script>
 
 <template>
-  <CardContainer :title="props.config.variableFullName" class="text-center">
+  <CardContainer :title="props.config.variableFullName" class="text-center py-1">
     <template #main>
       <el-slider v-model="value" :max="props.config.maxValue" :min="props.config.minValue" @change="handleSlider"/>
     </template>

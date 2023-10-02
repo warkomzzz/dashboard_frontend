@@ -71,21 +71,6 @@ const toggle = inject<any>('toggle');
               <IconMenu2 />
             </button>
           </div>
-          <div
-            class="relative flex items-center mt-2 w-full flex-1 justify-around"
-          >
-            <img
-              class="hidden xl:inline-block lg:absolute rounded-lg w-56 h-14 object-cover left-4"
-              :src="deviceSelected?.client.logoImageUrl"
-              alt="logo"
-            />
-            <div class="hidden lg:inline-block"></div>
-            <h3
-              class="text-xl dark:text-white text-gray-500 font-extrabold text-center"
-            >
-              {{ deviceSelected?.client.plants[0].name.toUpperCase() }}
-            </h3>
-          </div>
         </div>
         <input
           id="menu"

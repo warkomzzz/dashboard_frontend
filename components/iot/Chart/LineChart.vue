@@ -122,5 +122,5 @@ watch(
 </script>
 
 <template>
-  <v-chart class="h-80" :option="option" autoresize />
+  <v-chart class="h-72" :option="option" autoresize />
 </template>

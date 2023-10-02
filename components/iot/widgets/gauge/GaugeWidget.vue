@@ -40,6 +40,7 @@ interface Props {
 }
 
 const props = defineProps<Props>();
+const valueGauge = ref<number>();
 
 const topic = ref(
   `${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`,
@@ -61,7 +62,8 @@ onUnmounted(() => {
 });
 
 const updateChart: Handler = (value: any) => {
-  option.value.series[0].data[0].value = value.value.toFixed(1);
+  option.value.series[0].data[0].value = value.value.toFixed(2);
+  valueGauge.value = value.value.toFixed(2)
 };
 
 const getUserData = async () => {
@@ -72,7 +74,8 @@ const getUserData = async () => {
   };
   try {
     const { data } = await fetchSingleData(params);
-    option.value.series[0].data[0].value = data.value.toFixed(1);
+    option.value.series[0].data[0].value = data.value.toFixed(2);
+    valueGauge.value = +data.value.toFixed(2);
   } catch (error) {
     console.log('Reconectando...');
   }
@@ -90,10 +93,7 @@ const option = ref<EChartsOption>({
         show: true,
       },
       detail: {
-        valueAnimation: true,
-        formatter: '{value}',
-        fontSize: 15,
-        color: '#6b7280',
+        show: false,
       },
       axisLabel: {
         distance: 15,
@@ -102,7 +102,6 @@ const option = ref<EChartsOption>({
       data: [
         {
           value: null,
-          name: props.config.unit,
         },
       ],
       min: props.config.yAxismin,
@@ -115,11 +114,14 @@ const option = ref<EChartsOption>({
 
 <template>
   <CardContainer
-    class="px-0 bg-slate-500 h-min flex flex-col items-center justify-center py-1"
+    class="px-0 bg-slate-500 h-min flex flex-col items-center justify-center py-1 relative"
     :title="`${props.config.variableFullName}`"
   >
     <template #main>
-      <v-chart class="h-56 w-56" :option="option" />
+      <v-chart class="h-44 w-44" :option="option" />
+      <span class="text-gray-300 font-semibold absolute bottom-3 text-sm">
+        {{ valueGauge ?? '---' }} {{ props.config.unit }}
+      </span>
     </template>
   </CardContainer>
 </template>
