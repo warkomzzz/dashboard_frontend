@@ -11,6 +11,8 @@ interface Props {
     };
     variable: string;
     variableFullName: string;
+    fontColorDisable: string
+    fontColorEnable: string
     widget: string;
     icon: string;
   };
@@ -82,8 +84,8 @@ const sendValue = () => {
       <div class="flex justify-between px-4 items-center w-full">
         <IconComponent
           :icon="props.config.icon"
-          size="32"
-          :color="send ? '#08f0c1' : '#67748E'"
+          size="25"
+          :color="send ? props.config.fontColorEnable || '#08f0c1' : props.config.fontColorDisable || '#67748E'"
         />
         <el-switch v-model="power" :loading="loading" @change="sendValue()" />
       </div>

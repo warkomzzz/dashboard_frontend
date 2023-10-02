@@ -61,6 +61,9 @@ export enum WidgetEnum {
   Switch = 'switch',
   Value = 'value',
   Video = 'video',
+  SingleButton = 'singleButton',
+  Slider = 'slider',
+  ValueIndicator = 'valueIndicator'
 }
 
 export enum ScreenType {

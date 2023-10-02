@@ -98,7 +98,7 @@ watch(
     });
     array.value = screenSelected.value?.widgets;
     indicators.value = screenSelected.value?.widgets?.filter(
-      (widget) => widget.widget === 'indicator',
+      (widget) => widget.widget === 'indicator' || widget.widget === 'singleButton' || widget.widget === 'valueIndicator',
     );
   },
   {
@@ -115,7 +115,7 @@ watch(
     array.value = screen?.widgets;
     array.value = array.value?.filter((w) => !w.multi);
     indicators.value = array.value?.filter(
-      (widget) => widget.widget === 'indicator',
+      (widget) => widget.widget === 'indicator' || widget.widget === 'singleButton' || widget.widget === 'valueIndicator',
     );
   },
   { immediate: true },
@@ -204,6 +204,10 @@ onUnmounted(() => {
               />
               <IotWidgetsChartsLevelChart
                 v-if="widget.widget === 'level'"
+                :config="fixWidget(widget)"
+              />
+              <IotWidgetsSliderWidget
+                v-if="widget.widget === 'slider'"
                 :config="fixWidget(widget)"
               />
               <IotWidgetsValueWidget

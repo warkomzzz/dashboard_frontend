@@ -30,7 +30,7 @@ const handleEvent: Handler = (data: any) => {
 
 onMounted(async () => {
   eventBus.on(topic, handleEvent);
-  await getState(props.config.selectedDevice.dId, props.config.variable);
+    await getState(props.config.selectedDevice.dId, props.config.variable);
 });
 onUnmounted(() => {
   eventBus.off(topic);
@@ -50,12 +50,12 @@ const getState = async (dId: string, variable: string) => {
 
 <template>
   <div class="flex justify-between items-center">
-    <span class="text-md text-gray-700 dark:text-gray-300 uppercase">
+    <span class="text-sm text-gray-700 dark:text-gray-300 uppercase">
       {{ props.config.variableFullName }}
     </span>
     <IconComponent
       :icon="props.config.icon"
-      size="32"
+      size="25"
       :color="value ? props.config.fontColor : '#67748E'"
     />
   </div>
