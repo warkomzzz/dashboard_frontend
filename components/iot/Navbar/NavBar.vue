@@ -8,13 +8,17 @@ import NotificationList from '@/components/shared/notification/NotificationList.
 
 import { HOURS } from '@/utils/constant';
 import MenuIcon from '@/components/assets/icons/MenuIcon.vue';
+import { Screen } from '~~/interfaces/device';
 
-const { deviceSelected } = useDevice();
+const { deviceSelected, screens, getSelectedScreen } = useDevice();
 
 const menu = ref(false);
 
 const width = ref(window.innerWidth);
 const height = ref(window.innerHeight);
+const state = inject('state');
+const screen = ref<Screen>()
+
 
 const updateDimensions = () => {
   width.value = window.innerWidth;
@@ -56,74 +60,80 @@ const toggle = inject<any>('toggle');
 
 <template>
   <header class="h-16 items-center relative w-full z-[9999]">
-    <div class="flex flex-col h-full justify-center mx-auto py-3 relative">
-      <div
-        class="flex items-center justify-between pl-1 relative w-full sm:ml-0 sm:pr-2"
+    <div
+      class="flex items-center justify-between xl:justify-end pl-1 relative w-full sm:ml-0 sm:pr-2 pt-2"
+    >
+      <button
+        class="middle none center flex justify-center rounded-lg p-3 font-sans text-xs font-bold uppercase dark:text-slate-300 text-[#0f182c] transition-all hover:bg-slate-500/10 active:bg-slate-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none xl:hidden"
+        :class="state.open ? 'translate-x-60' : 'translate-x-0'"
+        data-ripple-dark="true"
+        data-popover-target="notifications-menu"
+        @click="toggle"
       >
-        <div class="flex items-center left-0 relative w-full">
-          <div class="flex group h-full relative w-12 xl:hidden">
-            <button
-              class="middle none center flex justify-center rounded-lg p-3 font-sans text-xs font-bold uppercase dark:text-slate-300 text-[#0f182c] transition-all hover:bg-slate-500/10 active:bg-slate-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
-              data-ripple-dark="true"
-              data-popover-target="notifications-menu"
-              @click="toggle"
-            >
-              <IconMenu2 />
-            </button>
-          </div>
-        </div>
-        <input
-          id="menu"
-          v-model="menu"
-          hidden
-          type="checkbox"
-          class="hidden peer"
+        <IconMenu2 />
+      </button>
+      <input
+        id="menu"
+        v-model="menu"
+        hidden
+        type="checkbox"
+        class="hidden peer"
+      />
+      <label
+        for="menu"
+        class="relative z-50 lg:hidden peer-checked:[&>div>.first]:hidden peer-checked:[&>div>.last]:block [&>div>.first]:stroke-[#0f182c] dark:[&>div>.first]:stroke-slate-300"
+      >
+        <MenuIcon class="p-3" />
+      </label>
+      <nav
+        class="absolute top-0 left-0 right-0 z-40 min-h-screen py-24 hidden flex-col items-center peer-checked:flex peer-checked:overflow-y-hidden lg:flex lg:flex-row gap-4 lg:static lg:bg-inherit lg:py-0 lg:min-h-0 bg-slate-800/50 backdrop-blur-lg lg:backdrop-blur-0"
+      >
+        <img
+          class="inline-block lg:hidden rounded-lg w-56 h-14 object-cover"
+          :src="deviceSelected?.client.logoImageUrl"
+          alt="logo"
         />
-        <label
-          for="menu"
-          class="relative z-50 lg:hidden peer-checked:[&>div>.first]:hidden peer-checked:[&>div>.last]:block [&>div>.first]:stroke-[#0f182c] dark:[&>div>.first]:stroke-slate-300"
+        <el-select
+          v-if="screens?.length > 1"
+          v-model="screen"
+          placeholder="Seleccione Pantalla"
+          @change="getSelectedScreen(screen)"
         >
-          <MenuIcon class="p-3" />
-        </label>
-        <nav
-          class="absolute top-0 left-0 right-0 z-40 min-h-screen py-24 hidden flex-col items-center peer-checked:flex peer-checked:overflow-y-hidden lg:flex lg:flex-row gap-4 lg:static lg:bg-inherit lg:py-0 lg:min-h-0 bg-slate-800/50 backdrop-blur-lg lg:backdrop-blur-0"
-        >
-          <img
-            class="inline-block lg:hidden rounded-lg w-56 h-14 object-cover"
-            :src="deviceSelected?.client.logoImageUrl"
-            alt="logo"
+          <el-option
+            v-for="item in screens"
+            :key="item.name"
+            :label="item.name"
+            :value="item.name"
           />
-          <el-select
-            v-if="$route.fullPath === '/iot'"
-            v-model="hourValue"
-            class="w-[150px]"
-            @change="useHoursStore().setHour(hourValue)"
-          >
-            <el-option
-              v-for="item in HOURS"
-              :key="item.value"
-              :label="item.label"
-              :value="item.value"
-            />
-          </el-select>
-          <!-- <NotificationList color-icon="text-gray-500" :width="width" /> -->
-          <span
-            class="w-full font-sans text-xs font-bold uppercase rounded-lg static lg:hidden text-slate-300 p-2 text-center cursor-pointer transition-all hover:bg-slate-500/10 active:bg-slate-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
-            @click="logout()"
-            >Cerrar Sesión</span
-          >
-          <BaseButton
-            class="p-1 lg:flex items-center justify-center hidden mr-4"
-            color=""
-            @click="logout()"
-          >
-            <template #name>
-              <IconLogout :size="25" />
-              <p class="text-xs">Cerrar sesión</p>
-            </template>
-          </BaseButton>
-        </nav>
-      </div>
+        </el-select>
+        <el-select
+          v-if="$route.fullPath === '/iot'"
+          v-model="hourValue"
+          class="w-[150px]"
+          @change="useHoursStore().setHour(hourValue)"
+        >
+          <el-option
+            v-for="item in HOURS"
+            :key="item.value"
+            :label="item.label"
+            :value="item.value"
+          />
+        </el-select>
+        <span
+          class="w-full font-sans text-xs font-bold uppercase rounded-lg static lg:hidden text-slate-300 p-2 text-center cursor-pointer transition-all hover:bg-slate-500/10 active:bg-slate-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
+          @click="logout()"
+          >Cerrar Sesión</span
+        >
+        <BaseButton
+          class="p-1 lg:flex items-center justify-center hidden mr-4"
+          @click="logout()"
+        >
+          <template #name>
+            <IconLogout :size="25" />
+            <p class="text-xs truncate">Cerrar sesión</p>
+          </template>
+        </BaseButton>
+      </nav>
     </div>
   </header>
 </template>
