@@ -10,14 +10,13 @@ import { HOURS } from '@/utils/constant';
 import MenuIcon from '@/components/assets/icons/MenuIcon.vue';
 import { Screen } from '~~/interfaces/device';
 
-const { deviceSelected, screens, getSelectedScreen } = useDevice();
+const { deviceSelected, screens, getSelectedScreen, screenName } = useDevice();
 
 const menu = ref(false);
 
 const width = ref(window.innerWidth);
 const height = ref(window.innerHeight);
 const state = inject('state');
-const screen = ref<Screen>()
 
 
 const updateDimensions = () => {
@@ -59,7 +58,7 @@ const toggle = inject<any>('toggle');
 </script>
 
 <template>
-  <header class="h-16 items-center relative w-full z-[9999]">
+  <header class="h-12 items-center relative w-full z-[9999]">
     <div
       class="flex items-center justify-between xl:justify-end pl-1 relative w-full sm:ml-0 sm:pr-2 pt-2"
     >
@@ -95,9 +94,10 @@ const toggle = inject<any>('toggle');
         />
         <el-select
           v-if="screens?.length > 1"
-          v-model="screen"
+          v-model="screenName"
           placeholder="Seleccione Pantalla"
-          @change="getSelectedScreen(screen)"
+          class="text-xs"
+          @change="getSelectedScreen(screenName)"
         >
           <el-option
             v-for="item in screens"
@@ -125,12 +125,12 @@ const toggle = inject<any>('toggle');
           >Cerrar Sesión</span
         >
         <BaseButton
-          class="p-1 lg:flex items-center justify-center hidden mr-4"
+          class="p-1 py-0 lg:flex items-center justify-center hidden mr-4"
           @click="logout()"
         >
           <template #name>
-            <IconLogout :size="25" />
-            <p class="text-xs truncate">Cerrar sesión</p>
+            <IconLogout :size="15" />
+            <p class="text-xs truncate ml-2">Cerrar sesión</p>
           </template>
         </BaseButton>
       </nav>
