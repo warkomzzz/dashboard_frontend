@@ -6,7 +6,7 @@ import {
   TooltipComponent,
   LegendComponent,
 } from 'echarts/components';
-import VChart, { THEME_KEY } from 'vue-echarts';
+import VChart from 'vue-echarts';
 
 use([CanvasRenderer, TitleComponent, TooltipComponent, LegendComponent]);
 
@@ -147,5 +147,5 @@ watch(
 </script>
 
 <template>
-  <v-chart class="h-96" :option="option" autoresize />
+  <v-chart class="h-72" :option="option" autoresize />
 </template>

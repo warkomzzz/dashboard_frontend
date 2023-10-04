@@ -44,7 +44,7 @@ const submitForm = async (formEl: FormInstance | undefined) => {
         name: name.value,
         username: username.value,
         cellphone: cellphone.value,
-        password: password.value,
+        password: password.value.length === 0 ? undefined : password.value,
       })
         .then(() => {
           Swal.fire({
@@ -177,7 +177,7 @@ const rules = reactive<FormRules>({
             <el-input
               id="cellphone"
               v-model="cellphone"
-              input-type="number"
+              type="number"
               label="Telefono"
               placeholder="Ingrese un numero de telefono"
             />

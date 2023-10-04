@@ -77,12 +77,12 @@ interface Message {
   name: string;
   email: string;
   message: string;
-  business: string;
+  subject: string;
   topic: string;
 }
 
 const sendMessage = async (message: Message) => {
-  await useFetch(`${config.BASE_URL_API}/contact-form`, {
+  await useFetch(`${config.BASE_URL_API}/auth/contact`, {
     method: 'POST',
     headers: {
       token: useAuthStore().user.token,

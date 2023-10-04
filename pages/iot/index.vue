@@ -223,7 +223,7 @@ onUnmounted(() => {
       v-else
       v-model="array"
       tag="div"
-      class="w-full grid grid-cols-4 sm:grid-cols-12 auto-rows-auto gap-4"
+      class="w-full grid grid-cols-4 sm:grid-cols-12 auto-rows-auto gap-2"
       item-key="variable"
       handle=".handle"
     >

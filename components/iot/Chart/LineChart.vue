@@ -6,7 +6,7 @@ import {
   TooltipComponent,
   LegendComponent,
 } from 'echarts/components';
-import VChart, { THEME_KEY } from 'vue-echarts';
+import VChart from 'vue-echarts';
 import * as echarts from 'echarts';
 
 use([CanvasRenderer, TitleComponent, TooltipComponent, LegendComponent]);

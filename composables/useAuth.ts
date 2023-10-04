@@ -14,7 +14,7 @@ export const useAuth = () => {
 
   const { user, authDefault } = storeToRefs(store);
   const editUser = async (userEdited: credential) => {
-    const res = await $fetch<UserData>(`${config.BASE_URL_API}/auth/user`, {
+    const res = await $fetch<UserData>(`${config.BASE_URL_API}/auth/users`, {
       method: 'PATCH',
       headers: {
         Authorization: `Bearer ${user.value.token}`,
