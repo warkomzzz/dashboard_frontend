@@ -49,7 +49,7 @@ const login = async () => {
     const res = await $fetch<Auth>(`${config.BASE_URL_API}/auth/login`, {
       method: 'POST',
       body: {
-        username: credential.username,
+        username: credential.username.toLowerCase(),
         password: credential.password,
       },
     });

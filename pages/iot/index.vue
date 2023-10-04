@@ -183,6 +183,10 @@ onUnmounted(() => {
                 v-if="widget.widget === 'slider'"
                 :config="fixWidget(widget)"
               />
+              <IotWidgetsSwitchControlPanel
+                v-if="widget.widget === 'ControlPanel'"
+                :config="fixWidget(widget)"
+              />
               <IotWidgetsValueWidget
                 v-if="widget.widget === 'value'"
                 :config="fixWidget(widget)"

@@ -1,0 +1,54 @@
+<script setup lang="ts">
+import { Tab, TabGroup, TabList } from '@headlessui/vue';
+import CardContainer from '@/components/shared/CardContainer.vue';
+
+interface Props {
+  config: {
+    variableFullName: string;
+    variable: string;
+    selectedDevice: {
+      dId: string;
+      plantId: string;
+    };
+  };
+}
+
+const props = defineProps<Props>();
+const control = ref<boolean>(false);
+const value = ref<boolean>(false);
+
+const selectedTab = ref(0);
+
+function changeTab(index) {
+  selectedTab.value = index;
+
+}
+</script>
+
+<template>
+  <CardContainer :title="props.config.variableFullName" class="text-center">
+    <template #main>
+      <el-switch
+        v-model="control"
+        class="justify-center text-center"
+        style="--el-switch-on-color: #13ce66; --el-switch-off-color: #0f182c"
+        active-text="Puente"
+        inactive-text="Sala de Maquinas"
+      />
+      <TabGroup class="mt-4" :selectedIndex="selectedTab" @change="changeTab">
+        <TabList class="flex space-x-1 rounded-xl p-1">
+          <Tab
+            class="ui-selected:bg-red-600 ui-selected:text-white ui-not-selected:text-red-400 ui-not-selected:hover:bg-red-400 ui-not-selected:hover:text-white w-full rounded-lg py-2.5 text-sm font-medium leading-5 text-white bg-red-900/40 ring-white ring-opacity-60 ring-offset-2 ring-offset-red-400 focus:outline-none focus:ring-2"
+          >
+            <button>Apagado</button>
+          </Tab>
+          <Tab
+            class="ui-selected:bg-green-600 ui-selected:text-white ui-not-selected:text-green-400 ui-not-selected:hover:bg-green-400 ui-not-selected:hover:text-white w-full rounded-lg py-2.5 text-sm font-medium leading-5 text-white bg-green-900/40 ring-white ring-opacity-60 ring-offset-2 ring-offset-green-400 focus:outline-none focus:ring-2"
+          >
+            <button>Encendido</button>
+          </Tab>
+        </TabList>
+      </TabGroup>
+    </template>
+  </CardContainer>
+</template>

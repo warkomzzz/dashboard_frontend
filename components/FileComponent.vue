@@ -1,16 +1,12 @@
 <script setup lang="ts">
 import { IconArrowBack } from '@tabler/icons-vue';
+import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/vue';
 import Swal from 'sweetalert2';
-import {
-  Accordion,
-  AccordionPanel,
-  AccordionHeader,
-  AccordionContent,
-} from 'flowbite-vue';
 import { File } from '@/interfaces/files';
 import CardContainer from '@/components/shared/CardContainer.vue';
 import { useFile } from '~~/composables/useFile';
 import BaseButton from '@/components/shared/BaseButton.vue';
+import { IconChevronDown } from '@tabler/icons-vue';
 
 interface Props {
   files: File[] | [] | undefined;
@@ -93,110 +89,120 @@ const donwloadFile = async (id: string, filename: string) => {
         </template>
       </BaseButton>
     </div>
-    <CardContainer class="w-[80%] mx-auto" :title="props.title" >
+    <CardContainer class="w-[80%] mx-auto" :title="props.title">
       <template #main>
-        <Accordion v-if="props.files?.length > 0" :flush="true" :open-first-item="false">
-          <accordion-panel
+        <div v-if="props.files?.length > 0">
+          <Disclosure
             v-for="(category, idx) in categories"
             :key="category"
-            :name="idx"
+            v-slot="{ open }"
           >
-            <accordion-header class="text-sm">{{ category }}</accordion-header>
-            <accordion-content>
-              <Accordion :flush="true" :open-first-item="false">
-                <accordion-panel
-                  v-for="(item, index) in subcategories(idx)"
-                  :key="item"
-                  :name="item"
+            <DisclosureButton
+              class="flex w-full justify-between border-b-[#9ca3af] border-b-[1px] px-4 py-5 text-left text-sm font-medium text-[#9ca3af] dark:hover:bg-[#1f2937] hover:bg-gray-300 focus:outline-none focus-visible:ring focus-visible:ring-opacity-75"
+            >
+              <span>{{ category }}</span>
+              <IconChevronDown
+                :size="20"
+                :class="open ? 'rotate-180 transform' : ''"
+              />
+            </DisclosureButton>
+            <DisclosurePanel class="dark:bg-darkContent bg-whiteContent">
+              <Disclosure
+                v-for="(item, index) in subcategories(idx)"
+                :key="item"
+                v-slot="{ open }"
+              >
+                <DisclosureButton
+                  class="flex w-full justify-between border-b-[#9ca3af] border-b-[1px] px-4 py-5 text-left text-sm font-medium text-[#9ca3af] dark:hover:bg-[#1f2937] hover:bg-gray-200 focus:outline-none focus-visible:ring focus-visible:ring-opacity-75"
                 >
-                  <accordion-header class="text-sm">{{ item }}</accordion-header>
-                  <accordion-content>
-                    <ul
-                      v-for="file in subCategoryFilter(idx, index)"
-                      :key="file._id"
-                    >
-                      <li
-                        class="cursor-pointer flex items-center hover:underline active:text-slate-600 ml-8 text-sm"
-                        @click="donwloadFile(file._id, file.filename)"
-                      >
-                        <img
-                          v-if="file.filename.includes('pdf')"
-                          src="@/static/img/pdf.svg"
-                          class="mr-1"
-                          width="18"
-                          alt="PDF"
-                        />
-                        <img
-                          v-else-if="
-                            file.filename.includes('xlsx') ||
-                            file.filename.includes('xls')
-                          "
-                          src="@/static/img/excel.svg"
-                          class="mr-1"
-                          width="18"
-                          alt="Excel"
-                        />
-                        <img
-                          v-else-if="file.filename.includes('csv')"
-                          src="@/static/img/csv.svg"
-                          class="mr-1"
-                          width="18"
-                          alt="CSV"
-                        />
-                        <img
-                          v-else-if="file.filename.includes('txt')"
-                          src="@/static/img/txt.svg"
-                          class="mr-1"
-                          width="18"
-                          alt="TXT"
-                        />
-                        <img
-                          v-else-if="file.filename.includes('docx')"
-                          src="@/static/img/word.svg"
-                          class="mr-1"
-                          width="18"
-                          alt="Word"
-                        />
-                        <img
-                          v-else-if="file.filename.includes('exe')"
-                          src="@/static/img/exe.svg"
-                          class="mr-1"
-                          width="18"
-                          alt="EXE"
-                        />
-                        <img
-                          v-else-if="file.filename.includes('xml')"
-                          src="@/static/img/xml.svg"
-                          class="mr-1"
-                          width="18"
-                          alt="XML"
-                        />
-                        <img
-                          v-else-if="file.filename.includes('ppt')"
-                          src="@/static/img/ppt.svg"
-                          class="mr-1"
-                          width="18"
-                          alt="PPT"
-                        />
-                        <img
-                          v-else
-                          src="@/static/img/unknow.svg"
-                          class="mr-1"
-                          width="18"
-                          alt="Unknown"
-                        />
-                        <span class="text-ellipsis overflow-hidden"
-                        >
-                          {{ file.filename }}
-                        </span>
-                      </li>
-                    </ul>
-                  </accordion-content>
-                </accordion-panel>
-              </Accordion>
-            </accordion-content>
-          </accordion-panel>
-        </Accordion>
+                  <span class="ml-8">{{ item }}</span>
+                  <IconChevronDown
+                    :size="20"
+                    :class="open ? 'rotate-180 transform' : ''"
+                  />
+                </DisclosureButton>
+                <DisclosurePanel class="my-4" as="ul">
+                  <li
+                    v-for="file in subCategoryFilter(idx, index)"
+                    :key="file._id"
+                    class="cursor-pointer flex items-center hover:underline active:text-slate-600 ml-8 text-sm"
+                    @click="donwloadFile(file._id, file.filename)"
+                  >
+                    <img
+                      v-if="file.filename.includes('pdf')"
+                      src="@/static/img/pdf.svg"
+                      class="mr-1"
+                      width="18"
+                      alt="PDF"
+                    />
+                    <img
+                      v-else-if="
+                        file.filename.includes('xlsx') ||
+                        file.filename.includes('xls')
+                      "
+                      src="@/static/img/excel.svg"
+                      class="mr-1"
+                      width="18"
+                      alt="Excel"
+                    />
+                    <img
+                      v-else-if="file.filename.includes('csv')"
+                      src="@/static/img/csv.svg"
+                      class="mr-1"
+                      width="18"
+                      alt="CSV"
+                    />
+                    <img
+                      v-else-if="file.filename.includes('txt')"
+                      src="@/static/img/txt.svg"
+                      class="mr-1"
+                      width="18"
+                      alt="TXT"
+                    />
+                    <img
+                      v-else-if="file.filename.includes('docx')"
+                      src="@/static/img/word.svg"
+                      class="mr-1"
+                      width="18"
+                      alt="Word"
+                    />
+                    <img
+                      v-else-if="file.filename.includes('exe')"
+                      src="@/static/img/exe.svg"
+                      class="mr-1"
+                      width="18"
+                      alt="EXE"
+                    />
+                    <img
+                      v-else-if="file.filename.includes('xml')"
+                      src="@/static/img/xml.svg"
+                      class="mr-1"
+                      width="18"
+                      alt="XML"
+                    />
+                    <img
+                      v-else-if="file.filename.includes('ppt')"
+                      src="@/static/img/ppt.svg"
+                      class="mr-1"
+                      width="18"
+                      alt="PPT"
+                    />
+                    <img
+                      v-else
+                      src="@/static/img/unknow.svg"
+                      class="mr-1"
+                      width="18"
+                      alt="Unknown"
+                    />
+                    <span class="text-ellipsis overflow-hidden">
+                      {{ file.filename }}
+                    </span>
+                  </li>
+                </DisclosurePanel>
+              </Disclosure>
+            </DisclosurePanel>
+          </Disclosure>
+        </div>
         <div
           v-else
           class="flex flex-col items-center gap-4 justify-center h-[50vh]"

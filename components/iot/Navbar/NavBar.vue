@@ -18,7 +18,6 @@ const width = ref(window.innerWidth);
 const height = ref(window.innerHeight);
 const state = inject('state');
 
-
 const updateDimensions = () => {
   width.value = window.innerWidth;
   height.value = window.innerHeight;
@@ -58,9 +57,9 @@ const toggle = inject<any>('toggle');
 </script>
 
 <template>
-  <header class="h-12 items-center relative w-full z-[9999]">
+  <header class="h-12 flex justify-end relative w-full z-[9999]">
     <div
-      class="flex items-center justify-between xl:justify-end pl-1 relative w-full sm:ml-0 sm:pr-2 pt-2"
+      class="flex items-center justify-between xl:justify-end pl-1 relative w-full sm:ml-0 sm:pr-2 pt-2 xl:w-[calc(100%-238px)]"
     >
       <button
         class="middle none center flex justify-center rounded-lg p-3 font-sans text-xs font-bold uppercase dark:text-slate-300 text-[#0f182c] transition-all hover:bg-slate-500/10 active:bg-slate-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none xl:hidden"
@@ -84,19 +83,20 @@ const toggle = inject<any>('toggle');
       >
         <MenuIcon class="p-3" />
       </label>
+      <h1 class="font-bold text-center hidden lg:inline-block flex-1">
+        {{ deviceSelected?.client?.plants[0].name.toUpperCase() }}
+      </h1>
       <nav
         class="absolute top-0 left-0 right-0 z-40 min-h-screen py-24 hidden flex-col items-center peer-checked:flex peer-checked:overflow-y-hidden lg:flex lg:flex-row gap-4 lg:static lg:bg-inherit lg:py-0 lg:min-h-0 bg-slate-800/50 backdrop-blur-lg lg:backdrop-blur-0"
       >
-        <img
-          class="inline-block lg:hidden rounded-lg w-56 h-14 object-cover"
-          :src="deviceSelected?.client.logoImageUrl"
-          alt="logo"
-        />
+        <h1 class="font-bold text-center lg:hidden inline-block">
+          {{ deviceSelected?.client?.plants[0].name.toUpperCase() }}
+        </h1>
         <el-select
-          v-if="screens?.length > 1"
+          v-if="screens?.length > 1 && $route.fullPath === '/iot'"
           v-model="screenName"
           placeholder="Seleccione Pantalla"
-          class="text-xs"
+          class="xl:w-[400px]"
           @change="getSelectedScreen(screenName)"
         >
           <el-option

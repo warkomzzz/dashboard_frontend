@@ -159,12 +159,7 @@ const getUserData = async (
       }
     });
   } catch (error) {
-    Swal.fire({
-      icon: 'error',
-      title: 'Oops...',
-      text: 'No se pudo obtener los datos del gráfico',
-      footer: 'Por favor, autentiquese nuevamente',
-    });
+    console.log('reconectando')
   }
 };
 
@@ -212,11 +207,11 @@ const getNow = () => {
 
 <template>
   <CardContainer
-    class="px-0 bg-slate-500 h-min flex flex-col items-center justify-center"
+    class="px-0 bg-slate-500 h-min flex flex-col items-center justify-center text-center py-1 text-sm"
     :title="`${props.config.variableFullName}`"
   >
     <template #main>
-      <div class="flex w-full justify-between px-4 items-center">
+      <div class="flex w-full justify-between px-2 py-2 items-center">
         <div class="flex items-center">
           <IconComponent
             :icon="props.config.icon"
@@ -224,7 +219,7 @@ const getNow = () => {
             :color="props.config.fontColor"
           />
           <span
-            class="text-[#67748E] dark:text-slate-300"
+            class="text-[#67748E] dark:text-slate-300 text-sm"
             :class="props.config.font"
           >
             {{
