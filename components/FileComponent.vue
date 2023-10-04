@@ -120,7 +120,7 @@ const donwloadFile = async (id: string, filename: string) => {
                     :class="open ? 'rotate-180 transform' : ''"
                   />
                 </DisclosureButton>
-                <DisclosurePanel class="my-4" as="ul">
+                <DisclosurePanel as="ul" class="py-4 border-b-[#9ca3af] border-b-[1px]">
                   <li
                     v-for="file in subCategoryFilter(idx, index)"
                     :key="file._id"
