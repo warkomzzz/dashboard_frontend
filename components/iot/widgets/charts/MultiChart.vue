@@ -159,7 +159,7 @@ const getUserData = async (
       }
     });
   } catch (error) {
-    console.log('reconectando')
+    console.log('reconectando');
   }
 };
 

@@ -21,7 +21,6 @@ const selectedTab = ref(0);
 
 function changeTab(index) {
   selectedTab.value = index;
-
 }
 </script>
 
@@ -35,7 +34,7 @@ function changeTab(index) {
         active-text="Puente"
         inactive-text="Sala de Maquinas"
       />
-      <TabGroup class="mt-4" :selectedIndex="selectedTab" @change="changeTab">
+      <TabGroup class="mt-4" :selected-index="selectedTab" @change="changeTab">
         <TabList class="flex space-x-1 rounded-xl p-1">
           <Tab
             class="ui-selected:bg-red-600 ui-selected:text-white ui-not-selected:text-red-400 ui-not-selected:hover:bg-red-400 ui-not-selected:hover:text-white w-full rounded-lg py-2.5 text-sm font-medium leading-5 text-white bg-red-900/40 ring-white ring-opacity-60 ring-offset-2 ring-offset-red-400 focus:outline-none focus:ring-2"

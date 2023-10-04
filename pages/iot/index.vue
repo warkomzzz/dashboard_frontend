@@ -39,7 +39,10 @@ watch(
     array.value = screenSelected.value?.widgets;
     array.value = array.value?.filter((w) => !w.multi);
     indicators.value = array.value?.filter(
-      (widget) => widget.widget === 'indicator' || widget.widget === 'singleButton' || widget.widget === 'valueIndicator',
+      (widget) =>
+        widget.widget === 'indicator' ||
+        widget.widget === 'singleButton' ||
+        widget.widget === 'valueIndicator',
     );
   },
   { immediate: true },
@@ -49,18 +52,21 @@ const devices = computed(() => {
   return Array.from(new Set(array.value?.map((item: any) => item.device)));
 });
 
-watch(() => deviceSelected.value,
+watch(
+  () => deviceSelected.value,
   () => {
     array.value = screenSelected.value?.widgets;
     indicators.value = screenSelected.value?.widgets?.filter(
-      (widget) => widget.widget === 'indicator' || widget.widget === 'singleButton' || widget.widget === 'valueIndicator',
+      (widget) =>
+        widget.widget === 'indicator' ||
+        widget.widget === 'singleButton' ||
+        widget.widget === 'valueIndicator',
     );
   },
   {
-    immediate: true
-  }
+    immediate: true,
+  },
 );
-
 
 const deviceFilter = (index: number) => {
   let device = array.value?.filter(
@@ -109,7 +115,6 @@ const indicatorFilter = (index: number) => {
   });
   return indicatorFixedType;
 };
-
 
 const fixWidget = (widget: WidgetElement) => {
   const widgetCopy = JSON.parse(JSON.stringify(widget));

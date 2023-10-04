@@ -97,7 +97,7 @@ const getUserData = async () => {
 const option = ref<EChartsOption>({
   xAxis: {
     type: 'category',
-    show: false
+    show: false,
   },
   yAxis: {
     type: 'value',

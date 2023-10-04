@@ -64,7 +64,13 @@ const logout = () => {
     <h1 class="text-xl text-white font-extrabold text-center lg:flex hidden">
       INGELSA DATA I3 V2.1
     </h1>
-    <input id="menu" v-model="menu" hidden type="checkbox" class="peer hidden" />
+    <input
+      id="menu"
+      v-model="menu"
+      hidden
+      type="checkbox"
+      class="peer hidden"
+    />
     <label
       for="menu"
       class="relative z-50 lg:hidden peer-checked:[&>div>.first]:hidden peer-checked:[&>div>.last]:block"

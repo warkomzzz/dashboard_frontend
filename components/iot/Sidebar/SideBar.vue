@@ -6,9 +6,15 @@
       state.open ? 'translate-x-0' : '-translate-x-80',
     ]"
   >
-    <div class="flex flex-col w-full h-full bg-[url('https://res.cloudinary.com/dwnzoup02/image/upload/v1683226647/assets_project/logo_ingelsa_Mesa_de_trabajo_1_copia_2_td7wui.png')] bg-no-repeat bg-[length:300px] bg-[bottom_-10rem_left_5rem] rounded-br-xl">
+    <div
+      class="flex flex-col w-full h-full bg-[url('https://res.cloudinary.com/dwnzoup02/image/upload/v1683226647/assets_project/logo_ingelsa_Mesa_de_trabajo_1_copia_2_td7wui.png')] bg-no-repeat bg-[length:300px] bg-[bottom_-10rem_left_5rem] rounded-br-xl"
+    >
       <div class="relative flex justify-center pt-2 pr-3 pl-3 pb-4 z-40">
-        <img :src="deviceSelected?.client.logoImageUrl" alt="Logo Cliente" class="rounded-xl">
+        <img
+          :src="deviceSelected?.client.logoImageUrl"
+          alt="Logo Cliente"
+          class="rounded-xl"
+        />
       </div>
       <div class="ml-3 mr-3 border-b-2"></div>
       <ul class="mt-5 block list-none">
@@ -35,7 +41,7 @@
 <script setup>
 import { Sunny, Moon } from '@element-plus/icons-vue';
 import sidenavItems from '~/components/iot/Sidebar/SideItems.vue';
-import { useDevice } from '@/composables/useDevice'
+import { useDevice } from '@/composables/useDevice';
 
 const props = defineProps({
   mobilePosition: {
@@ -44,7 +50,7 @@ const props = defineProps({
   },
 });
 
-const { deviceSelected } = useDevice()
+const { deviceSelected } = useDevice();
 const { mobilePosition } = ref(props);
 const state = inject('state');
 const style = {

@@ -3,9 +3,9 @@ import type { Device, Screen } from '~~/interfaces/device';
 
 export const useDevicesStore = defineStore('devices', () => {
   const deviceSelected = ref<Device>();
-  const screens = ref<Screen[]>()
-  const screenSelected = ref<Screen>()
-  const screenName = ref<string>()
+  const screens = ref<Screen[]>();
+  const screenSelected = ref<Screen>();
+  const screenName = ref<string>();
   return {
     deviceSelected,
     screens,
@@ -16,15 +16,15 @@ export const useDevicesStore = defineStore('devices', () => {
     },
 
     setScreens(screen: Screen[]) {
-      screens.value = screen
+      screens.value = screen;
     },
 
     setScreenSelected(screen: Screen) {
-      screenSelected.value = screen
+      screenSelected.value = screen;
     },
 
     setScreenName(name: string) {
-      screenName.value = name
-    }
+      screenName.value = name;
+    },
   };
 });
