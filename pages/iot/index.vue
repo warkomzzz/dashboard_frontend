@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import draggabble from 'vuedraggable';
 import { IconDragDrop } from '@tabler/icons-vue';
-import { WidgetElement } from '@/interfaces/device';
+import { Screen, WidgetElement } from '@/interfaces/device';
 import { useDevice } from '@/composables/useDevice';
 import rtnumberchart from '@/components/iot/widgets/charts/AdminChart.vue';
 import MultiChart from '@/components/iot/widgets/charts/MultiChart.vue';
@@ -31,12 +31,43 @@ useHead({
 
 const { deviceSelected, screenSelected } = useDevice();
 const array = ref<WidgetElement[]>();
-const screens = ref<any[]>();
 const indicators = ref<any[]>();
+
+watch(
+  () => screenSelected.value,
+  () => {
+    array.value = screenSelected.value?.widgets;
+    array.value = array.value?.filter((w) => !w.multi);
+    indicators.value = array.value?.filter(
+      (widget) =>
+        widget.widget === 'indicator' ||
+        widget.widget === 'singleButton' ||
+        widget.widget === 'valueIndicator',
+    );
+  },
+  { immediate: true },
+);
 
 const devices = computed(() => {
   return Array.from(new Set(array.value?.map((item: any) => item.device)));
 });
+
+watch(
+  () => deviceSelected.value,
+  () => {
+    array.value = screenSelected.value?.widgets;
+    indicators.value = screenSelected.value?.widgets?.filter(
+      (widget) =>
+        widget.widget === 'indicator' ||
+        widget.widget === 'singleButton' ||
+        widget.widget === 'valueIndicator',
+    );
+  },
+  {
+    immediate: true,
+  },
+);
+
 const deviceFilter = (index: number) => {
   let device = array.value?.filter(
     (item: any) => item.device === devices.value[index],
@@ -85,42 +116,6 @@ const indicatorFilter = (index: number) => {
   return indicatorFixedType;
 };
 
-watch(
-  () => deviceSelected.value,
-  () => {
-    screens.value = deviceSelected.value?.template.screens.map((screen) => {
-      return {
-        name: screen.name,
-        type: screen.type,
-        widgets: screen.widgets.filter((widget) => !widget.multi),
-        value: screen.name,
-      };
-    });
-    array.value = screenSelected.value?.widgets;
-    indicators.value = screenSelected.value?.widgets?.filter(
-      (widget) => widget.widget === 'indicator' || widget.widget === 'singleButton' || widget.widget === 'valueIndicator',
-    );
-  },
-  {
-    immediate: true,
-  },
-);
-
-watch(
-  () => screenSelected.value,
-  () => {
-    const screen = deviceSelected.value?.template.screens.find(
-      (screen) => screen.name === screenSelected.value.name,
-    );
-    array.value = screen?.widgets;
-    array.value = array.value?.filter((w) => !w.multi);
-    indicators.value = array.value?.filter(
-      (widget) => widget.widget === 'indicator' || widget.widget === 'singleButton' || widget.widget === 'valueIndicator',
-    );
-  },
-  { immediate: true },
-);
-
 const fixWidget = (widget: WidgetElement) => {
   const widgetCopy = JSON.parse(JSON.stringify(widget));
   widgetCopy.selectedDevice = {};
@@ -146,23 +141,6 @@ onUnmounted(() => {
 
 <template>
   <div class="w-full flex flex-col">
-    <div
-      v-if="screens?.length > 1"
-      class="bg-white dark:bg-darkCard mb-4 p-2 rounded-xl"
-    >
-      <el-select
-        v-model="screenSelected"
-        placeholder="Seleccione Pantalla"
-        class="w-full"
-      >
-        <el-option
-          v-for="item in screens"
-          :key="item.name"
-          :label="item.name"
-          :value="item"
-        />
-      </el-select>
-    </div>
     <div
       v-if="screenSelected?.type === 'column'"
       class="w-full grid grid-cols-4 sm:grid-cols-12 auto-rows-auto gap-4"
@@ -208,6 +186,10 @@ onUnmounted(() => {
               />
               <IotWidgetsSliderWidget
                 v-if="widget.widget === 'slider'"
+                :config="fixWidget(widget)"
+              />
+              <IotWidgetsSwitchControlPanel
+                v-if="widget.widget === 'ControlPanel'"
                 :config="fixWidget(widget)"
               />
               <IotWidgetsValueWidget

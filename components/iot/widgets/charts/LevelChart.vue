@@ -1,10 +1,10 @@
 <template>
   <CardContainer
-    class="px-0 bg-slate-500 h-min flex flex-col items-center justify-center"
+    class="px-0 bg-slate-500 h-min flex flex-col items-center justify-center py-1"
     :title="`${props.config.variableFullName}`"
   >
     <template #main>
-      <v-chart class="h-60 w-48" :option="option" autoresize />
+      <v-chart class="h-52 w-48" :option="option" autoresize />
     </template>
   </CardContainer>
 </template>
@@ -97,7 +97,7 @@ const getUserData = async () => {
 const option = ref<EChartsOption>({
   xAxis: {
     type: 'category',
-    data: [props.config.variableFullName],
+    show: false,
   },
   yAxis: {
     type: 'value',

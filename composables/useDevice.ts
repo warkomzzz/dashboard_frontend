@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/vue-query';
 import { storeToRefs } from 'pinia';
 import { useAuth } from './useAuth';
-import type { Device, Screen } from '@/interfaces/device';
+import type { Device } from '@/interfaces/device';
 import { useDevicesStore } from '@/store/devices';
 
 const { user } = useAuth();
@@ -19,8 +19,8 @@ const selectDevice = async () => {
 
 export const useDevice = () => {
   const store = useDevicesStore();
-  const screenSelected = ref<Screen>();
-  const { deviceSelected } = storeToRefs(store);
+  const { deviceSelected, screens, screenSelected, screenName } =
+    storeToRefs(store);
   const defaultDevice = useQuery(['defaultDevice'], () => selectDevice(), {
     staleTime: 1000 * 60 * 5,
   });
@@ -30,6 +30,8 @@ export const useDevice = () => {
     (device) => {
       if (device) {
         store.setDeviceSelected(device);
+        screens.value = device.template.screens;
+        store.setScreenName(device.template.screens[0].name);
         screenSelected.value = {
           name: device.template.screens[0].name,
           type: device.template.screens[0].type,
@@ -44,8 +46,14 @@ export const useDevice = () => {
   );
 
   return {
+    screens,
     deviceSelected,
     screenSelected,
+    screenName,
+    getSelectedScreen(screen) {
+      const currentScreen = screens.value.find((s) => s.name === screen);
+      store.setScreenSelected(currentScreen);
+    },
   };
 };
 

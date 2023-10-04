@@ -69,7 +69,10 @@ watch(
     });
 
     array.value = screens?.flatMap((screen: Screen) => {
-      return screen.widgets.filter((w: WidgetElement) => w.widget !== 'indicator' && w.variableType !== 'output');
+      return screen.widgets.filter(
+        (w: WidgetElement) =>
+          w.widget !== 'indicator' && w.variableType !== 'output',
+      );
     });
   },
   { immediate: true },

@@ -30,7 +30,7 @@ const handleEvent: Handler = (data: any) => {
 
 onMounted(async () => {
   eventBus.on(topic, handleEvent);
-    await getState(props.config.selectedDevice.dId, props.config.variable);
+  await getState(props.config.selectedDevice.dId, props.config.variable);
 });
 onUnmounted(() => {
   eventBus.off(topic);

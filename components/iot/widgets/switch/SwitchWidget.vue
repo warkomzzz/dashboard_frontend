@@ -11,8 +11,8 @@ interface Props {
     };
     variable: string;
     variableFullName: string;
-    fontColorDisable: string
-    fontColorEnable: string
+    fontColorDisable: string;
+    fontColorEnable: string;
     widget: string;
     icon: string;
   };
@@ -78,14 +78,18 @@ const sendValue = () => {
   <CardContainer
     :title="props.config.variableFullName"
     :widget="true"
-    class="h-min items-center"
+    class="h-min items-center py-1"
   >
     <template #main>
       <div class="flex justify-between px-4 items-center w-full">
         <IconComponent
           :icon="props.config.icon"
           size="25"
-          :color="send ? props.config.fontColorEnable || '#08f0c1' : props.config.fontColorDisable || '#67748E'"
+          :color="
+            send
+              ? props.config.fontColorEnable || '#08f0c1'
+              : props.config.fontColorDisable || '#67748E'
+          "
         />
         <el-switch v-model="power" :loading="loading" @change="sendValue()" />
       </div>

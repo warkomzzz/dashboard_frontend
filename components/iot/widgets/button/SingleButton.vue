@@ -14,30 +14,38 @@ interface Props {
     widget: string;
     textButton: string;
     fontColor: string;
-    icon: string
+    icon: string;
   };
 }
 
 const props = defineProps<Props>();
 
-const send = ref<boolean>(false)
+const send = ref<boolean>(false);
 const handleButton = () => {
-  send.value = true
+  send.value = true;
   setTimeout(() => {
-    send.value = false
-  }, 300)
-}
+    send.value = false;
+  }, 300);
+};
 </script>
 
 <template>
   <div class="flex justify-between">
-    <ButtonWidget class="px-4 py-1 min-w-[75px]" :color="props.config.fontColor" @click="handleButton">
+    <ButtonWidget
+      class="px-4 py-1 min-w-[75px]"
+      :color="props.config.fontColor"
+      @click="handleButton"
+    >
       <template #name>
         <span>
           {{ props.config.textButton }}
         </span>
       </template>
     </ButtonWidget>
-    <IconComponent icon="circle" size="25" :color="send ? '#08f0c1' : '#67748E'"/>
+    <IconComponent
+      icon="circle"
+      size="25"
+      :color="send ? '#08f0c1' : '#67748E'"
+    />
   </div>
 </template>
