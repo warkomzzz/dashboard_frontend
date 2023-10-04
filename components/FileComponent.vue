@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { IconArrowBack , IconChevronDown } from '@tabler/icons-vue';
 import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/vue';
-import Swal from 'sweetalert2';
 import { File } from '@/interfaces/files';
 import CardContainer from '@/components/shared/CardContainer.vue';
 import { useFile } from '~~/composables/useFile';
@@ -52,12 +51,11 @@ const donwloadFile = async (id: string, filename: string) => {
     loading.value = false;
   } catch (error) {
     loading.value = false;
-    Swal.fire({
-      title: 'Error!',
-      text: 'Error downloading file',
-      icon: 'error',
-      confirmButtonText: 'Ok',
-    });
+    ElNotification({
+      title: 'Error de Descarga',
+      message: 'Hubo un error en la descarga, por favor intente mas tarde',
+      type: 'error'
+    })
   }
 };
 </script>

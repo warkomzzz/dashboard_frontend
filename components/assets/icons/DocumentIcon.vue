@@ -6,7 +6,7 @@
     xmlns:xlink="http://www.w3.org/1999/xlink"
     viewBox="0 0 491.52 491.52"
     xml:space="preserve"
-    fill="#000000"
+    fill="#252E42"
   >
     <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
     <g
@@ -16,25 +16,25 @@
     ></g>
     <g id="SVGRepo_iconCarrier">
       <path
-        class="fill-[#0f172c] dark:fill-white"
+        class="fill-[#252E42] dark:fill-white"
         d="M445.522,88.989h-259.23c-5.832,0-11.24-3.318-14.26-8.749l-13.88-24.957 c-3.021-5.432-8.427-8.749-14.259-8.749H45.998c-9.208,0-16.671,8.126-16.671,18.15v362.151c0,10.024,7.463,18.15,16.671,18.15 h399.523c9.207,0,16.671-8.126,16.671-18.15V107.14C462.192,97.116,454.728,88.989,445.522,88.989z"
       ></path>
       <rect
         x="55.383"
         y="133.12"
-        class="dark:fill-[#0f172c] fill-white"
+        class="dark:fill-[#252E42] fill-white"
         width="385.536"
         height="122.092"
       ></rect>
       <rect
         x="55.383"
         y="150.17"
-        class="dark:fill-[#0f172c] fill-white"
+        class="dark:fill-[#252E42] fill-white"
         width="385.536"
         height="122.092"
       ></rect>
       <path
-        class="fill-[#0f172c] dark:fill-white"
+        class="fill-[#252E42] dark:fill-white"
         d="M474.806,216.429H16.714c-10.557,0-17.956,8.348-16.541,18.538l27.158,195.639 c1.107,7.974,9.46,14.379,18.667,14.379h399.523c9.207,0,17.56-6.405,18.667-14.379l27.158-195.639 C492.761,224.777,485.362,216.429,474.806,216.429z"
       ></path>
     </g>

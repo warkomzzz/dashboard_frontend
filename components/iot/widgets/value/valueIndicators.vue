@@ -59,7 +59,7 @@ const getUserData = async () => {
     <span class="text-sm text-gray-700 dark:text-gray-300 uppercase truncate">
       {{ props.config.variableFullName }}
     </span>
-    <span class="text-[#67748E] text-sm">
+    <span class="text-[#67748E] text-sm font-bold">
       {{ value ?? '---' }} {{ props.config.unit }}
     </span>
   </div>

@@ -1,4 +1,3 @@
-import Swal from 'sweetalert2';
 import { useAuth } from './useAuth';
 import { Device } from '@/interfaces/device';
 import type { HistoryData, Average } from '@/interfaces/data';
@@ -52,24 +51,19 @@ export const useData = () => {
         tableAverage.value[index]._id = index;
       });
       if (tableData.value.length === 0) {
-        Swal.fire({
-          title: 'No hay datos',
-          text: 'No se encontraron datos para los filtros seleccionados',
-          icon: 'warning',
-          footer: 'En la tabla se muestran los datos promedio por día',
-          confirmButtonText: 'Aceptar',
-        });
+        ElNotification({
+          title: 'No se encontraron datos',
+          message: 'No se encontraron datos para los filtros seleccionados',
+          type: 'warning'
+        })
       }
       return res;
     } catch (error) {
-      Swal.fire({
-        title: 'Error',
-        text: 'Error al obtener los datos',
-        icon: 'error',
-        confirmButtonText: 'Aceptar',
-      }).then(() => {
-        console.log(error);
-      });
+      ElNotification({
+        title: 'Error al obtener datos',
+        message: 'Hubo un error obteniendo los datos',
+        type: 'error'
+      })
     }
   };
   const fetchData = async (params: FetchDataParams) => {

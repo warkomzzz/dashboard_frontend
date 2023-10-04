@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { IconMenu2, IconLogout } from '@tabler/icons-vue';
-import Swal from 'sweetalert2';
 import { useDevice } from '@/composables/useDevice';
 import { useHoursStore } from '@/store/hours';
 import BaseButton from '@/components/shared/BaseButton.vue';
@@ -38,19 +37,19 @@ watch(menu, (value) => {
 const hourValue = ref<number>(60);
 
 const logout = () => {
-  Swal.fire({
-    title: '¿Estás seguro?',
-    text: 'Cerrarás sesión',
-    icon: 'warning',
-    showCancelButton: true,
-    confirmButtonText: 'Si, cerrar sesión',
-    cancelButtonText: 'No, cancelar',
-  }).then((result) => {
-    if (result.isConfirmed) {
-      localStorage.clear();
-      window.location.href = '/';
+  ElMessageBox.confirm(
+    '¿Estás seguro de cerrar sesión?',
+    'Cierre de sesión',
+    {
+      confirmButtonText: 'Cerrar sesión',
+      cancelButtonText: 'Cancelar',
+      type: 'warning',
+      center: true
     }
-  });
+  ).then(() => {
+    localStorage.clear();
+    window.location.href = '/';
+  })
 };
 
 const toggle = inject<any>('toggle');
@@ -62,7 +61,7 @@ const toggle = inject<any>('toggle');
       class="flex items-center justify-between xl:justify-end pl-1 relative w-full sm:ml-0 sm:pr-2 pt-2 xl:w-[calc(100%-238px)]"
     >
       <button
-        class="middle none center flex justify-center rounded-lg p-3 font-sans text-xs font-bold uppercase dark:text-slate-300 text-[#0f182c] transition-all hover:bg-slate-500/10 active:bg-slate-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none xl:hidden"
+        class="middle none center flex justify-center rounded-lg p-3 font-sans text-xs font-bold uppercase dark:text-slate-300 text-gray-500/90 transition-all hover:bg-slate-500/10 active:bg-slate-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none xl:hidden"
         :class="state.open ? 'translate-x-60' : 'translate-x-0'"
         data-ripple-dark="true"
         data-popover-target="notifications-menu"
@@ -79,17 +78,17 @@ const toggle = inject<any>('toggle');
       />
       <label
         for="menu"
-        class="relative z-50 lg:hidden peer-checked:[&>div>.first]:hidden peer-checked:[&>div>.last]:block [&>div>.first]:stroke-[#0f182c] dark:[&>div>.first]:stroke-slate-300"
+        class="relative z-50 lg:hidden peer-checked:[&>div>.first]:hidden peer-checked:[&>div>.last]:block [&>div>.first]:stroke-gray-500/90 dark:[&>div>.first]:stroke-slate-300"
       >
-        <MenuIcon class="p-3" />
+        <MenuIcon class="p-3"  />
       </label>
-      <h1 class="font-bold text-center hidden lg:inline-block flex-1">
+      <h1 class="font-bold text-center hidden lg:inline-block flex-1 text-gray-500/90 dark:text-white text-lg">
         {{ deviceSelected?.client?.plants[0].name.toUpperCase() }}
       </h1>
       <nav
-        class="absolute top-0 left-0 right-0 z-40 min-h-screen py-24 hidden flex-col items-center peer-checked:flex peer-checked:overflow-y-hidden lg:flex lg:flex-row gap-4 lg:static lg:bg-inherit lg:py-0 lg:min-h-0 bg-slate-800/50 backdrop-blur-lg lg:backdrop-blur-0"
+        class="absolute top-0 left-0 right-0 z-40 min-h-screen py-24 hidden flex-col items-center peer-checked:flex peer-checked:overflow-y-hidden lg:flex lg:flex-row gap-2 lg:static lg:bg-inherit lg:py-0 lg:min-h-0 bg-slate-800/50 backdrop-blur-lg lg:backdrop-blur-0"
       >
-        <h1 class="font-bold text-center lg:hidden inline-block">
+        <h1 class="font-bold text-center lg:hidden inline-block text-slate-300 text-lg">
           {{ deviceSelected?.client?.plants[0].name.toUpperCase() }}
         </h1>
         <el-select
@@ -119,8 +118,9 @@ const toggle = inject<any>('toggle');
             :value="item.value"
           />
         </el-select>
+        <NotificationList color-icon="dark:text-white text-darkContent" :width="width" />
         <span
-          class="w-full font-sans text-xs font-bold uppercase rounded-lg static lg:hidden text-slate-300 p-2 text-center cursor-pointer transition-all hover:bg-slate-500/10 active:bg-slate-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
+          class="font-sans text-xs font-bold uppercase rounded-lg static lg:hidden text-slate-300 p-2 text-center cursor-pointer transition-all hover:bg-slate-500/10 active:bg-slate-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
           @click="logout()"
           >Cerrar Sesión</span
         >

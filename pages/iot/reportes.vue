@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import Swal from 'sweetalert2';
 import { Screen, WidgetElement } from '@/interfaces/device';
 import { useDevice } from '@/composables/useDevice';
 import { Average } from '@/interfaces/data';

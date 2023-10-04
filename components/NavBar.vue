@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { IconUserCircle } from '@tabler/icons-vue';
 import { Sunny, Moon, ArrowDown } from '@element-plus/icons-vue';
-import Swal from 'sweetalert2';
 import NotificationList from '@/components/shared/notification/NotificationList.vue';
 import MenuIcon from '@/components/assets/icons/MenuIcon.vue';
 const theme = useDark();
@@ -35,19 +34,20 @@ onMounted(() => window.addEventListener('resize', updateDimensions));
 onUnmounted(() => window.removeEventListener('resize', updateDimensions));
 
 const logout = () => {
-  Swal.fire({
-    title: '¿Estás seguro?',
-    text: 'Cerrarás sesión',
-    icon: 'warning',
-    showCancelButton: true,
-    confirmButtonText: 'Si, cerrar sesión',
-    cancelButtonText: 'No, cancelar',
-  }).then((result) => {
-    if (result.isConfirmed) {
-      localStorage.clear();
-      window.location.href = '/';
+  ElMessageBox.confirm(
+    '¿Estás seguro de cerrar sesión?',
+    'Cierre de sesión',
+    {
+      confirmButtonText: 'Cerrar sesión',
+      cancelButtonText: 'Cancelar',
+
+      type: 'warning',
+      center: true
     }
-  });
+  ).then(() => {
+    localStorage.clear();
+    window.location.href = '/';
+  })
 };
 </script>
 
@@ -109,7 +109,7 @@ const logout = () => {
         style="--el-switch-on-color: #000; --el-switch-off-color: none"
       />
 
-      <!--    <NotificationList color-icon="text-white" :width="width" /> -->
+      <NotificationList color-icon="text-white" :width="width" />
 
       <span
         class="w-full rounded-lg static lg:hidden text-slate-300 p-2 text-center cursor-pointer transition-all hover:bg-slate-500/10 active:bg-slate-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"

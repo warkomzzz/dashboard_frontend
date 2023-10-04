@@ -58,19 +58,18 @@ const login = async () => {
       userData: res.userData,
     };
     window.localStorage.setItem('auth', JSON.stringify(authData));
-    Sweet.fire({
-      icon: 'success',
-      title: 'Bienvenido',
-      text: `Hola ${res.userData.name}`,
-    }).then(() => {
-      router.push('/');
-    });
+    ElNotification({
+      title: 'Autenticación exitosa',
+      message: `Bienvenido ${res.userData.name}`,
+      type: 'success',
+    })
+    router.push('/')
   } catch (error) {
-    Sweet.fire({
-      icon: 'error',
-      title: 'Error de inicio de sesión',
-      text: 'El correo o la contraseña son incorrectos',
-    });
+    ElNotification({
+      title: 'Error iniciando sesión',
+      message: 'Correo o contraseña incorrecta',
+      type: 'error'
+    })
   }
 };
 </script>

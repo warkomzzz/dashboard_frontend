@@ -7,7 +7,7 @@
     xmlns:xlink="http://www.w3.org/1999/xlink"
     viewBox="0 0 56 56"
     xml:space="preserve"
-    class="fill-[#0f172c] dark:fill-white"
+    class="fill-[#252E42] dark:fill-white"
   >
     <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
     <g

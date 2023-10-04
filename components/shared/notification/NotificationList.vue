@@ -4,7 +4,7 @@ import { useNotification } from '@/composables/useNotification';
 import { unixToDate } from '~~/utils/functions';
 import BaseButton from '@/components/shared/BaseButton.vue';
 
-const { notifications, readNotification } = useNotification();
+/* const { notifications, readNotification } = useNotification(); */
 const showNotifications = ref(false);
 
 interface Props {
@@ -12,14 +12,14 @@ interface Props {
   width: number;
 }
 
-watch(
+/* watch(
   () => readNotification.isSuccess.value,
   (isSuccess) => {
     if (isSuccess) {
       readNotification.reset();
     }
   },
-);
+); */
 
 const props = defineProps<Props>();
 </script>
@@ -40,7 +40,7 @@ const props = defineProps<Props>();
       >
         <IconBellFilled :class="props.colorIcon" class="dark:text-white" />
         <span
-          v-if="notifications.length > 0 && props.width > 1024"
+          v-if="notifications?.length > 0 && props.width > 1024"
           class="absolute sm:top-2 sm:right-2 right-[16rem] top-[0.5rem] flex h-2 w-2"
         >
           <span
@@ -52,7 +52,7 @@ const props = defineProps<Props>();
         </span>
         <span class="static lg:hidden text-slate-300">Notificaciones</span>
         <span
-          v-if="notifications.length > 0 && props.width < 1024"
+          v-if="notifications?.length > 0 && props.width < 1024"
           class="flex items-center justify-center"
         >
           <span
@@ -60,12 +60,12 @@ const props = defineProps<Props>();
           ></span>
           <span
             class="relative inline-flex ml-2 rounded-full bg-sky-500 text-white p-1 px-2"
-            >{{ notifications.length }}</span
+            >{{ notifications?.length }}</span
           >
         </span>
       </button>
     </template>
-    <div v-if="notifications.length === 0">
+    <div v-if="notifications?.length === 0 || !notifications">
       <span> No hay notificaciones </span>
     </div>
     <article

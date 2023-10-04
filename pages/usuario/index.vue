@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { IconArrowBack } from '@tabler/icons-vue';
-import Swal from 'sweetalert2';
 import type { FormInstance, FormRules } from 'element-plus';
 import CardContainer from '@/components/shared/CardContainer.vue';
 import { useAuth } from '@/composables/useAuth';
@@ -47,31 +46,25 @@ const submitForm = async (formEl: FormInstance | undefined) => {
         password: password.value.length === 0 ? undefined : password.value,
       })
         .then(() => {
-          Swal.fire({
-            title: 'Usuario editado',
-            text: 'El usuario se edito correctamente',
-            icon: 'success',
-            confirmButtonText: 'Aceptar',
-          }).then((result) => {
-            if (result.isConfirmed) {
-              window.location.href = '/';
-            }
-          });
+          ElNotification({
+            title: 'Datos actualizados',
+            message: 'Los datos fuerón actualizados exitosamente',
+            type: 'success'
+          })
+          window.location.href = '/'
         })
         .catch(() => {
-          Swal.fire({
+          ElNotification({
             title: 'Error',
-            text: 'Ocurrio un error al editar el usuario',
-            icon: 'error',
-            confirmButtonText: 'Aceptar',
+            message: 'Error al actualizar los datos de usuarios',
+            type: 'error',
           });
         });
     } else {
-      Swal.fire({
+      ElNotification({
         title: 'Error',
-        text: 'Ocurrio un error al editar el usuario',
-        icon: 'error',
-        confirmButtonText: 'Aceptar',
+        message: 'Error al actualizar los datos de usuarios',
+        type: 'error',
       });
     }
   });

@@ -23,7 +23,7 @@
       >
         <g
           id="icon"
-          class="fill-[#0f172c] dark:fill-white"
+          class="fill-[#252E42] dark:fill-white"
           transform="translate(64.000000, 64.000000)"
         >
           <path

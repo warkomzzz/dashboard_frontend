@@ -25,7 +25,7 @@ function changeTab(index) {
 </script>
 
 <template>
-  <CardContainer :title="props.config.variableFullName" class="text-center">
+  <CardContainer :title="`Control en ${control ? 'Puente' : 'Sala de Maquinas'}`" class="text-center py-1">
     <template #main>
       <el-switch
         v-model="control"

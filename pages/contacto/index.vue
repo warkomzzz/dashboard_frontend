@@ -8,7 +8,6 @@ import {
 } from '@tabler/icons-vue';
 import { ref, reactive } from 'vue';
 import type { FormInstance, FormRules } from 'element-plus';
-import Swal from 'sweetalert2';
 import { sendMessage } from '@/utils/functions';
 import CardContainer from '@/components/shared/CardContainer.vue';
 import BaseButton from '@/components/shared/BaseButton.vue';
@@ -33,7 +32,7 @@ const ruleFormRef = ref<FormInstance>();
 const ruleForm = reactive({
   name: '',
   email: '',
-  business: '',
+  subject: '',
   topic: '',
   message: '',
 });
@@ -71,7 +70,7 @@ const rules = reactive<FormRules>({
       trigger: 'change',
     },
   ],
-  business: [
+  subject: [
     {
       required: true,
       message: 'Por favor, ingrese un asunto',
@@ -87,33 +86,9 @@ const rules = reactive<FormRules>({
   ],
 });
 
-const submitForm = async (formEl: FormInstance | undefined) => {
-  if (!formEl) return;
-  await formEl.validate((valid, fields) => {
-    if (valid) {
-      sendMessage(ruleForm)
-        .then(() => {
-          resetForm(formEl);
-          Swal.fire({
-            title: 'Mensaje enviado',
-            text: 'Su mensaje ha sido enviado con éxito, nos pondremos en contacto con usted lo antes posible.',
-            icon: 'success',
-            confirmButtonText: 'Aceptar',
-          });
-        })
-        .catch(() => {
-          Swal.fire({
-            title: 'Error',
-            text: 'Ha ocurrido un error al enviar su mensaje, por favor intente nuevamente.',
-            icon: 'error',
-            confirmButtonText: 'Aceptar',
-          });
-          window.location.reload();
-        });
-    } else {
-      console.log('error submit!', fields);
-    }
-  });
+const submitForm = async () => {
+  await sendMessage(ruleForm)
+
 };
 
 const resetForm = (formEl: FormInstance | undefined) => {
@@ -147,6 +122,7 @@ const resetForm = (formEl: FormInstance | undefined) => {
             label-position="top"
             class="demo-ruleForm lg:w-[75%]"
             status-icon
+            @submit.prevent
           >
             <el-form-item label="Tu Nombre" prop="name">
               <el-input
@@ -182,7 +158,7 @@ const resetForm = (formEl: FormInstance | undefined) => {
             </el-form-item>
             <el-form-item label="Asunto" prop="business">
               <el-input
-                v-model="ruleForm.business"
+                v-model="ruleForm.subject"
                 placeholder="Ingrese el motivo de su solicitud"
               />
             </el-form-item>
@@ -194,7 +170,7 @@ const resetForm = (formEl: FormInstance | undefined) => {
                 <BaseButton
                   class="py-2 px-6"
                   color="blue"
-                  @click="submitForm(ruleFormRef)"
+                  @click="submitForm"
                 >
                   <template #name>Enviar</template>
                 </BaseButton>

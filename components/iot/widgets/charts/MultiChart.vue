@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import Swal from 'sweetalert2';
 import CardContainer from '@/components/shared/CardContainer.vue';
 import eventBus from '@/utils/eventBus';
 import MultiLineChart from '@/components/iot/Chart/MultiLineChart.vue';
