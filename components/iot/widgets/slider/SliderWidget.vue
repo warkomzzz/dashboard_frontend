@@ -37,7 +37,7 @@ const handleSlider = (value: number) => {
 <template>
   <CardContainer
     :title="props.config.variableFullName"
-    class="text-center py-1"
+    class="text-center py-1 px-8"
   >
     <template #main>
       <el-slider

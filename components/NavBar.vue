@@ -78,7 +78,7 @@ const logout = () => {
       <MenuIcon />
     </label>
     <nav
-      class="absolute top-0 left-0 right-0 z-40 min-h-screen py-24 hidden flex-col items-center peer-checked:flex peer-checked:overflow-y-hidden lg:flex lg:flex-row lg:gap-2 lg:static lg:bg-inherit lg:py-0 lg:min-h-0 bg-slate-800/50 backdrop-blur-lg lg:backdrop-blur-0"
+      class="absolute top-0 left-0 right-0 z-40 lg:z-0 min-h-screen py-24 hidden flex-col items-center peer-checked:flex peer-checked:overflow-y-hidden lg:flex lg:flex-row lg:gap-2 lg:static lg:bg-inherit lg:py-0 lg:min-h-0 bg-slate-800/50 backdrop-blur-lg lg:backdrop-blur-0"
     >
       <el-dropdown v-if="width > 1024" class="mr-4">
         <span class="el-dropdown-link flex items-center text-slate-300">

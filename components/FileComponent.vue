@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { IconArrowBack , IconChevronDown } from '@tabler/icons-vue';
+import { IconArrowBack, IconChevronDown } from '@tabler/icons-vue';
 import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/vue';
 import { File } from '@/interfaces/files';
 import CardContainer from '@/components/shared/CardContainer.vue';
@@ -38,6 +38,17 @@ const subCategoryFilter = (indexCat: number, indexSub: number) => {
 
 const loading = ref(false);
 
+// Disable download button if file is loading
+watch(loading, (value) => {
+  if (value) {
+    ElNotification({
+      title: 'Descargando',
+      message: 'El archivo se esta descargando, por favor espere',
+      type: 'info',
+    });
+  }
+});
+
 const donwloadFile = async (id: string, filename: string) => {
   try {
     loading.value = true;
@@ -54,26 +65,14 @@ const donwloadFile = async (id: string, filename: string) => {
     ElNotification({
       title: 'Error de Descarga',
       message: 'Hubo un error en la descarga, por favor intente mas tarde',
-      type: 'error'
-    })
+      type: 'error',
+    });
   }
 };
 </script>
 
 <template>
-  <div
-    v-if="props.loading || loading"
-    class="min-h-[calc(100vh-154px)] h-auto pb-4 flex items-center justify-center"
-  >
-    <img
-      class="motion-safe:animate-spin-slow"
-      src="https://res.cloudinary.com/dwnzoup02/image/upload/v1683226647/assets_project/logo_ingelsa_Mesa_de_trabajo_1_copia_2_td7wui.png"
-      width="100"
-      height="100"
-      alt="Ingelsa Logo"
-    />
-  </div>
-  <div v-else class="min-h-[calc(100vh-154px)] h-auto pb-4">
+  <div class="min-h-[calc(100vh-154px)] h-auto pb-4">
     <div class="flex gap-2">
       <BaseButton
         class="ml-4 my-4 py-1 px-3 flex items-center"
@@ -118,82 +117,93 @@ const donwloadFile = async (id: string, filename: string) => {
                     :class="open ? 'rotate-180 transform' : ''"
                   />
                 </DisclosureButton>
-                <DisclosurePanel as="ul" class="py-4 border-b-[#9ca3af] border-b-[1px]">
+                <DisclosurePanel
+                  as="ul"
+                  class="py-4 border-b-[#9ca3af] border-b-[1px]"
+                >
                   <li
                     v-for="file in subCategoryFilter(idx, index)"
                     :key="file._id"
-                    class="cursor-pointer flex items-center hover:underline active:text-slate-600 ml-8 text-sm"
-                    @click="donwloadFile(file._id, file.filename)"
+                    class="pl-8 text-ellipsis overflow-clip"
                   >
-                    <img
-                      v-if="file.filename.includes('pdf')"
-                      src="@/static/img/pdf.svg"
-                      class="mr-1"
-                      width="18"
-                      alt="PDF"
-                    />
-                    <img
-                      v-else-if="
-                        file.filename.includes('xlsx') ||
-                        file.filename.includes('xls')
-                      "
-                      src="@/static/img/excel.svg"
-                      class="mr-1"
-                      width="18"
-                      alt="Excel"
-                    />
-                    <img
-                      v-else-if="file.filename.includes('csv')"
-                      src="@/static/img/csv.svg"
-                      class="mr-1"
-                      width="18"
-                      alt="CSV"
-                    />
-                    <img
-                      v-else-if="file.filename.includes('txt')"
-                      src="@/static/img/txt.svg"
-                      class="mr-1"
-                      width="18"
-                      alt="TXT"
-                    />
-                    <img
-                      v-else-if="file.filename.includes('docx')"
-                      src="@/static/img/word.svg"
-                      class="mr-1"
-                      width="18"
-                      alt="Word"
-                    />
-                    <img
-                      v-else-if="file.filename.includes('exe')"
-                      src="@/static/img/exe.svg"
-                      class="mr-1"
-                      width="18"
-                      alt="EXE"
-                    />
-                    <img
-                      v-else-if="file.filename.includes('xml')"
-                      src="@/static/img/xml.svg"
-                      class="mr-1"
-                      width="18"
-                      alt="XML"
-                    />
-                    <img
-                      v-else-if="file.filename.includes('ppt')"
-                      src="@/static/img/ppt.svg"
-                      class="mr-1"
-                      width="18"
-                      alt="PPT"
-                    />
-                    <img
-                      v-else
-                      src="@/static/img/unknow.svg"
-                      class="mr-1"
-                      width="18"
-                      alt="Unknown"
-                    />
-                    <span class="text-ellipsis overflow-hidden">
-                      {{ file.filename }}
-                    </span>
+                    <button
+                      class="flex text-start"
+                      :disabled="loading"
+                      @click="donwloadFile(file._id, file.filename)"
+                    >
+                      <img
+                        v-if="file.filename.includes('pdf')"
+                        src="@/static/img/pdf.svg"
+                        class="mr-1"
+                        width="18"
+                        alt="PDF"
+                      />
+                      <img
+                        v-else-if="
+                          file.filename.includes('xlsx') ||
+                          file.filename.includes('xls')
+                        "
+                        src="@/static/img/excel.svg"
+                        class="mr-1"
+                        width="18"
+                        alt="Excel"
+                      />
+                      <img
+                        v-else-if="file.filename.includes('csv')"
+                        src="@/static/img/csv.svg"
+                        class="mr-1"
+                        width="18"
+                        alt="CSV"
+                      />
+                      <img
+                        v-else-if="file.filename.includes('txt')"
+                        src="@/static/img/txt.svg"
+                        class="mr-1"
+                        width="18"
+                        alt="TXT"
+                      />
+                      <img
+                        v-else-if="file.filename.includes('docx')"
+                        src="@/static/img/word.svg"
+                        class="mr-1"
+                        width="18"
+                        alt="Word"
+                      />
+                      <img
+                        v-else-if="file.filename.includes('exe')"
+                        src="@/static/img/exe.svg"
+                        class="mr-1"
+                        width="18"
+                        alt="EXE"
+                      />
+                      <img
+                        v-else-if="file.filename.includes('xml')"
+                        src="@/static/img/xml.svg"
+                        class="mr-1"
+                        width="18"
+                        alt="XML"
+                      />
+                      <img
+                        v-else-if="file.filename.includes('ppt')"
+                        src="@/static/img/ppt.svg"
+                        class="mr-1"
+                        width="18"
+                        alt="PPT"
+                      />
+                      <img
+                        v-else
+                        src="@/static/img/unknow.svg"
+                        class="mr-1"
+                        width="18"
+                        alt="Unknown"
+                      />
+                      <span
+                        class="hover:underline active:text-slate-600 text-sm"
+                        :class="loading ? 'hover:no-underline cursor-wait' : ''"
+                      >
+                        {{ file.filename }}
+                      </span>
+                    </button>
                   </li>
                 </DisclosurePanel>
               </Disclosure>
