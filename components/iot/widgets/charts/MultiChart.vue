@@ -145,7 +145,7 @@ const getUserData = async (
     const aux: any = [];
     data.forEach((element) => {
       aux.push({
-        y: element.value,
+        y: element.value.toFixed(2),
         x: new Intl.DateTimeFormat('es-CL', {
           timeStyle: 'medium',
         }).format(new Date(element.time)),
