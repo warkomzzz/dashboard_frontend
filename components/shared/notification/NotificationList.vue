@@ -38,7 +38,7 @@ const props = defineProps<Props>();
         data-popover-target="notifications-menu"
         @click="showNotifications = !showNotifications"
       >
-        <IconBellFilled :class="props.colorIcon" class="dark:text-white" />
+        <IconBellFilled :class="props.colorIcon" class="dark:text-whiteContent/70 text-primary" />
         <span
           v-if="notifications?.length > 0 && props.width > 1024"
           class="absolute sm:top-2 sm:right-2 right-[16rem] top-[0.5rem] flex h-2 w-2"
@@ -47,10 +47,10 @@ const props = defineProps<Props>();
             class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"
           ></span>
           <span
-            class="relative inline-flex rounded-full bg-sky-500 text-white h-2 w-2"
+            class="relative inline-flex rounded-full bg-sky-500 text-whiteContent h-2 w-2"
           ></span>
         </span>
-        <span class="static lg:hidden text-slate-300">Notificaciones</span>
+        <span class="static lg:hidden text-whiteContent/70">Notificaciones</span>
         <span
           v-if="notifications?.length > 0 && props.width < 1024"
           class="flex items-center justify-center"
@@ -59,7 +59,7 @@ const props = defineProps<Props>();
             class="animate-ping absolute ml-2 h-5 w-5 rounded-full bg-sky-400 opacity-75"
           ></span>
           <span
-            class="relative inline-flex ml-2 rounded-full bg-sky-500 text-white p-1 px-2"
+            class="relative inline-flex ml-2 rounded-full bg-sky-500 text-whiteContent p-1 px-2"
             >{{ notifications?.length }}</span
           >
         </span>

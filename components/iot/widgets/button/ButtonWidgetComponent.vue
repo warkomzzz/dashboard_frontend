@@ -127,7 +127,7 @@ const sendDataTwo = () => {
 
 <template>
   <CardContainer
-    class="h-min text-center"
+    class="text-center"
     :title="props.config.variableFullName"
     :widget="true"
   >

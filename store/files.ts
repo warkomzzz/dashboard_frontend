@@ -7,6 +7,7 @@ export const useFileStore = defineStore('files', () => {
   const respaldos = ref<File[]>();
   const plans = ref<File[]>();
   const certifications = ref<File[]>();
+  const files = ref<File[]>();
 
   return {
     manuals,
@@ -14,6 +15,7 @@ export const useFileStore = defineStore('files', () => {
     respaldos,
     plans,
     certifications,
+    files,
 
     setManuals(manual: File[]) {
       manuals.value = manual;
@@ -34,5 +36,9 @@ export const useFileStore = defineStore('files', () => {
     setCertifications(certification: File[]) {
       certifications.value = certification;
     },
+
+    setFiles(file: File[]) {
+      files.value = file;
+    }
   };
 });

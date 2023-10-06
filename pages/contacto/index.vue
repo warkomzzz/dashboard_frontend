@@ -86,6 +86,29 @@ const rules = reactive<FormRules>({
   ],
 });
 
+const dataContact = [
+  {
+    icon: IconMapPinFilled,
+    title: 'Dirección',
+    content: 'Republica 249, Puerto Montt',
+  },
+  {
+    icon: IconMail,
+    title: 'Email',
+    content: 'proyectos@ingelsa-chile.cl'
+  },
+  {
+    icon: IconDeviceMobile,
+    title: 'Telefono',
+    content: '+56 9 52510554'
+  },
+  {
+    icon: IconUserCircle,
+    title: 'Contacto',
+    content: 'Gustavo Cavieres Carrillo'
+  }
+]
+
 const submitForm = async () => {
   await sendMessage(ruleForm)
 
@@ -111,7 +134,7 @@ const resetForm = (formEl: FormInstance | undefined) => {
         <span class="ml-2">Volver</span>
       </template>
     </BaseButton>
-    <CardContainer title="Formulario de contacto" class="w-[80%] my-4 mx-auto">
+    <CardContainer title="Formulario de contacto" class="w-[80%] my-4 mx-auto py-4 px-3">
       <template #main>
         <div class="flex flex-col justify-between lg:flex-row">
           <el-form
@@ -187,51 +210,16 @@ const resetForm = (formEl: FormInstance | undefined) => {
           <div class="flex flex-wrap lg:flex-col justify-center gap-3">
             <section
               class="w-[23%] min-w-[212px] flex flex-col items-center justify-center p-3 lg:py-0 gap-2"
+              v-for="item in dataContact"
+              :key="item.title"
             >
-              <header class="rounded-full p-5 bg-cyan-700 w-fit">
-                <IconMapPinFilled class="w-6 h-6" color="#FFF" />
+              <header class="rounded-full p-4 bg-cyan-700 w-fit">
+                <component :is="item.icon" class="w-6 h-6" color="#FFF" />
               </header>
               <main>
-                <h4 class="font-bold text-center">Dirección</h4>
+                <h4 class="font-bold text-center">{{ item.title }}</h4>
                 <p class="text-sm text-center text-gray-500">
-                  Republica 249, Puerto Montt
-                </p>
-              </main>
-            </section>
-            <section
-              class="w-[23%] min-w-[210px] flex flex-col items-center justify-center p-3 lg:py-0 gap-2"
-            >
-              <header class="rounded-full p-5 bg-cyan-700 w-fit">
-                <IconMail class="w-6 h-6" color="#FFF" />
-              </header>
-              <main>
-                <h4 class="font-bold text-center">Email</h4>
-                <p class="text-sm text-center text-gray-500">
-                  proyectos@ingelsa-chile.cl
-                </p>
-              </main>
-            </section>
-            <section
-              class="w-[23%] min-w-[210px] flex flex-col items-center justify-center p-3 lg:py-0 gap-2"
-            >
-              <header class="rounded-full p-5 bg-cyan-700 w-fit">
-                <IconDeviceMobile class="w-6 h-6" color="#FFF" />
-              </header>
-              <main>
-                <h4 class="font-bold text-center">Telefono</h4>
-                <p class="text-sm text-center text-gray-500">+56 9 52510554</p>
-              </main>
-            </section>
-            <section
-              class="w-[23%] min-w-[210px] flex flex-col items-center justify-center p-3 lg:py-0 gap-2"
-            >
-              <header class="rounded-full p-5 bg-cyan-700 w-fit">
-                <IconUserCircle class="w-6 h-6" color="#FFF" />
-              </header>
-              <main>
-                <h4 class="font-bold text-center">Contacto</h4>
-                <p class="text-sm text-center text-gray-500">
-                  Gustavo Cavieres Carrillo
+                  {{ item.content }}
                 </p>
               </main>
             </section>

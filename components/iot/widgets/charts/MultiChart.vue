@@ -171,7 +171,8 @@ const procesAdminReceivedData = (data: any[]) => {
         const aux = [];
         aux.push({
           x: new Intl.DateTimeFormat('es-CL', {
-            timeStyle: 'medium',
+            timeStyle: 'short',
+            dateStyle: 'short',
           }).format(new Date(d.time)),
           y: +d.value.toFixed(2),
         });
@@ -206,7 +207,7 @@ const getNow = () => {
 
 <template>
   <CardContainer
-    class="px-0 bg-slate-500 h-min flex flex-col items-center justify-center text-center py-1 text-sm"
+    class="items-center text-sm"
     :title="`${props.config.variableFullName}`"
   >
     <template #main>
@@ -218,7 +219,7 @@ const getNow = () => {
             :color="props.config.fontColor"
           />
           <span
-            class="text-[#67748E] dark:text-slate-300 text-sm"
+            class="text-primary dark:text-slate-300 text-sm"
             :class="props.config.font"
           >
             {{
@@ -229,7 +230,7 @@ const getNow = () => {
             {{ props.config.unit }}
           </span>
         </div>
-        <span class="text-[12px] text-[#67748E] dark:text-slate-300">
+        <span class="text-[12px] text-primary dark:text-slate-300">
           Hace {{ getTimeAgo((nowTime - time) / 1000) }}
         </span>
       </div>
@@ -239,7 +240,7 @@ const getNow = () => {
         :charts="charts"
       />
       <div
-        class="justify-between items-center w-full text-[#67748E] dark:text-slate-300 px-4 py-2"
+        class="justify-between items-center w-full text-primary dark:text-slate-300 px-4 py-2"
         :class="
           props.config.variableFullName.includes('NIVEL') ||
           props.config.variableFullName.includes('TEMPERATURA') ||
@@ -249,7 +250,7 @@ const getNow = () => {
         "
       >
         <span>Totalizador</span>
-        <span class="text-[#67748E] dark:text-slate-300"
+        <span class="text-primary dark:text-slate-300"
           >{{ Totalizator?.toFixed(2) ?? '---' }} m<sup>3</sup></span
         >
       </div>

@@ -30,7 +30,7 @@ const handleButton = () => {
 </script>
 
 <template>
-  <div class="flex justify-between">
+  <div class="flex justify-between items-center">
     <ButtonWidget
       class="px-4 py-1 min-w-[75px]"
       :color="props.config.fontColor"

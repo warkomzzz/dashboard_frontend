@@ -7,7 +7,6 @@ import NotificationList from '@/components/shared/notification/NotificationList.
 
 import { HOURS } from '@/utils/constant';
 import MenuIcon from '@/components/assets/icons/MenuIcon.vue';
-import { Screen } from '~~/interfaces/device';
 
 const { deviceSelected, screens, getSelectedScreen, screenName } = useDevice();
 
@@ -15,7 +14,7 @@ const menu = ref(false);
 
 const width = ref(window.innerWidth);
 const height = ref(window.innerHeight);
-const state = inject('state');
+const state = inject<any>('state');
 
 const updateDimensions = () => {
   width.value = window.innerWidth;
@@ -61,7 +60,7 @@ const toggle = inject<any>('toggle');
       class="flex items-center justify-between xl:justify-end pl-1 relative w-full sm:ml-0 sm:pr-2 pt-2 xl:w-[calc(100%-238px)]"
     >
       <button
-        class="middle none center flex justify-center rounded-lg p-3 font-sans text-xs font-bold uppercase dark:text-slate-300 text-gray-500/90 transition-all hover:bg-slate-500/10 active:bg-slate-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none xl:hidden"
+        class="middle none center flex justify-center rounded-lg p-1 ml-2 font-sans text-xs font-bold uppercase dark:text-whiteContent text-darkCard transition-all hover:bg-slate-500/10 active:bg-slate-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none xl:hidden"
         :class="state.open ? 'translate-x-60' : 'translate-x-0'"
         data-ripple-dark="true"
         data-popover-target="notifications-menu"
@@ -78,17 +77,17 @@ const toggle = inject<any>('toggle');
       />
       <label
         for="menu"
-        class="relative z-50 lg:hidden peer-checked:[&>div>.first]:hidden peer-checked:[&>div>.last]:block [&>div>.first]:stroke-gray-500/90 dark:[&>div>.first]:stroke-slate-300"
+        class="relative z-50 lg:hidden peer-checked:[&>div>.first]:hidden peer-checked:[&>div>.last]:block [&>div>.first]:stroke-darkCard dark:[&>div>.first]:stroke-whiteContent"
       >
         <MenuIcon class="p-3"  />
       </label>
-      <h1 class="font-bold text-center hidden lg:inline-block flex-1 text-gray-500/90 dark:text-white text-lg">
+      <h1 class="font-bold text-center hidden lg:inline-block flex-1 text-primary dark:text-whiteContent text-lg">
         {{ deviceSelected?.client?.plants[0].name.toUpperCase() }}
       </h1>
       <nav
         class="absolute top-0 left-0 right-0 z-40 min-h-screen py-24 hidden flex-col items-center peer-checked:flex peer-checked:overflow-y-hidden lg:flex lg:flex-row gap-2 lg:static lg:bg-inherit lg:py-0 lg:min-h-0 bg-slate-800/50 backdrop-blur-lg lg:backdrop-blur-0"
       >
-        <h1 class="font-bold text-center lg:hidden inline-block text-slate-300 text-lg">
+        <h1 class="font-bold text-center lg:hidden inline-block text-whiteContent/70 text-lg">
           {{ deviceSelected?.client?.plants[0].name.toUpperCase() }}
         </h1>
         <el-select
@@ -118,9 +117,9 @@ const toggle = inject<any>('toggle');
             :value="item.value"
           />
         </el-select>
-        <NotificationList color-icon="dark:text-white text-darkContent" :width="width" />
+        <NotificationList color-icon="dark:text-whiteContent text-darkContent" :width="width" />
         <span
-          class="font-sans text-xs font-bold uppercase rounded-lg static lg:hidden text-slate-300 p-2 text-center cursor-pointer transition-all hover:bg-slate-500/10 active:bg-slate-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
+          class="font-sans text-xs font-bold uppercase rounded-lg static lg:hidden text-whiteContent/70 p-2 text-center cursor-pointer transition-all hover:bg-slate-500/10 active:bg-slate-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
           @click="logout()"
           >Cerrar Sesión</span
         >

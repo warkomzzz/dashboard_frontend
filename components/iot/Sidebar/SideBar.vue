@@ -1,6 +1,6 @@
 <template>
   <aside
-    class="bg-[#2F3A52] w-56 fixed inset-0 z-[9999] my-2 ml-4 h-[calc(100vh-16px)] rounded-xl transition-transform duration-300 xl:translate-x-0 bg-[url('@/components/assets/img/logo_ingelsa_Mesa_de_trabajo_1_copia_2_td7wui.svg')] bg-no-repeat bg-[length:300px] bg-[bottom_5rem_right_7rem]"
+    class="bg-darkCard w-56 fixed inset-0 z-[9999] my-2 ml-4 h-[calc(100vh-16px)] rounded-xl transition-transform duration-300 xl:translate-x-0 bg-[url('@/components/assets/img/logo_ingelsa_Mesa_de_trabajo_1_copia_2_td7wui.svg')] bg-no-repeat bg-[length:300px] bg-[bottom_5rem_right_7rem]"
     :class="[
       style[mobilePosition],
       state.open ? 'translate-x-0' : '-translate-x-80',
@@ -31,7 +31,7 @@
           style="--el-switch-on-color: #000; --el-switch-off-color: none"
         />
       </div>
-      <span class="absolute bottom-0 right-11 mb-3 text-xs text-gray-100">
+      <span class="absolute bottom-0 right-11 mb-3 text-xs text-whiteContent/70">
         INGELSA DATA I3 v2.1.0
       </span>
     </div>
