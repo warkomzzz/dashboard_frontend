@@ -20,7 +20,7 @@ interface Props {
 
 const props = defineProps<Props>();
 
-const send = ref(true);
+const send = ref(false);
 const loading = ref(false);
 const power = ref(false);
 const { user } = useAuth();

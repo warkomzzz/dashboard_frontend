@@ -117,8 +117,13 @@ const login = async () => {
         </form>
         <div>
           <p class="text-center text-gray-500 text-sm">
-            ¿Olvidaste tu contraseña?
-            <a href="#" class="text-blue-500">Recuperala</a>
+            ¿No tienes una cuenta?
+            <span
+              class="text-blue-500 cursor-pointer"
+              @click="$router.push('/register')"
+            >
+              Contáctanos para crear una cuenta.
+            </span>
           </p>
         </div>
       </template>

@@ -42,7 +42,7 @@ watch(
 </script>
 
 <template>
-  <CardContainer :title="`Control en ${control ? props.config.textControlTwo : props.config.textControlOne}`" class="text-center py-1">
+  <CardContainer :title="`Control en ${control ? props.config.textControlTwo : props.config.textControlOne}`" class="text-center">
     <template #main>
       <el-switch
         v-model="control"

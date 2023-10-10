@@ -246,7 +246,7 @@ onUnmounted(() => {
               : null
           "
         >
-          <IconDragDrop class="handle absolute top-3 left-3 z-50 cursor-move" />
+          <IconDragDrop class="handle absolute top-2 left-2 z-50 cursor-move text-darkCard dark:text-whiteContent" />
           <rtnumberchart
             v-if="widget.widget === 'numberchart'"
             :config="fixWidget(widget)"

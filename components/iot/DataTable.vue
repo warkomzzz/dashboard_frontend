@@ -45,7 +45,7 @@ const total = computed(() => {
 <template>
   <CardContainer class="mt-4" title="Promedio Diario">
     <template #main>
-      <label class="text-sm text-gray-500"> Datos por pagina </label>
+      <label class="text-sm text-primary dark:text-whiteContent/70"> Datos por pagina </label>
       <el-select
         v-model="pagination.perPage"
         class="mb-3 w-20"

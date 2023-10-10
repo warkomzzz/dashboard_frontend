@@ -85,7 +85,7 @@ const donwloadFile = async (id: string, filename: string) => {
         </template>
       </BaseButton>
     </div>
-    <CardContainer class="w-[80%] mx-auto" :title="props.title">
+    <CardContainer class="w-[80%] mx-auto py-3 px-4" :title="props.title">
       <template #main>
         <div v-if="props.files?.length > 0">
           <Disclosure
@@ -109,9 +109,9 @@ const donwloadFile = async (id: string, filename: string) => {
                 v-slot="{ open }"
               >
                 <DisclosureButton
-                  class="flex w-full justify-between border-b-[#9ca3af] border-b-[1px] px-4 py-5 text-left text-sm font-medium text-[#9ca3af] dark:hover:bg-[#1f2937] hover:bg-gray-200 focus:outline-none focus-visible:ring focus-visible:ring-opacity-75"
+                  class="flex w-full justify-between border-b-[#9ca3af] border-b-[1px] px-4 py-4 text-left text-sm font-medium text-[#9ca3af] dark:hover:bg-[#1f2937] hover:bg-gray-200 focus:outline-none focus-visible:ring focus-visible:ring-opacity-75"
                 >
-                  <span class="ml-8">{{ item }}</span>
+                  <span class="ml-3">{{ item }}</span>
                   <IconChevronDown
                     :size="20"
                     :class="open ? 'rotate-180 transform' : ''"
@@ -119,7 +119,7 @@ const donwloadFile = async (id: string, filename: string) => {
                 </DisclosureButton>
                 <DisclosurePanel
                   as="ul"
-                  class="py-4 border-b-[#9ca3af] border-b-[1px]"
+                  class="py-3 border-b-[#9ca3af] border-b-[1px]"
                 >
                   <li
                     v-for="file in subCategoryFilter(idx, index)"
@@ -127,7 +127,7 @@ const donwloadFile = async (id: string, filename: string) => {
                     class="pl-8 text-ellipsis overflow-clip"
                   >
                     <button
-                      class="flex text-start"
+                      class="flex text-start items-center"
                       :disabled="loading"
                       @click="donwloadFile(file._id, file.filename)"
                     >
@@ -198,7 +198,7 @@ const donwloadFile = async (id: string, filename: string) => {
                         alt="Unknown"
                       />
                       <span
-                        class="hover:underline active:text-slate-600 text-sm"
+                        class="hover:underline active:text-whiteContent dark:text-whiteContent/80 text-primary text-xs"
                         :class="loading ? 'hover:no-underline cursor-wait' : ''"
                       >
                         {{ file.filename }}

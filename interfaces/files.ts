@@ -8,7 +8,7 @@ export interface File {
   subType: string;
   destination: string;
   createdTime: string;
-  id: string;
+  _id: string;
   subName: string;
   category: string;
 }

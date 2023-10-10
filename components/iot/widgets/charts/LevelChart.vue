@@ -1,6 +1,6 @@
 <template>
   <CardContainer
-    class="px-0 bg-slate-500 h-min flex flex-col items-center justify-center py-1"
+    class="items-center"
     :title="`${props.config.variableFullName}`"
   >
     <template #main>

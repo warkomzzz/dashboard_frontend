@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { Handler } from 'mitt';
-import CardContainer from '@/components/shared/CardContainer.vue';
 import eventBus from '~~/utils/eventBus';
 import IconComponent from '@/components/iot/IconComponent.vue';
 

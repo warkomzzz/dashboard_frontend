@@ -112,7 +112,8 @@ const addDatatoChart = (data: Average[] = []) => {
     return {
       y: +element?.value.toFixed(2),
       x: new Intl.DateTimeFormat('es-CL', {
-        timeStyle: 'medium',
+        timeStyle: 'short',
+        dateStyle: 'short'
       }).format(new Date(element.time)),
     };
   });

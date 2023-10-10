@@ -53,7 +53,7 @@ const logout = () => {
 
 <template>
   <header
-    class="bg-darkContent h-auto p-2 px-10 border-b-[1px] border-b-white flex justify-between items-center"
+    class="bg-darkContent h-auto p-2 px-10 border-b-[1px] border-b-whiteContent flex justify-between items-center"
   >
     <img
       src="@/static/img/logo_ingelsa_negro_Mesa_de_trabajo_1_copia_2_pgrppw.svg"
@@ -61,7 +61,7 @@ const logout = () => {
       class="w-48 h-20 cursor-pointer rounded-md"
       @click="$router.push('/')"
     />
-    <h1 class="text-xl text-white font-extrabold text-center lg:flex hidden">
+    <h1 class="text-xl text-whiteContent font-extrabold text-center lg:flex hidden">
       INGELSA DATA I3 V2.1
     </h1>
     <input
@@ -81,7 +81,7 @@ const logout = () => {
       class="absolute top-0 left-0 right-0 z-40 lg:z-0 min-h-screen py-24 hidden flex-col items-center peer-checked:flex peer-checked:overflow-y-hidden lg:flex lg:flex-row lg:gap-2 lg:static lg:bg-inherit lg:py-0 lg:min-h-0 bg-slate-800/50 backdrop-blur-lg lg:backdrop-blur-0"
     >
       <el-dropdown v-if="width > 1024" class="mr-4">
-        <span class="el-dropdown-link flex items-center text-slate-300">
+        <span class="el-dropdown-link flex items-center text-whiteContent/70">
           <IconUserCircle class="mr-2" />
           {{ user.userData.name }}
           <el-icon class="el-icon--right">
@@ -109,15 +109,15 @@ const logout = () => {
         style="--el-switch-on-color: #000; --el-switch-off-color: none"
       />
 
-      <NotificationList color-icon="text-white" :width="width" />
+      <NotificationList color-icon="text-whiteContent" :width="width" />
 
       <span
-        class="w-full rounded-lg static lg:hidden text-slate-300 p-2 text-center cursor-pointer transition-all hover:bg-slate-500/10 active:bg-slate-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
+        class="rounded-lg static lg:hidden text-whiteContent/70 p-2 text-center cursor-pointer transition-all hover:bg-slate-500/10 active:bg-slate-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
         @click="$router.push('/usuario')"
         >Datos Personales</span
       >
       <span
-        class="w-full rounded-lg static lg:hidden text-slate-300 p-2 text-center cursor-pointer transition-all hover:bg-slate-500/10 active:bg-slate-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
+        class="rounded-lg static lg:hidden text-whiteContent/70 p-2 text-center cursor-pointer transition-all hover:bg-slate-500/10 active:bg-slate-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
         @click="logout()"
         >Cerrar Sesión</span
       >
