@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import { IconBellFilled, IconTrash } from '@tabler/icons-vue';
 import { useNotification } from '@/composables/useNotification';
-import { unixToDate } from '~~/utils/functions';
 import BaseButton from '@/components/shared/BaseButton.vue';
 
-/* const { notifications, readNotification } = useNotification(); */
+const { notifications, readNotification } = useNotification();
 const showNotifications = ref(false);
 
 interface Props {
@@ -12,14 +11,14 @@ interface Props {
   width: number;
 }
 
-/* watch(
+watch(
   () => readNotification.isSuccess.value,
   (isSuccess) => {
     if (isSuccess) {
       readNotification.reset();
     }
   },
-); */
+);
 
 const props = defineProps<Props>();
 </script>
@@ -68,49 +67,54 @@ const props = defineProps<Props>();
     <div v-if="notifications?.length === 0 || !notifications">
       <span> No hay notificaciones </span>
     </div>
-    <article
-      v-for="notification in notifications"
-      :key="notification.variable"
-      class="mt-2 hover:bg-slate-50 dark:hover:bg-slate-700 p-2 text-xs"
-    >
-      <header>
-        <h3 class="text-red-400 font-extrabold">
-          {{ unixToDate(notification.time) }}
-        </h3>
-      </header>
-      <main class="flex items-center justify-evenly mt-2">
-        <ul>
-          <li class="flex gap-1">
-            <span class="font-bold">Device: </span>
-            <p>{{ notification.deviceName }}</p>
-          </li>
-          <li class="flex gap-1">
-            <span class="font-bold">Variable: </span>
-            <p>{{ notification.variableFullName }}</p>
-          </li>
-          <li class="flex gap-1">
-            <span class="font-bold">Condition: </span>
-            <p>{{ notification.condition }}</p>
-          </li>
-          <li class="flex gap-1">
-            <span class="font-bold">Limite: </span>
-            <p>{{ notification.value }}</p>
-          </li>
-          <li class="flex gap-1">
-            <span class="font-bold">Value: </span>
-            <p>{{ notification.payload.value }}</p>
-          </li>
-        </ul>
-        <BaseButton
-          class="p-1"
-          color="red"
-          @click="readNotification.mutate(notification.id)"
-        >
-          <template #name>
-            <IconTrash :size="25" />
-          </template>
-        </BaseButton>
-      </main>
-    </article>
+    <div class="overflow-y-auto max-h-[50vh]">
+
+      <article
+        v-for="notification in notifications"
+        :key="notification.variable"
+        class="mt-2 hover:bg-slate-50 dark:hover:bg-slate-700 p-2 text-xs"
+      >
+        <header>
+          <h3 class="text-red-400 font-extrabold">
+            {{ new Intl.DateTimeFormat('es-CL', {
+            timeStyle: 'medium',
+            dateStyle: 'medium',
+          }).format(new Date(notification.createdAt))}}
+          </h3>
+        </header>
+        <main class="flex items-center justify-evenly mt-2">
+          <ul>
+            <li class="flex gap-1">
+              <span class="font-bold">Device: </span>
+              <p>{{ notification.dId }}</p>
+            </li>
+            <li class="flex gap-1">
+              <span class="font-bold">Variable: </span>
+              <p>{{ notification.variableFullName }}</p>
+            </li>
+            <li class="flex gap-1">
+              <span class="font-bold">Condition: </span>
+              <p>{{ notification.condition }}</p>
+            </li>
+            <li class="flex gap-1">
+              <span class="font-bold">Limite: </span>
+              <p>{{ notification.limit }}</p>
+            </li>
+            <li class="flex gap-1">
+              <span class="font-bold">Value: </span>
+              <p>{{ notification.value }}</p>
+            </li>
+          </ul>
+          <BaseButton
+            class="p-0"
+            @click="readNotification.mutate(notification._id)"
+          >
+            <template #name>
+              <IconTrash :size="20" />
+            </template>
+          </BaseButton>
+        </main>
+      </article>
+    </div>
   </el-popover>
 </template>

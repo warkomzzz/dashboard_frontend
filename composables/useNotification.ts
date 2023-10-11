@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query';
 import { storeToRefs } from 'pinia';
 import { useAuth } from './useAuth';
-import type { ID, Notification } from '@/interfaces/notification';
+import type { Notification } from '@/interfaces/notification';
 import { useNotificationStore } from '@/store/notifications';
 
 const { user } = useAuth();
@@ -18,15 +18,15 @@ const getNotifications = async (): Promise<Notification[]> => {
   return res;
 };
 
-const readNotification = async (nId: ID): Promise<Notification> => {
+const readNotification = async (id: string): Promise<Notification> => {
   const res = await $fetch<Notification>(
-    `${config.BASE_URL_API}/notifications`,
+    `${config.BASE_URL_API}/notifications/${id}`,
     {
       method: 'PATCH',
       headers: {
         Authorization: `Bearer ${user.value.token}`,
       },
-      body: { notifId: nId },
+      body: { readed: true },
     },
   );
   return res;

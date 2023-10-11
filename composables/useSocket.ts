@@ -40,10 +40,10 @@ export const useSocket = () => {
     console.log('socket disconnected');
   });
 
-  socket.on(`${user.value.userData.plantId}/notif`, (data: Data) => {
+  socket.on(`${user.value.userData.plantId}/notification`, (data: { alarm: any, value: number }) => {
     ElNotification({
       title: 'Anomalia Detectada',
-      message: `El dispositivo ${data.deviceName} ha detectado una anomalia.`,
+      message: `El dispositivo ${data.alarm.dId} ha detectado una anomalia.`,
       type: 'warning',
     });
   });
