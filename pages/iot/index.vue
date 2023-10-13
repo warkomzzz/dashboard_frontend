@@ -243,6 +243,8 @@ onUnmounted(() => {
               ? 'col-span-4 sm:col-span-3 xl:col-span-2 row-span-1'
               : widget.widget === 'video'
               ? 'col-span-4 sm:col-span-9 xl:col-start-3 xl:col-span-8'
+              : widget.widget === 'scada'
+              ? 'col-span-4 sm:col-span-12'
               : null
           "
         >
