@@ -284,10 +284,10 @@ onUnmounted(() => {
             v-if="widget.widget === 'video'"
             :config="fixWidget(widget)"
           />
+          <IotWidgetsScadaComponent v-if="widget.widget === 'scada'"/>
         </div>
       </template>
       >
     </draggabble>
-    <IotWidgetsScadaComponent />
   </div>
 </template>

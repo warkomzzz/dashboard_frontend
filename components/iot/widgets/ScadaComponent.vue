@@ -16,9 +16,19 @@
             class="float-right"
           />
         </div>
-        <div class="absolute bottom-48 right-64">
+        <div class="absolute bottom-44 right-[280px]">
           <el-switch
             v-model="isActive2"
+            active-color="#13ce66"
+            inactive-color="#ff4949"
+            active-text="Activo"
+            inactive-text="Inactivo"
+            class="float-right"
+          />
+        </div>
+        <div class="absolute bottom-8 right-[445px]">
+          <el-switch
+            v-model="isActive3"
             active-color="#13ce66"
             inactive-color="#ff4949"
             active-text="Activo"
@@ -31,7 +41,7 @@
   </CardContainer>
 </template>
 
-<script>
+<script setup lang="ts">
 import * as d3 from 'd3';
 import CardContainer from '@/components/shared/CardContainer.vue';
 import {
@@ -40,328 +50,371 @@ import {
   PUMP2_SVG_BASE64,
   DIFUSOR_SVG_BASE64,
   SILO_SVG_BASE64,
+  SOURCE_SVG_BASE64,
 } from '@/components/iot/widgets/scada/iconComponent/svg';
 
-export default {
-  name: 'ScadaDiagramD3',
-  components: {
-    CardContainer,
-  },
-  data() {
-    return {
-      width: 2000,
-      height: 500,
-      silo: { x: 10, y: 70, width: 200, height: 200 },
-      pump1: { x: 142, y: 320, width: 100, height: 100 },
-      tank: { x: 430, y: 90, width: 150, height: 150 },
-      pump2: { x: 750, y: 170, width: 120, height: 120 },
-      diffusor: { x: 980, y: 150, width: 100, height: 100 },
-      squares: [],
-      squareSize: 10,
-      squareSpeed: 2,
-      isActive1: true,
-      isActive2: true,
-      pump1State: true,
-      stockValue: 1000,
-      stockInterval: null,
-      stockChangeRange: [10, 50],
-      flowFrequency: 500,
-      estimatedTime: '2h 30m',
-    };
-  },
-  mounted() {
-    this.createDiagram();
-    this.stockInterval = setInterval(this.updateStockValue, 30000);
-  },
-  beforeUnmount() {
-    if (this.stockInterval) {
-      clearInterval(this.stockInterval);
-    }
-  },
-  methods: {
-    createDiagram() {
-      const svg = this.initSvg();
+const width = ref(1100);
+const height = ref(500);
+const silo = ref({ x: 10, y: 70, width: 200, height: 200 });
+const pump1 = ref({ x: 142, y: 320, width: 100, height: 100 });
+const tank = ref({ x: 430, y: 120, width: 175, height: 175 });
+const pump2 = ref({ x: 750, y: 217, width: 100, height: 100 });
+const diffusor = ref({ x: 980, y: 150, width: 100, height: 100 });
+const source = ref({ x: 550, y: 310, width: 150, height: 150 });
+const squares = ref([]);
+const squareSize = ref(10);
+const squareSpeed = ref(2);
+const isActive1 = ref(true);
+const isActive2 = ref(true);
+const isActive3 = ref(true);
+const pump1State = ref(true);
+const stockValue = ref(1000);
+const stockInterval = ref(null);
+const stockChangeRange = ref([10, 50]);
+const flowFrequency = ref(500);
+const estimatedTime = ref('2h 30m');
+const canvas = ref(null);
 
-      const pipes = [
-        {
-          type: 'pipe1',
-          color: '#999',
-          strokeWidth: 15,
-          updateFunc: this.updatePipe1,
-        },
-        {
-          type: 'pipe2',
-          color: '#999',
-          strokeWidth: 15,
-          updateFunc: this.updatePipe2,
-        },
-        {
-          type: 'pipe3',
-          color: '#999',
-          strokeWidth: 15,
-          updateFunc: this.updatePipe3,
-        },
-        {
-          type: 'pipe4',
-          color: '#999',
-          strokeWidth: 15,
-          updateFunc: this.updatePipe4,
-        },
-      ];
+const tooltip = ref(null);
 
-      const pipeObjects = pipes.map((pipe) => this.drawPipe(svg, pipe));
+onMounted(() => {
+  createDiagram();
+  stockInterval.value = setInterval(updateStockValue, 30000);
+});
+onUnmounted(() => {
+  if (stockInterval.value) {
+    clearInterval(stockInterval.value);
+  }
+});
 
-      const lineLength = 200;
-      const dashedLine = svg
-        .append('path')
-        .attr(
-          'd',
-          `M ${this.silo.x + this.silo.width - 50} ${
-            this.silo.y + this.silo.height / 2
-          } L ${this.silo.x + this.silo.width + lineLength} ${
-            this.silo.y - 20
-          }`,
-        )
-        .attr('stroke', '#fff')
-        .attr('stroke-width', 2)
-        .attr('fill', 'none')
-        .attr('stroke-dasharray', lineLength)
-        .attr('stroke-dashoffset', lineLength)
-        .transition()
-        .duration(2000)
-        .attr('stroke-dashoffset', 0);
-      const estimatedText = svg
-        .append('text')
-        .attr("id", "estimatedTimeText")
-        .attr('x', this.silo.x + this.silo.width + lineLength -60)
-        .attr('y', this.silo.y)
-        .attr('font-family', 'Arial, sans-serif')
-        .attr('font-size', '12px')
-        .attr('fill', '#fff')
-        .attr('opacity', 0)
-        .text(`Estimado: ${this.estimatedTime}`);
+const createDiagram = () => {
+  const svg = initSvg();
 
-      estimatedText
-        .transition()
-        .delay(2000) // Hacemos que espere a que la línea termine de animarse
-        .duration(1000) // Duración de la animación de aparición del texto
-        .attr('opacity', 1);
-
-      this.drawSvgImage(
-        svg,
-        this.silo,
-        SILO_SVG_BASE64,
-        [pipeObjects[0]],
-        [this.updatePipe1],
-      );
-      this.drawSvgImage(
-        svg,
-        this.pump1,
-        PUMP1_SVG_BASE64,
-        [pipeObjects[0], pipeObjects[1]],
-        [this.updatePipe1, this.updatePipe2],
-      );
-      this.drawSvgImage(
-        svg,
-        this.tank,
-        TANK_SVG_BASE64,
-        [pipeObjects[1], pipeObjects[2]],
-        [this.updatePipe2, this.updatePipe3],
-      );
-      this.drawSvgImage(
-        svg,
-        this.pump2,
-        PUMP2_SVG_BASE64,
-        [pipeObjects[2], pipeObjects[3]],
-        [this.updatePipe3, this.updatePipe4],
-      );
-      this.drawSvgImage(
-        svg,
-        this.diffusor,
-        DIFUSOR_SVG_BASE64,
-        [pipeObjects[3]],
-        [this.updatePipe4],
-      );
-      this.drawStockValue(svg);
-
-      setInterval(() => {
-        pipeObjects.forEach((pipe) => {
-          this.addFlowSquare(pipe);
-        });
-      }, this.flowFrequency);
+  const pipes = [
+    {
+      type: 'pipe1',
+      color: '#999',
+      strokeWidth: 15,
+      updateFunc: updatePipe1,
     },
-    initSvg() {
-      return d3
-        .select(this.$refs.canvas)
-        .append('svg')
-        .attr('width', this.width)
-        .attr('height', this.height);
+    {
+      type: 'pipe2',
+      color: '#999',
+      strokeWidth: 15,
+      updateFunc: updatePipe2,
     },
-    drawPipe(svg, { type, color, strokeWidth, updateFunc }) {
-      const pipe = svg
-        .append('path')
-        .attr('fill', 'none')
-        .attr('stroke', color === '#999' ? '#fefefe' : color)
-        .attr('stroke-width', strokeWidth)
-        .attr('stroke-linecap', 'round')
-        .attr('stroke-linejoin', 'round')
-        .attr('pointer-events', 'none');
-
-      updateFunc(pipe);
-      this.addFlowSquare(pipe);
-      return pipe;
+    {
+      type: 'pipe3',
+      color: '#999',
+      strokeWidth: 15,
+      updateFunc: updatePipe3,
     },
-    drawSvgImage(svg, item, href, pipes, updateFuncs) {
-      const image = svg
-        .append('svg:image')
-        .attr('x', item.x)
-        .attr('y', item.y)
-        .attr('width', item.width)
-        .attr('height', item.height)
-        .attr('href', href)
-        .call(
-          d3.drag().on('drag', (event) => {
-            item.x = event.x;
-            item.y = event.y;
-            image.attr('x', item.x).attr('y', item.y);
-            updateFuncs.forEach((func, index) => func(pipes[index]));
-          }),
-        );
-      return image;
+    {
+      type: 'pipe4',
+      color: '#999',
+      strokeWidth: 15,
+      updateFunc: updatePipe4,
     },
-
-    addFlowSquare(pipe) {
-      const pipePath = pipe.node();
-      const length = pipePath.getTotalLength();
-      if (d3.active(pipe)) return;
-
-      const square = d3
-        .select(this.$refs.canvas)
-        .select('svg')
-        .append('rect')
-        .attr('width', this.squareSize)
-        .attr('height', this.squareSize)
-        .attr('fill', 'green')
-        .attr('x', -this.squareSize + 10)
-        .attr('y', -this.squareSize + 10)
-        .attr('class', 'flowSquare')
-        .transition()
-        .duration(5000)
-        .ease(d3.easeLinear)
-        .attrTween('transform', () => {
-          return (t) => {
-            const point = pipePath.getPointAtLength(t * length);
-            return `translate(${point.x - this.squareSize / 2},${
-              point.y - this.squareSize / 2
-            })`;
-          };
-        })
-        .on('end', function () {
-          d3.select(this).remove();
-        });
+    {
+      type: 'pipe5',
+      color: '#999',
+      strokeWidth: 15,
+      updateFunc: updatePipe5,
     },
+  ];
 
-    drawStockValue(svg) {
-      svg
-        .append('text')
-        .attr("id", "stockText")
-        .attr('x', this.silo.x + this.silo.width / 2)
-        .attr('y', this.silo.y - 10)
-        .attr('text-anchor', 'middle')
-        .attr('font-family', 'Arial, Helvetica, sans-serif')
-        .attr('font-size', '20px')
-        .attr('fill', '#fefefe')
-        .text(`Stock: ${this.stockValue} Kg`);
-    },
+  const pipeObjects = pipes.map((pipe) => drawPipe(svg, pipe));
 
-    updateStockValue() {
-      this.stockValue -= Math.floor(
-        Math.random() * (this.stockChangeRange[1] - this.stockChangeRange[0]) +
-          this.stockChangeRange[0],
-      );
-      if (this.stockValue < 0) this.stockValue = 1000;
+  const lineLength = 200;
+  const dashedLine = svg
+    .append('path')
+    .attr(
+      'd',
+      `M ${silo.value.x + silo.value.width - 50} ${
+        silo.value.y + silo.value.height / 2
+      } L ${silo.value.x + silo.value.width + lineLength} ${silo.value.y - 20}`,
+    )
+    .attr('stroke', '#fff')
+    .attr('stroke-width', 2)
+    .attr('fill', 'none')
+    .attr('stroke-dasharray', lineLength)
+    .attr('stroke-dashoffset', lineLength)
+    .transition()
+    .duration(2000)
+    .attr('stroke-dashoffset', 0);
+  const estimatedText = svg
+    .append('text')
+    .attr('id', 'estimatedTimeText')
+    .attr('x', silo.value.x + silo.value.width + lineLength - 60)
+    .attr('y', silo.value.y)
+    .attr('font-family', 'Arial, sans-serif')
+    .attr('font-size', '12px')
+    .attr('fill', '#fff')
+    .attr('opacity', 0)
+    .text(`Estimado: ${estimatedTime.value}`);
 
-      if (this.stockValue <= 950) {
-        ElNotification({
-          message: 'Verifique el stock del Silo de Alimento',
-          type: 'warning',
-          title: 'Alerta - Stock Bajo',
-        });
-      }
-      d3.select(this.$refs.canvas)
-        .select('#stockText')
-        .text(`Stock: ${this.stockValue} Kg`);
-    },
+  estimatedText
+    .transition()
+    .delay(2000) // Hacemos que espere a que la línea termine de animarse
+    .duration(1000) // Duración de la animación de aparición del texto
+    .attr('opacity', 1);
 
-    updatePipe1(pipe) {
-      const startX = this.silo.x + this.silo.width / 2;
-      const startY = this.silo.y + this.silo.width;
-      const midX = this.pump1.x + this.pump1.height / 3;
-      const midY = this.pump1.y - this.pump1.height / 10;
+  drawSvgImage(
+    svg,
+    silo.value,
+    SILO_SVG_BASE64,
+    [pipeObjects[0]],
+    [updatePipe1],
+  );
+  drawSvgImage(
+    svg,
+    pump1.value,
+    PUMP1_SVG_BASE64,
+    [pipeObjects[0], pipeObjects[1]],
+    [updatePipe1, updatePipe2],
+  );
+  drawSvgImage(
+    svg,
+    tank.value,
+    TANK_SVG_BASE64,
+    [pipeObjects[1], pipeObjects[2]],
+    [updatePipe2, updatePipe3],
+  );
+  drawSvgImage(
+    svg,
+    pump2.value,
+    PUMP1_SVG_BASE64,
+    [pipeObjects[2], pipeObjects[3]],
+    [updatePipe3, updatePipe4],
+  );
+  drawSvgImage(
+    svg,
+    diffusor.value,
+    DIFUSOR_SVG_BASE64,
+    [pipeObjects[3]],
+    [updatePipe4],
+  );
+  drawSvgImage(svg, source.value, SOURCE_SVG_BASE64, [], []);
+  tooltip.value = d3
+  .select(canvas.value)
+  .append("div")
+    .style("position", "absolute")
+    .style("visibility", "hidden")
+    .text("I'm a circle!");
+  drawStockValue(svg);
 
-      const endX = this.pump1.x + this.pump1.width / 2;
-      const endY = this.pump1.y + this.pump1.height / 3;
+  setInterval(() => {
+    pipeObjects.forEach((pipe) => {
+      addFlowSquare(pipe);
+    });
+  }, flowFrequency.value);
+};
+const initSvg = () => {
+  return d3
+    .select(canvas.value)
+    .append('svg')
+    .attr('width', width.value)
+    .attr('height', height.value);
+};
+const drawPipe = (svg, { type, color, strokeWidth, updateFunc }) => {
+  const pipe = svg
+    .append('path')
+    .attr('fill', 'none')
+    .attr('stroke', color === '#999' ? '#fefefe' : color)
+    .attr('stroke-width', strokeWidth)
+    .attr('stroke-linecap', 'round')
+    .attr('stroke-linejoin', 'round')
+    .attr('pointer-events', 'none');
 
-      const d = `
+  updateFunc(pipe);
+  addFlowSquare(pipe);
+  return pipe;
+};
+
+const drawSvgImage = (svg, item, href, pipes, updateFuncs) => {
+  const image = svg
+    .append('svg:image')
+    .attr('x', item.x)
+    .attr('y', item.y)
+    .attr('width', item.width)
+    .attr('height', item.height)
+    .attr('href', href)
+    .on("mouseover", function(event){
+      // tooltip without d3
+      document.getElementById("tooltip").style.visibility = "visible";
+      document.getElementById("tooltip").style.top = (event.pageY)+"px";
+      document.getElementById("tooltip").style.left = (event.pageX)+"px";
+      document.getElementById("tooltip").innerHTML = "I'm a circle!";
+    })
+    .on("mousemove", function(event){
+      // tooltip without d3
+      document.getElementById("tooltip").style.top = (event.pageY - 200)+"px";
+      document.getElementById("tooltip").style.left = (event.pageX-200)+"px";
+
+    })
+    .on("mouseout", function(event){
+      // tooltip without d3
+      document.getElementById("tooltip").style.visibility = "hidden";
+    });
+  return image;
+};
+
+const addFlowSquare = (pipe) => {
+  const pipePath = pipe.node();
+  const length = pipePath.getTotalLength();
+  if (d3.active(pipe)) return;
+
+  const square = d3
+    .select(canvas.value)
+    .select('svg')
+    .append('rect')
+    .attr('width', squareSize.value)
+    .attr('height', squareSize.value)
+    .attr('fill', 'green')
+    .attr('x', -squareSize.value + 10)
+    .attr('y', -squareSize.value + 10)
+    .attr('class', 'flowSquare')
+    .transition()
+    .duration(5000)
+    .ease(d3.easeLinear)
+    .attrTween('transform', () => {
+      return (t) => {
+        const point = pipePath.getPointAtLength(t * length);
+        return `translate(${point.x - squareSize.value / 2},${
+          point.y - squareSize.value / 2
+        })`;
+      };
+    })
+    .on('end', function () {
+      d3.select(this).remove();
+    });
+};
+
+const drawStockValue = (svg) => {
+  svg
+    .append('text')
+    .attr('id', 'stockText')
+    .attr('x', silo.value.x + silo.value.width / 2)
+    .attr('y', silo.value.y - 10)
+    .attr('text-anchor', 'middle')
+    .attr('font-family', 'Arial, Helvetica, sans-serif')
+    .attr('font-size', '20px')
+    .attr('fill', '#fefefe')
+    .text(`Stock: ${stockValue.value} Kg`);
+};
+
+const updateStockValue = () => {
+  stockValue.value -= Math.floor(
+    Math.random() * (stockChangeRange.value[1] - stockChangeRange.value[0]) +
+      stockChangeRange.value[0],
+  );
+  if (stockValue.value < 0) stockValue.value = 1000;
+
+  if (stockValue.value <= 950) {
+    ElNotification({
+      message: 'Verifique el stock del Silo de Alimento',
+      type: 'warning',
+      title: 'Alerta - Stock Bajo',
+    });
+  }
+  d3.select(canvas.value)
+    .select('#stockText')
+    .text(`Stock: ${stockValue.value} Kg`);
+};
+
+const updatePipe1 = (pipe) => {
+  const startX = silo.value.x + silo.value.width / 2;
+  const startY = silo.value.y + silo.value.width;
+  const midX = pump1.value.x + pump1.value.height / 3;
+  const midY = pump1.value.y - pump1.value.height / 10;
+
+  const endX = pump1.value.x + pump1.value.width / 2;
+  const endY = pump1.value.y + pump1.value.height / 3;
+
+  const d = `
         M ${startX} ${startY}
         L ${startX} ${midY}
         L ${midX} ${midY}
         L ${midX} ${endY}
     `;
-      console.log(d);
-      pipe.attr('d', d);
-    },
-    updatePipe2(pipe) {
-      const startX = this.pump1.x + this.pump1.width;
-      const startY = this.pump1.y + this.pump1.height / 2;
+  pipe.attr('d', d);
+};
+const updatePipe2 = (pipe) => {
+  const startX = pump1.value.x + pump1.value.width;
+  const startY = pump1.value.y + pump1.value.height / 2;
 
-      const endX = this.tank.x + 20;
-      const endY = this.tank.y + this.tank.height / 2;
+  const endX = tank.value.x + 65;
+  const endY = tank.value.y + tank.value.height / 2;
 
-      const d = `
+  const d = `
         M ${startX} ${startY}
         L ${endX} ${endY}
     `;
-      pipe.attr('d', d);
-    },
-    updatePipe3(pipe) {
-      const startX = this.tank.x + this.pump1.width + 50;
-      const startY = this.tank.y + this.tank.height - 48;
+  pipe.attr('d', d);
+};
+const updatePipe3 = (pipe) => {
+  const startX = tank.value.x + pump1.value.width + 10;
+  const startY = tank.value.y + tank.value.height - 30;
 
-      const endX = this.pump2.x;
-      const endY = this.pump2.y + this.pump2.height / 2 - 2;
+  const endX = pump2.value.x;
+  const endY = pump2.value.y + pump2.value.height / 2 - 2;
 
-      const d = `
+  const d = `
         M ${startX} ${startY}
         L ${endX} ${endY}
     `;
-      pipe.attr('d', d);
-    },
-    updatePipe4(pipe) {
-      const startX = this.pump2.x + this.pump2.width;
-      const startY = this.pump2.y + this.pump2.height / 2 - 31;
+  pipe.attr('d', d);
+};
+const updatePipe4 = (pipe) => {
+  const startX = pump2.value.x + pump2.value.width;
+  const startY = pump2.value.y + pump2.value.height / 2;
 
-      const midX = this.diffusor.x - this.diffusor.height / 2;
-      const midY = this.diffusor.y / 2;
+  const midX = diffusor.value.x - diffusor.value.height / 2;
+  const midY = diffusor.value.y / 2;
 
-      const endX = this.diffusor.x;
-      const endY = this.diffusor.y + this.diffusor.height / 2;
+  const endX = diffusor.value.x + 10;
+  const endY = diffusor.value.y + diffusor.value.height -25;
 
-      const d = `
+  const d = `
         M ${startX} ${startY}
         L ${midX} ${startY}
         L ${midX} ${endY}
         L ${endX} ${endY}
     `;
 
-      pipe.attr('d', d);
-    },
-  },
+  pipe.attr('d', d);
+};
+const updatePipe5 = (pipe) => {
+  const startX = tank.value.x + tank.value.width/2;
+  const startY = tank.value.y + tank.value.height - 2;
+
+  const endX = source.value.x + source.value.width/3;
+  const endY = source.value.y + source.value.height/2;
+
+  const d = `
+        M ${startX} ${startY}
+        L ${startX} ${endY}
+        L ${endX} ${endY}
+    `;
+
+  pipe.attr('d', d);
 };
 </script>
 
 <style scoped>
 .flowSquare {
   opacity: 0.5;
+}
+
+.tooltip {
+  position: absolute;
+  text-align: center;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  pointer-events: none;
+  opacity: 0.9;
+  transition: opacity 0.2s;
 }
 </style>
