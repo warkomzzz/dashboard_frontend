@@ -288,6 +288,6 @@ onUnmounted(() => {
       </template>
       >
     </draggabble>
-    <IotWidgetsScadaComponent/>
+    <IotWidgetsScadaComponent />
   </div>
 </template>

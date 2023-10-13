@@ -1,40 +1,34 @@
-<template>
-  <canvas ref="canvas" width="200" height="400"></canvas>
-</template>
+<script setup lang="ts">
 
-<script>
-import { fabric } from 'fabric';
+interface Event {
+  (e: 'drag-start'): void;
+}
 
-export default {
-  props: ['level'],
-  data() {
-    return {
-      canvas: null,
-      tank: null
-    };
-  },
-  mounted() {
-    this.canvas = new fabric.Canvas(this.$refs.canvas);
-    // Aquí, podrías cargar un SVG o simplemente usar formas de Fabric.js
-    this.tank = new fabric.Rect({
-      left: 10,
-      top: 10,
-      fill: 'gray',
-      width: 180,
-      height: 380
-    });
-    this.canvas.add(this.tank);
-    this.updateLevel();
-  },
-  watch: {
-    level() {
-      this.updateLevel();
-    }
-  },
-  methods: {
-    updateLevel() {
-      // Actualizar la representación gráfica del nivel del tanque aquí
-    }
-  }
-};
+interface Props {
+  position : {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+  };
+  color: string;
+}
+
+const props = defineProps<Props>();
+
+const events = defineEmits<Event>();
+
 </script>
+
+<template>
+  <g>
+    <rect
+    :x="props.position.x"
+    :y="props.position.y"
+    :width="props.position.width"
+    :height="props.position.height"
+    :fill="props.color"
+    @mousedown="emits('drag-start', $event)"
+  />
+  </g>
+</template>

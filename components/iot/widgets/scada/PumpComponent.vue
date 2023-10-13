@@ -1,40 +1,42 @@
-<template>
-  <canvas ref="canvas" width="200" height="400"></canvas>
-</template>
+<script setup lang="ts">
+interface Event {
+  (e: 'drag-start'): void;
+  emit: (e: 'drag-start', event: MouseEvent) => void;
+}
 
-<script>
-import { fabric } from 'fabric';
+interface EventToggle {
+  (e: 'toggle'): void;
+  emit: (e: 'toggle') => void;
+}
 
-export default {
-  props: ['level'],
-  data() {
-    return {
-      canvas: null,
-      tank: null
-    };
-  },
-  mounted() {
-    this.canvas = new fabric.Canvas(this.$refs.canvas);
-    // Aquí, podrías cargar un SVG o simplemente usar formas de Fabric.js
-    this.tank = new fabric.Circle({
-      left: 10,
-      top: 10,
-      fill: 'gray',
-      width: 180,
-      height: 380
-    });
-    this.canvas.add(this.tank);
-    this.updateLevel();
-  },
-  watch: {
-    level() {
-      this.updateLevel();
-    }
-  },
-  methods: {
-    updateLevel() {
-      // Actualizar la representación gráfica del nivel del tanque aquí
-    }
-  }
-};
+interface Props {
+  position: {
+    cx: number;
+    cy: number;
+    r: number;
+  };
+  color: string;
+}
+
+const props = defineProps<Props>();
+/* const events = defineEmits<Event>(); */
+/* const eventToggle = defineEmits<EventToggle>() */
+/* const dragStart = (event) => {
+  events.emit('drag-start', event);
+}; */
+
+/* const toggle = () => {
+  eventToggle.emit('toggle');
+}; */
 </script>
+
+<template>
+  <circle
+    :cx="props.position.cx"
+    :cy="props.position.cy"
+    :r="props.position.r"
+    :fill="props.color"
+    @mousedown="dragStart"
+    @click="toggle"
+  />
+</template>
