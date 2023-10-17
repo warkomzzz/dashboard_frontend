@@ -1,7 +1,61 @@
+import {
+  CertificationIcon,
+  ContactIcon,
+  DocumentIcon,
+  IotIcon,
+  MachineLearningIcon,
+  ManualIcon,
+  PlansIcon,
+  RespaldoIcon,
+} from '~~/components/assets/icons';
+
 interface Hours {
   value: number;
   label: string;
 }
+
+export const MENUS = [
+  {
+    title: 'Manuales',
+    icon: ManualIcon,
+    route: '/manuales',
+  },
+  {
+    title: 'Documentos',
+    icon: DocumentIcon,
+    route: '/documentos',
+  },
+  {
+    title: 'Planos',
+    icon: PlansIcon,
+    route: '/planos',
+  },
+  {
+    title: 'Respaldo',
+    icon: RespaldoIcon,
+    route: '/respaldos',
+  },
+  {
+    title: 'IoT',
+    icon: IotIcon,
+    route: '/iot',
+  },
+  {
+    title: 'Certificaciones',
+    icon: CertificationIcon,
+    route: '/certificaciones',
+  },
+  {
+    title: 'Contacto',
+    icon: ContactIcon,
+    route: '/contacto',
+  },
+  {
+    title: 'Machine Learning',
+    icon: MachineLearningIcon,
+    route: '/machine-learning',
+  },
+];
 
 export const HOURS: Hours[] = [
   { value: 60, label: '1 hora' },

@@ -10,12 +10,12 @@ export default defineNuxtRouteMiddleware(() => {
         showConfirmButton: false,
         customStyle: {
           textAlign: 'center',
-          fontFamily: 'sans-serif'
+          fontFamily: 'sans-serif',
         },
         type: 'warning',
-        center: true
-      }
-    )
+        center: true,
+      },
+    );
     return navigateTo('/login');
   }
 });

@@ -17,22 +17,21 @@ const downloadFile = async (id: string): Promise<any> => {
 };
 
 export const useFile = () => {
-  const { manuals } = useManual()
-  const { certifications } = useCertification()
-  const { respaldos } = useRespaldo()
-  const { documents } = useDocument()
-  const { plans } = usePlan()
+  const { manuals } = useManual();
+  const { certifications } = useCertification();
+  const { respaldos } = useRespaldo();
+  const { documents } = useDocument();
+  const { plans } = usePlan();
 
   const files = computed(() => {
     return [
-    ...manuals.value,
-    ...certifications.value,
-    ...respaldos.value,
-    ...documents.value,
-    ...plans.value
-
-  ]})
-
+      ...manuals.value,
+      ...certifications.value,
+      ...respaldos.value,
+      ...documents.value,
+      ...plans.value,
+    ];
+  });
 
   const fileDownloadMutation = useMutation(downloadFile);
 

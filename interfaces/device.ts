@@ -64,7 +64,7 @@ export enum WidgetEnum {
   SingleButton = 'singleButton',
   Slider = 'slider',
   ValueIndicator = 'valueIndicator',
-  ControlPanel = 'ControlPanel'
+  ControlPanel = 'ControlPanel',
 }
 
 export enum ScreenType {

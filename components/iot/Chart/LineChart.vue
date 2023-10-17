@@ -67,7 +67,7 @@ const option = ref<echarts.EChartsOption>({
   xAxis: {
     type: 'category',
     boundaryGap: false,
-    data: props.datas.map((data: any) => data.x),
+    data: props.datas?.map((data: any) => data.x),
   },
   yAxis: {
     type: 'value',
@@ -106,7 +106,7 @@ const option = ref<echarts.EChartsOption>({
           },
         ]),
       },
-      data: props.datas.map((data: any) => data.y),
+      data: props.datas?.map((data: any) => data.y),
     },
   ],
 });
@@ -114,8 +114,8 @@ const option = ref<echarts.EChartsOption>({
 watch(
   props,
   () => {
-    option.value.series[0].data = props.datas.map((data: any) => data.y);
-    option.value.xAxis.data = props.datas.map((data: any) => data.x);
+    option.value.series[0].data = props.datas?.map((data: any) => data.y);
+    option.value.xAxis.data = props.datas?.map((data: any) => data.x);
   },
   { immediate: true },
 );

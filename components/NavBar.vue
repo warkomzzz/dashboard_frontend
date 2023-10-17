@@ -34,20 +34,16 @@ onMounted(() => window.addEventListener('resize', updateDimensions));
 onUnmounted(() => window.removeEventListener('resize', updateDimensions));
 
 const logout = () => {
-  ElMessageBox.confirm(
-    '¿Estás seguro de cerrar sesión?',
-    'Cierre de sesión',
-    {
-      confirmButtonText: 'Cerrar sesión',
-      cancelButtonText: 'Cancelar',
+  ElMessageBox.confirm('¿Estás seguro de cerrar sesión?', 'Cierre de sesión', {
+    confirmButtonText: 'Cerrar sesión',
+    cancelButtonText: 'Cancelar',
 
-      type: 'warning',
-      center: true
-    }
-  ).then(() => {
+    type: 'warning',
+    center: true,
+  }).then(() => {
     localStorage.clear();
     window.location.href = '/';
-  })
+  });
 };
 </script>
 
@@ -61,7 +57,9 @@ const logout = () => {
       class="w-48 h-20 cursor-pointer rounded-md"
       @click="$router.push('/')"
     />
-    <h1 class="text-xl text-whiteContent font-extrabold text-center lg:flex hidden">
+    <h1
+      class="text-xl text-whiteContent font-extrabold text-center lg:flex hidden"
+    >
       INGELSA DATA I3 V2.1
     </h1>
     <input

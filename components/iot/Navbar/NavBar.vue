@@ -36,19 +36,15 @@ watch(menu, (value) => {
 const hourValue = ref<number>(60);
 
 const logout = () => {
-  ElMessageBox.confirm(
-    '¿Estás seguro de cerrar sesión?',
-    'Cierre de sesión',
-    {
-      confirmButtonText: 'Cerrar sesión',
-      cancelButtonText: 'Cancelar',
-      type: 'warning',
-      center: true
-    }
-  ).then(() => {
+  ElMessageBox.confirm('¿Estás seguro de cerrar sesión?', 'Cierre de sesión', {
+    confirmButtonText: 'Cerrar sesión',
+    cancelButtonText: 'Cancelar',
+    type: 'warning',
+    center: true,
+  }).then(() => {
     localStorage.clear();
     window.location.href = '/';
-  })
+  });
 };
 
 const toggle = inject<any>('toggle');
@@ -79,15 +75,19 @@ const toggle = inject<any>('toggle');
         for="menu"
         class="relative z-50 lg:hidden peer-checked:[&>div>.first]:hidden peer-checked:[&>div>.last]:block [&>div>.first]:stroke-darkCard dark:[&>div>.first]:stroke-whiteContent"
       >
-        <MenuIcon class="p-3"  />
+        <MenuIcon class="p-3" />
       </label>
-      <h1 class="font-bold text-center hidden lg:inline-block flex-1 text-primary dark:text-whiteContent text-lg">
+      <h1
+        class="font-bold text-center hidden lg:inline-block flex-1 text-primary dark:text-whiteContent text-lg"
+      >
         {{ deviceSelected?.client?.plants[0].name.toUpperCase() }}
       </h1>
       <nav
         class="absolute top-0 left-0 right-0 z-40 min-h-screen py-24 hidden flex-col items-center peer-checked:flex peer-checked:overflow-y-hidden lg:flex lg:flex-row gap-2 lg:static lg:bg-inherit lg:py-0 lg:min-h-0 bg-slate-800/50 backdrop-blur-lg lg:backdrop-blur-0"
       >
-        <h1 class="font-bold text-center lg:hidden inline-block text-whiteContent/70 text-lg">
+        <h1
+          class="font-bold text-center lg:hidden inline-block text-whiteContent/70 text-lg"
+        >
           {{ deviceSelected?.client?.plants[0].name.toUpperCase() }}
         </h1>
         <el-select
@@ -117,7 +117,10 @@ const toggle = inject<any>('toggle');
             :value="item.value"
           />
         </el-select>
-        <NotificationList color-icon="dark:text-whiteContent text-darkContent" :width="width" />
+        <NotificationList
+          color-icon="dark:text-whiteContent text-darkContent"
+          :width="width"
+        />
         <span
           class="font-sans text-xs font-bold uppercase rounded-lg static lg:hidden text-whiteContent/70 p-2 text-center cursor-pointer transition-all hover:bg-slate-500/10 active:bg-slate-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
           @click="logout()"

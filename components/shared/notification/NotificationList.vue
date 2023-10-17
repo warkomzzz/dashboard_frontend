@@ -37,7 +37,10 @@ const props = defineProps<Props>();
         data-popover-target="notifications-menu"
         @click="showNotifications = !showNotifications"
       >
-        <IconBellFilled :class="props.colorIcon" class="dark:text-whiteContent/70 text-primary" />
+        <IconBellFilled
+          :class="props.colorIcon"
+          class="dark:text-whiteContent/70 text-primary"
+        />
         <span
           v-if="notifications?.length > 0 && props.width > 1024"
           class="absolute sm:top-2 sm:right-2 right-[16rem] top-[0.5rem] flex h-2 w-2"
@@ -49,7 +52,9 @@ const props = defineProps<Props>();
             class="relative inline-flex rounded-full bg-sky-500 text-whiteContent h-2 w-2"
           ></span>
         </span>
-        <span class="static lg:hidden text-whiteContent/70">Notificaciones</span>
+        <span class="static lg:hidden text-whiteContent/70"
+          >Notificaciones</span
+        >
         <span
           v-if="notifications?.length > 0 && props.width < 1024"
           class="flex items-center justify-center"
@@ -68,7 +73,6 @@ const props = defineProps<Props>();
       <span> No hay notificaciones </span>
     </div>
     <div class="overflow-y-auto max-h-[50vh]">
-
       <article
         v-for="notification in notifications"
         :key="notification.variable"
@@ -76,10 +80,12 @@ const props = defineProps<Props>();
       >
         <header>
           <h3 class="text-red-400 font-extrabold">
-            {{ new Intl.DateTimeFormat('es-CL', {
-            timeStyle: 'medium',
-            dateStyle: 'medium',
-          }).format(new Date(notification.createdAt))}}
+            {{
+              new Intl.DateTimeFormat('es-CL', {
+                timeStyle: 'medium',
+                dateStyle: 'medium',
+              }).format(new Date(notification.createdAt))
+            }}
           </h3>
         </header>
         <main class="flex items-center justify-evenly mt-2">

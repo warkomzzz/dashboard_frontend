@@ -133,7 +133,10 @@ onMounted(() => {
   startMqttClient();
 });
 
+const { socket } = useSocket();
+
 onUnmounted(() => {
+  socket.disconnect();
   eventBus.off('mqtt-send');
   if (client.value.connected) {
     try {

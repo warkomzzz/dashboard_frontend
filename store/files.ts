@@ -39,6 +39,6 @@ export const useFileStore = defineStore('files', () => {
 
     setFiles(file: File[]) {
       files.value = file;
-    }
+    },
   };
 });

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import draggabble from 'vuedraggable';
 import { IconDragDrop } from '@tabler/icons-vue';
-import { Screen, WidgetElement } from '@/interfaces/device';
+import { WidgetElement } from '@/interfaces/device';
 import { useDevice } from '@/composables/useDevice';
 import rtnumberchart from '@/components/iot/widgets/charts/AdminChart.vue';
 import MultiChart from '@/components/iot/widgets/charts/MultiChart.vue';
@@ -32,41 +32,20 @@ useHead({
 const { deviceSelected, screenSelected } = useDevice();
 const array = ref<WidgetElement[]>();
 const indicators = ref<any[]>();
-
-watch(
-  () => screenSelected.value,
-  () => {
-    array.value = screenSelected.value?.widgets;
-    array.value = array.value?.filter((w) => !w.multi);
-    indicators.value = array.value?.filter(
-      (widget) =>
-        widget.widget === 'indicator' ||
-        widget.widget === 'singleButton' ||
-        widget.widget === 'valueIndicator',
-    );
-  },
-  { immediate: true },
-);
+watchEffect(() => {
+  array.value = screenSelected.value?.widgets;
+  array.value = array.value?.filter((w) => !w.multi);
+  indicators.value = array.value?.filter(
+    (widget) =>
+      widget.widget === 'indicator' ||
+      widget.widget === 'singleButton' ||
+      widget.widget === 'valueIndicator',
+  );
+});
 
 const devices = computed(() => {
   return Array.from(new Set(array.value?.map((item: any) => item.device)));
 });
-
-watch(
-  () => deviceSelected.value,
-  () => {
-    array.value = screenSelected.value?.widgets;
-    indicators.value = screenSelected.value?.widgets?.filter(
-      (widget) =>
-        widget.widget === 'indicator' ||
-        widget.widget === 'singleButton' ||
-        widget.widget === 'valueIndicator',
-    );
-  },
-  {
-    immediate: true,
-  },
-);
 
 const deviceFilter = (index: number) => {
   let device = array.value?.filter(
@@ -75,8 +54,8 @@ const deviceFilter = (index: number) => {
 
   const indicatorTypes = Array.from(
     new Set(
-      indicatorFilter(index)?.map((arr: any[]) =>
-        arr.map((item: any) => item.type),
+      indicatorFilter(index)?.map((arr: WidgetElement[]) =>
+        arr.map((item: WidgetElement) => item.type),
       ),
     ),
   );
@@ -106,12 +85,12 @@ const indicatorFilter = (index: number) => {
     new Set(indicatorsFilter?.map((item: any) => item.type)),
   );
 
-  const indicatorFixed = indicatorsFilter.map((type) => {
+  const indicatorFixed = indicatorsFilter?.map((type) => {
     return fixWidget(type);
   });
 
   const indicatorFixedType = indicatorTypes.map((item: any) => {
-    return indicatorFixed.filter((indicator: any) => indicator.type === item);
+    return indicatorFixed?.filter((indicator: any) => indicator.type === item);
   });
   return indicatorFixedType;
 };
@@ -131,12 +110,6 @@ const fixWidget = (widget: WidgetElement) => {
 
   return widgetCopy;
 };
-
-const { socket } = useSocket();
-
-onUnmounted(() => {
-  socket.disconnect();
-});
 </script>
 
 <template>
@@ -248,7 +221,9 @@ onUnmounted(() => {
               : null
           "
         >
-          <IconDragDrop class="handle absolute top-2 left-2 z-50 cursor-move text-darkCard dark:text-whiteContent" />
+          <IconDragDrop
+            class="handle absolute top-2 left-2 z-50 cursor-move text-darkCard dark:text-whiteContent"
+          />
           <rtnumberchart
             v-if="widget.widget === 'numberchart'"
             :config="fixWidget(widget)"
@@ -286,7 +261,7 @@ onUnmounted(() => {
             v-if="widget.widget === 'video'"
             :config="fixWidget(widget)"
           />
-          <IotWidgetsScadaComponent v-if="widget.widget === 'scada'"/>
+          <IotWidgetsScadaComponent v-if="widget.widget === 'scada'" />
         </div>
       </template>
       >

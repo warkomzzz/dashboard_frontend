@@ -31,7 +31,9 @@
           style="--el-switch-on-color: #000; --el-switch-off-color: none"
         />
       </div>
-      <span class="absolute bottom-0 right-11 mb-3 text-xs text-whiteContent/70">
+      <span
+        class="absolute bottom-0 right-11 mb-3 text-xs text-whiteContent/70"
+      >
         INGELSA DATA I3 v2.1.0
       </span>
     </div>

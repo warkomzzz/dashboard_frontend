@@ -29,7 +29,9 @@ onUnmounted(() => {
       <NavBar />
       <slot />
       <footer class="h-auto w-full">
-        <hr class="mb-4 border-b-1 border-darkContent dark:border-whiteContent" />
+        <hr
+          class="mb-4 border-b-1 border-darkContent dark:border-whiteContent"
+        />
         <h3 class="pb-4 text-primary dark:text-whiteContent text-center">
           Copyright © 2023 Ingelsa Chile.
         </h3>

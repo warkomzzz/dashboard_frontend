@@ -17,7 +17,7 @@ interface Props {
     textButtonTwo: string;
   };
 }
-const { user } = useAuth()
+const { user } = useAuth();
 const props = defineProps<Props>();
 const control = ref<boolean>(false);
 const value = ref<boolean>(false);
@@ -28,7 +28,6 @@ function changeTab(index) {
   selectedTab.value = index;
 }
 
-
 const topic = ref(
   `${user.value.userData.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`,
 );
@@ -38,11 +37,15 @@ watch(
     topic.value = `${user.value.userData.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`;
   },
 );
-
 </script>
 
 <template>
-  <CardContainer :title="`Control en ${control ? props.config.textControlTwo : props.config.textControlOne}`" class="text-center">
+  <CardContainer
+    :title="`Control en ${
+      control ? props.config.textControlTwo : props.config.textControlOne
+    }`"
+    class="text-center"
+  >
     <template #main>
       <el-switch
         v-model="control"

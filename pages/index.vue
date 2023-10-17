@@ -1,16 +1,7 @@
 <script setup lang="ts">
 import 'element-plus/theme-chalk/dark/css-vars.css';
 import CardContainer from '@/components/shared/CardContainer.vue';
-import {
-  ManualIcon,
-  CertificationIcon,
-  PlansIcon,
-  RespaldoIcon,
-  MachineLearningIcon,
-  DocumentIcon,
-  IotIcon,
-  ContactIcon,
-} from '@/components/assets/icons';
+import { MENUS } from '~~/utils/constant';
 definePageMeta({
   middleware: ['authentication'],
 });
@@ -25,49 +16,6 @@ useHead({
     },
   ],
 });
-
-const cardData = [
-  {
-    title: 'Manuales',
-    icon: ManualIcon,
-    route: '/manuales',
-  },
-  {
-    title: 'Documentos',
-    icon: DocumentIcon,
-    route: '/documentos',
-  },
-  {
-    title: 'Planos',
-    icon: PlansIcon,
-    route: '/planos',
-  },
-  {
-    title: 'Respaldo',
-    icon: RespaldoIcon,
-    route: '/respaldos',
-  },
-  {
-    title: 'IoT',
-    icon: IotIcon,
-    route: '/iot',
-  },
-  {
-    title: 'Certificaciones',
-    icon: CertificationIcon,
-    route: '/certificaciones',
-  },
-  {
-    title: 'Contacto',
-    icon: ContactIcon,
-    route: '/contacto',
-  },
-  {
-    title: 'Machine Learning',
-    icon: MachineLearningIcon,
-    route: '/machine-learning',
-  },
-];
 </script>
 
 <template>
@@ -78,7 +26,7 @@ const cardData = [
       <SearchComponent />
       <section class="flex flex-wrap justify-center items-center gap-4">
         <CardContainer
-          v-for="item in cardData"
+          v-for="item in MENUS"
           :key="item.title"
           class="hover:bg-slate-200 dark:hover:bg-slate-500 cursor-pointer w-[328px] flex flex-col justify-center items-center gap-2 py-5"
           @click="$router.push(item.route)"

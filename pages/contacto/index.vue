@@ -95,23 +95,22 @@ const dataContact = [
   {
     icon: IconMail,
     title: 'Email',
-    content: 'proyectos@ingelsa-chile.cl'
+    content: 'proyectos@ingelsa-chile.cl',
   },
   {
     icon: IconDeviceMobile,
     title: 'Telefono',
-    content: '+56 9 52510554'
+    content: '+56 9 52510554',
   },
   {
     icon: IconUserCircle,
     title: 'Contacto',
-    content: 'Gustavo Cavieres Carrillo'
-  }
-]
+    content: 'Gustavo Cavieres Carrillo',
+  },
+];
 
 const submitForm = async () => {
-  await sendMessage(ruleForm)
-
+  await sendMessage(ruleForm);
 };
 
 const resetForm = (formEl: FormInstance | undefined) => {
@@ -122,19 +121,18 @@ const resetForm = (formEl: FormInstance | undefined) => {
 
 <template>
   <div
-    class="h-auto min-h-[calc(100vh-154px)] flex flex-col justify-center relative"
+    class="my-4 h-auto min-h-[calc(100vh-186px)] flex flex-col gap-10 justify-between items-center px-4"
   >
-    <BaseButton
-      class="ml-4 py-1 px-3 flex items-center w-fit my-4 lg:my-0 static lg:absolute top-3"
-      color="blue"
-      @click="$router.back()"
-    >
+    <BaseButton class="flex items-center self-start" @click="$router.back()">
       <template #name>
         <IconArrowBack class="w-6 h-6" />
         <span class="ml-2">Volver</span>
       </template>
     </BaseButton>
-    <CardContainer title="Formulario de contacto" class="w-[80%] my-4 mx-auto py-4 px-3">
+    <CardContainer
+      title="Formulario de contacto"
+      class="w-[80%] my-4 mx-auto py-4 px-3"
+    >
       <template #main>
         <div class="flex flex-col justify-between lg:flex-row">
           <el-form
@@ -190,11 +188,7 @@ const resetForm = (formEl: FormInstance | undefined) => {
             </el-form-item>
             <el-form-item>
               <div class="flex gap-1 justify-center w-full">
-                <BaseButton
-                  class="py-2 px-6"
-                  color="blue"
-                  @click="submitForm"
-                >
+                <BaseButton class="py-2 px-6" color="blue" @click="submitForm">
                   <template #name>Enviar</template>
                 </BaseButton>
                 <BaseButton
@@ -209,9 +203,9 @@ const resetForm = (formEl: FormInstance | undefined) => {
           </el-form>
           <div class="flex flex-wrap lg:flex-col justify-center gap-3">
             <section
-              class="w-[23%] min-w-[212px] flex flex-col items-center justify-center p-3 lg:py-0 gap-2"
               v-for="item in dataContact"
               :key="item.title"
+              class="w-[23%] min-w-[212px] flex flex-col items-center justify-center p-3 lg:py-0 gap-2"
             >
               <header class="rounded-full p-4 bg-cyan-700 w-fit">
                 <component :is="item.icon" class="w-6 h-6" color="#FFF" />

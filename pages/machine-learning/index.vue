@@ -18,12 +18,10 @@ useHead({
 </script>
 
 <template>
-  <div class="h-[calc(100vh-154px)] flex flex-col justify-center relative">
-    <BaseButton
-      class="ml-4 py-1 px-3 flex items-center absolute top-3"
-      color="blue"
-      @click="$router.back()"
-    >
+  <div
+    class="my-4 h-auto min-h-[calc(100vh-186px)] flex flex-col gap-10 justify-between items-center px-4"
+  >
+    <BaseButton class="flex items-center self-start" @click="$router.back()">
       <template #name>
         <IconArrowBack class="w-6 h-6" />
         <span class="ml-2">Volver</span>
@@ -46,5 +44,6 @@ useHead({
         Estamos trabajando en esta sección, pronto estará disponible.
       </h4>
     </div>
+    <div></div>
   </div>
 </template>

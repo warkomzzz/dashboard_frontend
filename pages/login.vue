@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { IconLock } from '@tabler/icons-vue';
 import { useRouter } from 'vue-router';
-import { Loader } from '@googlemaps/js-api-loader';
 import CardContainer from '@/components/shared/CardContainer.vue';
 import config from '@/utils/config';
 import BaseButton from '@/components/shared/BaseButton.vue';
@@ -63,49 +62,16 @@ const login = async () => {
       title: 'Autenticación exitosa',
       message: `Bienvenido ${res.userData.name}`,
       type: 'success',
-    })
-    router.push('/')
+    });
+    router.push('/');
   } catch (error) {
     ElNotification({
       title: 'Error iniciando sesión',
       message: 'Correo o contraseña incorrecta',
-      type: 'error'
-    })
+      type: 'error',
+    });
   }
 };
-
-// Add google Map with location of the company
-/* const loader = new Loader({
-  apiKey: 'AIzaSyAs4UVyaBhGyOly3y3YX4bjqS_WdUEcukU',
-  version: 'weekly',
-});
-
-let map;
-async function initMap(): Promise<void> {
-  // The location of Uluru
-  const position = { lat: -25.344, lng: 131.031 };
-
-  // Request needed libraries.
-  //@ts-ignore
-  const { Map } = await google.maps.importLibrary("maps") as google.maps.MapsLibrary;
-  const { AdvancedMarkerView } = await google.maps.importLibrary("marker") as google.maps.MarkerLibrary;
-
-  // The map, centered at Uluru
-  map = new Map(
-    document.getElementById('map') as HTMLElement,
-    {
-      zoom: 4,
-      center: position,
-      mapId: 'DEMO_MAP_ID',
-    }
-  );
-
-  // The marker, positioned at Uluru
-  const marker = new AdvancedMarkerView({
-    map: map,
-    position: position,
-    title: 'Uluru'
-  }); */
 </script>
 
 <template>
@@ -149,25 +115,7 @@ async function initMap(): Promise<void> {
             </BaseButton>
           </div>
         </form>
-<!--         <div>
-          <p class="text-center text-gray-500 text-sm">
-            ¿No tienes una cuenta?
-            <span
-              class="text-blue-500 cursor-pointer"
-              @click="$router.push('/register')"
-            >
-              Contáctanos para crear una cuenta.
-            </span>
-          </p>
-        </div> -->
       </template>
     </CardContainer>
-<!--     <SharedModalComponent>
-    <template #main>
-      <div class="flex flex-col justify-center items-center gap-4 px-12 py-6">
-        <div id="map" class="w-full h-96"></div>
-      </div>
-    </template>
-  </SharedModalComponent> -->
   </div>
 </template>

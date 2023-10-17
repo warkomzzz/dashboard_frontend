@@ -119,7 +119,9 @@ const option = ref<EChartsOption>({
   >
     <template #main>
       <v-chart class="h-44 w-44" :option="option" />
-      <span class="dark:text-gray-300 text-gray-500 font-semibold absolute bottom-3 text-sm">
+      <span
+        class="dark:text-gray-300 text-gray-500 font-semibold absolute bottom-3 text-sm"
+      >
         {{ valueGauge ?? '---' }} {{ props.config.unit }}
       </span>
     </template>

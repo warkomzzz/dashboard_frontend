@@ -49,9 +49,9 @@ const submitForm = async (formEl: FormInstance | undefined) => {
           ElNotification({
             title: 'Datos actualizados',
             message: 'Los datos fuerón actualizados exitosamente',
-            type: 'success'
-          })
-          window.location.href = '/'
+            type: 'success',
+          });
+          window.location.href = '/';
         })
         .catch(() => {
           ElNotification({

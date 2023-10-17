@@ -3,9 +3,14 @@
   <div ref="canvas">
     <p>Hola</p>
     <svg :width="width" :height="height">
-      <Pipe :path-data="pipeData" :stroke-width="15" color="#999"/>
+      <Pipe :path-data="pipeData" :stroke-width="15" color="#999" />
       <Tank :position="tank" color="blue" @drag-start="updateTankPosition" />
-      <Valve :position="valve" color="red" @drag-start="updateValvePosition" @toggle="toggleValve" />
+      <Valve
+        :position="valve"
+        color="red"
+        @drag-start="updateValvePosition"
+        @toggle="toggleValve"
+      />
     </svg>
   </div>
 </template>
@@ -20,7 +25,7 @@ export default {
   components: {
     Tank,
     Valve,
-    Pipe
+    Pipe,
   },
   data() {
     return {
@@ -28,7 +33,7 @@ export default {
       height: 600,
       tank: { x: 100, y: 100, width: 100, height: 200 },
       valve: { cx: 300, cy: 200, r: 50 },
-      isActive: false
+      isActive: false,
     };
   },
   computed: {
@@ -48,7 +53,7 @@ export default {
         L ${midX} ${midY}
         L ${endX} ${endY}
       `;
-    }
+    },
   },
   methods: {
     toggleValve() {
@@ -61,7 +66,8 @@ export default {
     },
     animatePipe() {
       const pipe = d3.select(this.$refs.canvas).select('path');
-      pipe.transition()
+      pipe
+        .transition()
         .duration(1000)
         .ease(d3.easeLinear)
         .attr('stroke-dasharray', '10')
@@ -76,8 +82,8 @@ export default {
             this.animatePipe();
           }
         });
-    }
-  }
+    },
+  },
 };
 </script>
 

@@ -1,7 +1,3 @@
-<template>
-  <FileComponent :files="manuals" title="Manuales" :loading="isLoading" />
-</template>
-
 <script lang="ts" setup>
 import { useManual } from '@/composables/useManual';
 definePageMeta({
@@ -22,3 +18,7 @@ useHead({
 
 const { manuals, isLoading } = useManual();
 </script>
+
+<template>
+  <FileComponent :files="manuals" title="Manuales" :loading="isLoading" />
+</template>

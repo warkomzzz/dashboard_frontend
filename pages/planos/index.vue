@@ -1,7 +1,3 @@
-<template>
-  <FileComponent :files="plans" title="Planos" :loading="isLoading" />
-</template>
-
 <script lang="ts" setup>
 import { usePlan } from '@/composables/usePlans';
 
@@ -23,3 +19,7 @@ useHead({
 
 const { plans, isLoading } = usePlan();
 </script>
+
+<template>
+  <FileComponent :files="plans" title="Planos" :loading="isLoading" />
+</template>

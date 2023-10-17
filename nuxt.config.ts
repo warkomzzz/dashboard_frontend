@@ -3,6 +3,9 @@ import { NodeGlobalsPolyfillPlugin } from '@esbuild-plugins/node-globals-polyfil
 import nodePolyfills from 'rollup-plugin-polyfill-node'; // https://nuxt.com/docs/api/configuration/nuxt-config
 
 export default defineNuxtConfig({
+  typescript: {
+    strict: true,
+  },
   ssr: false,
   // Global page headers: https://go.nuxtjs.dev/config-head
   app: {
@@ -57,7 +60,6 @@ export default defineNuxtConfig({
 
   modules: [
     '@vueuse/nuxt',
-    '@nuxtjs/eslint-module',
     '@nuxtjs/tailwindcss',
     '@pinia/nuxt',
     '@element-plus/nuxt',

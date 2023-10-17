@@ -1,7 +1,3 @@
-<template>
-  <FileComponent :files="respaldos" title="Respaldos" :loading="isLoading" />
-</template>
-
 <script lang="ts" setup>
 import { useRespaldo } from '@/composables/useRespaldo';
 
@@ -23,3 +19,7 @@ useHead({
 
 const { respaldos, isLoading } = useRespaldo();
 </script>
+
+<template>
+  <FileComponent :files="respaldos" title="Respaldos" :loading="isLoading" />
+</template>

@@ -1,11 +1,3 @@
-<template>
-  <FileComponent
-    :files="certifications"
-    title="Certificaciones"
-    :loading="isLoading"
-  />
-</template>
-
 <script lang="ts" setup>
 import { useCertification } from '@/composables/useCertification';
 
@@ -30,3 +22,11 @@ useHead({
 
 const { certifications, isLoading } = useCertification();
 </script>
+
+<template>
+  <FileComponent
+    :files="certifications"
+    title="Certificaciones"
+    :loading="isLoading"
+  />
+</template>

@@ -25,7 +25,7 @@ const pagination = ref({
 });
 const queriedData = computed(() => {
   const result = props.tableAverage;
-  return result.slice(from.value, to.value);
+  return result?.slice(from.value, to.value);
 });
 const to = computed(() => {
   let highBound = from.value + pagination.value.perPage;
@@ -38,14 +38,16 @@ const from = computed(() => {
   return pagination.value.perPage * (pagination.value.currentPage - 1);
 });
 const total = computed(() => {
-  return props.tableAverage.length;
+  return props.tableAverage?.length;
 });
 </script>
 
 <template>
   <CardContainer class="mt-4" title="Promedio Diario">
     <template #main>
-      <label class="text-sm text-primary dark:text-whiteContent/70"> Datos por pagina </label>
+      <label class="text-sm text-primary dark:text-whiteContent/70">
+        Datos por pagina
+      </label>
       <el-select
         v-model="pagination.perPage"
         class="mb-3 w-20"

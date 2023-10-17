@@ -108,7 +108,7 @@ const procesAdminReceivedData: Handler = (data: any) => {
       aux.push({
         x: new Intl.DateTimeFormat('es-CL', {
           timeStyle: 'short',
-          dateStyle: 'short'
+          dateStyle: 'short',
         }).format(new Date(data.time)),
         y: +data.value.toFixed(2),
       });

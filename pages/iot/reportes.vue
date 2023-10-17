@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import { Screen, WidgetElement } from '@/interfaces/device';
 import { useDevice } from '@/composables/useDevice';
-import { Average } from '@/interfaces/data';
 import { useData } from '@/composables/useData';
 import LineChart from '@/components/iot/Chart/LineChart.vue';
-import { formatDate, downloadFile } from '@/utils/functions';
+import { downloadFile } from '@/utils/functions';
 import DataTable from '@/components/iot/DataTable.vue';
 import CardContainer from '@/components/shared/CardContainer.vue';
 import BaseButton from '@/components/shared/BaseButton.vue';
@@ -29,27 +28,11 @@ useHead({
   ],
 });
 
-interface Datas {
-  x: string;
-  y: number;
-}
-
 const { deviceSelected } = useDevice();
 const pending = ref(false);
 const date = ref<Date[]>([]);
-const datas = ref<Datas[]>([]);
 const variable = ref<string>();
-const widgets = computed(() => {
-  return deviceSelected.value?.template.screens.map((screen) =>
-    screen.widgets.find((element) => {
-      return element.variable === variable.value;
-    }),
-  );
-});
 
-const widget = computed(() => {
-  return widgets.value?.[0];
-});
 const disabledDate = (time: any) => {
   return (
     time.getTime() < new Date(new Date().getTime() - 3600 * 1000 * 24 * 31)
@@ -77,19 +60,17 @@ watch(
   { immediate: true },
 );
 
-const { fetchHistory, tableData, tableAverage } = useData();
+const { fetchHistory, data } = useData();
 const fetchHistoryData = async () => {
   try {
     if (!variable.value || date.value.length === 0) return;
     pending.value = true;
-    const data = await fetchHistory(
-      '/datas/users/report',
-      deviceSelected.value!,
-      date.value[0],
-      date.value[1],
-      variable.value,
-    );
-    addDatatoChart(data?.data);
+    await fetchHistory.mutateAsync({
+      startTime: date.value[0],
+      endTime: date.value[1],
+      dId: deviceSelected.value!.dId,
+      variable: variable.value,
+    });
     pending.value = false;
   } catch (error) {
     pending.value = false;
@@ -98,40 +79,13 @@ const fetchHistoryData = async () => {
 
 const configs = computed(() => {
   return {
-    yAxismin: widget.value ? widget.value.yAxismin : 0,
-    yAxismax: widget.value ? widget.value.yAxismax : 1000,
-    unit: widget.value ? widget.value.unit : '',
-    variableFullName: widget.value ? widget.value.variableFullName : '',
-    variable: widget.value ? widget.value.variable : '',
+    unit: data.value.tableData?.[0]?.unit,
+    variableFullName: data.value.tableData?.[0]?.variableFullName,
+    variable: data.value.tableData?.[0]?.variable,
     fontColor: '#F56565',
   };
 });
 
-const addDatatoChart = (data: Average[] = []) => {
-  datas.value = data.flatMap((element) => {
-    return {
-      y: +element?.value.toFixed(2),
-      x: new Intl.DateTimeFormat('es-CL', {
-        timeStyle: 'short',
-        dateStyle: 'short'
-      }).format(new Date(element.time)),
-    };
-  });
-  data?.forEach((element, index) => {
-    tableData.value[index].time = new Date(
-      new Date(element.time).getTime(),
-    ).toLocaleDateString('es-ES', {
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-    });
-    tableData.value[index].value = Number(element.value.toFixed(2));
-    tableData.value[index]._id = index;
-  });
-};
 const COLUMNS = [
   {
     label: 'ID',
@@ -154,12 +108,6 @@ const COLUMNS = [
     prop: 'time',
   },
 ];
-
-const { socket } = useSocket();
-
-onUnmounted(() => {
-  socket.disconnect();
-});
 </script>
 
 <template>
@@ -208,7 +156,7 @@ onUnmounted(() => {
         <BaseButton
           class="p-2 w-full sm:w-auto"
           color="red"
-          @click="downloadFile(tableData, tableAverage)"
+          @click="downloadFile(data.tableData, data.tableAverage)"
         >
           <template #name>
             <span>Descargar Excel</span>
@@ -217,10 +165,10 @@ onUnmounted(() => {
       </div>
       <CardContainer class="mt-4 h-[500px]" title="Datos historicos">
         <template #main>
-          <LineChart :config="configs" :datas="datas" class="h-[450px]" />
+          <LineChart :config="configs" :datas="data.datas" class="h-[450px]" />
         </template>
       </CardContainer>
-      <DataTable :columns="COLUMNS" :table-average="tableAverage" />
+      <DataTable :columns="COLUMNS" :table-average="data.tableAverage" />
     </div>
   </div>
 </template>

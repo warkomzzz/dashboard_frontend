@@ -122,7 +122,6 @@ const createDiagram = () => {
       updateFunc: updatePipe5,
     },
   ];
-
   const pipeObjects = pipes.map((pipe) => drawPipe(svg, pipe));
 
   const lineLength = 200;
@@ -196,10 +195,10 @@ const createDiagram = () => {
   );
   drawSvgImage(svg, source.value, SOURCE_SVG_BASE64, [], []);
   tooltip.value = d3
-  .select(canvas.value)
-  .append("div")
-    .style("position", "absolute")
-    .style("visibility", "hidden")
+    .select(canvas.value)
+    .append('div')
+    .style('position', 'absolute')
+    .style('visibility', 'hidden')
     .text("I'm a circle!");
   drawStockValue(svg);
 
@@ -239,22 +238,21 @@ const drawSvgImage = (svg, item, href, pipes, updateFuncs) => {
     .attr('width', item.width)
     .attr('height', item.height)
     .attr('href', href)
-    .on("mouseover", function(event){
+    .on('mouseover', function (event) {
       // tooltip without d3
-      document.getElementById("tooltip").style.visibility = "visible";
-      document.getElementById("tooltip").style.top = (event.pageY)+"px";
-      document.getElementById("tooltip").style.left = (event.pageX)+"px";
-      document.getElementById("tooltip").innerHTML = "I'm a circle!";
+      document.getElementById('tooltip').style.visibility = 'visible';
+      document.getElementById('tooltip').style.top = event.pageY + 'px';
+      document.getElementById('tooltip').style.left = event.pageX + 'px';
+      document.getElementById('tooltip').innerHTML = "I'm a circle!";
     })
-    .on("mousemove", function(event){
+    .on('mousemove', function (event) {
       // tooltip without d3
-      document.getElementById("tooltip").style.top = (event.pageY - 200)+"px";
-      document.getElementById("tooltip").style.left = (event.pageX-200)+"px";
-
+      document.getElementById('tooltip').style.top = event.pageY - 200 + 'px';
+      document.getElementById('tooltip').style.left = event.pageX - 200 + 'px';
     })
-    .on("mouseout", function(event){
+    .on('mouseout', function (event) {
       // tooltip without d3
-      document.getElementById("tooltip").style.visibility = "hidden";
+      document.getElementById('tooltip').style.visibility = 'hidden';
     });
   return image;
 };
@@ -373,7 +371,7 @@ const updatePipe4 = (pipe) => {
   const midY = diffusor.value.y / 2;
 
   const endX = diffusor.value.x + 10;
-  const endY = diffusor.value.y + diffusor.value.height -25;
+  const endY = diffusor.value.y + diffusor.value.height - 25;
 
   const d = `
         M ${startX} ${startY}
@@ -385,11 +383,11 @@ const updatePipe4 = (pipe) => {
   pipe.attr('d', d);
 };
 const updatePipe5 = (pipe) => {
-  const startX = tank.value.x + tank.value.width/2;
+  const startX = tank.value.x + tank.value.width / 2;
   const startY = tank.value.y + tank.value.height - 2;
 
-  const endX = source.value.x + source.value.width/3;
-  const endY = source.value.y + source.value.height/2;
+  const endX = source.value.x + source.value.width / 3;
+  const endY = source.value.y + source.value.height / 2;
 
   const d = `
         M ${startX} ${startY}
