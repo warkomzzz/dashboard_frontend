@@ -187,7 +187,7 @@ const procesAdminReceivedData = (data: any[]) => {
           if (d.variable === 'multi') {
             Totalizator.value = d.totalizator;
             const aux = chart.datas.slice(-5);
-            const sum = aux.reduce((a: number, b: { y: number }) => a + b.y, 0);
+            const sum = aux.reduce((a: number, b: { y: number }) => +a + +b.y, 0);
             const promedio = sum / aux.length;
             value.value = +promedio.toFixed(2);
           }

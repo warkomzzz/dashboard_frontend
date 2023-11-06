@@ -99,7 +99,7 @@ const option = ref<echarts.EChartsOption>({
       itemStyle: {
         color: props.charts[0].ncconfig.fontColor,
       },
-      data: props.charts.map((data: any) => data.datas.y),
+      data: [],
     },
     {
       name: props.charts[1].ncconfig.variableFullName,
