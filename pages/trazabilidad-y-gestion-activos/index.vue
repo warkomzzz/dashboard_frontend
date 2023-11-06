@@ -1,13 +1,13 @@
 <script lang="ts" setup>
-import { useDocument } from '@/composables/useDocument';
+import { useTraceability } from '@/composables/useTraceability';
 
 definePageMeta({
   middleware: ['authentication'],
 });
 
-const { documents, isLoading } = useDocument();
+const { traceability, isLoading } = useTraceability();
 </script>
 
 <template>
-  <FileComponent :files="documents" title="Trazabilidad y Gestión de Activos" :loading="isLoading" />
+  <FileComponent :files="traceability" title="Trazabilidad y Gestión de Activos" :loading="isLoading" />
 </template>

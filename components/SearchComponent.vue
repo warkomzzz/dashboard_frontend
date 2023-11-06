@@ -2,19 +2,40 @@
 import { IconSearch, IconDownload } from '@tabler/icons-vue';
 import CardContainer from '@/components/shared/CardContainer.vue';
 import BaseButton from '@/components/shared/BaseButton.vue';
+import {} from '@/composables/useAuth';
+import { File } from '@/interfaces/files';
 
 const { fileDownloadMutation, files } = useFile();
 const search = ref('');
 const loading = ref(false);
+let timeout: any;
+const fileSearched = ref<File[]>();
+const { user } = useAuth();
 
-const filteredData = computed(() => {
+const searchFiles = () => {
   if (search.value === '') {
-    return [];
+    return (fileSearched.value = []);
   }
-  return files.value.filter((item) => {
-    return item.filename.toLowerCase().includes(search.value.toLowerCase());
-  });
-});
+
+  clearInterval(timeout);
+  timeout = setTimeout(async () => {
+    if (search.value === '') {
+      return (fileSearched.value = []);
+    }
+    const response = await $fetch<File[]>(
+      `${config.BASE_URL_API}/files/users/search/query`,
+      {
+        headers: {
+          Authorization: `Bearer ${user.value.token}`,
+        },
+        query: {
+          query: search.value,
+        },
+      },
+    );
+    fileSearched.value = response;
+  }, 1000);
+};
 
 const isOpen = ref(false);
 
@@ -64,11 +85,12 @@ const donwloadFile = async (id: string, filename: string) => {
             class="w-full"
             placeholder="Escriba el nombre del archivo a buscar"
             :prefix-icon="IconSearch"
+            @input="searchFiles"
           />
           <div class="mt-4">
             <ul class="grid grid-cols-1 gap-4">
               <li
-                v-for="item in filteredData"
+                v-for="item in fileSearched"
                 :key="item._id"
                 class="col-span-1 flex shadow-sm rounded-md"
               >

@@ -1,13 +1,13 @@
 <script lang="ts" setup>
-import { useDocument } from '@/composables/useDocument';
+import { useOT } from '@/composables/useOT';
 
 definePageMeta({
   middleware: ['authentication'],
 });
 
-const { documents, isLoading } = useDocument();
+const { OT, isLoading } = useOT();
 </script>
 
 <template>
-  <FileComponent :files="documents" title="Orden de Trabajo" :loading="isLoading" />
+  <FileComponent :files="OT" title="Orden de Trabajo" :loading="isLoading" />
 </template>

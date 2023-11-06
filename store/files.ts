@@ -8,6 +8,8 @@ export const useFileStore = defineStore('files', () => {
   const plans = ref<File[]>();
   const certifications = ref<File[]>();
   const files = ref<File[]>();
+  const traceability = ref<File[]>();
+  const OT = ref<File[]>();
 
   return {
     manuals,
@@ -16,6 +18,8 @@ export const useFileStore = defineStore('files', () => {
     plans,
     certifications,
     files,
+    traceability,
+    OT,
 
     setManuals(manual: File[]) {
       manuals.value = manual;
@@ -40,5 +44,13 @@ export const useFileStore = defineStore('files', () => {
     setFiles(file: File[]) {
       files.value = file;
     },
+
+    setTraceability(newTraceability: File[]) {
+      traceability.value = newTraceability;
+    },
+
+    setOT(newOT: File[]) {
+      OT.value = newOT;
+    }
   };
 });
