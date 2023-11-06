@@ -7,6 +7,8 @@ import ManualIcon from './ManualIcon.vue';
 import MenuIcon from './MenuIcon.vue';
 import PlansIcon from './PlansIcon.vue';
 import RespaldoIcon from './RespaldoIcon.vue';
+import TrazabilidadIcon from './TrazabilidadIcon.vue';
+import OrdenTrabajoIcon from './OrdenTrabajoIcon.vue';
 
 export {
   CertificationIcon,
@@ -18,4 +20,6 @@ export {
   MenuIcon,
   PlansIcon,
   RespaldoIcon,
+  TrazabilidadIcon,
+  OrdenTrabajoIcon,
 };

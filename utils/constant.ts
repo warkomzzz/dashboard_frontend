@@ -5,8 +5,10 @@ import {
   IotIcon,
   MachineLearningIcon,
   ManualIcon,
+  OrdenTrabajoIcon,
   PlansIcon,
   RespaldoIcon,
+  TrazabilidadIcon,
 } from '~~/components/assets/icons';
 
 interface Hours {
@@ -14,7 +16,13 @@ interface Hours {
   label: string;
 }
 
-export const MENUS = [
+interface Menu {
+  title: string;
+  icon: any;
+  route: string;
+}
+
+export const MENUS: Menu[] = [
   {
     title: 'Manuales',
     icon: ManualIcon,
@@ -44,6 +52,16 @@ export const MENUS = [
     title: 'Certificaciones',
     icon: CertificationIcon,
     route: '/certificaciones',
+  },
+  {
+    title: 'Trazabilidad y Gestión de Activos',
+    icon: TrazabilidadIcon,
+    route: '/trazabilidad-y-gestion-activos',
+  },
+  {
+    title: 'Ordenes de Trabajo',
+    icon: OrdenTrabajoIcon,
+    route: '/OT',
   },
   {
     title: 'Contacto',
