@@ -1,14 +1,13 @@
 import { storeToRefs } from 'pinia';
 import { useQuery } from '@tanstack/vue-query';
 import { useAuth } from './useAuth';
-import { useFileStore } from '~~/store/files';
-import { File } from '~~/interfaces/files';
+import { useWorkOrderStore } from '~~/store/workorders';
 
 const { user } = useAuth();
 
-const getOT = async (): Promise<File[]> => {
-  const res = await $fetch<File[]>(
-    `${config.BASE_URL_API}/files/users/OT`,
+const getWorkOrders = async (): Promise<Worker[]> => {
+  const res = await $fetch<Worker[]>(
+    `${config.BASE_URL_API}/work-order`,
     {
       headers: {
         Authorization: `Bearer ${user.value.token}`,
@@ -19,23 +18,23 @@ const getOT = async (): Promise<File[]> => {
   return res;
 };
 
-export const useOT = () => {
-  const store = useFileStore();
-  const { OT } = storeToRefs(store);
+export const useWorkOrder = () => {
+  const store = useWorkOrderStore();
+  const { workOrders } = storeToRefs(store);
 
   const { data, isLoading } = useQuery(
-    ['OT'],
-    () => getOT(),
+    ['WorkOrders'],
+    () => getWorkOrders(),
     {
       staleTime: 1000 * 60 * 5,
     },
   );
 
   watch(data, (value) => {
-    store.setOT(value!);
+    store.setWorkOrder(value);
   });
   return {
-    OT,
+    workOrders,
     isLoading,
   };
 };
