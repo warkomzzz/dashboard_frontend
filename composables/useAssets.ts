@@ -1,16 +1,15 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/vue-query";
-import { storeToRefs } from "pinia";
-import type { Asset, IForm } from "~~/interfaces/asset";
-import { useAssetStore } from "~~/store/assets";
-
+import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query';
+import { storeToRefs } from 'pinia';
+import type { Asset, IForm } from '~~/interfaces/asset';
+import { useAssetStore } from '~~/store/assets';
 
 const { user } = useAuth();
 
 const getAssets = async (): Promise<Asset[]> => {
   const response = await $fetch<Asset[]>(`${config.BASE_URL_API}/assets`, {
     headers: {
-      Authorization: `Bearer ${user.value.token}`
-    }
+      Authorization: `Bearer ${user.value.token}`,
+    },
   });
 
   return response;
@@ -20,7 +19,7 @@ const addAssets = async (asset: IForm): Promise<Asset> => {
   const response = await $fetch<Asset>(`${config.BASE_URL_API}/assets`, {
     method: 'POST',
     headers: {
-      Authorization: `Bearer ${user.value.token}`
+      Authorization: `Bearer ${user.value.token}`,
     },
     body: asset,
   });
@@ -32,7 +31,7 @@ export const useAssets = () => {
   const { assets } = storeToRefs(store);
 
   const { data, isLoading } = useQuery(['assets'], () => getAssets(), {
-    staleTime: 1000 * 60 * 5
+    staleTime: 1000 * 60 * 5,
   });
 
   const queryClient = useQueryClient();
@@ -42,23 +41,26 @@ export const useAssets = () => {
       queryClient.invalidateQueries({
         queryKey: ['assets'],
         exact: false,
-      })
+      });
       queryClient.refetchQueries(['assets'], {
         exact: false,
-      })
+      });
 
-      queryClient.setQueryData(['assets', asset._id], asset)
+      queryClient.setQueryData(['assets', asset._id], asset);
     },
   });
 
-  watch(() => data.value, (value) => {
-    store.setAssets(value!);
-  }, { immediate: true });
-
+  watch(
+    () => data.value,
+    (value) => {
+      store.setAssets(value!);
+    },
+    { immediate: true },
+  );
 
   return {
     assets,
     isLoading,
     assetAddMutation: assetAddMutation.mutateAsync,
-  }
+  };
 };

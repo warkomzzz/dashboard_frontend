@@ -1,5 +1,5 @@
-import { defineStore } from "pinia";
-import type { Asset } from "~~/interfaces/asset";
+import { defineStore } from 'pinia';
+import type { Asset } from '~~/interfaces/asset';
 
 export const useAssetStore = defineStore('asset', () => {
   const assets = ref<Asset[]>([]);
@@ -16,5 +16,5 @@ export const useAssetStore = defineStore('asset', () => {
     setAssets(newAssets: Asset[]) {
       assets.value = newAssets;
     },
-  }
-})
+  };
+});

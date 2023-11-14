@@ -26,7 +26,6 @@ const form = ref<IForm>({
   purchaseDate: null,
   warrantyExpiration: null,
 });
-
 </script>
 
 <template>

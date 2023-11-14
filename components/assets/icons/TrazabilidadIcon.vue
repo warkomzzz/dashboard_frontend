@@ -16,8 +16,20 @@
             class="dark:fill-white fill-darkCard"
             points="234.667,234.669 256,234.669 256,149.335 256,106.669 234.667,106.669 			"
           />
-          <rect class="dark:fill-white fill-darkCard" x="298.667" y="170.675" width="21.333" height="64" />
-          <rect class="dark:fill-white fill-darkCard" x="362.667" y="149.342" width="21.333" height="85.333" />
+          <rect
+            class="dark:fill-white fill-darkCard"
+            x="298.667"
+            y="170.675"
+            width="21.333"
+            height="64"
+          />
+          <rect
+            class="dark:fill-white fill-darkCard"
+            x="362.667"
+            y="149.342"
+            width="21.333"
+            height="85.333"
+          />
           <path
             class="dark:fill-white fill-darkCard"
             d="M0.004,341.335v25.792c0,32.832,26.709,59.541,59.52,59.541h105.152l-10.667,42.667h-4.672

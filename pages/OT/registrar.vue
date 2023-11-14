@@ -15,8 +15,6 @@ const form = reactive({
 });
 
 const tasks = ref<any>([]);
-
-
 </script>
 
 <template>
@@ -54,9 +52,8 @@ const tasks = ref<any>([]);
           <div v-for="(task, index) in tasks" :key="task">
             <div v-if="task">
               <span>{{ index }}</span>
-              <h2
-              >
-              {{ task.title }}
+              <h2>
+                {{ task.title }}
               </h2>
               <p>
                 {{ task.description }}

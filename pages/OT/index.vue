@@ -45,7 +45,7 @@ const COLUMNS = [
     prop: 'updatedAt',
     label: 'Fecha de Actualizacion',
   },
-]
+];
 </script>
 
 <template>
@@ -81,13 +81,11 @@ const COLUMNS = [
             :key="column.prop"
             :prop="column.prop"
             :label="column.label"
-            />
+          />
           <el-table-column label="Acciones">
             <template #default="{ row }">
               <BaseButton @click="router.push(`/OT/${row._id}`)">
-                <template #name>
-                  Editar
-                </template>
+                <template #name> Editar </template>
               </BaseButton>
             </template>
           </el-table-column>

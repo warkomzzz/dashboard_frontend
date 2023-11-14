@@ -30,16 +30,23 @@ const form = ref<IForm>({
   warrantyExpiration: null,
 });
 
-watch(asset, (value) => {
-  if (value) {
-    Object.keys(form.value).forEach((key) => {
-      form.value[key] = value[key] || form.value[key];
-    });
-  }
-}, { immediate: true });
-
+watch(
+  asset,
+  (value) => {
+    if (value) {
+      Object.keys(form.value).forEach((key) => {
+        form.value[key] = value[key] || form.value[key];
+      });
+    }
+  },
+  { immediate: true },
+);
 </script>
 
 <template>
-  <TraceabilityFormAssetComponent :id="$route.params.id" :asset="form" :edit="true" />
+  <TraceabilityFormAssetComponent
+    :id="$route.params.id"
+    :asset="form"
+    :edit="true"
+  />
 </template>

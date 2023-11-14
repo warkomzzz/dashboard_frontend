@@ -47,7 +47,7 @@ watch(
 );
 const login = async () => {
   try {
-    console.log(credential)
+    console.log(credential);
     const res = await $fetch<Auth>(`${config.BASE_URL_API}/auth/login`, {
       method: 'POST',
       body: {

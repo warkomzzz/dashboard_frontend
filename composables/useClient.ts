@@ -1,41 +1,40 @@
-import { useQuery } from "@tanstack/vue-query"
-import { storeToRefs } from "pinia"
-import type { Client } from "~~/interfaces/client"
-import { useClientStore } from "~~/store/clients"
+import { useQuery } from '@tanstack/vue-query';
+import { storeToRefs } from 'pinia';
+import type { Client } from '~~/interfaces/client';
+import { useClientStore } from '~~/store/clients';
 
-
-const { user } = useAuth()
+const { user } = useAuth();
 const getClient = async (): Promise<Client> => {
-  const response = await $fetch<Client>(`${config.BASE_URL_API}/clients/users`, {
-    headers: {
-      Authorization: `Bearer ${user.value.token}`
-    }
-  })
+  const response = await $fetch<Client>(
+    `${config.BASE_URL_API}/clients/users`,
+    {
+      headers: {
+        Authorization: `Bearer ${user.value.token}`,
+      },
+    },
+  );
 
-  return response
-}
-
-
+  return response;
+};
 
 export const useClient = () => {
-  const store = useClientStore()
-  const { client } = storeToRefs(store)
+  const store = useClientStore();
+  const { client } = storeToRefs(store);
 
   const { data, isLoading } = useQuery(['client'], () => getClient(), {
-    staleTime: 1000 * 60 * 5
-  })
+    staleTime: 1000 * 60 * 5,
+  });
 
   watch(
     data,
     (value) => {
-      store.setClient(value!)
+      store.setClient(value!);
     },
-    { immediate: true }
-  )
+    { immediate: true },
+  );
 
   return {
     client,
-    isLoading
-  }
-
-}
+    isLoading,
+  };
+};
