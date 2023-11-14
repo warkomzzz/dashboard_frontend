@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router';
 import CardContainer from '@/components/shared/CardContainer.vue';
 import config from '@/utils/config';
 import BaseButton from '@/components/shared/BaseButton.vue';
+import InputComponent from '@/components/shared/InputComponent.vue';
 import { Auth } from '@/interfaces/auth';
 const route = useRoute();
 const router = useRouter();
@@ -46,6 +47,7 @@ watch(
 );
 const login = async () => {
   try {
+    console.log(credential)
     const res = await $fetch<Auth>(`${config.BASE_URL_API}/auth/login`, {
       method: 'POST',
       body: {
@@ -92,13 +94,13 @@ const login = async () => {
           <div
             class="flex flex-col justify-center items-center gap-4 px-12 py-6"
           >
-            <el-input
-              :id="'username'"
+            <InputComponent
+              id="username"
               v-model="credential.username"
               class="w-full"
               placeholder="Nombre de usuario"
             />
-            <el-input
+            <InputComponent
               v-model="credential.password"
               type="password"
               class="w-full"

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import CardContainer from '../../components/shared/CardContainer.vue';
+import InputComponent from '@/components/shared/InputComponent.vue';
 
 definePageMeta({
   middleware: ['authentication'],
@@ -23,12 +24,12 @@ const tasks = ref<any>([]);
     <CardContainer title="Agregar Orden de Trabajo">
       <template #main>
         <section class="flex gap-4 py-4 border-b-2">
-          <el-input
+          <InputComponent
             v-model="form.orderNumber"
             placeholder="Numero de Orden"
             class="w-full"
           />
-          <el-input
+          <InputComponent
             v-model="form.title"
             placeholder="Titulo"
             class="w-full"
@@ -64,12 +65,12 @@ const tasks = ref<any>([]);
           </div>
           <div>
             <span>{{ index }}</span>
-            <el-input
+            <InputComponent
               v-model="task.title"
               placeholder="Titulo"
               class="w-full"
             />
-            <el-input
+            <InputComponent
               v-model="task.description"
               placeholder="Descripcion"
               class="w-full"

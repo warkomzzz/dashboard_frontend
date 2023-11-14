@@ -54,11 +54,11 @@ const logout = () => {
     <img
       src="@/static/img/logo_ingelsa_negro_Mesa_de_trabajo_1_copia_2_pgrppw.svg"
       alt="app-logo"
-      class="w-48 h-20 cursor-pointer rounded-md"
+      class="h-16 cursor-pointer rounded-md"
       @click="$router.push('/')"
     />
     <h1
-      class="text-xl text-whiteContent font-extrabold text-center lg:flex hidden"
+      class="text-lg text-whiteContent font-extrabold text-center lg:flex hidden"
     >
       INGELSA DATA I3 V2.1
     </h1>

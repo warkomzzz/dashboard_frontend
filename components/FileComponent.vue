@@ -76,7 +76,6 @@ const donwloadFile = async (id: string, filename: string) => {
     <div class="flex gap-2">
       <BaseButton
         class="ml-4 my-4 py-1 px-3 flex items-center"
-        color="blue"
         @click="$router.back()"
       >
         <template #name>

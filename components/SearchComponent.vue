@@ -4,6 +4,7 @@ import CardContainer from '@/components/shared/CardContainer.vue';
 import BaseButton from '@/components/shared/BaseButton.vue';
 import {} from '@/composables/useAuth';
 import { File } from '@/interfaces/files';
+import InputComponent from '@/components/shared/InputComponent.vue';
 
 const { fileDownloadMutation, files } = useFile();
 const search = ref('');
@@ -80,7 +81,7 @@ const donwloadFile = async (id: string, filename: string) => {
     <template #main>
       <CardContainer>
         <template #main>
-          <el-input
+          <InputComponent
             v-model="search"
             class="w-full"
             placeholder="Escriba el nombre del archivo a buscar"

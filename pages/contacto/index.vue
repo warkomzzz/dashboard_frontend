@@ -11,6 +11,7 @@ import type { FormInstance, FormRules } from 'element-plus';
 import { sendMessage } from '@/utils/functions';
 import CardContainer from '@/components/shared/CardContainer.vue';
 import BaseButton from '@/components/shared/BaseButton.vue';
+import InputComponent from '@/components/shared/InputComponent.vue';
 
 definePageMeta({
   middleware: ['authentication'],
@@ -146,13 +147,13 @@ const resetForm = (formEl: FormInstance | undefined) => {
             @submit.prevent
           >
             <el-form-item label="Tu Nombre" prop="name">
-              <el-input
+              <InputComponent
                 v-model="ruleForm.name"
                 placeholder="Ingrese su nombre"
               />
             </el-form-item>
             <el-form-item label="Tu Email" prop="email">
-              <el-input
+              <InputComponent
                 v-model="ruleForm.email"
                 placeholder="Ingrese su correo electrónico"
               />
@@ -178,13 +179,13 @@ const resetForm = (formEl: FormInstance | undefined) => {
               </el-select>
             </el-form-item>
             <el-form-item label="Asunto" prop="business">
-              <el-input
+              <InputComponent
                 v-model="ruleForm.subject"
                 placeholder="Ingrese el motivo de su solicitud"
               />
             </el-form-item>
             <el-form-item label="Mensaje" prop="message">
-              <el-input v-model="ruleForm.message" type="textarea" />
+              <InputComponent v-model="ruleForm.message" type="textarea" />
             </el-form-item>
             <el-form-item>
               <div class="flex gap-1 justify-center w-full">

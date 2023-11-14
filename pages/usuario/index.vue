@@ -4,6 +4,7 @@ import type { FormInstance, FormRules } from 'element-plus';
 import CardContainer from '@/components/shared/CardContainer.vue';
 import { useAuth } from '@/composables/useAuth';
 import BaseButton from '@/components/shared/BaseButton.vue';
+import InputComponent from '@/components/shared/InputComponent.vue';
 
 definePageMeta({
   middleware: ['authentication'],
@@ -146,7 +147,7 @@ const rules = reactive<FormRules>({
           status-icon
         >
           <el-form-item label="Nombre" prop="name" class="md:w-[48%]">
-            <el-input
+            <InputComponent
               id="name"
               v-model="name"
               label="Nombre"
@@ -158,7 +159,7 @@ const rules = reactive<FormRules>({
             prop="username"
             class="md:w-[48%]"
           >
-            <el-input
+            <InputComponent
               id="username"
               v-model="username"
               input-type="username"
@@ -167,7 +168,7 @@ const rules = reactive<FormRules>({
             />
           </el-form-item>
           <el-form-item label="Celular" prop="cellphone" class="md:w-[48%]">
-            <el-input
+            <InputComponent
               id="cellphone"
               v-model="cellphone"
               type="number"
@@ -176,7 +177,7 @@ const rules = reactive<FormRules>({
             />
           </el-form-item>
           <el-form-item label="Contraseña" prop="password" class="md:w-[48%]">
-            <el-input
+            <InputComponent
               id="password"
               v-model="password"
               input-type="password"

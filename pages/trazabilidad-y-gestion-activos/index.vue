@@ -1,18 +1,31 @@
 <script lang="ts" setup>
 import { IconArrowBack, IconPlus, IconMinus } from '@tabler/icons-vue';
 import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/vue';
-import { useLocation } from '@/composables/useLocation';
 import CardContainer from '@/components/shared/CardContainer.vue';
 import BaseButton from '@/components/shared/BaseButton.vue';
+import { useClient } from '@/composables/useClient';
+import { useAssets } from '@/composables/useAssets';
 definePageMeta({
   middleware: ['authentication'],
 });
 
-const { location, isLoading } = useLocation();
+const { client } = useClient();
+const { assets } = useAssets();
 
-const clients = computed(() => location.value.filter((loc) => loc.type === 'client'));
-const plants = computed(() => location.value.filter((loc) => loc.type === 'plant'));
+const filterAssets = (id: string) => {
+  return assets.value?.filter(
+    (asset) => asset.location === id && asset.category === 'asset',
+  );
+};
 
+const filterComponents = (plantId: string, id: string) => {
+  return assets.value?.filter(
+    (asset) =>
+      asset.location === plantId &&
+      asset.asset === id &&
+      asset.category === 'component',
+  );
+};
 </script>
 
 <template>
@@ -20,7 +33,6 @@ const plants = computed(() => location.value.filter((loc) => loc.type === 'plant
     <div class="flex gap-2">
       <BaseButton
         class="ml-4 my-4 py-1 px-3 flex items-center"
-        color="blue"
         @click="$router.back()"
       >
         <template #name>
@@ -32,7 +44,6 @@ const plants = computed(() => location.value.filter((loc) => loc.type === 'plant
       <div class="flex items-center gap-2 ml-auto mr-4">
         <BaseButton
           class="py-1 px-3"
-          color="blue"
           @click="$router.push('/trazabilidad-y-gestion-activos/registrar')"
         >
           <template #name>
@@ -41,12 +52,12 @@ const plants = computed(() => location.value.filter((loc) => loc.type === 'plant
         </BaseButton>
       </div>
     </div>
-    <CardContainer class="py-3 px-4" title="Activos">
+    <CardContainer class="py-3 px-4 m-4" title="Activos">
       <template #main>
         <div>
           <Disclosure
-            v-for="client in clients"
-            :key="client._id"
+            v-for="plant in client?.plants"
+            :key="plant._id"
             v-slot="{ open }"
           >
             <div
@@ -56,12 +67,15 @@ const plants = computed(() => location.value.filter((loc) => loc.type === 'plant
                 <IconPlus v-if="!open" :size="20" />
                 <IconMinus v-else :size="20" />
               </DisclosureButton>
-              <span>{{ client.name }}</span>
+              <span>{{ plant.name }}</span>
             </div>
-            <DisclosurePanel class="dark:bg-darkContent bg-whiteContent">
+            <DisclosurePanel
+              v-if="filterAssets(plant._id)?.length > 0"
+              class="px-4 pb-2 text-sm text-gray-500"
+            >
               <Disclosure
-                v-for="plant in plants"
-                :key="plant._id"
+                v-for="asset in filterAssets(plant._id)"
+                :key="asset._id"
                 v-slot="{ open }"
               >
                 <div
@@ -71,8 +85,68 @@ const plants = computed(() => location.value.filter((loc) => loc.type === 'plant
                     <IconPlus v-if="!open" :size="20" />
                     <IconMinus v-else :size="20" />
                   </DisclosureButton>
-                  <span>{{ plant.name }}</span>
+                  <div class="w-full flex justify-between items-center">
+                    <span>{{ asset.name }}</span>
+                    <span>{{
+                      asset.enabled ? 'Habilitado' : 'Desabilitado'
+                    }}</span>
+                    <span>{{
+                      asset.status === 'maintenence'
+                        ? 'En mantenimiento'
+                        : asset.status === 'active'
+                        ? 'Activo'
+                        : 'Inactivo'
+                    }}</span>
+                    <BaseButton
+                      @click="
+                        $router.push(
+                          `/trazabilidad-y-gestion-activos/${asset._id}`,
+                        )
+                      "
+                    >
+                      <template #name>
+                        <span>Ver</span>
+                      </template>
+                    </BaseButton>
+                  </div>
                 </div>
+                <DisclosurePanel
+                  v-if="filterComponents(plant._id, asset._id)?.length > 0"
+                  class="ml-4"
+                >
+                  <div
+                    v-for="component in filterComponents(plant._id, asset._id)"
+                    :key="component._id"
+                  >
+                    <div
+                      class="flex justify-between items-center p-4 border-b-[1px]"
+                    >
+                      <span>{{ component.name }}</span>
+                      <span>{{
+                        asset.enabled ? 'Habilitado' : 'Desabilitado'
+                      }}</span>
+                      <span>{{
+                        asset.status === 'maintenence'
+                          ? 'En mantenimiento'
+                          : asset.status === 'active'
+                          ? 'Activo'
+                          : 'Inactivo'
+                      }}</span>
+                      <BaseButton
+                        class="py-1 px-3"
+                        @click="
+                          $router.push(
+                            `/trazabilidad-y-gestion-activos/${component._id}`,
+                          )
+                        "
+                      >
+                        <template #name>
+                          <span>Ver</span>
+                        </template>
+                      </BaseButton>
+                    </div>
+                  </div>
+                </DisclosurePanel>
               </Disclosure>
             </DisclosurePanel>
           </Disclosure>
