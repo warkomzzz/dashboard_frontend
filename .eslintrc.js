@@ -1,15 +1,24 @@
 module.exports = {
   root: true,
   env: {
-    browser: true,
     node: true,
+    browser: true,
   },
-  extends: ['@nuxtjs/eslint-config-typescript', 'prettier'],
-  // ...
-  plugins: ['vue'],
-  // add your custom rules here
+  parserOptions: {
+    parser: '@typescript-eslint/parser',
+    sourceType: 'module',
+    ecmaVersion: 2020,
+  },
+  extends: [
+    'plugin:vue/vue3-essential',
+    'eslint:recommended',
+    '@vue/typescript/recommended',
+    'plugin:@typescript-eslint/recommended',
+    'prettier',
+  ],
+  plugins: ['prettier'],
   rules: {
-    'no-console': 'off',
+    'prettier/prettier': 'error',
     '@typescript-eslint/no-unused-vars': 'off',
   },
   globals: {

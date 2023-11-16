@@ -12,7 +12,7 @@ const getAssets = async (): Promise<Asset[]> => {
     },
   });
 
-  return response;
+  return response
 };
 
 const addAssets = async (asset: IForm): Promise<Asset> => {
@@ -23,6 +23,17 @@ const addAssets = async (asset: IForm): Promise<Asset> => {
     },
     body: asset,
   });
+  return response;
+};
+
+const deleteAsset = async (id: string): Promise<Asset> => {
+  const response = await $fetch<Asset>(`${config.BASE_URL_API}/assets/${id}`, {
+    method: 'DELETE',
+    headers: {
+      Authorization: `Bearer ${user.value.token}`,
+    },
+  });
+
   return response;
 };
 
@@ -50,6 +61,19 @@ export const useAssets = () => {
     },
   });
 
+  const deleteAssetMutation = useMutation((id: string) => deleteAsset(id), {
+    onSuccess: (asset: Asset) => {
+      queryClient.invalidateQueries({
+        queryKey: ['assets'],
+        exact: false,
+      });
+      queryClient.refetchQueries(['assets'], {
+        exact: false,
+      });
+      queryClient.removeQueries(['asset', asset._id]);
+    },
+  });
+
   watch(
     () => data.value,
     (value) => {
@@ -62,5 +86,6 @@ export const useAssets = () => {
     assets,
     isLoading,
     assetAddMutation: assetAddMutation.mutateAsync,
+    deleteAssetMutation: deleteAssetMutation.mutateAsync,
   };
 };

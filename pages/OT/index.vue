@@ -7,6 +7,7 @@ import BaseButton from '@/components/shared/BaseButton.vue';
 
 definePageMeta({
   middleware: ['authentication'],
+  layout: 'layout-manage',
 });
 
 const router = useRouter();
@@ -50,18 +51,7 @@ const COLUMNS = [
 
 <template>
   <div class="min-h-[calc(100vh-154px)] h-auto pb-4">
-    <div class="flex gap-2 justify-between">
-      <BaseButton
-        class="ml-4 my-4 py-1 px-3 flex items-center"
-        color="blue"
-        @click="$router.back()"
-      >
-        <template #name>
-          <IconArrowBack class="w-6 h-6" />
-          <span class="ml-2">Volver</span>
-        </template>
-      </BaseButton>
-
+    <div class="flex gap-2 justify-end">
       <BaseButton
         class="mr-4 my-4 py-1 px-3 flex items-center"
         color="green"
@@ -73,7 +63,7 @@ const COLUMNS = [
         </template>
       </BaseButton>
     </div>
-    <CardContainer class="m-5" title="Lista de Ordenes">
+    <CardContainer class="m-2" title="Lista de Ordenes">
       <template #main>
         <el-table :data="workOrders">
           <el-table-column

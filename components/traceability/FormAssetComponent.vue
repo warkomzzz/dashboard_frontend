@@ -1,65 +1,58 @@
 <script setup lang="ts">
-import { IconCameraPlus } from '@tabler/icons-vue';
-import InputComponentVue from '@/components/shared/InputComponent.vue';
-import LabelComponentVue from '@/components/shared/LabelComponent.vue';
-import type { IForm } from '~~/interfaces/asset';
-import BaseButton from '@/components/shared/BaseButton.vue';
-import { useAsset } from '@/composables/useAsset';
+import { IconCameraPlus } from '@tabler/icons-vue'
+import InputComponentVue from '@/components/shared/InputComponent.vue'
+import LabelComponentVue from '@/components/shared/LabelComponent.vue'
+import type { IForm } from '~~/interfaces/asset'
+import BaseButton from '@/components/shared/BaseButton.vue'
+import { useAsset } from '@/composables/useAsset'
 
 interface Props {
-  asset: IForm;
-  edit: boolean;
-  id?: string;
+  asset: IForm
+  edit: boolean
+  id?: string
 }
 
 interface Emits {
-  (e: 'asset', asset: any): void;
+  (e: 'asset', asset: any): void
 }
 
-const props = defineProps<Props>();
-const emits = defineEmits<Emits>();
+const props = defineProps<Props>()
+const emits = defineEmits<Emits>()
 
-const form = ref(props.asset);
+const form = ref(props.asset)
 
-const { client } = useClient();
+const { client } = useClient()
 
 const TYPES = [
   { label: 'Seleccionar', value: '0' },
   { label: 'Activo', value: 'asset' },
   { label: 'Componente', value: 'component' },
   { label: 'Planta', value: 'plant' },
-];
+]
 
 const STATUS = [
   { label: 'Seleccionar', value: '0' },
   { label: 'Activo', value: 'active' },
   { label: 'Mantenimiento', value: 'maintenence' },
   { label: 'Inactivo', value: 'inactive' },
-];
+]
 
-const { assets, assetAddMutation } = useAssets();
+const { assets, assetAddMutation } = useAssets()
 
-const router = useRouter();
+const router = useRouter()
 
 const filteredAsset = computed(() => {
   return assets.value?.filter(
     (asset) =>
       asset.location === form.value.location && asset.category === 'asset',
-  );
-});
+  )
+})
 
 const addAsset = () => {
   assetAddMutation(form.value).then(() => {
-    router.push('/trazabilidad-y-gestion-activos');
-  });
-};
-
-const { updateAssetMutation } = useAsset(props.id as string) || {};
-const updateAsset = () => {
-  updateAssetMutation(form.value).then(() => {
-    router.push('/trazabilidad-y-gestion-activos');
-  });
-};
+    router.push('/trazabilidad-y-gestion-activos')
+  })
+}
 </script>
 
 <template>
@@ -315,7 +308,7 @@ const updateAsset = () => {
           v-if="props.edit"
           color="blue"
           :disabled="!form.category ? true : false"
-          @click="updateAsset"
+          @click="emits('asset', form)"
         >
           <template #name>
             <span>Actualizar</span>

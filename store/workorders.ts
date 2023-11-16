@@ -6,7 +6,6 @@ export const useWorkOrderStore = defineStore('workorder', () => {
 
   return {
     workOrders,
-
     setWorkOrder(newWorkOrder: WorkOrder[]) {
       workOrders.value = newWorkOrder;
     },

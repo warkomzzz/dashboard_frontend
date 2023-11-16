@@ -12,7 +12,7 @@ const getAsset = async (id: string): Promise<Asset> => {
     },
   });
 
-  return response;
+  return response
 };
 
 const updateAsset = async (asset: IForm, id: string): Promise<Asset> => {

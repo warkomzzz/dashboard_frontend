@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { IconArrowBack, IconPlus, IconMinus } from '@tabler/icons-vue';
+import { IconArrowBack, IconPlus, IconMinus, IconTrash } from '@tabler/icons-vue';
 import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/vue';
 import CardContainer from '@/components/shared/CardContainer.vue';
 import BaseButton from '@/components/shared/BaseButton.vue';
@@ -10,7 +10,8 @@ definePageMeta({
 });
 
 const { client } = useClient();
-const { assets } = useAssets();
+const { assets, deleteAssetMutation } = useAssets();
+
 
 const filterAssets = (id: string) => {
   return assets.value?.filter(
@@ -26,6 +27,24 @@ const filterComponents = (plantId: string, id: string) => {
       asset.category === 'component',
   );
 };
+
+const deleteAsset = (id: string) => {
+  ElMessageBox.confirm('¿Está seguro de eliminar este activo?', 'Advertencia', {
+    confirmButtonText: 'Eliminar',
+    cancelButtonText: 'Cancelar',
+    type: 'warning',
+  })
+    .then(() => {
+      deleteAssetMutation(id)
+        .then(() => {
+          ElMessage.success('Activo eliminado correctamente');
+        })
+        .catch(() => {
+          ElMessage.error('Error al eliminar el activo');
+        });
+    })
+    .catch(() => {});
+}
 </script>
 
 <template>
@@ -97,17 +116,28 @@ const filterComponents = (plantId: string, id: string) => {
                         ? 'Activo'
                         : 'Inactivo'
                     }}</span>
-                    <BaseButton
-                      @click="
-                        $router.push(
-                          `/trazabilidad-y-gestion-activos/${asset._id}`,
-                        )
-                      "
-                    >
-                      <template #name>
-                        <span>Ver</span>
-                      </template>
-                    </BaseButton>
+                    <div class="flex gap-2">
+                        <BaseButton
+                          class="py-1 px-3"
+                          @click="deleteAsset(asset._id)"
+                        >
+                          <template #name>
+                            <IconTrash class="w-6 h-6" />
+                          </template>
+                        </BaseButton>
+                        <BaseButton
+                          class="py-1 px-3"
+                          @click="
+                            $router.push(
+                              `/trazabilidad-y-gestion-activos/${asset._id}`,
+                            )
+                          "
+                        >
+                          <template #name>
+                            <span>Ver</span>
+                          </template>
+                        </BaseButton>
+                      </div>
                   </div>
                 </div>
                 <DisclosurePanel
@@ -132,18 +162,28 @@ const filterComponents = (plantId: string, id: string) => {
                           ? 'Activo'
                           : 'Inactivo'
                       }}</span>
-                      <BaseButton
-                        class="py-1 px-3"
-                        @click="
-                          $router.push(
-                            `/trazabilidad-y-gestion-activos/${component._id}`,
-                          )
-                        "
-                      >
-                        <template #name>
-                          <span>Ver</span>
-                        </template>
-                      </BaseButton>
+                      <div class="flex gap-2">
+                        <BaseButton
+                          class="py-1 px-3"
+                          @click="deleteAsset(component._id)"
+                        >
+                          <template #name>
+                            <IconTrash class="w-6 h-6" />
+                          </template>
+                        </BaseButton>
+                        <BaseButton
+                          class="py-1 px-3"
+                          @click="
+                            $router.push(
+                              `/trazabilidad-y-gestion-activos/${component._id}`,
+                            )
+                          "
+                        >
+                          <template #name>
+                            <span>Ver</span>
+                          </template>
+                        </BaseButton>
+                      </div>
                     </div>
                   </div>
                 </DisclosurePanel>

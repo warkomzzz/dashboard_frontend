@@ -13,4 +13,5 @@ export interface Client {
   logoImageUrl: string;
   address: string;
   cellphone: number;
+  users: any[];
 }

@@ -4,7 +4,7 @@
       class="h-screen overflow-hidden relative bg-whiteContent dark:bg-darkContent z-0"
     >
       <div class="flex items-start">
-        <SideNavigation mobile-position="right" />
+        <SideNavigation mobile-position="right" :routes="ROUTES" />
         <div class="flex flex-col h-screen pl-0 w-full lg:w-99">
           <TopNavigation />
           <main
@@ -18,16 +18,36 @@
   </dashboard-provider>
 </template>
 
-<script>
+<script setup lang="ts">
 import SideNavigation from '~/components/iot/Sidebar/SideBar.vue';
 import TopNavigation from '~/components/iot/Navbar/NavBar.vue';
 import DashboardProvider from '~/components/iot/provider/Provider.vue';
-export default {
-  name: 'DashboardLayout',
-  components: {
-    SideNavigation,
-    TopNavigation,
-    DashboardProvider,
+import { IconDashboard } from '@tabler/icons-vue';
+import { IconDatabase } from '@tabler/icons-vue';
+import { IconHome } from '@tabler/icons-vue';
+import { IconBrandTelegram } from '@tabler/icons-vue';
+
+const ROUTES = [
+  {
+    title: 'Inicio',
+    to: '/',
+    icon: IconHome,
   },
-};
+  {
+    title: 'Dashboard',
+    to: '/iot',
+    icon: IconDashboard,
+  },
+  {
+    title: 'Reportes',
+    to: '/iot/reportes',
+    icon: IconDatabase,
+  },
+  {
+    title: 'Contacto',
+    to: '/contacto',
+    icon: IconBrandTelegram,
+  },
+]
+
 </script>
