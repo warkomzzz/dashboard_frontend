@@ -5,17 +5,18 @@ import {
   IconDeviceMobile,
   IconMail,
   IconArrowBack,
-} from '@tabler/icons-vue';
-import { ref, reactive } from 'vue';
-import type { FormInstance, FormRules } from 'element-plus';
-import { sendMessage } from '@/utils/functions';
-import CardContainer from '@/components/shared/CardContainer.vue';
-import BaseButton from '@/components/shared/BaseButton.vue';
-import InputComponent from '@/components/shared/InputComponent.vue';
+} from '@tabler/icons-vue'
+import { ref, reactive } from 'vue'
+import type { FormInstance, FormRules } from 'element-plus'
+import { sendMessage } from '@/utils/functions'
+import CardContainer from '@/components/shared/CardContainer.vue'
+import BaseButton from '@/components/shared/BaseButton.vue'
+import InputComponent from '@/components/shared/InputComponent.vue'
+import SelectComponent from '~~/components/shared/SelectComponent.vue'
 
 definePageMeta({
   middleware: ['authentication'],
-});
+})
 
 useHead({
   title: 'Contacto',
@@ -27,16 +28,16 @@ useHead({
     },
     { name: 'keywords', content: 'Contacto, electrónica, IoT, ingelsa chile' },
   ],
-});
+})
 
-const ruleFormRef = ref<FormInstance>();
+const ruleFormRef = ref<FormInstance>()
 const ruleForm = reactive({
   name: '',
   email: '',
   subject: '',
   topic: '',
   message: '',
-});
+})
 
 const rules = reactive<FormRules>({
   name: [
@@ -85,7 +86,7 @@ const rules = reactive<FormRules>({
       trigger: 'blur',
     },
   ],
-});
+})
 
 const dataContact = [
   {
@@ -108,16 +109,17 @@ const dataContact = [
     title: 'Contacto',
     content: 'Gustavo Cavieres Carrillo',
   },
-];
+]
 
 const submitForm = async () => {
-  await sendMessage(ruleForm);
-};
+  /* await sendMessage(ruleForm); */
+  console.log(ruleForm)
+}
 
 const resetForm = (formEl: FormInstance | undefined) => {
-  if (!formEl) return;
-  formEl.resetFields();
-};
+  if (!formEl) return
+  formEl.resetFields()
+}
 </script>
 
 <template>
@@ -135,73 +137,76 @@ const resetForm = (formEl: FormInstance | undefined) => {
       class="w-[80%] my-4 mx-auto py-4 px-3"
     >
       <template #main>
-        <div class="flex flex-col justify-between lg:flex-row">
-          <el-form
-            ref="ruleFormRef"
-            :model="ruleForm"
-            :rules="rules"
-            label-width="120px"
-            label-position="top"
-            class="demo-ruleForm lg:w-[75%]"
-            status-icon
-            @submit.prevent
-          >
-            <el-form-item label="Tu Nombre" prop="name">
-              <InputComponent
-                v-model="ruleForm.name"
-                placeholder="Ingrese su nombre"
-              />
-            </el-form-item>
-            <el-form-item label="Tu Email" prop="email">
-              <InputComponent
-                v-model="ruleForm.email"
-                placeholder="Ingrese su correo electrónico"
-              />
-            </el-form-item>
-            <el-form-item label="Tema" prop="topic">
-              <el-select
-                v-model="ruleForm.topic"
-                placeholder="¿De que se trata su solicitud?"
-                class="w-full"
+        <div class="flex flex-col gap-3 justify-between lg:flex-row">
+          <div class="w-full">
+            <InputComponent
+              placeholder="Ingrese su nombre"
+              v-model="ruleForm.name"
+              @update:modelValue="(value) => (ruleForm.name = value)"
+              :required="true"
+              type="text"
+              id="name"
+              label="Nombre"
+              formType="input"
+            />
+            <InputComponent
+              v-model="ruleForm.email"
+              placeholder="Ingrese su correo electrónico"
+              type="email"
+              id="email"
+              label="Correo electrónico"
+              :required="true"
+              formType="input"
+            />
+            <SelectComponent
+            :options="[{
+              label: '¿Problemas con la plataforma?',
+              value: 'issue',
+            }, {
+              label: '¿Sugerencias que nos desea proporcionar?',
+              value: 'suggestion'
+            }, {
+              label: '¿Otro tipo de asunto o consulta?',
+              value: 'other'
+            }]"
+            @update:modelValue="(value) => (ruleForm.topic = value)"
+            v-model="ruleForm.topic"
+            id="topic"
+            label="Asunto"
+            placeholder="Seleccione un asunto"
+
+            />
+            <InputComponent
+              v-model="ruleForm.subject"
+              placeholder="Ingrese el motivo de su solicitud"
+              type="text"
+              id="subject"
+              label="Asunto"
+              :required="true"
+              formType="input"
+            />
+            <InputComponent
+            v-model="ruleForm.message"
+            formType="textarea"
+            id="message"
+            placeholder="Ingrese su mensaje"
+            label="Mensaje"
+            :required="true"
+            type="text"
+            />
+            <div class="flex gap-1 justify-center w-full">
+              <BaseButton class="py-2 px-6" color="blue" @click="submitForm">
+                <template #name>Enviar</template>
+              </BaseButton>
+              <BaseButton
+                class="py-2 px-6"
+                color="gray"
+                @click="resetForm(ruleFormRef)"
               >
-                <el-option
-                  label="¿Problemas con la plataforma?"
-                  value="issue"
-                />
-                <el-option
-                  label="¿Sugerencias que nos desea proporcionar?"
-                  value="suggestion"
-                />
-                <el-option
-                  label="¿Otro tipo de asunto o consulta"
-                  value="other"
-                />
-              </el-select>
-            </el-form-item>
-            <el-form-item label="Asunto" prop="business">
-              <InputComponent
-                v-model="ruleForm.subject"
-                placeholder="Ingrese el motivo de su solicitud"
-              />
-            </el-form-item>
-            <el-form-item label="Mensaje" prop="message">
-              <InputComponent v-model="ruleForm.message" type="textarea" />
-            </el-form-item>
-            <el-form-item>
-              <div class="flex gap-1 justify-center w-full">
-                <BaseButton class="py-2 px-6" color="blue" @click="submitForm">
-                  <template #name>Enviar</template>
-                </BaseButton>
-                <BaseButton
-                  class="py-2 px-6"
-                  color="gray"
-                  @click="resetForm(ruleFormRef)"
-                >
-                  <template #name>Reiniciar</template>
-                </BaseButton>
-              </div>
-            </el-form-item>
-          </el-form>
+                <template #name>Reiniciar</template>
+              </BaseButton>
+            </div>
+          </div>
           <div class="flex flex-wrap lg:flex-col justify-center gap-3">
             <section
               v-for="item in dataContact"

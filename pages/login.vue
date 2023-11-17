@@ -6,6 +6,9 @@ import config from '@/utils/config';
 import BaseButton from '@/components/shared/BaseButton.vue';
 import InputComponent from '@/components/shared/InputComponent.vue';
 import { Auth } from '@/interfaces/auth';
+import { IconUserCircle } from '@tabler/icons-vue';
+
+
 const route = useRoute();
 const router = useRouter();
 definePageMeta({
@@ -99,6 +102,10 @@ const login = async () => {
               v-model="credential.username"
               class="w-full"
               placeholder="Nombre de usuario"
+              type="text"
+              form-type="input"
+              required
+              :icon="IconUserCircle"
             />
             <InputComponent
               v-model="credential.password"
@@ -106,6 +113,10 @@ const login = async () => {
               class="w-full"
               placeholder="Contraseña"
               show-password
+              form-type="input"
+              required
+              id="password"
+              :icon="IconLock"
             />
             <BaseButton class="w-full py-3" type="submit" @click="login()">
               <template #name>
