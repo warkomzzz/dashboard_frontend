@@ -16,6 +16,23 @@ useHead({
     },
   ],
 });
+
+const { user } = useAuth();
+const menuHome = ref(MENUS);
+
+const ValidateDemo = (item: string) => {
+  // Only show Demos to user with id 64fe65bbb559f31fee861c72
+  if (user.value.userData._id === '64fe65bbb559f31fee861c72') {
+    menuHome.value = MENUS;
+  } else {
+    menuHome.value = MENUS.filter((menu) => menu.title !== item);
+  }
+
+};
+
+onMounted(() => {
+  ValidateDemo('Demos');
+});
 </script>
 
 <template>
@@ -26,7 +43,7 @@ useHead({
       <SearchComponent />
       <section class="flex flex-wrap justify-center items-center gap-4">
         <CardContainer
-          v-for="item in MENUS"
+          v-for="item in menuHome"
           :key="item.title"
           class="hover:bg-slate-200 dark:hover:bg-slate-500 cursor-pointer w-[328px] flex flex-col justify-center items-center gap-2 py-5"
           @click="$router.push(item.route)"

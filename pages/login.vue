@@ -63,7 +63,10 @@ const login = async () => {
       message: `Bienvenido ${res.userData.name}`,
       type: 'success',
     });
-    router.push('/');
+    if(res.userData._id === '64fe65bbb559f31fee861c72')
+      router.push('/demos');
+    else
+      router.push('/');
   } catch (error) {
     ElNotification({
       title: 'Error iniciando sesión',
@@ -80,10 +83,10 @@ const login = async () => {
       class="px-6 mx-auto xl:w-1/4 lg:w-1/3 md:w-2/4 sm:w-[80%] w-[90%]"
     >
       <template #main>
-        <div class="w-full px-4">
+        <div class="w-full p-12">
           <img
             class="w-full"
-            src="https://res.cloudinary.com/dwnzoup02/image/upload/v1677087397/assets_project/logo_skgykf.jpg"
+            src="https://res.cloudinary.com/dwnzoup02/image/upload/f_auto,q_auto/v1/assets_project/logo_ingelsa"
             alt="Plataforma Digital | Ingelsa Chile"
             title="Plataforma Digital | Ingelsa Chile"
           />

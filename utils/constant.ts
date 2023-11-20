@@ -64,6 +64,11 @@ export const MENUS: Menu[] = [
     route: '/OT',
   },
   {
+    title: 'Demos',
+    icon: OrdenTrabajoIcon,
+    route: '/demos',
+  },
+  {
     title: 'Contacto',
     icon: ContactIcon,
     route: '/contacto',
