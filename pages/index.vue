@@ -21,8 +21,7 @@ const { user } = useAuth();
 const menuHome = ref(MENUS);
 
 const ValidateDemo = (item: string) => {
-  // Only show Demos to user with id 64fe65bbb559f31fee861c72
-  if (user.value.userData._id === '64fe65bbb559f31fee861c72') {
+  if (user.value.userData._id === '64905f6e4886ea889deeab15') {
     menuHome.value = MENUS;
   } else {
     menuHome.value = MENUS.filter((menu) => menu.title !== item);

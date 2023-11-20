@@ -63,7 +63,7 @@ const login = async () => {
       message: `Bienvenido ${res.userData.name}`,
       type: 'success',
     });
-    if(res.userData._id === '64fe65bbb559f31fee861c72')
+    if(res.userData._id === '64905f6e4886ea889deeab15')
       router.push('/demos');
     else
       router.push('/');
