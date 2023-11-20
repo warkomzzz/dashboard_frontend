@@ -9,13 +9,12 @@ import {
 import { IconCheck, IconSelector } from '@tabler/icons-vue'
 
 interface Props {
-  options: {
-    label: string
-    value: any
-  }[]
+  options: any[]
   modelValue: string
   placeholder: string
   label?: string
+  prop: string
+  name: string
 }
 
 interface Emits {
@@ -28,6 +27,21 @@ const emit = defineEmits<Emits>()
 const handleSelect = (value: string) => {
   emit('update:modelValue', value)
 }
+
+const options = ref<{label: string, value: any}[]>([])
+
+watch(
+  () => props.options,
+  (value) => {
+    options.value = value?.map((o) => ({
+      label: o[props.name],
+      value: o[props.prop],
+    }))
+  },
+  { immediate: true }
+)
+
+
 </script>
 
 <template>
@@ -39,15 +53,15 @@ const handleSelect = (value: string) => {
     >
       <ListboxLabel
         v-if="props.label"
-        class="text-primary text-sm font-medium"
+        class="text-primary dark:text-white text-sm font-medium"
         >{{ props.label }}</ListboxLabel
       >
       <div class="relative mt-1">
         <ListboxButton
-          class="relative w-full cursor-default rounded-lg bg-white dark:bg-gray-700 py-2 pl-3 pr-10 text-left shadow-md focus:outline-none focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-white/75 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-300 sm:text-sm"
+          class="relative w-full cursor-default rounded-md bg-white dark:bg-gray-700 py-2 pl-3 pr-10 text-left shadow-md focus:outline-none focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-white/75 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-300 sm:text-sm"
         >
           <span class="block truncate">{{
-            props.options.find((o) => o.value === props.modelValue)?.label ??
+            options?.find((o) => o.value === props.modelValue)?.label ??
             props.placeholder
           }}</span>
           <span
@@ -67,7 +81,7 @@ const handleSelect = (value: string) => {
           >
             <ListboxOption
               v-slot="{ active, selected }"
-              v-for="option in props.options"
+              v-for="option in options"
               :key="option.label"
               :value="option.value"
               as="template"

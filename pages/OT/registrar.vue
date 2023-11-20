@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import BaseButton from '~~/components/shared/BaseButton.vue'
-import CardContainer from '@/components/shared/CardContainer.vue'
-import InputComponent from '@/components/shared/InputComponent.vue'
-import LabelComponent from '@/components/shared/LabelComponent.vue'
+import {
+  BaseButton,
+  CardContainer,
+  InputComponent,
+  SelectComponent,
+} from '~~/components/shared'
 
 definePageMeta({
   middleware: ['authentication'],
@@ -85,6 +87,17 @@ onMounted(async () => {
     <CardContainer title="Agregar Orden de Trabajo">
       <template #main>
         <section class="grid grid-cols-3 gap-4 py-4">
+          <InputComponent
+            v-model="form.orderNumber"
+            placeholder="Numero de Orden"
+            id="orderNumber"
+            label="Numero de Orden"
+            form-type="input"
+            type="text"
+            disabled
+            :required="true"
+
+          />
           <div>
             <LabelComponent>
               <template #name>
@@ -158,8 +171,8 @@ onMounted(async () => {
                 :key="item._id"
                 :label="item.name"
                 :value="item._id"
-                />
-              </el-select>
+              />
+            </el-select>
           </div>
           <div>
             <LabelComponent>
@@ -188,7 +201,6 @@ onMounted(async () => {
               class="w-full"
             />
           </div>
-
         </section>
         <div class="flex gap-2 justify-end">
           <BaseButton color="blue">

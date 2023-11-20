@@ -159,22 +159,27 @@ const resetForm = (formEl: FormInstance | undefined) => {
               formType="input"
             />
             <SelectComponent
-            :options="[{
-              label: '¿Problemas con la plataforma?',
-              value: 'issue',
-            }, {
-              label: '¿Sugerencias que nos desea proporcionar?',
-              value: 'suggestion'
-            }, {
-              label: '¿Otro tipo de asunto o consulta?',
-              value: 'other'
-            }]"
-            @update:modelValue="(value) => (ruleForm.topic = value)"
-            v-model="ruleForm.topic"
-            id="topic"
-            label="Asunto"
-            placeholder="Seleccione un asunto"
-
+              :options="[
+                {
+                  label: '¿Problemas con la plataforma?',
+                  value: 'issue',
+                },
+                {
+                  label: '¿Sugerencias que nos desea proporcionar?',
+                  value: 'suggestion',
+                },
+                {
+                  label: '¿Otro tipo de asunto o consulta?',
+                  value: 'other',
+                },
+              ]"
+              @update:modelValue="(value) => (ruleForm.topic = value)"
+              v-model="ruleForm.topic"
+              id="topic"
+              label="Asunto"
+              prop="value"
+              name="label"
+              placeholder="Seleccione un asunto"
             />
             <InputComponent
               v-model="ruleForm.subject"
@@ -186,13 +191,13 @@ const resetForm = (formEl: FormInstance | undefined) => {
               formType="input"
             />
             <InputComponent
-            v-model="ruleForm.message"
-            formType="textarea"
-            id="message"
-            placeholder="Ingrese su mensaje"
-            label="Mensaje"
-            :required="true"
-            type="text"
+              v-model="ruleForm.message"
+              formType="textarea"
+              id="message"
+              placeholder="Ingrese su mensaje"
+              label="Mensaje"
+              :required="true"
+              type="text"
             />
             <div class="flex gap-1 justify-center w-full">
               <BaseButton class="py-2 px-6" color="blue" @click="submitForm">

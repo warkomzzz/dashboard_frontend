@@ -1,7 +1,10 @@
 <script setup lang="ts">
-import BaseButton from '~~/components/shared/BaseButton.vue';
-import CardContainer from '~~/components/shared/CardContainer.vue'
-import LabelComponent from '~~/components/shared/LabelComponent.vue'
+import {
+  BaseButton,
+  CardContainer,
+  InputComponent,
+  SelectComponent,
+} from '~~/components/shared'
 
 definePageMeta({
   middleware: ['authentication'],
@@ -69,140 +72,87 @@ const TYPES = [
     <CardContainer title="Agregar tarea">
       <template #main>
         <div class="grid grid-cols-3 gap-2">
-          <div class="col-span-1">
-            <LabelComponent>
-              <template #name>
-                <span>Nombre</span>
-              </template>
-            </LabelComponent>
-            <SharedInputComponent
-              v-model="form.name"
-              placeholder="Ingrese el nombre de la tarea"
-              disabled
-              class="w-full"
-            />
-          </div>
-          <div class="col-span-2">
-            <LabelComponent>
-              <template #name>
-                <span>Descripción</span>
-              </template>
-            </LabelComponent>
-            <SharedInputComponent
-              v-model="form.name"
-              placeholder="Descripción de la tarea"
-              disabled
-              class="w-full"
-            />
-          </div>
-          <div class="col-span-1">
-            <LabelComponent>
-              <template #name>
-                <span>Orden de trabajo</span>
-              </template>
-            </LabelComponent>
-            <el-select
-              v-model="form.workOrderId"
-              placeholder="Orden de Trabajo"
-              class="w-full"
-            >
-              <el-option
-                v-for="workOrder in workOrders"
-                :key="workOrder._id"
-                :label="workOrder.orderNumber"
-                :value="workOrder._id"
-              />
-            </el-select>
-          </div>
-          <div>
-            <LabelComponent>
-              <template #name>
-                <span>Técnico a cargo</span>
-              </template>
-            </LabelComponent>
-            <el-select
-              v-model="form.userId"
-              placeholder="Seleccione al técnico a cargo"
-              class="w-full"
-            >
-              <el-option
-                v-for="user in client?.users"
-                :key="user._id"
-                :label="user.name"
-                :value="user._id"
-              />
-            </el-select>
-          </div>
-          <div>
-            <LabelComponent>
-              <template #name>
-                <span>Activo</span>
-              </template>
-            </LabelComponent>
-            <el-select
-              v-model="form.assetId"
-              placeholder="Seleccione el activo"
-              class="w-full"
-            >
-              <el-option
-                v-for="asset in assets"
-                :key="asset._id"
-                :label="asset.name"
-                :value="asset._id"
-              />
-            </el-select>
-          </div>
-          <div>
-            <LabelComponent>
-              <template #name>
-                <span>Prioridad</span>
-              </template>
-            </LabelComponent>
-            <el-select
-              v-model="form.priority"
-              placeholder="Seleccione el activo"
-              class="w-full"
-            >
-              <el-option
-                v-for="priority in PRIORITIES"
-                :key="priority.value"
-                :label="priority.label"
-                :value="priority.value"
-              />
-            </el-select>
-          </div>
-          <div>
-            <LabelComponent>
-              <template #name>
-                <span>Tipo</span>
-              </template>
-            </LabelComponent>
-            <el-select
-              v-model="form.type"
-              placeholder="Seleccione el tipo de tarea"
-              class="w-full"
-            >
-              <el-option
-                v-for="type in TYPES"
-                :key="type.value"
-                :label="type.label"
-                :value="type.value"
-              />
-            </el-select>
-          </div>
-          </div>
-          <div class="flex justify-end m-2 mt-4">
-            <BaseButton>
-              <template #name>
-                <span >Guardar</span>
-              </template>
-            </BaseButton>
-          </div>
+          <InputComponent
+            v-model="form.name"
+            placeholder="Ingrese el nombre de la tarea"
+            id="name"
+            label="Nombre"
+            form-type="input"
+            required
+            type="text"
+          />
+          <InputComponent
+            v-model="form.description"
+            placeholder="Ingrese la descripción de la tarea"
+            id="description"
+            label="Descripción"
+            form-type="input"
+            required
+            type="text"
+            class="col-span-2"
+          />
+
+          <SelectComponent
+            v-model="form.workOrderId"
+            placeholder="Orden de Trabajo"
+            id="workOrderId"
+            label="Orden de Trabajo"
+            prop="_id"
+            name="orderNumber"
+            :options="workOrders"
+          />
+
+          <SelectComponent
+            :options="client?.users ?? []"
+            prop="_id"
+            name="name"
+            v-model="form.userId"
+            placeholder="Técnico a cargo"
+            id="userId"
+            label="Técnico a cargo"
+          />
+
+          <SelectComponent
+            :options="assets"
+            prop="_id"
+            name="name"
+            v-model="form.assetId"
+            placeholder="Seleccione el activo"
+            id="assetId"
+            label="Activo"
+          />
+
+          <SelectComponent
+            :options="PRIORITIES"
+            prop="value"
+            name="label"
+            v-model="form.priority"
+            placeholder="Seleccione la prioridad de la tarea"
+            id="priority"
+            label="Prioridad"
+          />
+
+          <SelectComponent
+            :options="TYPES"
+            prop="value"
+            name="label"
+            v-model="form.type"
+            placeholder="Seleccione el tipo de tarea"
+            id="type"
+            label="Tipo"
+          />
+        </div>
+        <div class="flex justify-end m-2 mt-4">
+          <BaseButton>
+            <template #name>
+              <span>Guardar</span>
+            </template>
+          </BaseButton>
+        </div>
       </template>
     </CardContainer>
     <CardContainer>
-      <template>
-      </template>
+      <template> </template>
     </CardContainer>
   </div>
 </template>

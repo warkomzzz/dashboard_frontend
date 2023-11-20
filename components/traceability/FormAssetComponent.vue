@@ -5,6 +5,7 @@ import LabelComponentVue from '@/components/shared/LabelComponent.vue'
 import type { IForm } from '~~/interfaces/asset'
 import BaseButton from '@/components/shared/BaseButton.vue'
 import { useAsset } from '@/composables/useAsset'
+import SelectComponent from '../shared/SelectComponent.vue'
 
 interface Props {
   asset: IForm
@@ -53,6 +54,8 @@ const addAsset = () => {
     router.push('/trazabilidad-y-gestion-activos')
   })
 }
+
+
 </script>
 
 <template>
@@ -76,221 +79,176 @@ const addAsset = () => {
     </section>
     <section class="flex-1">
       <div class="flex flex-col p-4 pb-0">
-        <LabelComponentVue for="category">
-          <template #name>
-            <span>Categoria</span>
-          </template>
-        </LabelComponentVue>
-        <el-select v-model="form.category" class="">
-          <el-option
-            v-for="item in TYPES"
-            :key="item.value"
-            :label="item.label"
-            :value="item.value"
-          />
-        </el-select>
+        <SelectComponent
+          v-model="form.category"
+          :options="TYPES"
+          prop="value"
+          label="Categoría"
+          placeholder="Seleccione el tipo de activo"
+          name="label"
+        />
       </div>
       <div
         v-if="form.category === 'asset' || form.category === 'component'"
-        class="flex flex-col gap-4 p-4"
+        class="grid grid-cols-4 gap-4 p-4"
       >
-        <div class="flex gap-4">
-          <div class="w-full">
-            <LabelComponentVue for="name">
-              <template #name>
-                <span>Nombre</span>
-              </template>
-            </LabelComponentVue>
-            <InputComponentVue
-              id="name"
-              v-model="form.name"
-              placeholder="Nombre"
-            />
-          </div>
-          <div class="w-full">
-            <LabelComponentVue for="serial">
-              <template #name>
-                <span>Numero de serie</span>
-              </template>
-            </LabelComponentVue>
-            <InputComponentVue
-              id="serial"
-              v-model="form.serialNumber"
-              placeholder="Numero de serie"
-            />
-          </div>
-        </div>
-        <div class="flex gap-4">
-          <div class="w-full">
-            <LabelComponentVue for="fabricante">
-              <template #name>
-                <span>Fabricante</span>
-              </template>
-            </LabelComponentVue>
-            <InputComponentVue
-              v-model="form.manufacturer"
-              placeholder="Fabricante"
-            />
-          </div>
-          <div class="w-full">
-            <LabelComponentVue for="modelo">
-              <template #name>
-                <span>Modelo</span>
-              </template>
-            </LabelComponentVue>
-            <InputComponentVue v-model="form.model" placeholder="Modelo" />
-          </div>
-        </div>
-        <div class="flex gap-4 items-center">
-          <div class="w-full">
-            <LabelComponentVue for="provider">
-              <template #name>
-                <span>Proveedor</span>
-              </template>
-            </LabelComponentVue>
-            <InputComponentVue
-              id="provider"
-              v-model="form.provider"
-              placeholder="Proveedor"
-            />
-          </div>
-          <div class="flex gap-4 items-center">
-            <div class="flex flex-col">
-              <LabelComponentVue for="datePurchase">
-                <template #name>
-                  <span>Fecha de Compra</span>
-                </template>
-              </LabelComponentVue>
-              <el-date-picker
-                id="datePurchase"
-                v-model="form.purchaseDate"
-                type="date"
-                placeholder="Fecha de compra"
-                size="default"
-              />
-            </div>
-            <div class="flex flex-col">
-              <LabelComponentVue for="warranty">
-                <template #name>
-                  <span>Expiración de Garantía</span>
-                </template>
-              </LabelComponentVue>
-              <el-date-picker
-                id="warranty"
-                v-model="form.warrantyExpiration"
-                type="date"
-                size="default"
-                placeholder="Fecha de expiración"
-              />
-            </div>
-          </div>
-        </div>
-        <div class="flex gap-4">
-          <div class="w-full">
-            <LabelComponentVue for="ubicacion">
-              <template #name>
-                <span>Año</span>
-              </template>
-            </LabelComponentVue>
-            <InputComponentVue v-model="form.year" placeholder="Año" />
-          </div>
-          <div class="w-full">
-            <LabelComponentVue for="horas">
-              <template #name>
-                <span>Horas de uso promedio diario</span>
-              </template>
-            </LabelComponentVue>
-            <InputComponentVue
-              v-model="form.hours"
-              placeholder="Horas de uso promedio diario"
-              type="number"
-            />
-          </div>
-        </div>
-        <div class="flex gap-4">
-          <div class="w-full flex flex-col">
-            <LabelComponentVue for="ubicacion">
-              <template #name>
-                <span>Ubicacion</span>
-              </template>
-            </LabelComponentVue>
-            <el-select v-model="form.location" placeholder="Ubicacion">
-              <el-option
-                v-for="item in client?.plants"
-                :key="item._id"
-                :label="item.name"
-                :value="item._id"
-              />
-            </el-select>
-          </div>
-          <div class="w-full flex flex-col">
-            <LabelComponentVue for="estado">
-              <template #name>
-                <span>Estado</span>
-              </template>
-            </LabelComponentVue>
-            <el-select v-model="form.status" placeholder="Estado">
-              <el-option
-                v-for="item in STATUS"
-                :key="item.value"
-                :label="item.label"
-                :value="item.value"
-              />
-            </el-select>
-          </div>
-        </div>
-        <div v-if="form.category === 'component'" class="w-full flex flex-col">
-          <LabelComponentVue for="asset">
+        <InputComponentVue
+          id="name"
+          v-model="form.name"
+          placeholder="Ingrese el nombre del activo"
+          type="text"
+          label="Nombre"
+          form-type="input"
+          :required="true"
+          class="col-span-2"
+        />
+        <InputComponentVue
+          id="serial"
+          v-model="form.serialNumber"
+          placeholder="Numero de serie"
+          type="text"
+          label="Numero de serie"
+          form-type="input"
+          :required="true"
+          class="col-span-2"
+        />
+        <InputComponentVue
+          id="manufacturer"
+          v-model="form.manufacturer"
+          placeholder="Fabricante"
+          type="text"
+          label="Fabricante"
+          form-type="input"
+          :required="true"
+          class="col-span-2"
+        />
+        <InputComponentVue
+          id="model"
+          v-model="form.model"
+          placeholder="Modelo"
+          type="text"
+          label="Modelo"
+          form-type="input"
+          :required="true"
+          class="col-span-2"
+        />
+        <InputComponentVue
+          id="provider"
+          v-model="form.provider"
+          placeholder="Proveedor"
+          type="text"
+          label="Proveedor"
+          form-type="input"
+          :required="true"
+          class="col-span-2"
+        />
+        <div class="flex flex-col">
+          <LabelComponentVue for="datePurchase">
             <template #name>
-              <span>Activo</span>
+              <span>Fecha de Compra</span>
             </template>
           </LabelComponentVue>
-          <el-select id="asset" v-model="form.asset" placeholder="Activo">
-            <el-option
-              v-for="item in filteredAsset"
-              :key="item._id"
-              :label="item.name"
-              :value="item._id"
-            />
-          </el-select>
+          <el-date-picker
+            id="datePurchase"
+            v-model="form.purchaseDate"
+            type="date"
+            placeholder="Fecha de compra"
+            size="default"
+          />
         </div>
-        <div class="flex gap-4">
-          <div class="w-full flex flex-col">
-            <LabelComponentVue for="description">
-              <template #name>
-                <span>Descripcion</span>
-              </template>
-            </LabelComponentVue>
-            <textarea
-              id="description"
-              v-model="form.description"
-              placeholder="Escriba una descripción del activo"
-            ></textarea>
-          </div>
-          <div class="w-full flex flex-col">
-            <LabelComponentVue for="observaciones">
-              <template #name>
-                <span>Observaciones</span>
-              </template>
-            </LabelComponentVue>
-            <textarea
-              id="observaciones"
-              v-model="form.notes"
-              placeholder="Escriba las observaciones"
-            ></textarea>
-          </div>
+        <div class="flex flex-col">
+          <LabelComponentVue for="warranty">
+            <template #name>
+              <span>Expiración de Garantía</span>
+            </template>
+          </LabelComponentVue>
+          <el-date-picker
+            id="warranty"
+            v-model="form.warrantyExpiration"
+            type="date"
+            size="default"
+            placeholder="Fecha de expiración"
+          />
         </div>
+        <InputComponentVue
+          id="year"
+          v-model="form.year"
+          placeholder="Año"
+          type="number"
+          label="Año"
+          form-type="input"
+          :required="true"
+          class="col-span-2"
+        />
+        <InputComponentVue
+          id="hours"
+          v-model="form.hours"
+          placeholder="Horas de uso promedio diario"
+          type="number"
+          label="Horas de uso promedio diario"
+          form-type="input"
+          :required="true"
+          class="col-span-2"
+        />
+        <SelectComponent
+          v-model="form.location"
+          :options="client?.plants"
+          prop="_id"
+          label="Ubicacion"
+          name="name"
+          placeholder="Seleccione la ubicacion del activo"
+          class="col-span-2"
+        />
+        <SelectComponent
+          v-model="form.status"
+          :options="STATUS"
+          prop="value"
+          label="Estado"
+          name="label"
+          placeholder="Seleccione el estado del activo"
+          class="col-span-2"
+        />
+        <SelectComponent
+          v-if="form.category === 'component'"
+          v-model="form.asset"
+          :options="filteredAsset"
+          prop="_id"
+          label="Activo"
+          name="name"
+          placeholder="Seleccione el activo"
+          class="col-span-4"
+        />
+
+        <InputComponentVue
+          id="description"
+          v-model="form.description"
+          placeholder="Escriba una descripción del activo"
+          type="text"
+          label="Descripcion"
+          form-type="textarea"
+          :required="true"
+          class="col-span-2"
+        />
+        <InputComponentVue
+          id="observations"
+          v-model="form.notes"
+          placeholder="Escriba las observaciones"
+          type="text"
+          label="Observaciones"
+          form-type="textarea"
+          :required="true"
+          class="col-span-2"
+        />
       </div>
       <div v-if="form.category === 'plant'" class="p-4">
-        <LabelComponentVue for="plant">
-          <template #name>
-            <span>Nombre de planta</span>
-          </template>
-        </LabelComponentVue>
         <InputComponentVue
           id="plant"
           v-model="form.plantName"
           placeholder="Nombre de planta"
+          label="Nombre de planta"
+          :required="true"
+          type="text"
+          form-type="input"
         />
       </div>
       <div class="flex justify-end p-4 gap-2">

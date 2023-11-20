@@ -9,11 +9,11 @@
     <div
       class="flex flex-col w-full h-full bg-[url('@/components/assets/img/logo_ingelsa_Mesa_de_trabajo_1_copia_2_td7wui.svg')] bg-no-repeat bg-[length:300px] bg-[bottom_-10rem_left_5rem] rounded-br-xl"
     >
-      <div class="relative flex justify-center pt-2 pr-3 pl-3 pb-4 z-40">
+      <div class="relative flex justify-center p-8 items-center z-40">
         <img
           :src="deviceSelected?.client.logoImageUrl"
           alt="Logo Cliente"
-          class="rounded-xl"
+          class="rounded-xl w-full"
         />
       </div>
       <div class="ml-3 mr-3 border-b-2"></div>
@@ -21,15 +21,7 @@
         <sidenav-items :routes="props.routes" />
       </ul>
       <div class="self-center absolute bottom-9">
-        <el-switch
-          v-model:model-value="theme"
-          :active-icon="Moon"
-          border-color="white"
-          size="large"
-          :inactive-icon="Sunny"
-          inline-prompt
-          style="--el-switch-on-color: #000; --el-switch-off-color: none"
-        />
+        <SwitchComponent v-model="theme" :dark-mode="true" @update:model-value="!theme" :icon-on="IconMoonFilled" :icon-off="IconSunFilled"/>
       </div>
       <span
         class="absolute bottom-0 right-11 mb-3 text-xs text-whiteContent/70"
@@ -41,9 +33,10 @@
 </template>
 
 <script setup lang="ts">
-import { Sunny, Moon } from '@element-plus/icons-vue';
 import sidenavItems from '~/components/iot/Sidebar/SideItems.vue';
 import { useDevice } from '@/composables/useDevice';
+import SwitchComponent from '@/components/shared/SwitchComponent.vue';
+import { IconMoonFilled, IconSunFilled } from '@tabler/icons-vue';
 
 interface Props {
   mobilePosition: string;

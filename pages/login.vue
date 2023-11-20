@@ -85,14 +85,14 @@ const login = async () => {
       class="px-6 mx-auto xl:w-1/4 lg:w-1/3 md:w-2/4 sm:w-[80%] w-[90%]"
     >
       <template #main>
-        <div class="w-full px-4">
+        <a class="w-full p-10" href="https://ingelsa-chile.cl">
           <img
             class="w-full"
-            src="https://res.cloudinary.com/dwnzoup02/image/upload/v1677087397/assets_project/logo_skgykf.jpg"
+            src="@/static/img/logo_ingelsa.png"
             alt="Plataforma Digital | Ingelsa Chile"
             title="Plataforma Digital | Ingelsa Chile"
           />
-        </div>
+        </a>
         <form @submit="onSubmit" @submit.prevent>
           <div
             class="flex flex-col justify-center items-center gap-4 px-12 py-6"

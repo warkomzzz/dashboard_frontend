@@ -32,7 +32,7 @@ const showPassword = ref(false)
     >
     <div class="relative">
       <span v-if="props.icon" class="absolute left-3 top-2">
-        <component :is="props.icon" class="w-6 h-6" />
+        <component :is="props.icon" class="w-6 h-6 text-gray-400" />
       </span>
       <input
         v-if="props.formType === 'input'"
@@ -50,14 +50,12 @@ const showPassword = ref(false)
       <span v-if="props.type === 'password' && props.formType === 'input'" class="absolute right-3 top-2">
         <IconEyeOff
           v-if="showPassword"
-          class="w-6 h-6 cursor-pointer"
-          color="#000"
+          class="w-6 h-6 cursor-pointer text-gray-400"
           @click="showPassword = !showPassword"
         />
         <IconEye
           v-if="!showPassword"
-          class="w-6 h-6 cursor-pointer"
-          color="#000"
+          class="w-6 h-6 cursor-pointer text-gray-400"
           @click="showPassword = !showPassword"
         />
       </span>
