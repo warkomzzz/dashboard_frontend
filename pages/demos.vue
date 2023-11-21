@@ -56,12 +56,12 @@ const switchPlant = async (plantId: string) => {
         </template>
       </BaseButton>
     </div>
-    <section class="grid grid-cols-2 gap-6 max-w-4xl mx-auto">
+    <section class="grid md:grid-cols-2 grid-rows-2 gap-6 max-w-sm md:max-w-4xl max-h-xl mx-auto">
       <div v-for="demo in DEMOS" :key="demo.plantId" class="group flex">
         <CardContainer class="py-3 px-4 items-center justify-center gap-2 transition group-hover:scale-110 cursor-pointer" @click="switchPlant(demo.plantId)">
           <template #main>
+            <span class="font-bold text-lg text-primary dark:text-whiteContent">{{ demo.name }}</span>
               <img :src="demo.img" alt="" class="flex-1">
-              <span class="font-bold text-lg text-primary dark:text-whiteContent">{{ demo.name }}</span>
 
           </template>
         </CardContainer>
