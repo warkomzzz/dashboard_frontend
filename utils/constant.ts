@@ -1,6 +1,7 @@
 import {
   CertificationIcon,
   ContactIcon,
+  DemoIcon,
   DocumentIcon,
   IotIcon,
   MachineLearningIcon,
@@ -62,6 +63,11 @@ export const MENUS: Menu[] = [
     title: 'Ordenes de Trabajo',
     icon: OrdenTrabajoIcon,
     route: '/OT',
+  },
+  {
+    title: 'Demos',
+    icon: DemoIcon,
+    route: '/demos',
   },
   {
     title: 'Contacto',

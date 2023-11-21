@@ -68,7 +68,10 @@ const login = async () => {
       message: `Bienvenido ${res.userData.name}`,
       type: 'success',
     });
-    router.push('/');
+    if(res.userData._id === '64905f6e4886ea889deeab15')
+      router.push('/demos');
+    else
+      router.push('/');
   } catch (error) {
     ElNotification({
       title: 'Error iniciando sesión',
@@ -85,7 +88,7 @@ const login = async () => {
       class="px-6 mx-auto xl:w-1/4 lg:w-1/3 md:w-2/4 sm:w-[80%] w-[90%]"
     >
       <template #main>
-        <a class="w-full p-10" href="https://ingelsa-chile.cl">
+        <a class="w-full p-12" href="https://ingelsa-chile.cl">
           <img
             class="w-full"
             src="@/static/img/logo_ingelsa.png"

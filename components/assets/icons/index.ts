@@ -9,6 +9,7 @@ import PlansIcon from './PlansIcon.vue';
 import RespaldoIcon from './RespaldoIcon.vue';
 import TrazabilidadIcon from './TrazabilidadIcon.vue';
 import OrdenTrabajoIcon from './OrdenTrabajoIcon.vue';
+import DemoIcon from './DemoIcon.vue';
 
 export {
   CertificationIcon,
@@ -22,4 +23,5 @@ export {
   RespaldoIcon,
   TrazabilidadIcon,
   OrdenTrabajoIcon,
+  DemoIcon
 };
