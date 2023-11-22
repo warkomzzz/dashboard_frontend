@@ -1,0 +1,58 @@
+export enum TaskPriority {
+  Low = 'Bajo',
+  Medium = 'Medio',
+  High = 'Alto',
+  Critic = 'Crítico',
+}
+
+export enum TaskType {
+  Inspection = 'Inspección',
+  Maintenance = 'Mantenimiento',
+  Repair = 'Reparación',
+  Installation = 'Instalación',
+}
+
+export enum TaskStatus {
+  Open = 'Abierta',
+  InProgress = 'En progreso',
+  Closed = 'Cerrada',
+}
+
+export interface TaskForm {
+  name: string
+  workOrderId: string
+  assetId: string
+  description: string
+  userId: string
+  status: TaskStatus
+  priority: TaskPriority
+  type: TaskType
+}
+
+export interface Task {
+  _id:         string;
+  name:        string;
+  workOrderId: WorkOrderID;
+  assetId:     ID;
+  userId:      ID;
+  clientId:    string;
+  description: string;
+  type:        string;
+  status:      string;
+  priority:    string;
+  createdAt:   string;
+  updatedAt:   string;
+  __v:         number;
+}
+
+export interface ID {
+  _id:  string;
+  name: string;
+}
+
+export interface WorkOrderID {
+  _id:         string;
+  orderNumber: string;
+}
+
+

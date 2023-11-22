@@ -14,6 +14,7 @@ export interface UserData {
   barco: boolean;
   stream?: boolean;
   control?: boolean;
+  demo?: boolean;
   name: string;
   email?: string;
   username: string;

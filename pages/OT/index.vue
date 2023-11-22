@@ -5,7 +5,6 @@ import { useWorkOrders } from '@/composables/useWorkOrders';
 import CardContainer from '../../components/shared/CardContainer.vue';
 import BaseButton from '@/components/shared/BaseButton.vue';
 import TableComponent from '~~/components/shared/TableComponent.vue';
-import type { WorkOrder } from '~~/interfaces/workorder';
 
 definePageMeta({
   middleware: ['authentication'],

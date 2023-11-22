@@ -4,7 +4,7 @@ import BaseButton from '~~/components/shared/BaseButton.vue';
 import CardContainer from '~~/components/shared/CardContainer.vue';
 definePageMeta(
   {
-    middleware: ['authentication'],
+    middleware: ['authentication', 'demo'],
   }
 )
 

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { TaskForm, TaskStatus, TaskPriority, TaskType } from '@/interfaces/task'
 import {
   BaseButton,
   CardContainer,
@@ -11,40 +12,15 @@ definePageMeta({
   layout: 'layout-manage',
 })
 
-enum Priority {
-  Low = 'Low',
-  Medium = 'Medium',
-  High = 'High',
-  Critic = 'Critic',
-}
-
-enum Type {
-  Inspection = 'Inspection',
-  Maintenance = 'Maintenance',
-  Repair = 'Repair',
-  Installation = 'Installation',
-}
-
-interface TForm {
-  name: string
-  workOrderId: string
-  assetId: string
-  description: string
-  userId: string
-  status: string
-  priority: Priority
-  type: string
-}
-
-const form = ref<TForm>({
+const form = ref<TaskForm>({
   name: '',
   workOrderId: '',
   assetId: '',
   description: '',
   userId: '',
-  status: '',
-  priority: Priority.Low,
-  type: '',
+  status: TaskStatus.Open,
+  priority: TaskPriority.Low,
+  type: TaskType.Inspection,
 })
 
 const { workOrders } = useWorkOrders()
@@ -52,19 +28,44 @@ const { assets } = useAssets()
 const { client } = useClient()
 const { addTasksMutate } = useTasks()
 
+const STATUS = [
+  { label: 'Abierta', value: TaskStatus.Open },
+  { label: 'En progreso', value: TaskStatus.InProgress },
+  { label: 'Cerrada', value: TaskStatus.Closed },
+]
+
 const PRIORITIES = [
-  { label: 'Baja', value: Priority.Low },
-  { label: 'Media', value: Priority.Medium },
-  { label: 'Alta', value: Priority.High },
-  { label: 'Critica', value: Priority.Critic },
+  { label: 'Baja', value: TaskPriority.Low },
+  { label: 'Media', value: TaskPriority.Medium },
+  { label: 'Alta', value: TaskPriority.High },
+  { label: 'Critica', value: TaskPriority.Critic },
 ]
 
 const TYPES = [
-  { label: 'Inspección', value: Type.Inspection },
-  { label: 'Mantenimiento', value: Type.Maintenance },
-  { label: 'Reparación', value: Type.Repair },
-  { label: 'Instalación', value: Type.Installation },
+  { label: 'Inspección', value: TaskType.Inspection },
+  { label: 'Mantenimiento', value: TaskType.Maintenance },
+  { label: 'Reparación', value: TaskType.Repair },
+  { label: 'Instalación', value: TaskType.Installation },
 ]
+
+const createTask = async () => {
+  try {
+    await addTasksMutate(form.value)
+    form.value = {
+      name: '',
+      workOrderId: '',
+      assetId: '',
+      description: '',
+      userId: '',
+      status: TaskStatus.Open,
+      priority: TaskPriority.Low,
+      type: TaskType.Inspection,
+    }
+  } catch (error) {
+    console.log(error)
+  }
+}
+
 </script>
 
 <template>
@@ -123,6 +124,16 @@ const TYPES = [
           />
 
           <SelectComponent
+            :options="STATUS"
+            prop="value"
+            name="label"
+            v-model="form.status"
+            placeholder="Seleccione el estado de la tarea"
+            id="status"
+            label="Estado"
+          />
+
+          <SelectComponent
             :options="PRIORITIES"
             prop="value"
             name="label"
@@ -143,16 +154,13 @@ const TYPES = [
           />
         </div>
         <div class="flex justify-end m-2 mt-4">
-          <BaseButton>
+          <BaseButton @click="createTask()">
             <template #name>
               <span>Guardar</span>
             </template>
           </BaseButton>
         </div>
       </template>
-    </CardContainer>
-    <CardContainer>
-      <template> </template>
     </CardContainer>
   </div>
 </template>
