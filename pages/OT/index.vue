@@ -48,8 +48,14 @@ watch(() => workOrders.value, () => {
   workOrderArray.value = workOrders.value.map((workOrder) => {
     return {
       ...workOrder,
-      createdAt: new Date(workOrder.createdAt).toLocaleDateString(),
-      updatedAt: new Date(workOrder.updatedAt).toLocaleDateString(),
+      createdAt:new Intl.DateTimeFormat('es-CL', {
+        dateStyle: 'medium',
+        timeStyle: 'medium',
+      }).format(new Date(workOrder.createdAt)),
+      updatedAt: new Intl.DateTimeFormat('es-CL', {
+        dateStyle: 'medium',
+        timeStyle: 'medium',
+      }).format(new Date(workOrder.updatedAt)),
       assignedBy: workOrder.assignedBy?.name,
       assignedTo: workOrder.assignedTo?.name,
     };
@@ -60,7 +66,7 @@ watch(() => workOrders.value, () => {
 </script>
 
 <template>
-  <div class="min-h-[calc(100vh-154px)] h-auto pb-4">
+  <div class="min-h-[calc(100vh-140px)] h-auto pb-4">
     <div class="flex gap-2 justify-end">
       <BaseButton
         class="mr-4 my-4 py-1 px-3 flex items-center"

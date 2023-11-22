@@ -72,7 +72,7 @@ const donwloadFile = async (id: string, filename: string) => {
 </script>
 
 <template>
-  <div class="min-h-[calc(100vh-154px)] h-auto pb-4">
+  <div class="min-h-[calc(100vh-140px)] h-auto pb-4">
     <div class="flex gap-2">
       <BaseButton
         class="ml-4 my-4 py-1 px-3 flex items-center"
@@ -86,7 +86,7 @@ const donwloadFile = async (id: string, filename: string) => {
     </div>
     <CardContainer class="w-[80%] mx-auto py-3 px-4" :title="props.title">
       <template #main>
-        <div v-if="props.files?.length > 0">
+        <div v-if="props.files && props.files?.length > 0">
           <Disclosure
             v-for="(category, idx) in categories"
             :key="category"

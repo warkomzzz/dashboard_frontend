@@ -124,7 +124,7 @@ const resetForm = (formEl: FormInstance | undefined) => {
 
 <template>
   <div
-    class="my-4 h-auto min-h-[calc(100vh-186px)] flex flex-col gap-10 justify-between items-center px-4"
+    class="my-4 h-auto min-h-[calc(100vh-160px)] flex flex-col gap-10 justify-between items-center px-4"
   >
     <BaseButton class="flex items-center self-start" @click="$router.back()">
       <template #name>
@@ -138,7 +138,7 @@ const resetForm = (formEl: FormInstance | undefined) => {
     >
       <template #main>
         <div class="flex flex-col gap-3 justify-between lg:flex-row">
-          <div class="w-full">
+          <div class="w-full flex flex-col gap-4">
             <InputComponent
               placeholder="Ingrese su nombre"
               v-model="ruleForm.name"
@@ -232,5 +232,6 @@ const resetForm = (formEl: FormInstance | undefined) => {
         </div>
       </template>
     </CardContainer>
+    <div></div>
   </div>
 </template>

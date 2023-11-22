@@ -48,7 +48,7 @@ const deleteAsset = (id: string) => {
 </script>
 
 <template>
-  <div class="min-h-[calc(100vh-154px)] h-auto pb-4">
+  <div class="min-h-[calc(100vh-140px)] h-auto pb-4">
     <div class="flex gap-2">
       <BaseButton
         class="ml-4 my-4 py-1 px-3 flex items-center"
@@ -80,13 +80,13 @@ const deleteAsset = (id: string) => {
             v-slot="{ open }"
           >
             <div
-              class="flex w-full border-b-[#9ca3af] border-b-[1px] px-4 py-5 text-left text-sm font-medium text-[#9ca3af] focus:outline-none focus-visible:ring focus-visible:ring-opacity-75"
+              class="flex w-full items-center border-b-[#9ca3af] border-b-[1px] px-4 py-5 text-left text-sm font-medium text-[#9ca3af] focus:outline-none focus-visible:ring focus-visible:ring-opacity-75"
             >
-              <DisclosureButton class="mr-3">
-                <IconPlus v-if="!open" :size="20" />
-                <IconMinus v-else :size="20" />
+              <DisclosureButton class="mr-3 rounded-full border-none bg-blue-400 p-2">
+                <IconPlus v-if="!open" :size="20" class="text-white" />
+                <IconMinus v-else :size="20" class="text-white"/>
               </DisclosureButton>
-              <span>{{ plant.name }}</span>
+              <span class="font-bold">{{ plant.name }}</span>
             </div>
             <DisclosurePanel
               v-if="filterAssets(plant._id)?.length > 0"
@@ -100,12 +100,12 @@ const deleteAsset = (id: string) => {
                 <div
                   class="flex w-full border-b-[#9ca3af] border-b-[1px] px-4 py-5 text-left text-sm font-medium text-[#9ca3af] focus:outline-none focus-visible:ring focus-visible:ring-opacity-75"
                 >
-                  <DisclosureButton class="mr-3">
-                    <IconPlus v-if="!open" :size="20" />
-                    <IconMinus v-else :size="20" />
+                  <DisclosureButton class="mr-3 rounded-full border-none bg-blue-400 p-2">
+                    <IconPlus v-if="!open" :size="20" class="text-white" />
+                    <IconMinus v-else :size="20" class="text-white" />
                   </DisclosureButton>
                   <div class="w-full flex justify-between items-center">
-                    <span>{{ asset.name }}</span>
+                    <span class="font-bold">{{ asset.name }}</span>
                     <span>{{
                       asset.enabled ? 'Habilitado' : 'Desabilitado'
                     }}</span>
@@ -122,7 +122,7 @@ const deleteAsset = (id: string) => {
                           @click="deleteAsset(asset._id)"
                         >
                           <template #name>
-                            <IconTrash class="w-6 h-6" />
+                            <IconTrash class="w-4 h-4" />
                           </template>
                         </BaseButton>
                         <BaseButton
@@ -151,7 +151,7 @@ const deleteAsset = (id: string) => {
                     <div
                       class="flex justify-between items-center p-4 border-b-[1px]"
                     >
-                      <span>{{ component.name }}</span>
+                      <span class="font-bold">{{ component.name }}</span>
                       <span>{{
                         asset.enabled ? 'Habilitado' : 'Desabilitado'
                       }}</span>
@@ -168,7 +168,7 @@ const deleteAsset = (id: string) => {
                           @click="deleteAsset(component._id)"
                         >
                           <template #name>
-                            <IconTrash class="w-6 h-6" />
+                            <IconTrash class="w-4 h-4" />
                           </template>
                         </BaseButton>
                         <BaseButton

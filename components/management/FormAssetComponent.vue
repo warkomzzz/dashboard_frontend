@@ -54,7 +54,7 @@ const addAsset = () => {
 </script>
 
 <template>
-  <div class="flex min-h-[calc(100vh-155px)]">
+  <div class="flex min-h-[calc(100vh-140px)]">
     <section class="p-4 border-r-2 text-primary text-sm text-center">
       <!--Cambiar o agregar Foto de activo -->
       <div class="relative">

@@ -37,7 +37,7 @@ onMounted(() => {
 <template>
   <div>
     <main
-      class="my-4 h-auto min-h-[calc(100vh-186px)] flex flex-col gap-10 justify-between items-center px-4"
+      class="my-4 h-auto min-h-[calc(100vh-170px)] flex flex-col gap-10 justify-between items-center px-4"
     >
       <SearchComponent />
       <section class="flex flex-wrap justify-center items-center gap-4">
