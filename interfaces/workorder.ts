@@ -12,26 +12,23 @@ enum Status {
   Closed = 'Closed',
 }
 
-enum Priority {
-  Low = 'Low',
-  Medium = 'Medium',
-  High = 'High',
-  Critic = 'Critic',
-}
-
 export interface WorkOrder {
   _id: string;
   orderNumber: string;
-  title: string;
   description: string;
   status: Status;
-  assignedTo: string;
-  assignedBy: string;
-  priority: Priority;
-  tasks: Task[];
-  dueDate: string;
-  startDate: string;
+  assignedTo: { _id: string; name: string; };
+  assignedBy: { _id: string; name: string; };
+  tasks?: Task[];
   createdAt: string;
   updatedAt: string;
   __v: number;
+}
+
+export interface WorkerCreate {
+  orderNumber: string;
+  description: string;
+  assignedTo: string;
+  assignedBy: string;
+  status: string;
 }

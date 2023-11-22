@@ -6,7 +6,7 @@ import { useClientStore } from '~~/store/clients';
 const { user } = useAuth();
 const getClient = async (): Promise<Client> => {
   const response = await $fetch<Client>(
-    `${config.BASE_URL_API}/clients/users`,
+    `${config.BASE_URL_API}/clients/supervisor`,
     {
       headers: {
         Authorization: `Bearer ${user.value.token}`,

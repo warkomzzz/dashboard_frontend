@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { IForm } from '~~/interfaces/asset'
+import FormAssetComponent from '@/components/management/FormAssetComponent.vue';
 
 definePageMeta({
   middleware: ['authentication'],
@@ -50,7 +51,7 @@ const updateAsset = (asset: IForm) => {
 </script>
 
 <template>
-  <TraceabilityFormAssetComponent
+  <FormAssetComponent
     :id="$route.params.id"
     :asset="form"
     :edit="true"

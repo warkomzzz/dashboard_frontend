@@ -92,22 +92,25 @@ const toggle = inject<any>('toggle');
           {{ deviceSelected?.client?.plants[0].name.toUpperCase() }}
         </h1>
         <SelectComponent
-        v-if="screens?.length > 1 && $route.fullPath === '/iot'"
-          :options="screens"
+        v-if=" screens && screens.length > 1 && $route.fullPath === '/iot'"
+          :options="screens ?? []"
           v-model="screenName"
           name="name"
           prop="name"
+          size="sm"
           placeholder="Seleccione Pantalla"
           class="xl:w-[400px]"
-          @update:model-value="getSelectedScreen(screenName)"
+          @update:model-value="getSelectedScreen(screenName!)"
         />
         <SelectComponent
           v-if="$route.fullPath === '/iot'"
           v-model="hourValue"
           name="label"
           :options="HOURS"
+          placeholder="Seleccione Horas"
           prop="value"
           class="w-[150px]"
+          size="sm"
           @update:model-value="useHoursStore().setHour(hourValue)"
 
         />

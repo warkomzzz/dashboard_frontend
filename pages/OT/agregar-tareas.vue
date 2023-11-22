@@ -47,7 +47,7 @@ const form = ref<TForm>({
   type: '',
 })
 
-const { workOrders } = useWorkOrder()
+const { workOrders } = useWorkOrders()
 const { assets } = useAssets()
 const { client } = useClient()
 const { addTasksMutate } = useTasks()

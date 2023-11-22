@@ -129,27 +129,14 @@ const COLUMNS = [
       <div class="flex flex-wrap justify-between items-center gap-2">
         <SelectComponent
           v-model="variable"
-          :options="array"
+          :options="array ?? []"
           prop="variable"
           name="variableFullName"
           placeholder="Variable"
           class="w-full sm:w-60"
+          size="sm"
           @update:model-value="fetchHistoryData()"
         />
-        <!-- <el-select
-          v-model="variable"
-          placeholder="Variable"
-          class="w-full sm:w-60"
-          @change="fetchHistoryData()"
-        >
-          <el-option
-            v-for="item in array"
-            :key="item.variable"
-            :label="item.variableFullName"
-            :value="item.variable"
-          >
-          </el-option>
-        </el-select> -->
         <div class="w-full md:w-1/3 sm:w-60">
           <el-date-picker
             v-model="date"

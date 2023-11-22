@@ -5,26 +5,25 @@ import {
   InputComponent,
   SelectComponent,
 } from '~~/components/shared'
+import { useWorkOrders } from '@/composables/useWorkOrders';
+import type { WorkerCreate } from '@/interfaces/workorder';
 
 definePageMeta({
   middleware: ['authentication'],
   layout: 'layout-manage',
 })
 
-const { assets } = useAssets()
+const { client } = useClient()
 
 interface OTForm {
   value: any
   orderNumber: string
   description: string
-  assignTo: string
-  assignBy: string
+  assignedTo: string
+  assignedBy: string
   status: string
-  type: string
-  duration: string
   priority: string
-  assets: [{ _id: string; name: string }]
-  tasks: [
+  tasks?: [
     {
       _id: string
       name: string
@@ -38,23 +37,39 @@ interface OTForm {
 const form = ref<OTForm>({
   orderNumber: '',
   description: '',
-  assignTo: '',
-  assignBy: '',
+  assignedTo: '',
+  assignedBy: '',
   status: '',
-  type: '',
-  duration: '',
   priority: '',
-  assets: [{ _id: '', name: '' }],
-  tasks: [{ _id: '', name: '', description: '', status: '', duration: '' }],
   value: undefined,
 })
 
-const TYPE_OT = [
-  { label: 'Preventivo', value: 'preventive' },
-  { label: 'Correctivo', value: 'corrective' },
-  { label: 'Emergencia', value: 'emergency' },
-  { label: 'Mantenimiento', value: 'maintenance' },
+const STATUS = [
+  { label: 'Abierto', value: 'open' },
+  { label: 'En Progreso', value: 'in-progress' },
+  { label: 'Cerrado', value: 'closed' },
 ]
+
+const PRIOTITIES = [
+  {
+    label: 'Baja',
+    value: 'Low',
+  },
+  {
+    label: 'Media',
+    value: 'Medium',
+  },
+  {
+    label: 'Alta',
+    value: 'High',
+  },
+  {
+    label: 'Critico',
+    value: 'Critical',
+  },
+]
+
+const { addWorkOrderMutation } = useWorkOrders()
 
 const getLastOrderNumber = async () => {
   const response: string = await $fetch(
@@ -80,6 +95,21 @@ const getLastOrderNumber = async () => {
 onMounted(async () => {
   await getLastOrderNumber()
 })
+
+const saveWorkOrder = async () => {
+  await addWorkOrderMutation(form.value)
+  form.value = {
+    orderNumber: '',
+    description: '',
+    assignedTo: '',
+    assignedBy: '',
+    status: '',
+    priority: '',
+    value: undefined,
+  }
+  await getLastOrderNumber()
+
+}
 </script>
 
 <template>
@@ -96,114 +126,60 @@ onMounted(async () => {
             type="text"
             disabled
             :required="true"
-
           />
-          <div>
-            <LabelComponent>
-              <template #name>
-                <span>Numero de Orden</span>
-              </template>
-            </LabelComponent>
-            <InputComponent
-              v-model="form.orderNumber"
-              placeholder="Numero de Orden"
-              disabled
-              class="w-full"
-            />
-          </div>
-          <div class="w-full">
-            <LabelComponent>
-              <template #name>
-                <span>Descripción</span>
-              </template>
-            </LabelComponent>
-            <InputComponent
-              v-model="form.description"
-              placeholder="Descripción"
-              class="w-full"
-            />
-          </div>
-          <div>
-            <LabelComponent>
-              <template #name>
-                <span>Asignado a</span>
-              </template>
-            </LabelComponent>
-            <el-select
-              v-model="form.assignTo"
-              placeholder="Asignado a"
-              class="w-full"
-            />
-          </div>
-          <div>
-            <LabelComponent>
-              <template #name>
-                <span>Estado</span>
-              </template>
-            </LabelComponent>
-            <el-select
-              v-model="form.status"
-              placeholder="Estado"
-              class="w-full"
-            />
-          </div>
-          <div>
-            <LabelComponent>
-              <template #name>
-                <span>Prioridad</span>
-              </template>
-            </LabelComponent>
-            <el-select
-              v-model="form.priority"
-              placeholder="Prioridad"
-              class="w-full"
-            />
-          </div>
-          <div>
-            <LabelComponent>
-              <template #name>
-                <span>Activo</span>
-              </template>
-            </LabelComponent>
-            <el-select v-model="form.assets" class="w-full">
-              <el-option
-                v-for="item in assets"
-                :key="item._id"
-                :label="item.name"
-                :value="item._id"
-              />
-            </el-select>
-          </div>
-          <div>
-            <LabelComponent>
-              <template #name>
-                <span>Tipo</span>
-              </template>
-            </LabelComponent>
-            <el-select v-model="form.type" class="w-full">
-              <el-option
-                v-for="item in TYPE_OT"
-                :key="item.value"
-                :label="item.label"
-                :value="item.value"
-              />
-            </el-select>
-          </div>
-          <div>
-            <LabelComponent>
-              <template #name>
-                <span>Duración</span>
-              </template>
-            </LabelComponent>
-            <InputComponent
-              v-model="form.duration"
-              placeholder="Duración"
-              class="w-full"
-            />
-          </div>
+          <InputComponent
+            v-model="form.description"
+            placeholder="Descripción"
+            id="description"
+            label="Descripción"
+            form-type="input"
+            type="text"
+            :required="true"
+          />
+          <SelectComponent
+            v-model="form.assignedTo"
+            placeholder="Asignado a"
+            id="assignTo"
+            label="Asignado a"
+            :required="true"
+            :options="client?.users ?? []"
+            prop="_id"
+            name="name"
+          />
+
+          <SelectComponent
+            v-model="form.assignedBy"
+            placeholder="Asignado por"
+            id="assignBy"
+            label="Asignado por"
+            :required="true"
+            :options="client?.users ?? []"
+            prop="_id"
+            name="name"
+          />
+
+          <SelectComponent
+            v-model="form.status"
+            placeholder="Estado"
+            id="status"
+            label="Estado"
+            :options="STATUS"
+            prop="value"
+            name="label"
+          />
+
+          <SelectComponent
+            v-model="form.priority"
+            placeholder="Prioridad"
+            label="Prioridad"
+            id="priority"
+            :options="PRIOTITIES"
+            prop="value"
+            name="label"
+          />
         </section>
         <div class="flex gap-2 justify-end">
-          <BaseButton color="blue">
+          <BaseButton color="blue" @click="saveWorkOrder()">
             <template #name>
               <span>Guardar</span>
             </template>

@@ -1,52 +1,63 @@
 <script lang="ts" setup>
 import { useRouter } from 'vue-router';
-import { IconArrowBack, IconPlus } from '@tabler/icons-vue';
-import { useWorkOrder } from '../../composables/useWorkOrder';
+import { IconPlus } from '@tabler/icons-vue';
+import { useWorkOrders } from '@/composables/useWorkOrders';
 import CardContainer from '../../components/shared/CardContainer.vue';
 import BaseButton from '@/components/shared/BaseButton.vue';
+import TableComponent from '~~/components/shared/TableComponent.vue';
+import type { WorkOrder } from '~~/interfaces/workorder';
 
 definePageMeta({
   middleware: ['authentication'],
   layout: 'layout-manage',
 });
 
-const router = useRouter();
-const { workOrders, isLoading } = useWorkOrder();
+interface OrderWork {
+  _id: string;
+  orderNumber: string;
+  assignedTo: string;
+  assignedBy: string;
+  status: string;
+  createdAt: string;
+  updatedAt: string;
+}
 
-const COLUMNS = [
-  {
-    prop: 'orderNumber',
-    label: 'Numero de Orden',
-  },
-  {
-    prop: 'title',
-    label: 'Titulo',
-  },
-  {
-    prop: 'assignedTo',
-    label: 'Asignado a',
-  },
-  {
-    prop: 'assignedBy',
-    label: 'Asignado por',
-  },
-  {
-    prop: 'status',
-    label: 'Estado',
-  },
-  {
-    prop: 'priority',
-    label: 'Prioridad',
-  },
-  {
-    prop: 'createdAt',
-    label: 'Fecha de Creacion',
-  },
-  {
-    prop: 'updatedAt',
-    label: 'Fecha de Actualizacion',
-  },
+const router = useRouter();
+const { workOrders, isLoading } = useWorkOrders();
+
+const headers = [
+  'Numero de Orden',
+  'Asignado a',
+  'Asignado por',
+  'Estado',
+  'Fecha de Creacion',
+  'Fecha de Actualizacion',
 ];
+
+const keys = [
+  'orderNumber',
+  'assignedTo',
+  'assignedBy',
+  'status',
+  'createdAt',
+  'updatedAt',
+];
+
+const workOrderArray = ref<OrderWork[]>();
+
+watch(() => workOrders.value, () => {
+  workOrderArray.value = workOrders.value.map((workOrder) => {
+    return {
+      ...workOrder,
+      createdAt: new Date(workOrder.createdAt).toLocaleDateString(),
+      updatedAt: new Date(workOrder.updatedAt).toLocaleDateString(),
+      assignedBy: workOrder.assignedBy?.name,
+      assignedTo: workOrder.assignedTo?.name,
+    };
+  });
+}, { immediate: true });
+
+
 </script>
 
 <template>
@@ -65,21 +76,18 @@ const COLUMNS = [
     </div>
     <CardContainer class="m-2" title="Lista de Ordenes">
       <template #main>
-        <el-table :data="workOrders">
-          <el-table-column
-            v-for="column in COLUMNS"
-            :key="column.prop"
-            :prop="column.prop"
-            :label="column.label"
-          />
-          <el-table-column label="Acciones">
-            <template #default="{ row }">
-              <BaseButton @click="router.push(`/OT/${row._id}`)">
+        <TableComponent :columns="headers" :data="workOrderArray ?? []" :keys="keys">
+          <template #th>
+            <th>Acción</th>
+          </template>
+          <template #td="{ data }">
+            <td>
+              <BaseButton @click="router.push(`/OT/${data._id}`)">
                 <template #name> Editar </template>
               </BaseButton>
-            </template>
-          </el-table-column>
-        </el-table>
+            </td>
+          </template>
+        </TableComponent>
       </template>
     </CardContainer>
   </div>

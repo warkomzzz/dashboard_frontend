@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import FormAssetComponent from '~~/components/traceability/FormAssetComponent.vue';
+import FormAssetComponent from '~~/components/management/FormAssetComponent.vue';
 import type { IForm } from '~~/interfaces/asset';
 
 definePageMeta({
@@ -11,11 +11,11 @@ const form = ref<IForm>({
   serialNumber: '',
   manufacturer: '',
   model: '',
-  category: 'asset',
+  category: '',
   provider: '',
   hours: '',
   location: '',
-  status: 'active',
+  status: '',
   enabled: false,
   year: '',
   asset: '',

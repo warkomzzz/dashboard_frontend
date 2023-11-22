@@ -2,7 +2,6 @@
 import {
   Listbox,
   ListboxButton,
-  ListboxLabel,
   ListboxOption,
   ListboxOptions,
 } from '@headlessui/vue'
@@ -10,11 +9,12 @@ import { IconCheck, IconSelector } from '@tabler/icons-vue'
 
 interface Props {
   options: any[]
-  modelValue: string
+  modelValue: any
   placeholder: string
   label?: string
   prop: string
   name: string
+  size?: string
 }
 
 interface Emits {
@@ -51,15 +51,18 @@ watch(
       :value="props.modelValue"
       @update:model-value="handleSelect"
     >
-      <ListboxLabel
-        v-if="props.label"
-        class="text-primary dark:text-white text-sm font-medium"
-        >{{ props.label }}</ListboxLabel
-      >
-      <div class="relative mt-1">
+    <label
+      v-if="props.label"
+      class="block mb-1 text-sm font-medium text-primary dark:text-white"
+      >{{ props.label }}</label
+    >
+      <div class="relative">
         <ListboxButton
-          class="relative w-full cursor-default rounded-md bg-white dark:bg-gray-700 py-2 pl-3 pr-10 text-left shadow-md focus:outline-none focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-white/75 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-300 sm:text-sm"
-        >
+          class="relative w-full cursor-default rounded-md bg-white dark:bg-gray-700 pl-3 pr-10 text-left shadow-md focus:outline-none focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-white/75 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-300 sm:text-sm"
+          :class="[
+            props.size === 'sm' ? 'py-2' : 'py-[11px]',
+          ]"
+          >
           <span class="block truncate">{{
             options?.find((o) => o.value === props.modelValue)?.label ??
             props.placeholder

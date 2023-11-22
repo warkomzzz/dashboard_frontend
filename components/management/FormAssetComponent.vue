@@ -1,11 +1,8 @@
 <script setup lang="ts">
 import { IconCameraPlus } from '@tabler/icons-vue'
-import InputComponentVue from '@/components/shared/InputComponent.vue'
+import {InputComponent, SelectComponent, BaseButton } from '@/components/shared'
 import LabelComponentVue from '@/components/shared/LabelComponent.vue'
 import type { IForm } from '~~/interfaces/asset'
-import BaseButton from '@/components/shared/BaseButton.vue'
-import { useAsset } from '@/composables/useAsset'
-import SelectComponent from '../shared/SelectComponent.vue'
 
 interface Props {
   asset: IForm
@@ -25,14 +22,12 @@ const form = ref(props.asset)
 const { client } = useClient()
 
 const TYPES = [
-  { label: 'Seleccionar', value: '0' },
   { label: 'Activo', value: 'asset' },
   { label: 'Componente', value: 'component' },
   { label: 'Planta', value: 'plant' },
 ]
 
 const STATUS = [
-  { label: 'Seleccionar', value: '0' },
   { label: 'Activo', value: 'active' },
   { label: 'Mantenimiento', value: 'maintenence' },
   { label: 'Inactivo', value: 'inactive' },
@@ -92,7 +87,7 @@ const addAsset = () => {
         v-if="form.category === 'asset' || form.category === 'component'"
         class="grid grid-cols-4 gap-4 p-4"
       >
-        <InputComponentVue
+        <InputComponent
           id="name"
           v-model="form.name"
           placeholder="Ingrese el nombre del activo"
@@ -102,7 +97,7 @@ const addAsset = () => {
           :required="true"
           class="col-span-2"
         />
-        <InputComponentVue
+        <InputComponent
           id="serial"
           v-model="form.serialNumber"
           placeholder="Numero de serie"
@@ -112,7 +107,7 @@ const addAsset = () => {
           :required="true"
           class="col-span-2"
         />
-        <InputComponentVue
+        <InputComponent
           id="manufacturer"
           v-model="form.manufacturer"
           placeholder="Fabricante"
@@ -122,7 +117,7 @@ const addAsset = () => {
           :required="true"
           class="col-span-2"
         />
-        <InputComponentVue
+        <InputComponent
           id="model"
           v-model="form.model"
           placeholder="Modelo"
@@ -132,7 +127,7 @@ const addAsset = () => {
           :required="true"
           class="col-span-2"
         />
-        <InputComponentVue
+        <InputComponent
           id="provider"
           v-model="form.provider"
           placeholder="Proveedor"
@@ -170,7 +165,7 @@ const addAsset = () => {
             placeholder="Fecha de expiración"
           />
         </div>
-        <InputComponentVue
+        <InputComponent
           id="year"
           v-model="form.year"
           placeholder="Año"
@@ -180,7 +175,7 @@ const addAsset = () => {
           :required="true"
           class="col-span-2"
         />
-        <InputComponentVue
+        <InputComponent
           id="hours"
           v-model="form.hours"
           placeholder="Horas de uso promedio diario"
@@ -192,7 +187,7 @@ const addAsset = () => {
         />
         <SelectComponent
           v-model="form.location"
-          :options="client?.plants"
+          :options="client?.plants ?? []"
           prop="_id"
           label="Ubicacion"
           name="name"
@@ -219,7 +214,7 @@ const addAsset = () => {
           class="col-span-4"
         />
 
-        <InputComponentVue
+        <InputComponent
           id="description"
           v-model="form.description"
           placeholder="Escriba una descripción del activo"
@@ -229,7 +224,7 @@ const addAsset = () => {
           :required="true"
           class="col-span-2"
         />
-        <InputComponentVue
+        <InputComponent
           id="observations"
           v-model="form.notes"
           placeholder="Escriba las observaciones"
@@ -241,7 +236,7 @@ const addAsset = () => {
         />
       </div>
       <div v-if="form.category === 'plant'" class="p-4">
-        <InputComponentVue
+        <InputComponent
           id="plant"
           v-model="form.plantName"
           placeholder="Nombre de planta"
