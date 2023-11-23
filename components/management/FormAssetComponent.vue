@@ -188,7 +188,7 @@ const addAsset = () => {
         <SelectComponent
           v-model="form.location"
           :options="client?.plants ?? []"
-          prop="_id"
+          prop="id"
           label="Ubicacion"
           name="name"
           placeholder="Seleccione la ubicacion del activo"
