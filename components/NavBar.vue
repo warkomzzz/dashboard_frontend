@@ -35,7 +35,6 @@ watch(menu, (value) => {
     document.body.style.overflow = 'auto';
   }
 });
-
 onMounted(() => window.addEventListener('resize', updateDimensions));
 onUnmounted(() => window.removeEventListener('resize', updateDimensions));
 
@@ -85,7 +84,7 @@ const logout = () => {
       class="absolute top-0 left-0 right-0 z-40 lg:z-0 min-h-screen py-24 hidden flex-col items-center peer-checked:flex peer-checked:overflow-y-hidden lg:flex lg:flex-row lg:gap-2 lg:static lg:bg-inherit lg:py-0 lg:min-h-0 bg-slate-800/50 backdrop-blur-lg lg:backdrop-blur-0"
     >
       <DropdownComponent
-        v-if="width > 1024"
+        v-if="width > 1024 && $route.path !== '/trazabilidad-y-gestion-activos/registrar'"
         :options="[
           {
             name: 'Datos de usaurio',
