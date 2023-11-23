@@ -2,7 +2,7 @@
 import FormOTComponent from '~~/components/management/FormOTComponent.vue';
 
 definePageMeta({
-  middleware: ['authentication'],
+  middleware: ['authentication', 'erp'],
   layout: 'layout-manage',
 })
 

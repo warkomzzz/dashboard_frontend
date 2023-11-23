@@ -7,7 +7,7 @@ import BaseButton from '@/components/shared/BaseButton.vue';
 import TableComponent from '~~/components/shared/TableComponent.vue';
 
 definePageMeta({
-  middleware: ['authentication'],
+  middleware: ['authentication', 'erp'],
   layout: 'layout-manage',
 });
 

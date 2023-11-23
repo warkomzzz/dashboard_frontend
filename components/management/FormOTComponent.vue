@@ -22,28 +22,9 @@ const emits = defineEmits<Emits>()
 const form = ref(props.workOrder)
 
 const STATUS = [
-  { label: 'Abierto', value: 'open' },
-  { label: 'En Progreso', value: 'in-progress' },
-  { label: 'Cerrado', value: 'closed' },
-]
-
-const PRIOTITIES = [
-  {
-    label: 'Baja',
-    value: 'Low',
-  },
-  {
-    label: 'Media',
-    value: 'Medium',
-  },
-  {
-    label: 'Alta',
-    value: 'High',
-  },
-  {
-    label: 'Critico',
-    value: 'Critical',
-  },
+  { label: 'Abierto', value: 'Abierto' },
+  { label: 'En Progreso', value: 'En progreso' },
+  { label: 'Cerrado', value: 'Cerrado' },
 ]
 
 const { client } = useClient()
@@ -66,7 +47,7 @@ const saveWorkOrder = async () => {
 
 const getLastOrderNumber = async () => {
   const response: string = await $fetch(
-    'http://localhost:3001/api/work-order/last-order-number',
+    `${config.BASE_URL_API}/work-order/last-order-number`,
   )
   const lastOrderNumber = +response.split('-')[1]
   form.value.orderNumber = `OT-${
@@ -148,29 +129,18 @@ onMounted(async () => {
             prop="value"
             name="label"
           />
-
-          <SelectComponent
-            v-model="form.priority"
-            placeholder="Prioridad"
-            label="Prioridad"
-            id="priority"
-            :options="PRIOTITIES"
-            prop="value"
-            name="label"
-          />
         </section>
         <div class="flex gap-2 justify-end">
           <BaseButton
             v-if="props.edit"
             color="blue"
-            :disabled="!form.category ? true : false"
             @click="emits('workOrder', form)"
           >
             <template #name>
               <span>Actualizar</span>
             </template>
           </BaseButton>
-          <BaseButton color="blue" @click="saveWorkOrder()">
+          <BaseButton v-if="!props.edit" color="blue" @click="saveWorkOrder()">
             <template #name>
               <span>Guardar</span>
             </template>
@@ -183,5 +153,6 @@ onMounted(async () => {
         </div>
       </template>
     </CardContainer>
+    <slot />
   </div>
 </template>

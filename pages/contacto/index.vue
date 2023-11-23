@@ -113,7 +113,6 @@ const dataContact = [
 
 const submitForm = async () => {
   /* await sendMessage(ruleForm); */
-  console.log(ruleForm)
 }
 
 const resetForm = (formEl: FormInstance | undefined) => {

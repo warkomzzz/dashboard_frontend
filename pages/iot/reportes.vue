@@ -62,7 +62,6 @@ watch(
 
 const { fetchHistory, data } = useData()
 const fetchHistoryData = async () => {
-  console.log(array.value)
   try {
     if (!variable.value || date.value.length === 0) return
     pending.value = true

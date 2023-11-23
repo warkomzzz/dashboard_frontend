@@ -3,7 +3,7 @@ import type { IForm } from '~~/interfaces/asset'
 import FormAssetComponent from '@/components/management/FormAssetComponent.vue';
 
 definePageMeta({
-  middleware: ['authentication'],
+  middleware: ['authentication', 'erp'],
 })
 
 const route = useRoute()
@@ -52,7 +52,7 @@ const updateAsset = (asset: IForm) => {
 
 <template>
   <FormAssetComponent
-    :id="$route.params.id"
+    :id="($route.params.id as string)"
     :asset="form"
     :edit="true"
     @asset="updateAsset"

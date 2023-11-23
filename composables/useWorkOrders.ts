@@ -16,7 +16,6 @@ const getWorkOrders = async (): Promise<WorkOrder[]> => {
 };
 
 const addWorkOrders = async (workOrder: WorkerCreate): Promise<WorkOrder> => {
-  console.log('workOrder', workOrder)
   const response = await $fetch<WorkOrder>(`${config.BASE_URL_API}/work-order`, {
     method: 'POST',
     headers: {
@@ -51,7 +50,7 @@ export const useWorkOrders = () => {
   });
 
   watch(data, (value) => {
-    store.setWorkOrder(value as WorkOrder[]);
+    store.setWorkOrders(value as WorkOrder[]);
   });
 
 

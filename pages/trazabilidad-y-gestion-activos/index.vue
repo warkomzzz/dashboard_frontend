@@ -6,7 +6,7 @@ import BaseButton from '@/components/shared/BaseButton.vue';
 import { useClient } from '@/composables/useClient';
 import { useAssets } from '@/composables/useAssets';
 definePageMeta({
-  middleware: ['authentication'],
+  middleware: ['authentication', 'erp'],
 });
 
 const { client } = useClient();

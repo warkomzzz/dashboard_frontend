@@ -8,7 +8,7 @@ import {
 } from '~~/components/shared'
 
 definePageMeta({
-  middleware: ['authentication'],
+  middleware: ['authentication', 'erp'],
   layout: 'layout-manage',
 })
 
