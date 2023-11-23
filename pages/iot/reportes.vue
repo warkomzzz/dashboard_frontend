@@ -7,7 +7,6 @@ import { downloadFile } from '@/utils/functions'
 import DataTable from '@/components/iot/DataTable.vue'
 import CardContainer from '@/components/shared/CardContainer.vue'
 import BaseButton from '@/components/shared/BaseButton.vue'
-import DateRangePicker from 'flowbite-datepicker/DateRangePicker';
 import SelectComponent from '~~/components/shared/SelectComponent.vue'
 
 definePageMeta({
@@ -62,7 +61,6 @@ watch(
 
 const { fetchHistory, data } = useData()
 const fetchHistoryData = async () => {
-  console.log(array.value)
   try {
     if (!variable.value || date.value.length === 0) return
     pending.value = true
