@@ -76,7 +76,7 @@ const deleteAsset = (id: string) => {
         <div>
           <Disclosure
             v-for="plant in client?.plants"
-            :key="plant._id"
+            :key="plant.id"
             v-slot="{ open }"
           >
             <div
@@ -89,11 +89,11 @@ const deleteAsset = (id: string) => {
               <span class="font-bold">{{ plant.name }}</span>
             </div>
             <DisclosurePanel
-              v-if="filterAssets(plant._id)?.length > 0"
+              v-if="filterAssets(plant.id)?.length > 0"
               class="px-4 pb-2 text-sm text-gray-500"
             >
               <Disclosure
-                v-for="asset in filterAssets(plant._id)"
+                v-for="asset in filterAssets(plant.id)"
                 :key="asset._id"
                 v-slot="{ open }"
               >
@@ -141,11 +141,11 @@ const deleteAsset = (id: string) => {
                   </div>
                 </div>
                 <DisclosurePanel
-                  v-if="filterComponents(plant._id, asset._id)?.length > 0"
+                  v-if="filterComponents(plant.id, asset._id)?.length > 0"
                   class="ml-4"
                 >
                   <div
-                    v-for="component in filterComponents(plant._id, asset._id)"
+                    v-for="component in filterComponents(plant.id, asset._id)"
                     :key="component._id"
                   >
                     <div
