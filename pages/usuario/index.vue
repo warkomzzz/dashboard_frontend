@@ -61,7 +61,7 @@ const submitForm = () => {
     class="h-auto min-h-[calc(100vh-140px)] flex flex-col justify-between items-center"
   >
     <BaseButton
-      class="ml-4 py-1 px-3 flex items-center w-fit my-4 sm:absolute sm:top-3 sm:left-3 self-start"
+      class="ml-4 py-1 px-3 flex items-center w-fit my-4 self-start"
 
       @click="$router.back()"
     >
