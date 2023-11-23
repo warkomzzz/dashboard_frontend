@@ -5,7 +5,8 @@ import type { WorkOrder } from '~~/interfaces/workorder';
 
 const { user } = useAuth();
 
-const getWorkOrders = async (id: string): Promise<WorkOrder> => {
+const getWorkOrder = async (id: string): Promise<WorkOrder> => {
+
   const response = await $fetch<WorkOrder>(`${config.BASE_URL_API}/work-order/${id}`, {
     headers: {
       Authorization: `Bearer ${user.value.token}`,
@@ -15,22 +16,18 @@ const getWorkOrders = async (id: string): Promise<WorkOrder> => {
 };
 
 export const useWorkOrder = (id: string) => {
-
   const store = useWorkOrderStore();
   const { workOrder } = storeToRefs(store);
 
-  const { data, isLoading} = useQuery<WorkOrder>(['workOrder', id], () => getWorkOrders(id));
+  const { data, isLoading } = useQuery(['workOrder'], () => getWorkOrder(id));
 
   watch(data, (value) => {
-    store.setWorkOrder(value as WorkOrder);
-  }, {
-    immediate: true,
-  });
+    if (value) store.setWorkOrder(value!);
+  }, { immediate: true });
+
 
   return {
     workOrder,
     isLoading,
   };
-
-
 };

@@ -21,9 +21,7 @@ export const useClient = () => {
   const store = useClientStore();
   const { client } = storeToRefs(store);
 
-  const { data, isLoading } = useQuery(['client'], () => getClient(), {
-    staleTime: 1000 * 60 * 5,
-  });
+  const { data, isLoading } = useQuery(['client'], () => getClient());
 
   watch(
     data,

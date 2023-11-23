@@ -3,16 +3,17 @@ import { WorkOrder } from '~~/interfaces/workorder';
 
 export const useWorkOrderStore = defineStore('workorder', () => {
   const workOrders = ref<WorkOrder[]>([]);
-  const workOrder = ref<WorkOrder | null>(null);
+  const workOrder = ref<WorkOrder>();
 
   return {
     workOrders,
+    workOrder,
     setWorkOrders(newWorkOrders: WorkOrder[]) {
       workOrders.value = newWorkOrders;
+
     },
-    workOrder,
     setWorkOrder(newWorkOrder: WorkOrder) {
       workOrder.value = newWorkOrder;
-    },
+    }
   };
 });

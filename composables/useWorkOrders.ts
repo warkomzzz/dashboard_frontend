@@ -51,7 +51,8 @@ export const useWorkOrders = () => {
 
   watch(data, (value) => {
     store.setWorkOrders(value as WorkOrder[]);
-  });
+  }, { immediate: true });
+
 
 
   return {

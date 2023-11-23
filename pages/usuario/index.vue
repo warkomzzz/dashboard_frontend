@@ -10,18 +10,6 @@ definePageMeta({
   middleware: ['authentication'],
 })
 
-useHead({
-  title: 'Editar Usuario',
-  meta: [
-    {
-      name: 'description',
-      content:
-        'En esta seccion podrá editar la informacion personal de su cuenta de usuario',
-    },
-    { name: 'keywords', content: 'Editar Usuario, IoT, ingelsa chile' },
-  ],
-})
-
 const { user, editUser } = useAuth()
 
 const form = ref({
@@ -42,32 +30,30 @@ watch(
   },
 )
 
-watch(
-  () => form.value?.password,
-  (value) => {
-    form.value.password = value.trim() === '' ? null : value
-  },
-)
+const submitForm = () => {
+      editUser({
+        name: name.value,
+        username: username.value,
+        cellphone: cellphone.value,
+        password: password.value.length === 0 ? undefined : password.value,
+      })
+        .then(() => {
+          ElNotification({
+            title: 'Datos actualizados',
+            message: 'Los datos fuerón actualizados exitosamente',
+            type: 'success',
+          });
+          window.location.href = '/';
+        })
+        .catch(() => {
+          ElNotification({
+            title: 'Error',
+            message: 'Error al actualizar los datos de usuarios',
+            type: 'error',
+          });
+        });
+    }
 
-const updateInformation = async () => {
-  try {
-    await editUser(form.value)
-
-    ElNotification({
-      title: 'Datos actualizados',
-      message: 'Los datos fuerón actualizados exitosamente',
-      type: 'success',
-    })
-    window.location.href = '/'
-  } catch (error) {
-    console.log(error)
-    ElNotification({
-      title: 'Error',
-      message: 'Error al actualizar los datos de usuarios',
-      type: 'error',
-    })
-  }
-}
 </script>
 
 <template>
@@ -75,7 +61,8 @@ const updateInformation = async () => {
     class="h-auto min-h-[calc(100vh-140px)] flex flex-col justify-between items-center"
   >
     <BaseButton
-      class="ml-4 py-1 px-3 flex items-center w-fit my-4 self-start"
+      class="ml-4 py-1 px-3 flex items-center w-fit my-4 sm:absolute sm:top-3 sm:left-3 self-start"
+
       @click="$router.back()"
     >
       <template #name>
@@ -83,55 +70,65 @@ const updateInformation = async () => {
         <span class="ml-2">Volver</span>
       </template>
     </BaseButton>
-    <CardContainer class="w-[80%]" title="Editar Información">
+    <CardContainer
+      class="w-[80%] my-4"
+      title="Editar Información"
+    >
       <template #main>
-        <div
-          class="grid grid-cols-none grid-flow-row lg:grid-cols-2 my-4 gap-4 items-center"
+        <el-form
+          ref="ruleFormRef"
+          :model="{ name, username, cellphone, password }"
+          :rules="rules"
+          label-width="120px"
+          label-position="top"
+          class="grid grid-cols-none grid-flow-row lg:grid-cols-2 gap-4"
+          status-icon
         >
-          <InputComponent
-            id="name"
-            v-model="form.name"
-            label="Nombre"
-            placeholder="Ingrese el nombre de usuario"
-            form-type="input"
-            required
-            type="text"
-          />
+            <InputComponent
+              id="name"
+              v-model="name"
+              label="Nombre"
+              placeholder="Ingrese el nombre de usuario"
+              :required="true"
+              form-type="input"
+              type="text"
+            />
+            <InputComponent
+              id="username"
+              v-model="username"
+              input-type="username"
+              label="Nombre de Usuario"
+              placeholder="Ingrese su nombre de usuario"
+              :required="true"
+              form-type="input"
+              type="text"
+            />
 
-          <InputComponent
-            id="username"
-            v-model="form.username"
-            label="Nombre de Usuario"
-            placeholder="Ingrese su nombre de usuario"
-            required
-            type="text"
-            form-type="input"
-          />
+            <InputComponent
+              id="cellphone"
+              v-model="cellphone"
+              type="number"
+              label="Telefono"
+              placeholder="Ingrese un numero de telefono"
+              :required="false"
+              form-type="input"
 
-          <InputComponent
-            id="cellphone"
-            v-model="form.cellphone"
-            type="number"
-            label="Telefono"
-            placeholder="Ingrese un numero de telefono"
-            form-type="input"
-            :required="false"
-          />
+            />
+            <InputComponent
+              id="password"
+              v-model="password"
+              type="password"
+              label="Contraseña"
+              placeholder="Ingrese una contraseña"
+              :required="false"
+              form-type="input"
 
-          <InputComponent
-            id="password"
-            v-model="form.password"
-            label="Contraseña"
-            placeholder="Ingrese una contraseña"
-            form-type="input"
-            :required="false"
-            type="password"
-          />
-        </div>
+            />
+        </el-form>
 
         <BaseButton
-          class="max-w-md mx-auto"
-          @click="updateInformation()"
+          class="max-w-md mx-auto mt-6"
+          @click="submitForm()"
         >
           <template #name> Editar Usuario </template>
         </BaseButton>

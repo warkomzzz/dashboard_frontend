@@ -95,7 +95,7 @@ const donwloadFile = async (id: string, filename: string) => {
             class="my-2"
           >
             <DisclosureButton
-              class="flex w-full justify-between rounded-lg bg-whiteContent dark:bg-darkContent px-4 py-2 text-left text-sm font-medium text-primary dark:text-whiteContent hover:bg-whiteContent/70 focus:outline-none focus-visible:ring focus-visible:ring-purple-500/75"
+            class="flex w-full justify-between rounded-lg bg-whiteContent dark:bg-darkContent px-4 py-2 text-left text-sm font-medium text-primary dark:text-whiteContent hover:bg-whiteContent/70 focus:outline-none focus-visible:ring focus-visible:ring-purple-500/75"
             >
               <span>{{ category }}</span>
               <IconChevronDown
@@ -110,7 +110,7 @@ const donwloadFile = async (id: string, filename: string) => {
                 v-slot="{ open }"
               >
                 <DisclosureButton
-                  class="flex w-full justify-between rounded-lg rounded-b-none border-b-[#9ca3af] border-b-[1px] px-4 py-2 text-left text-sm font-medium text-[#9ca3af] dark:hover:bg-[#1f2937] hover:bg-gray-200 focus:outline-none focus-visible:ring focus-visible:ring-opacity-75"
+                class="flex w-full justify-between rounded-lg rounded-b-none border-b-[#9ca3af] border-b-[1px] px-4 py-2 text-left text-sm font-medium text-[#9ca3af] dark:hover:bg-[#1f2937] hover:bg-gray-200 focus:outline-none focus-visible:ring focus-visible:ring-opacity-75"
                 >
                   <span class="ml-3">{{ item }}</span>
                   <IconChevronDown
@@ -199,7 +199,8 @@ const donwloadFile = async (id: string, filename: string) => {
                         alt="Unknown"
                       />
                       <span
-                        class="hover:underline active:text-whiteContent dark:text-whiteContent/80 text-primary text-xs font-bold"
+                      class="hover:underline active:text-whiteContent dark:text-whiteContent/80 text-primary text-xs font-bold"
+
                         :class="loading ? 'hover:no-underline cursor-wait' : ''"
                       >
                         {{ file.filename }}

@@ -45,7 +45,7 @@ const keys = [
 const workOrderArray = ref<OrderWork[]>();
 
 watch(() => workOrders.value, () => {
-  workOrderArray.value = workOrders.value.map((workOrder) => {
+  workOrderArray.value = workOrders.value?.map((workOrder) => {
     return {
       ...workOrder,
       createdAt:new Intl.DateTimeFormat('es-CL', {

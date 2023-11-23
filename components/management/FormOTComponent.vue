@@ -22,12 +22,14 @@ const emits = defineEmits<Emits>()
 const form = ref(props.workOrder)
 
 const STATUS = [
-  { label: 'Abierto', value: 'Abierto' },
+{ label: 'Abierto', value: 'Abierto' },
   { label: 'En Progreso', value: 'En progreso' },
   { label: 'Cerrado', value: 'Cerrado' },
 ]
 
+
 const { client } = useClient()
+const { user } = useAuth()
 
 const { addWorkOrderMutation } = useWorkOrders()
 
@@ -46,10 +48,17 @@ const saveWorkOrder = async () => {
 }
 
 const getLastOrderNumber = async () => {
-  const response: string = await $fetch(
-    `${config.BASE_URL_API}/work-order/last-order-number`,
+  const response: {
+    _id: string
+    orderNumber: string
+  } = await $fetch(
+    `${config.BASE_URL_API}/work-order/order/last-order-number`, {
+      headers: {
+        Authorization: `Bearer ${user.value?.token}`
+      }
+    }
   )
-  const lastOrderNumber = +response.split('-')[1]
+  const lastOrderNumber = +response.orderNumber.split('-')[1]
   form.value.orderNumber = `OT-${
     '0'.repeat(
       lastOrderNumber < 10

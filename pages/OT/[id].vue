@@ -69,7 +69,6 @@ const form = ref<OTForm>({
   priority: '',
   value: undefined,
 })
-
 watch(
   workOrder,
   (value) => {

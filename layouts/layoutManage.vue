@@ -32,9 +32,7 @@ const ROUTES = [
   },
   {
     title: 'Tablero',
-    to: '/OT/tablero',
     icon: IconLayoutKanban,
-
   }
 ]
 

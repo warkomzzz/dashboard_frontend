@@ -45,7 +45,7 @@ const filteredAsset = computed(() => {
 })
 
 const addAsset = () => {
-  assetAddMutation(form.value).then(() => {
+  assetAddMutation.mutateAsync(form.value).then(() => {
     router.push('/trazabilidad-y-gestion-activos')
   })
 }
