@@ -52,7 +52,7 @@ const updateAsset = (asset: IForm) => {
 
 <template>
   <FormAssetComponent
-    :id="$route.params.id"
+    :id="($route.params.id as string)"
     :asset="form"
     :edit="true"
     @asset="updateAsset"

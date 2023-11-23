@@ -1,29 +1,34 @@
 <script setup lang="ts">
-import { IconArrowBack } from '@tabler/icons-vue';
-import type { FormInstance, FormRules } from 'element-plus';
-import CardContainer from '@/components/shared/CardContainer.vue';
-import { useAuth } from '@/composables/useAuth';
-import BaseButton from '@/components/shared/BaseButton.vue';
-import InputComponent from '@/components/shared/InputComponent.vue';
+import { IconArrowBack } from '@tabler/icons-vue'
+import type { FormInstance, FormRules } from 'element-plus'
+import CardContainer from '@/components/shared/CardContainer.vue'
+import { useAuth } from '@/composables/useAuth'
+import BaseButton from '@/components/shared/BaseButton.vue'
+import InputComponent from '@/components/shared/InputComponent.vue'
 
 definePageMeta({
   middleware: ['authentication'],
-});
+})
 
+const { user, editUser } = useAuth()
 
-const { user, editUser } = useAuth();
-
-const cellphone = ref<number>(user.value.userData!.cellphone);
-const name = ref<string>(user.value.userData!.name);
-const username = ref<string>(user.value.userData!.username);
-const password = ref<string>('');
+const form = ref({
+  name: '',
+  username: '',
+  cellphone: 0,
+})
 
 watch(
-  () => password.value,
-  (value) => {
-    password.value = value.trim();
+  () => user.value,
+  () => {
+    form.value.name = user.value.userData.name
+    form.value.username = user.value?.userData.username
+    form.value.cellphone = user.value?.userData.cellphone
   },
-);
+  {
+    immediate: true,
+  },
+)
 
 const submitForm = () => {
       editUser({
@@ -49,16 +54,15 @@ const submitForm = () => {
         });
     }
 
-
-
 </script>
 
 <template>
   <div
-    class="h-auto min-h-[calc(100vh-154px)] relative flex flex-col justify-center items-center"
+    class="h-auto min-h-[calc(100vh-140px)] flex flex-col justify-between items-center"
   >
     <BaseButton
       class="ml-4 py-1 px-3 flex items-center w-fit my-4 sm:absolute sm:top-3 sm:left-3 self-start"
+
       @click="$router.back()"
     >
       <template #name>
@@ -130,5 +134,6 @@ const submitForm = () => {
         </BaseButton>
       </template>
     </CardContainer>
+    <div></div>
   </div>
 </template>

@@ -16,6 +16,7 @@ export interface UserData {
   control?: boolean;
   erp?: boolean;
   demo?: boolean;
+  erp?: boolean;
   name: string;
   email?: string;
   username: string;

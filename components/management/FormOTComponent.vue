@@ -138,7 +138,6 @@ onMounted(async () => {
             prop="value"
             name="label"
           />
-
         </section>
         <div class="flex gap-2 justify-end">
           <BaseButton

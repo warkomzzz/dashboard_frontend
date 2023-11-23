@@ -200,6 +200,7 @@ const donwloadFile = async (id: string, filename: string) => {
                       />
                       <span
                       class="hover:underline active:text-whiteContent dark:text-whiteContent/80 text-primary text-xs font-bold"
+
                         :class="loading ? 'hover:no-underline cursor-wait' : ''"
                       >
                         {{ file.filename }}
