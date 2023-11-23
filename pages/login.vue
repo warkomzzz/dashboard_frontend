@@ -4,7 +4,11 @@ import { useRouter } from 'vue-router';
 import CardContainer from '@/components/shared/CardContainer.vue';
 import config from '@/utils/config';
 import BaseButton from '@/components/shared/BaseButton.vue';
+import InputComponent from '@/components/shared/InputComponent.vue';
 import { Auth } from '@/interfaces/auth';
+import { IconUserCircle } from '@tabler/icons-vue';
+
+
 const route = useRoute();
 const router = useRouter();
 definePageMeta({
@@ -95,18 +99,26 @@ const login = async () => {
           <div
             class="flex flex-col justify-center items-center gap-4 px-12 py-6"
           >
-            <el-input
-              :id="'username'"
+            <InputComponent
+              id="username"
               v-model="credential.username"
               class="w-full"
               placeholder="Nombre de usuario"
+              type="text"
+              form-type="input"
+              required
+              :icon="IconUserCircle"
             />
-            <el-input
+            <InputComponent
               v-model="credential.password"
               type="password"
               class="w-full"
               placeholder="Contraseña"
               show-password
+              form-type="input"
+              required
+              id="password"
+              :icon="IconLock"
             />
             <BaseButton class="w-full py-3" type="submit" @click="login()">
               <template #name>

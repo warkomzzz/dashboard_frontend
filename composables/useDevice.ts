@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/vue-query';
 import { storeToRefs } from 'pinia';
 import { useAuth } from './useAuth';
-import type { Device } from '@/interfaces/device';
+import type { Device, Screen } from '@/interfaces/device';
 import { useDevicesStore } from '@/store/devices';
 
 const { user } = useAuth();
@@ -50,9 +50,9 @@ export const useDevice = () => {
     deviceSelected,
     screenSelected,
     screenName,
-    getSelectedScreen(screen) {
-      const currentScreen = screens.value.find((s) => s.name === screen);
-      store.setScreenSelected(currentScreen);
+    getSelectedScreen(screen: string) {
+      const currentScreen = screens.value?.find((s) => s.name === screen);
+      store.setScreenSelected(currentScreen as Screen);
     },
   };
 };

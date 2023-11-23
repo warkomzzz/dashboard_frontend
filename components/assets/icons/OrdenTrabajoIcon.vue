@@ -1,10 +1,6 @@
 <template>
   <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
-  <svg
-    id="clipboard"
-    viewBox="-8 0 60 60"
-    xmlns="http://www.w3.org/2000/svg"
-  >
+  <svg id="clipboard" viewBox="-8 0 60 60" xmlns="http://www.w3.org/2000/svg">
     <path
       id="clipboard-2"
       class="dark:fill-white fill-darkCard"

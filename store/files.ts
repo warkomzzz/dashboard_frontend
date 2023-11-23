@@ -51,6 +51,6 @@ export const useFileStore = defineStore('files', () => {
 
     setOT(newOT: File[]) {
       OT.value = newOT;
-    }
+    },
   };
 });

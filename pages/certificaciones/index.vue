@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { useCertification } from '@/composables/useCertification';
+import { useFile } from '@/composables/useFile';
 
 definePageMeta({
   middleware: ['authentication'],
@@ -20,7 +20,7 @@ useHead({
   ],
 });
 
-const { certifications, isLoading } = useCertification();
+const { certifications } = useFile();
 </script>
 
 <template>

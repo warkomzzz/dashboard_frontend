@@ -2,7 +2,7 @@
   <aside
     class="bg-darkCard w-56 fixed inset-0 z-[9999] my-2 ml-4 h-[calc(100vh-16px)] rounded-xl transition-transform duration-300 xl:translate-x-0 bg-[url('@/components/assets/img/logo_ingelsa_Mesa_de_trabajo_1_copia_2_td7wui.svg')] bg-no-repeat bg-[length:300px] bg-[bottom_5rem_right_7rem]"
     :class="[
-      style[mobilePosition],
+      style[props.mobilePosition],
       state.open ? 'translate-x-0' : '-translate-x-80',
     ]"
   >
@@ -18,18 +18,10 @@
       </div>
       <div class="ml-3 mr-3 border-b-2"></div>
       <ul class="mt-5 block list-none">
-        <sidenav-items />
+        <sidenav-items :routes="props.routes" />
       </ul>
       <div class="self-center absolute bottom-9">
-        <el-switch
-          v-model:model-value="theme"
-          :active-icon="Moon"
-          border-color="white"
-          size="large"
-          :inactive-icon="Sunny"
-          inline-prompt
-          style="--el-switch-on-color: #000; --el-switch-off-color: none"
-        />
+        <SwitchComponent v-model="theme" :dark-mode="true" @update:model-value="!theme" :icon-on="IconMoonFilled" :icon-off="IconSunFilled"/>
       </div>
       <span
         class="absolute bottom-0 right-11 mb-3 text-xs text-whiteContent/70"
@@ -40,26 +32,30 @@
   </aside>
 </template>
 
-<script setup>
-import { Sunny, Moon } from '@element-plus/icons-vue';
+<script setup lang="ts">
 import sidenavItems from '~/components/iot/Sidebar/SideItems.vue';
 import { useDevice } from '@/composables/useDevice';
+import SwitchComponent from '@/components/shared/SwitchComponent.vue';
+import { IconMoonFilled, IconSunFilled } from '@tabler/icons-vue';
 
-const props = defineProps({
-  mobilePosition: {
-    type: String,
-    default: '',
-  },
-});
+interface Props {
+  mobilePosition: string;
+  routes: {
+    title: string;
+    to: string;
+  }[];
+}
+
+const props = defineProps<Props>();
 
 const { deviceSelected } = useDevice();
-const { mobilePosition } = ref(props);
 const state = inject('state');
 const style = {
   left: 'left-0',
   right: 'right-0',
 };
 const theme = useDark();
+
 </script>
 
 <style scoped>

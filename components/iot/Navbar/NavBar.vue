@@ -4,6 +4,7 @@ import { useDevice } from '@/composables/useDevice';
 import { useHoursStore } from '@/store/hours';
 import BaseButton from '@/components/shared/BaseButton.vue';
 import NotificationList from '@/components/shared/notification/NotificationList.vue';
+import SelectComponent from '~~/components/shared/SelectComponent.vue';
 
 import { HOURS } from '@/utils/constant';
 import MenuIcon from '@/components/assets/icons/MenuIcon.vue';
@@ -90,33 +91,29 @@ const toggle = inject<any>('toggle');
         >
           {{ deviceSelected?.client?.plants[0].name.toUpperCase() }}
         </h1>
-        <el-select
-          v-if="screens?.length > 1 && $route.fullPath === '/iot'"
+        <SelectComponent
+        v-if=" screens && screens.length > 1 && $route.fullPath === '/iot'"
+          :options="screens ?? []"
           v-model="screenName"
+          name="name"
+          prop="name"
+          size="sm"
           placeholder="Seleccione Pantalla"
           class="xl:w-[400px]"
-          @change="getSelectedScreen(screenName)"
-        >
-          <el-option
-            v-for="item in screens"
-            :key="item.name"
-            :label="item.name"
-            :value="item.name"
-          />
-        </el-select>
-        <el-select
+          @update:model-value="getSelectedScreen(screenName!)"
+        />
+        <SelectComponent
           v-if="$route.fullPath === '/iot'"
           v-model="hourValue"
+          name="label"
+          :options="HOURS"
+          placeholder="Seleccione Horas"
+          prop="value"
           class="w-[150px]"
-          @change="useHoursStore().setHour(hourValue)"
-        >
-          <el-option
-            v-for="item in HOURS"
-            :key="item.value"
-            :label="item.label"
-            :value="item.value"
-          />
-        </el-select>
+          size="sm"
+          @update:model-value="useHoursStore().setHour(hourValue)"
+
+        />
         <NotificationList
           color-icon="dark:text-whiteContent text-darkContent"
           :width="width"

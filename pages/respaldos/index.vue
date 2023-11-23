@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { useRespaldo } from '@/composables/useRespaldo';
+import { useFile } from '@/composables/useFile';
 
 definePageMeta({
   middleware: ['authentication'],
@@ -17,7 +17,7 @@ useHead({
   ],
 });
 
-const { respaldos, isLoading } = useRespaldo();
+const { respaldos } = useFile();
 </script>
 
 <template>

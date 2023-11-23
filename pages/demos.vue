@@ -4,7 +4,7 @@ import BaseButton from '~~/components/shared/BaseButton.vue';
 import CardContainer from '~~/components/shared/CardContainer.vue';
 definePageMeta(
   {
-    middleware: ['authentication'],
+    middleware: ['authentication', 'demo'],
   }
 )
 
@@ -47,7 +47,6 @@ const switchPlant = async (plantId: string) => {
     <div class="flex gap-2">
       <BaseButton
         class="ml-4 my-4 py-1 px-3 flex items-center"
-        color="blue"
         @click="$router.back()"
       >
         <template #name>

@@ -4,8 +4,9 @@ import CardContainer from '@/components/shared/CardContainer.vue';
 import BaseButton from '@/components/shared/BaseButton.vue';
 import {} from '@/composables/useAuth';
 import { File } from '@/interfaces/files';
+import InputComponent from '@/components/shared/InputComponent.vue';
 
-const { fileDownloadMutation, files } = useFile();
+const { fileDownloadMutation } = useFile();
 const search = ref('');
 const loading = ref(false);
 let timeout: any;
@@ -78,16 +79,19 @@ const donwloadFile = async (id: string, filename: string) => {
   </BaseButton>
   <SharedModalComponent :is-open="isOpen" :close-modal="closeModal">
     <template #main>
-      <CardContainer>
+      <CardContainer title="Busqueda de archivos">
         <template #main>
-          <el-input
+          <InputComponent
             v-model="search"
+            id="search"
             class="w-full"
+            type="text"
+            form-type="input"
             placeholder="Escriba el nombre del archivo a buscar"
-            :prefix-icon="IconSearch"
+            :icon="IconSearch"
             @input="searchFiles"
           />
-          <div class="mt-4">
+          <div v-if="fileSearched?.length > 0" class="mt-4">
             <ul class="grid grid-cols-1 gap-4">
               <li
                 v-for="item in fileSearched"

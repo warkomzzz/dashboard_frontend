@@ -5,8 +5,8 @@ import { useAuthStore } from '@/store/auth';
 interface credential {
   name: string;
   username: string;
-  password: string;
-  cellphone: number;
+  password?: string;
+  cellphone?: number;
 }
 
 export const useAuth = () => {

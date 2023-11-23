@@ -72,11 +72,10 @@ const donwloadFile = async (id: string, filename: string) => {
 </script>
 
 <template>
-  <div class="min-h-[calc(100vh-154px)] h-auto pb-4">
+  <div class="min-h-[calc(100vh-140px)] h-auto pb-4">
     <div class="flex gap-2">
       <BaseButton
         class="ml-4 my-4 py-1 px-3 flex items-center"
-        color="blue"
         @click="$router.back()"
       >
         <template #name>
@@ -87,14 +86,16 @@ const donwloadFile = async (id: string, filename: string) => {
     </div>
     <CardContainer class="w-[80%] mx-auto py-3 px-4" :title="props.title">
       <template #main>
-        <div v-if="props.files?.length > 0">
+        <div v-if="props.files && props.files?.length > 0">
           <Disclosure
             v-for="(category, idx) in categories"
             :key="category"
             v-slot="{ open }"
+            as="div"
+            class="my-2"
           >
             <DisclosureButton
-              class="flex w-full justify-between border-b-[#9ca3af] border-b-[1px] px-4 py-5 text-left text-sm font-medium text-[#9ca3af] dark:hover:bg-[#1f2937] hover:bg-gray-300 focus:outline-none focus-visible:ring focus-visible:ring-opacity-75"
+              class="flex w-full justify-between rounded-lg bg-whiteContent dark:bg-darkContent px-4 py-2 text-left text-sm font-medium text-primary dark:text-whiteContent hover:bg-whiteContent/70 focus:outline-none focus-visible:ring focus-visible:ring-purple-500/75"
             >
               <span>{{ category }}</span>
               <IconChevronDown
@@ -109,7 +110,7 @@ const donwloadFile = async (id: string, filename: string) => {
                 v-slot="{ open }"
               >
                 <DisclosureButton
-                  class="flex w-full justify-between border-b-[#9ca3af] border-b-[1px] px-4 py-4 text-left text-sm font-medium text-[#9ca3af] dark:hover:bg-[#1f2937] hover:bg-gray-200 focus:outline-none focus-visible:ring focus-visible:ring-opacity-75"
+                  class="flex w-full justify-between rounded-lg rounded-b-none border-b-[#9ca3af] border-b-[1px] px-4 py-2 text-left text-sm font-medium text-[#9ca3af] dark:hover:bg-[#1f2937] hover:bg-gray-200 focus:outline-none focus-visible:ring focus-visible:ring-opacity-75"
                 >
                   <span class="ml-3">{{ item }}</span>
                   <IconChevronDown
@@ -119,12 +120,12 @@ const donwloadFile = async (id: string, filename: string) => {
                 </DisclosureButton>
                 <DisclosurePanel
                   as="ul"
-                  class="py-3 border-b-[#9ca3af] border-b-[1px]"
+                  class="px-4 pb-2 pt-4 text-sm"
                 >
                   <li
                     v-for="file in subCategoryFilter(idx, index)"
                     :key="file._id"
-                    class="pl-8 text-ellipsis overflow-clip"
+                    class="pl-8 text-ellipsis overflow-clip mb-1"
                   >
                     <button
                       class="flex text-start items-center"
@@ -135,7 +136,7 @@ const donwloadFile = async (id: string, filename: string) => {
                         v-if="file.filename.includes('pdf')"
                         src="@/static/img/pdf.svg"
                         class="mr-1"
-                        width="18"
+                        width="20"
                         alt="PDF"
                       />
                       <img
@@ -145,60 +146,60 @@ const donwloadFile = async (id: string, filename: string) => {
                         "
                         src="@/static/img/excel.svg"
                         class="mr-1"
-                        width="18"
+                        width="20"
                         alt="Excel"
                       />
                       <img
                         v-else-if="file.filename.includes('csv')"
                         src="@/static/img/csv.svg"
                         class="mr-1"
-                        width="18"
+                        width="20"
                         alt="CSV"
                       />
                       <img
                         v-else-if="file.filename.includes('txt')"
                         src="@/static/img/txt.svg"
                         class="mr-1"
-                        width="18"
+                        width="20"
                         alt="TXT"
                       />
                       <img
                         v-else-if="file.filename.includes('docx')"
                         src="@/static/img/word.svg"
                         class="mr-1"
-                        width="18"
+                        width="20"
                         alt="Word"
                       />
                       <img
                         v-else-if="file.filename.includes('exe')"
                         src="@/static/img/exe.svg"
                         class="mr-1"
-                        width="18"
+                        width="20"
                         alt="EXE"
                       />
                       <img
                         v-else-if="file.filename.includes('xml')"
                         src="@/static/img/xml.svg"
                         class="mr-1"
-                        width="18"
+                        width="20"
                         alt="XML"
                       />
                       <img
                         v-else-if="file.filename.includes('ppt')"
                         src="@/static/img/ppt.svg"
                         class="mr-1"
-                        width="18"
+                        width="20"
                         alt="PPT"
                       />
                       <img
                         v-else
                         src="@/static/img/unknow.svg"
                         class="mr-1"
-                        width="18"
+                        width="20"
                         alt="Unknown"
                       />
                       <span
-                        class="hover:underline active:text-whiteContent dark:text-whiteContent/80 text-primary text-xs"
+                        class="hover:underline active:text-whiteContent dark:text-whiteContent/80 text-primary text-xs font-bold"
                         :class="loading ? 'hover:no-underline cursor-wait' : ''"
                       >
                         {{ file.filename }}

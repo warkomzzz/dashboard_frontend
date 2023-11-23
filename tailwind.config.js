@@ -8,6 +8,7 @@ module.exports = {
     './plugins/**/*.{js,ts}',
     './nuxt.config.{js,ts}',
     './app.vue',
+    './node_modules/flowbite/**/*.{js,ts}'
   ],
   theme: {
     extend: {
@@ -69,5 +70,6 @@ module.exports = {
     // Or with a custom prefix:
     // eslint-disable-next-line @typescript-eslint/no-var-requires
     require('@headlessui/tailwindcss')({ prefix: 'ui' }),
+    require('flowbite/plugin')
   ],
 };

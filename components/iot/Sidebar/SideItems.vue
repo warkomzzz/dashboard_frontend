@@ -1,30 +1,28 @@
 <template>
   <ul>
-    <a href="/">
-      <sidenav-item title="Inicio">
-        <IconHome />
-      </sidenav-item>
-    </a>
-    <sidenav-item title="Dashboard" to="/iot">
-      <IconDashboard />
-    </sidenav-item>
-    <sidenav-item title="Reportes" to="/iot/reportes">
-      <IconDatabase />
-    </sidenav-item>
-    <sidenav-item title="Contacto/Ticket" to="/contacto">
-      <IconBrandTelegram />
+    <sidenav-item
+      v-for="route in props.routes"
+      :key="route.title"
+      :title="route.title"
+      :to="route.to"
+    >
+      <component :is="route.icon" class="w-5 h-5" />
     </sidenav-item>
   </ul>
 </template>
 
-<script setup>
-import {
-  IconDashboard,
-  IconDatabase,
-  IconHome,
-  IconBrandTelegram,
-} from '@tabler/icons-vue';
-import sidenavItem from '~/components/iot/Sidebar/SideItem.vue';
+<script setup lang="ts">
+import sidenavItem from '~/components/iot/Sidebar/SideItem.vue'
+
+interface Props {
+  routes: {
+    title: string
+    to: string
+    icon: any
+  }[]
+}
+
+const props = defineProps<Props>()
 </script>
 
 <style></style>
