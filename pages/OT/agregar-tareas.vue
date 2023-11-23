@@ -18,9 +18,9 @@ const form = ref<TaskForm>({
   assetId: '',
   description: '',
   userId: '',
-  status: TaskStatus.Open,
-  priority: TaskPriority.Low,
-  type: TaskType.Inspection,
+  status: '',
+  priority: '',
+  type: '',
 })
 
 const { workOrders } = useWorkOrders()

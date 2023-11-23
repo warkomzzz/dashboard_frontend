@@ -24,9 +24,9 @@ export interface TaskForm {
   assetId: string
   description: string
   userId: string
-  status: TaskStatus
-  priority: TaskPriority
-  type: TaskType
+  status: TaskStatus | ''
+  priority: TaskPriority | ''
+  type: TaskType | ''
 }
 
 export interface Task {
