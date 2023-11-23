@@ -10,17 +10,6 @@ definePageMeta({
   middleware: ['authentication'],
 });
 
-useHead({
-  title: 'Editar Usuario',
-  meta: [
-    {
-      name: 'description',
-      content:
-        'En esta seccion podrá editar la informacion personal de su cuenta de usuario',
-    },
-    { name: 'keywords', content: 'Editar Usuario, IoT, ingelsa chile' },
-  ],
-});
 
 const { user, editUser } = useAuth();
 
@@ -36,10 +25,7 @@ watch(
   },
 );
 
-const submitForm = async (formEl: FormInstance | undefined) => {
-  if (!formEl) return;
-  await formEl.validate((valid) => {
-    if (valid) {
+const submitForm = () => {
       editUser({
         name: name.value,
         username: username.value,
@@ -61,61 +47,10 @@ const submitForm = async (formEl: FormInstance | undefined) => {
             type: 'error',
           });
         });
-    } else {
-      ElNotification({
-        title: 'Error',
-        message: 'Error al actualizar los datos de usuarios',
-        type: 'error',
-      });
     }
-  });
-};
 
-const ruleFormRef = ref<FormInstance>();
 
-const rules = reactive<FormRules>({
-  name: [
-    {
-      required: true,
-      message: 'Por favor, ingrese un nombre',
-      trigger: 'blur',
-    },
-    {
-      min: 3,
-      max: 50,
-      message: 'La longitud del nombre debe ser entre 3 a 10 caracteres',
-      trigger: 'blur',
-    },
-  ],
-  username: [
-    {
-      required: true,
-      message: 'Por favor, ingrese un nombre de usuario',
-      trigger: 'blur',
-    },
-    {
-      min: 3,
-      max: 10,
-      message: 'La longitud del nombre debe ser entre 3 a 10 caracteres',
-      trigger: 'blur',
-    },
-  ],
-  cellphone: [
-    {
-      required: false,
-      message: 'Por favor, ingrese un numero de telefono',
-      trigger: 'blur',
-    },
-  ],
-  password: [
-    {
-      min: 6,
-      max: 20,
-      message: 'La longitud de la contraseña debe ser entre 6 a 20 caracteres',
-      trigger: 'blur',
-    },
-  ],
-});
+
 </script>
 
 <template>
@@ -124,7 +59,6 @@ const rules = reactive<FormRules>({
   >
     <BaseButton
       class="ml-4 py-1 px-3 flex items-center w-fit my-4 sm:absolute sm:top-3 sm:left-3 self-start"
-      color="blue"
       @click="$router.back()"
     >
       <template #name>
@@ -133,7 +67,7 @@ const rules = reactive<FormRules>({
       </template>
     </BaseButton>
     <CardContainer
-      class="w-[80%] my-4 flex flex-col items-center"
+      class="w-[80%] my-4"
       title="Editar Información"
     >
       <template #main>
@@ -143,53 +77,54 @@ const rules = reactive<FormRules>({
           :rules="rules"
           label-width="120px"
           label-position="top"
-          class="demo-ruleForm w-full flex gap-5 flex-wrap justify-center items-center"
+          class="grid grid-cols-none grid-flow-row lg:grid-cols-2 gap-4"
           status-icon
         >
-          <el-form-item label="Nombre" prop="name" class="md:w-[48%]">
             <InputComponent
               id="name"
               v-model="name"
               label="Nombre"
               placeholder="Ingrese el nombre de usuario"
+              :required="true"
+              form-type="input"
+              type="text"
             />
-          </el-form-item>
-          <el-form-item
-            label="Nombre de usuario"
-            prop="username"
-            class="md:w-[48%]"
-          >
             <InputComponent
               id="username"
               v-model="username"
               input-type="username"
               label="Nombre de Usuario"
               placeholder="Ingrese su nombre de usuario"
+              :required="true"
+              form-type="input"
+              type="text"
             />
-          </el-form-item>
-          <el-form-item label="Celular" prop="cellphone" class="md:w-[48%]">
+
             <InputComponent
               id="cellphone"
               v-model="cellphone"
               type="number"
               label="Telefono"
               placeholder="Ingrese un numero de telefono"
+              :required="false"
+              form-type="input"
+
             />
-          </el-form-item>
-          <el-form-item label="Contraseña" prop="password" class="md:w-[48%]">
             <InputComponent
               id="password"
               v-model="password"
-              input-type="password"
+              type="password"
               label="Contraseña"
               placeholder="Ingrese una contraseña"
-              show-password
+              :required="false"
+              form-type="input"
+
             />
-          </el-form-item>
         </el-form>
+
         <BaseButton
-          class="max-w-md py-2 px-3 mt-6"
-          @click="submitForm(ruleFormRef)"
+          class="max-w-md mx-auto mt-6"
+          @click="submitForm()"
         >
           <template #name> Editar Usuario </template>
         </BaseButton>

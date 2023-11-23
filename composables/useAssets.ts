@@ -57,7 +57,7 @@ export const useAssets = () => {
         exact: false,
       });
 
-      queryClient.setQueryData(['assets', asset._id], asset);
+      queryClient.setQueryData(['asset', asset._id], asset);
     },
   });
 
@@ -85,7 +85,7 @@ export const useAssets = () => {
   return {
     assets,
     isLoading,
-    assetAddMutation: assetAddMutation.mutateAsync,
+    assetAddMutation,
     deleteAssetMutation: deleteAssetMutation.mutateAsync,
   };
 };
