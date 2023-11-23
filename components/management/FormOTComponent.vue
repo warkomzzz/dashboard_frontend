@@ -58,8 +58,8 @@ const getLastOrderNumber = async () => {
       }
     }
   )
-  const lastOrderNumber = +response.orderNumber.split('-')[1]
   if (!response.orderNumber) return (form.value.orderNumber = 'OT-0001')
+  const lastOrderNumber = +response.orderNumber.split('-')[1]
   form.value.orderNumber = `OT-${
     '0'.repeat(
       lastOrderNumber < 10
