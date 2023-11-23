@@ -6,7 +6,7 @@ interface Props {
   id: string
   placeholder: string
   required: boolean
-  modelValue: string
+  modelValue: any
   label?: string
   formType: 'input' | 'select' | 'textarea'
   icon?: any
