@@ -1,28 +1,26 @@
 <script lang="ts" setup>
-import { useRouter } from 'vue-router';
-import { IconPlus } from '@tabler/icons-vue';
-import { useWorkOrders } from '@/composables/useWorkOrders';
-import CardContainer from '../../components/shared/CardContainer.vue';
-import BaseButton from '@/components/shared/BaseButton.vue';
-import TableComponent from '~~/components/shared/TableComponent.vue';
+import { useRouter } from 'vue-router'
+import { IconPlus } from '@tabler/icons-vue'
+import { useWorkOrders } from '@/composables/useWorkOrders'
+import { BaseButton, CardContainer, TableComponent } from '@/components/shared'
 
 definePageMeta({
   middleware: ['authentication', 'erp'],
   layout: 'layout-manage',
-});
+})
 
 interface OrderWork {
-  _id: string;
-  orderNumber: string;
-  assignedTo: string;
-  assignedBy: string;
-  status: string;
-  createdAt: string;
-  updatedAt: string;
+  _id: string
+  orderNumber: string
+  assignedTo: string
+  assignedBy: string
+  status: string
+  createdAt: string
+  updatedAt: string
 }
 
-const router = useRouter();
-const { workOrders, isLoading } = useWorkOrders();
+const router = useRouter()
+const { workOrders, isLoading } = useWorkOrders()
 
 const headers = [
   'Numero de Orden',
@@ -31,7 +29,7 @@ const headers = [
   'Estado',
   'Fecha de Creacion',
   'Fecha de Actualizacion',
-];
+]
 
 const keys = [
   'orderNumber',
@@ -40,29 +38,31 @@ const keys = [
   'status',
   'createdAt',
   'updatedAt',
-];
+]
 
-const workOrderArray = ref<OrderWork[]>();
+const workOrderArray = ref<OrderWork[]>()
 
-watch(() => workOrders.value, () => {
-  workOrderArray.value = workOrders.value?.map((workOrder) => {
-    return {
-      ...workOrder,
-      createdAt:new Intl.DateTimeFormat('es-CL', {
-        dateStyle: 'medium',
-        timeStyle: 'medium',
-      }).format(new Date(workOrder.createdAt)),
-      updatedAt: new Intl.DateTimeFormat('es-CL', {
-        dateStyle: 'medium',
-        timeStyle: 'medium',
-      }).format(new Date(workOrder.updatedAt)),
-      assignedBy: workOrder.assignedBy?.name,
-      assignedTo: workOrder.assignedTo?.name,
-    };
-  });
-}, { immediate: true });
-
-
+watch(
+  () => workOrders.value,
+  () => {
+    workOrderArray.value = workOrders.value?.map((workOrder) => {
+      return {
+        ...workOrder,
+        createdAt: new Intl.DateTimeFormat('es-CL', {
+          dateStyle: 'medium',
+          timeStyle: 'medium',
+        }).format(new Date(workOrder.createdAt)),
+        updatedAt: new Intl.DateTimeFormat('es-CL', {
+          dateStyle: 'medium',
+          timeStyle: 'medium',
+        }).format(new Date(workOrder.updatedAt)),
+        assignedBy: workOrder.assignedBy?.name,
+        assignedTo: workOrder.assignedTo?.name,
+      }
+    })
+  },
+  { immediate: true },
+)
 </script>
 
 <template>
@@ -81,7 +81,11 @@ watch(() => workOrders.value, () => {
     </div>
     <CardContainer class="m-2" title="Lista de Ordenes">
       <template #main>
-        <TableComponent :columns="headers" :data="workOrderArray ?? []" :keys="keys">
+        <TableComponent
+          :columns="headers"
+          :data="workOrderArray ?? []"
+          :keys="keys"
+        >
           <template #th>
             <th>Acción</th>
           </template>

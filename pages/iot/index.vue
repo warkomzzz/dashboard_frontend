@@ -208,7 +208,7 @@ const fixWidget = (widget: WidgetElement) => {
             widget.widget === 'multinumberchart'
               ? 'col-span-4 sm:col-span-6 xl:col-span-4 row-span-3'
               : widget.widget === 'gauge' || widget.widget === 'level'
-              ? 'col-span-4 sm:col-span-4  xl:col-span-3 row-span-2'
+              ? 'col-span-4 sm:col-span-6  xl:col-span-4 row-span-2'
               : widget.widget === 'button' ||
                 widget.widget === 'value' ||
                 widget.widget === 'indicator' ||

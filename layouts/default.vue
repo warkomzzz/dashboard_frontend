@@ -4,6 +4,9 @@ import 'element-plus/theme-chalk/dark/css-vars.css';
 import { useGlobal } from '@/composables/useGlobal';
 import { useSocket } from '@/composables/useSocket';
 import NavBar from '@/components/NavBar.vue';
+import DialogComponent from '@/components/shared/DialogComponent.vue';
+import { usePermissionStore } from '../store/permission';
+import { storeToRefs } from 'pinia';
 
 const { socket } = useSocket();
 
@@ -17,6 +20,9 @@ useHead({
 
 useGlobal();
 
+const store = usePermissionStore()
+const { permission } = storeToRefs(store)
+
 onUnmounted(() => {
   socket.disconnect();
 });
@@ -27,8 +33,11 @@ onUnmounted(() => {
     <div
       class="h-auto flex flex-col justify-between bg-whiteContent dark:bg-darkContent"
     >
+      <DialogComponent title="No tienes permisos para acceder a esta página." message="Contáctanos para obtener acceso" :is-open="!permission"/>
       <NavBar />
-      <slot />
+      <div class="min-h-[calc(100vh-(81px+57px))] h-auto px-4">
+        <slot />
+      </div>
       <footer class="h-auto w-full">
         <hr
           class="mb-4 border-b-1 border-darkContent dark:border-whiteContent"

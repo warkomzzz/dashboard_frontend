@@ -123,7 +123,7 @@ const resetForm = (formEl: FormInstance | undefined) => {
 
 <template>
   <div
-    class="my-4 h-auto min-h-[calc(100vh-160px)] flex flex-col gap-10 justify-between items-center px-4"
+    class="flex flex-col gap-10 justify-between items-center p-4"
   >
     <BaseButton class="flex items-center self-start" @click="$router.back()">
       <template #name>
@@ -221,8 +221,8 @@ const resetForm = (formEl: FormInstance | undefined) => {
                 <component :is="item.icon" class="w-6 h-6" color="#FFF" />
               </header>
               <main>
-                <h4 class="font-bold text-center">{{ item.title }}</h4>
-                <p class="text-sm text-center text-gray-500">
+                <h4 class="font-bold text-center text-primary dark:text-whiteContent">{{ item.title }}</h4>
+                <p class="text-sm text-center dark:text-whiteContent/80 text-primary/80">
                   {{ item.content }}
                 </p>
               </main>

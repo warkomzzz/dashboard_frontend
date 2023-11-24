@@ -8,6 +8,7 @@ import DataTable from '@/components/iot/DataTable.vue'
 import CardContainer from '@/components/shared/CardContainer.vue'
 import BaseButton from '@/components/shared/BaseButton.vue'
 import SelectComponent from '~~/components/shared/SelectComponent.vue'
+import TableComponent from '~~/components/shared/table/TableComponent.vue'
 
 definePageMeta({
   layout: 'iot',
@@ -86,27 +87,21 @@ const configs = computed(() => {
 })
 
 const COLUMNS = [
-  {
-    label: 'ID',
-    prop: 'dId',
-  },
-  {
-    label: 'Nombre',
-    prop: 'variableFullName',
-  },
-  {
-    label: 'Valor',
-    prop: 'value',
-  },
-  {
-    label: 'Unidad',
-    prop: 'unit',
-  },
-  {
-    label: 'Fecha',
-    prop: 'time',
-  },
+  'ID',
+  'Nombre de variable',
+  'Valor',
+  'Unidad',
+  'Fecha',
 ]
+
+const KEYS = [
+  'dId',
+  'variableFullName',
+  'value',
+  'unit',
+  'time',
+]
+
 </script>
 
 <template>
@@ -163,7 +158,8 @@ const COLUMNS = [
           <LineChart :config="configs" :datas="data.datas" class="h-[450px]" />
         </template>
       </CardContainer>
-      <DataTable :columns="COLUMNS" :table-average="data.tableAverage" />
+      <TableComponent :data="data.tableAverage" :columns="COLUMNS" :keys="KEYS" :pagination="true" />
+      <!-- <DataTable :columns="COLUMNS" :table-average="data.tableAverage" /> -->
     </div>
   </div>
 </template>

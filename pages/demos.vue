@@ -43,10 +43,10 @@ const switchPlant = async (plantId: string) => {
 </script>
 
 <template>
-  <div class="min-h-[calc(100vh-154px)] h-auto pb-4 flex flex-col justify-between">
+  <div class="flex flex-col justify-between">
     <div class="flex gap-2">
       <BaseButton
-        class="ml-4 my-4 py-1 px-3 flex items-center"
+        class="my-4 py-1 px-3 flex items-center"
         @click="$router.back()"
       >
         <template #name>

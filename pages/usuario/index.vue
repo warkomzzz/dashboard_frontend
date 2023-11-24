@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { IconArrowBack } from '@tabler/icons-vue'
-import type { FormInstance, FormRules } from 'element-plus'
 import CardContainer from '@/components/shared/CardContainer.vue'
 import { useAuth } from '@/composables/useAuth'
 import BaseButton from '@/components/shared/BaseButton.vue'

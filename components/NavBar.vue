@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { IconUserCircle } from '@tabler/icons-vue';
-import { Sunny, Moon, ArrowDown } from '@element-plus/icons-vue';
 import NotificationList from '@/components/shared/notification/NotificationList.vue';
 import MenuIcon from '@/components/assets/icons/MenuIcon.vue';
 import SwitchComponent from './shared/SwitchComponent.vue';
@@ -8,6 +7,9 @@ import { IconSunFilled } from '@tabler/icons-vue';
 import { IconMoonFilled } from '@tabler/icons-vue';
 import DropdownComponent from './shared/DropdownComponent.vue';
 import { IconLogout } from '@tabler/icons-vue';
+import DialogComponent from '@/components/shared/DialogComponent.vue';
+import { usePermissionStore } from '../store/permission';
+import { storeToRefs } from 'pinia';
 
 const theme = useDark();
 const { user } = useAuth();
@@ -15,6 +17,8 @@ const menu = ref(false);
 
 const width = ref(window.innerWidth);
 const height = ref(window.innerHeight);
+
+const store = usePermissionStore();
 
 const updateDimensions = () => {
   width.value = window.innerWidth;
@@ -99,7 +103,6 @@ const logout = () => {
         ]"
         :title="user.userData.name"
       />
-
       <SwitchComponent v-if="width > 1024" v-model="theme" :dark-mode="true" @update:model-value="!theme" :icon-on="IconMoonFilled" :icon-off="IconSunFilled"/>
       <NotificationList color-icon="text-whiteContent" :width="width" />
 
