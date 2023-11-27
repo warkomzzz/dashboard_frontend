@@ -1,5 +1,5 @@
 <template>
-  <TransitionRoot appear :show="!permission" as="template">
+  <TransitionRoot appear :show="props.isOpen" as="template">
     <Dialog as="div" @close="closeModal" class="relative z-10">
       <TransitionChild
         as="template"
@@ -27,24 +27,26 @@
             leave-to="opacity-0 scale-95"
           >
             <DialogPanel
-              class="w-full flex gap-3 max-w-md transform overflow-hidden rounded-2xl bg-white p-6 text-left align-middle shadow-xl transition-all"
+              class="w-full max-w-md transform overflow-hidden rounded-2xl bg-white dark:bg-darkCard p-6 text-left align-middle shadow-xl transition-all"
             >
-              <IconAlertCircleFilled class="w-8 h-8 text-orange-400" />
-              <div>
-                <DialogTitle
-                  as="h3"
-                  class="text-lg font-medium leading-6 text-gray-900"
-                >
-                  {{ props.title }}
-                </DialogTitle>
-                <div class="mt-2">
-                  <p class="text-sm text-gray-500">
-                    {{ props.message }}
-                  </p>
-              </div>
+              <div class="flex gap-3">
+                <IconAlertCircleFilled class="w-8 h-8 text-orange-400" />
+                <div>
+                  <DialogTitle
+                    as="h3"
+                    class="text-lg font-medium leading-6 text-primary dark:text-whiteContent"
+                  >
+                    {{ props.title }}
+                  </DialogTitle>
+                  <div class="mt-2">
+                    <p class="text-sm text-primary">
+                      {{ props.message }}
+                    </p>
+                </div>
+                </div>
               </div>
 
-              <div class="mt-4">
+              <div class="mt-4 flex gap-2 justify-end">
                 <slot name="button" />
               </div>
             </DialogPanel>
@@ -64,8 +66,6 @@ import {
   DialogTitle,
 } from '@headlessui/vue'
 import { IconAlertCircleFilled } from '@tabler/icons-vue'
-import { storeToRefs } from 'pinia'
-import { usePermissionStore } from '~~/store/permission'
 
 interface Props {
   title: string
@@ -73,12 +73,14 @@ interface Props {
   isOpen: boolean
 }
 
-const props = defineProps<Props>()
+interface Emits {
+  (event: 'update:isOpen', value: boolean): boolean
+}
 
-const store = usePermissionStore()
-const { permission } = storeToRefs(store)
+const props = defineProps<Props>()
+const emit = defineEmits<Emits>()
 
 function closeModal() {
-  store.setPermission(true)
+  emit('update:isOpen', false)
 }
 </script>

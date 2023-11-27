@@ -1,20 +1,17 @@
 <script setup lang="ts">
-import { IconLock } from '@tabler/icons-vue';
-import { useRouter } from 'vue-router';
-import CardContainer from '@/components/shared/CardContainer.vue';
-import config from '@/utils/config';
-import BaseButton from '@/components/shared/BaseButton.vue';
-import InputComponent from '@/components/shared/InputComponent.vue';
-import { Auth } from '@/interfaces/auth';
-import { IconUserCircle } from '@tabler/icons-vue';
+import { IconLock, IconUserCircle } from '@tabler/icons-vue'
+import { useRouter } from 'vue-router'
+import { CardContainer, BaseButton, InputComponent } from '@/components/shared'
+import config from '@/utils/config'
+import { Auth } from '@/interfaces/auth'
 
-
-const route = useRoute();
-const router = useRouter();
+const { $toast } = useNuxtApp()
+const route = useRoute()
+const router = useRouter()
 definePageMeta({
   layout: 'auth',
   middleware: ['not-authentication'],
-});
+})
 
 useHead({
   title: 'Inicio de sesión',
@@ -29,25 +26,25 @@ useHead({
       href: `${useRuntimeConfig().siteUrl}${route.fullPath}`,
     },
   ],
-});
+})
 
 const credential = reactive({
   username: '',
   password: '',
-});
+})
 
 watch(
   () => credential.username,
   (value) => {
-    credential.username = value.trim();
+    credential.username = value.trim()
   },
-);
+)
 watch(
   () => credential.password,
   (value) => {
-    credential.password = value.trim();
+    credential.password = value.trim()
   },
-);
+)
 const login = async () => {
   try {
     const res = await $fetch<Auth>(`${config.BASE_URL_API}/auth/login`, {
@@ -56,29 +53,67 @@ const login = async () => {
         username: credential.username.toLowerCase(),
         password: credential.password,
       },
-    });
+    })
     const authData = {
       token: res.token,
       userData: res.userData,
-    };
-    window.localStorage.setItem('auth', JSON.stringify(authData));
-    ElNotification({
-      title: 'Autenticación exitosa',
-      message: `Bienvenido ${res.userData.name}`,
-      type: 'success',
-    });
-    if(res.userData._id === '64905f6e4886ea889deeab15')
-      router.push('/demos');
-    else
-      router.push('/');
+    }
+    window.localStorage.setItem('auth', JSON.stringify(authData))
+    $toast({
+      node: (() => {
+        const node = document.createElement('div')
+        node.classList.add(
+          'flex',
+          'flex-col',
+          'gap-1',
+          'items-center'
+        )
+        node.innerHTML = `
+          <span class="text-md font-bold">Autenticación exitosa</span>
+          <span class="text-xs">Bienvenido ${res.userData.name}</span>
+        `
+        return node;
+      })(),
+      stopOnFocus: true,
+      duration: 3000,
+      gravity: 'top',
+      position: 'right',
+      style: {
+        color: '#fff',
+        borderRadius: '10px',
+        background: 'linear-gradient(to right, #00b09b, #96c93d)',
+      },
+    })
+
+    if (res.userData._id === '64905f6e4886ea889deeab15') router.push('/demos')
+    else router.push('/')
   } catch (error) {
-    ElNotification({
-      title: 'Error iniciando sesión',
-      message: 'Correo o contraseña incorrecta',
-      type: 'error',
-    });
+    $toast({
+      node: (() => {
+        const node = document.createElement('div')
+        node.classList.add(
+          'flex',
+          'flex-col',
+          'gap-1',
+          'items-center'
+        )
+        node.innerHTML = `
+          <span class="text-md font-bold">Credenciales incorrectas</span>
+          <span class="text-xs">Por favor, intente nuevamente</span>
+        `
+        return node;
+      })(),
+      duration: 3000,
+      gravity: 'top',
+      position: 'right',
+      style: {
+        color: '#fff',
+        borderRadius: '10px',
+        background: 'linear-gradient(to right, #ff416c, #ff4b2b)',
+      },
+    })
   }
-};
+}
 </script>
 
 <template>

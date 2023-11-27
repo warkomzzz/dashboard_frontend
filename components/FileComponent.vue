@@ -5,6 +5,8 @@ import { File } from '@/interfaces/files'
 import CardContainer from '@/components/shared/CardContainer.vue'
 import { useFile } from '~~/composables/useFile'
 import BaseButton from '@/components/shared/BaseButton.vue'
+import Toastify from 'toastify-js'
+import 'toastify-js/src/toastify.css'
 
 interface Props {
   files: File[] | [] | undefined
@@ -38,14 +40,54 @@ const subCategoryFilter = (indexCat: number, indexSub: number) => {
 
 const loading = ref(false)
 
-// Disable download button if file is loading
-watch(loading, (value) => {
+watch(() => loading.value, (value) => {
   if (value) {
-    ElNotification({
-      title: 'Descargando',
-      message: 'El archivo se esta descargando, por favor espere',
-      type: 'info',
-    })
+    Toastify({
+      duration: 5000,
+      gravity: 'top',
+      position: 'center',
+      node: (() => {
+        const node = document.createElement('div')
+        node.classList.add(
+          'flex',
+          'items-center',
+          'gap-2',
+        )
+        node.innerHTML = `
+          <svg
+            class="animate-spin -ml-1 mr-3 h-5 w-5 text-primary dark:text-whiteContent"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24">
+              <circle
+                class="opacity-25"
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                stroke-width="4">
+              </circle>
+              <path
+                class="opacity-75"
+                fill="currentColor"
+                d="M4 12a8 8 0 018-8V0C5.373 0 0
+                5.373 0 12h4zm2 5.291A7.962 7.962
+                0 014 12H0c0 3.042 1.135 5.824
+                3 7.938l3-2.647z">
+              </path>
+          </svg>
+          <div class="flex flex-col">
+            <span class="text-sm font-bold">Descargando...</span>
+            <span class="text-xs">Por favor espere</span>
+          </div>
+        `
+        return node
+      })(),
+      stopOnFocus: true,
+      style: {
+        borderRadius: '10px',
+      }
+    }).showToast()
   }
 })
 
@@ -62,11 +104,53 @@ const donwloadFile = async (id: string, filename: string) => {
     loading.value = false
   } catch (error) {
     loading.value = false
-    ElNotification({
-      title: 'Error de Descarga',
-      message: 'Hubo un error en la descarga, por favor intente mas tarde',
-      type: 'error',
-    })
+
+    Toastify({
+      duration: 5000,
+      gravity: 'top',
+      position: 'center',
+      node: (() => {
+        const node = document.createElement('div')
+        node.classList.add(
+          'flex',
+          'items-center',
+          'gap-2',
+        )
+        node.innerHTML = `
+          <svg
+            class="animate-spin -ml-1 mr-3 h-5 w-5 text-primary dark:text-whiteContent"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24">
+              <circle
+                class="opacity-25"
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                stroke-width="4">
+              </circle>
+              <path
+                class="opacity-75"
+                fill="currentColor"
+                d="M4 12a8 8 0 018-8V0C5.373 0 0
+                5.373 0 12h4zm2 5.291A7.962 7.962
+                0 014 12H0c0 3.042 1.135 5.824
+                3 7.938l3-2.647z">
+              </path>
+          </svg>
+          <div class="flex flex-col">
+            <span class="text-sm font-bold">Error en la descarga</span>
+            <span class="text-xs">Hubo un error en la descarga, por favor intente mas tarde</span>
+          </div>
+        `
+        return node
+      })(),
+      stopOnFocus: true,
+      style: {
+        borderRadius: '10px',
+      }
+    }).showToast()
   }
 }
 </script>

@@ -67,6 +67,10 @@ export default defineNuxtConfig({
     '@nuxtjs/robots',
   ],
 
+  plugins: [
+    '@/plugins/toastify.ts',
+  ],
+
   robots: {
     UserAgent: '*',
     Disallow: '',

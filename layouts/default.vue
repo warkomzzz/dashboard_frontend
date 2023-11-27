@@ -33,7 +33,7 @@ onUnmounted(() => {
     <div
       class="h-auto flex flex-col justify-between bg-whiteContent dark:bg-darkContent"
     >
-      <DialogComponent title="No tienes permisos para acceder a esta página." message="Contáctanos para obtener acceso" :is-open="!permission"/>
+      <DialogComponent title="No tienes permisos para acceder a esta página." message="Contáctanos para obtener acceso" :is-open="!permission" @update:is-open="store.setPermission(true)"/>
       <NavBar />
       <div class="min-h-[calc(100vh-(81px+57px))] h-auto px-4">
         <slot />

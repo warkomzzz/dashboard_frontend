@@ -4,6 +4,8 @@ import CardContainer from '@/components/shared/CardContainer.vue'
 import { useAuth } from '@/composables/useAuth'
 import BaseButton from '@/components/shared/BaseButton.vue'
 import InputComponent from '@/components/shared/InputComponent.vue'
+import Toastify from 'toastify-js';
+import 'toastify-js/src/toastify.css';
 
 definePageMeta({
   middleware: ['authentication'],
@@ -37,19 +39,29 @@ const submitForm = () => {
         password: password.value.length === 0 ? undefined : password.value,
       })
         .then(() => {
-          ElNotification({
-            title: 'Datos actualizados',
-            message: 'Los datos fuerón actualizados exitosamente',
-            type: 'success',
-          });
+          Toastify({
+            text: 'Datos actualizados exitosamente',
+            duration: 3000,
+            gravity: 'top',
+            position: 'right',
+            style: {
+              background: 'linear-gradient(to right, #00b09b, #96c93d)',
+            },
+            stopOnFocus: true,
+          }).showToast();
           window.location.href = '/';
         })
         .catch(() => {
-          ElNotification({
-            title: 'Error',
-            message: 'Error al actualizar los datos de usuarios',
-            type: 'error',
-          });
+          Toastify({
+            text: 'Error al actualizar los datos',
+            duration: 3000,
+            gravity: 'top',
+            position: 'right',
+            style: {
+              background: 'linear-gradient(to right, #ff5f6d, #ffc371)',
+            },
+            stopOnFocus: true,
+          }).showToast();
         });
     }
 

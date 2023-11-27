@@ -309,11 +309,7 @@ const updateStockValue = () => {
   if (stockValue.value < 0) stockValue.value = 1000;
 
   if (stockValue.value <= 950) {
-    ElNotification({
-      message: 'Verifique el stock del Silo de Alimento',
-      type: 'warning',
-      title: 'Alerta - Stock Bajo',
-    });
+    console.log('stockValue.value <= 950');
   }
   d3.select(canvas.value)
     .select('#stockText')

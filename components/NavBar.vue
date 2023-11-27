@@ -1,59 +1,50 @@
 <script setup lang="ts">
-import { IconUserCircle } from '@tabler/icons-vue';
-import NotificationList from '@/components/shared/notification/NotificationList.vue';
-import MenuIcon from '@/components/assets/icons/MenuIcon.vue';
-import SwitchComponent from './shared/SwitchComponent.vue';
-import { IconSunFilled } from '@tabler/icons-vue';
-import { IconMoonFilled } from '@tabler/icons-vue';
-import DropdownComponent from './shared/DropdownComponent.vue';
-import { IconLogout } from '@tabler/icons-vue';
-import DialogComponent from '@/components/shared/DialogComponent.vue';
-import { usePermissionStore } from '../store/permission';
-import { storeToRefs } from 'pinia';
+import { IconUserCircle } from '@tabler/icons-vue'
+import NotificationList from '@/components/shared/notification/NotificationList.vue'
+import MenuIcon from '@/components/assets/icons/MenuIcon.vue'
+import SwitchComponent from './shared/SwitchComponent.vue'
+import { IconSunFilled } from '@tabler/icons-vue'
+import { IconMoonFilled } from '@tabler/icons-vue'
+import DropdownComponent from './shared/DropdownComponent.vue'
+import { IconLogout } from '@tabler/icons-vue'
+import DialogComponent from '@/components/shared/DialogComponent.vue'
+import { BaseButton } from './shared'
 
-const theme = useDark();
-const { user } = useAuth();
-const menu = ref(false);
+const theme = useDark()
+const { user } = useAuth()
+const menu = ref(false)
 
-const width = ref(window.innerWidth);
-const height = ref(window.innerHeight);
-
-const store = usePermissionStore();
+const width = ref(window.innerWidth)
+const height = ref(window.innerHeight)
 
 const updateDimensions = () => {
-  width.value = window.innerWidth;
-  height.value = window.innerHeight;
-};
+  width.value = window.innerWidth
+  height.value = window.innerHeight
+}
 
 watchEffect(() => {
   if (width.value > 1024) {
-    menu.value = false;
+    menu.value = false
   }
-});
+})
 
 watch(menu, (value) => {
   if (value) {
-    window.scrollTo(0, 0);
-    document.body.style.overflow = 'hidden';
+    window.scrollTo(0, 0)
+    document.body.style.overflow = 'hidden'
   } else {
-    document.body.style.overflow = 'auto';
+    document.body.style.overflow = 'auto'
   }
-});
-onMounted(() => window.addEventListener('resize', updateDimensions));
-onUnmounted(() => window.removeEventListener('resize', updateDimensions));
+})
+onMounted(() => window.addEventListener('resize', updateDimensions))
+onUnmounted(() => window.removeEventListener('resize', updateDimensions))
+
+const isLogout = ref<boolean>(false)
 
 const logout = () => {
-  ElMessageBox.confirm('¿Estás seguro de cerrar sesión?', 'Cierre de sesión', {
-    confirmButtonText: 'Cerrar sesión',
-    cancelButtonText: 'Cancelar',
-
-    type: 'warning',
-    center: true,
-  }).then(() => {
-    localStorage.clear();
-    window.location.href = '/';
-  });
-};
+  localStorage.clear()
+  window.location.href = '/'
+}
 </script>
 
 <template>
@@ -87,8 +78,30 @@ const logout = () => {
     <nav
       class="absolute top-0 left-0 right-0 z-40 lg:z-0 min-h-screen py-24 hidden flex-col items-center peer-checked:flex peer-checked:overflow-y-hidden lg:flex lg:flex-row lg:gap-2 lg:static lg:bg-inherit lg:py-0 lg:min-h-0 bg-slate-800/50 backdrop-blur-lg lg:backdrop-blur-0"
     >
+      <DialogComponent
+        title="Cierre de sesión"
+        message="¿Estás seguro de cerrar sesión?"
+        :is-open="isLogout"
+        @update:is-open="isLogout = false"
+      >
+        <template #button>
+          <BaseButton color="blue" @click="logout">
+            <template #name>
+              Cerrar sesión
+            </template>
+          </BaseButton>
+          <BaseButton class="text-primary" @click="isLogout = false">
+            <template #name>
+              Cancelar
+            </template>
+          </BaseButton>
+        </template>
+      </DialogComponent>
       <DropdownComponent
-        v-if="width > 1024 && $route.path !== '/trazabilidad-y-gestion-activos/registrar'"
+        v-if="
+          width > 1024 &&
+          $route.path !== '/trazabilidad-y-gestion-activos/registrar'
+        "
         :options="[
           {
             name: 'Datos de usaurio',
@@ -98,12 +111,19 @@ const logout = () => {
           {
             name: 'Cerrar sesión',
             icon: IconLogout,
-            function: () => logout(),
+            function: () => (isLogout = true),
           },
         ]"
         :title="user.userData.name"
       />
-      <SwitchComponent v-if="width > 1024" v-model="theme" :dark-mode="true" @update:model-value="!theme" :icon-on="IconMoonFilled" :icon-off="IconSunFilled"/>
+      <SwitchComponent
+        v-if="width > 1024"
+        v-model="theme"
+        :dark-mode="true"
+        @update:model-value="!theme"
+        :icon-on="IconMoonFilled"
+        :icon-off="IconSunFilled"
+      />
       <NotificationList color-icon="text-whiteContent" :width="width" />
 
       <span
@@ -116,7 +136,14 @@ const logout = () => {
         @click="logout()"
         >Cerrar Sesión</span
       >
-      <SwitchComponent v-if="width < 1024" v-model="theme" :dark-mode="true" @update:model-value="!theme" :icon-on="IconMoonFilled" :icon-off="IconSunFilled"/>
+      <SwitchComponent
+        v-if="width < 1024"
+        v-model="theme"
+        :dark-mode="true"
+        @update:model-value="!theme"
+        :icon-on="IconMoonFilled"
+        :icon-off="IconSunFilled"
+      />
     </nav>
   </header>
 </template>

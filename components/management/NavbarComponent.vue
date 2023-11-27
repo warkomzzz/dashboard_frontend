@@ -1,53 +1,60 @@
 <script setup lang="ts">
-import { IconMenu2, IconLogout } from '@tabler/icons-vue';
-import BaseButton from '@/components/shared/BaseButton.vue';
-import NotificationList from '@/components/shared/notification/NotificationList.vue';
+import { IconMenu2, IconLogout } from '@tabler/icons-vue'
+import BaseButton from '@/components/shared/BaseButton.vue'
+import NotificationList from '@/components/shared/notification/NotificationList.vue'
+import MenuIcon from '@/components/assets/icons/MenuIcon.vue'
+import DialogComponent from '@/components/shared/DialogComponent.vue'
 
-import MenuIcon from '@/components/assets/icons/MenuIcon.vue';
+const menu = ref(false)
 
-
-const menu = ref(false);
-
-const width = ref(window.innerWidth);
-const height = ref(window.innerHeight);
-const state = inject<any>('state');
+const width = ref(window.innerWidth)
+const height = ref(window.innerHeight)
+const state = inject<any>('state')
 
 const updateDimensions = () => {
-  width.value = window.innerWidth;
-  height.value = window.innerHeight;
-};
+  width.value = window.innerWidth
+  height.value = window.innerHeight
+}
 
-onMounted(() => window.addEventListener('resize', updateDimensions));
-onUnmounted(() => window.removeEventListener('resize', updateDimensions));
+onMounted(() => window.addEventListener('resize', updateDimensions))
+onUnmounted(() => window.removeEventListener('resize', updateDimensions))
 
 watch(menu, (value) => {
   if (value) {
-    window.scrollTo(0, 0);
-    document.body.style.overflow = 'hidden';
+    window.scrollTo(0, 0)
+    document.body.style.overflow = 'hidden'
   } else {
-    document.body.style.overflow = 'auto';
+    document.body.style.overflow = 'auto'
   }
-});
+})
 
-const hourValue = ref<number>(60);
+const isLogout = ref<boolean>(false)
 
 const logout = () => {
-  ElMessageBox.confirm('¿Estás seguro de cerrar sesión?', 'Cierre de sesión', {
-    confirmButtonText: 'Cerrar sesión',
-    cancelButtonText: 'Cancelar',
-    type: 'warning',
-    center: true,
-  }).then(() => {
-    localStorage.clear();
-    window.location.href = '/';
-  });
-};
+  localStorage.clear()
+  window.location.href = '/'
+}
 
-const toggle = inject<any>('toggle');
+const toggle = inject<any>('toggle')
 </script>
 
 <template>
   <header class="h-12 flex justify-end relative w-full z-[9999]">
+    <DialogComponent
+      title="Cierre de sesión"
+      message="¿Estás seguro de cerrar sesión?"
+      :is-open="isLogout"
+      @update:is-open="isLogout = false"
+    >
+      <template #button>
+        <BaseButton color="blue" @click="logout">
+          <template #name> Cerrar sesión </template>
+        </BaseButton>
+        <BaseButton class="text-primary" @click="isLogout = false">
+          <template #name> Cancelar </template>
+        </BaseButton>
+      </template>
+    </DialogComponent>
     <div
       class="flex items-center justify-between xl:justify-end pl-1 relative w-full sm:ml-0 sm:pr-2 pt-2 xl:w-[calc(100%-238px)]"
     >
@@ -93,12 +100,12 @@ const toggle = inject<any>('toggle');
         />
         <span
           class="font-sans text-xs font-bold uppercase rounded-lg static lg:hidden text-whiteContent/70 p-2 text-center cursor-pointer transition-all hover:bg-slate-500/10 active:bg-slate-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
-          @click="logout()"
+          @click="isLogout = true"
           >Cerrar Sesión</span
         >
         <BaseButton
           class="p-1 py-0 lg:flex items-center justify-center hidden mr-4"
-          @click="logout()"
+          @click="isLogout = true"
         >
           <template #name>
             <IconLogout :size="15" />
