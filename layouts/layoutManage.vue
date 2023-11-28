@@ -39,7 +39,7 @@ const ROUTES = [
 
 onMounted(() => {
   document.documentElement.style.overflow = 'auto';
-}),
+});
 
 </script>
 
