@@ -175,7 +175,7 @@ const donwloadFile = async (id: string, filename: string) => {
 
     <div
       v-if="props.files && props.files?.length > 0"
-      class="mx-auto w-full max-w-3xl rounded-2xl dark:bg-darkCard bg-white p-2"
+      class="mx-auto w-full max-w-3xl rounded-2xl dark:bg-darkCard bg-white p-2 mb-2"
     >
       <Disclosure
         v-for="(category, idx) in categories"

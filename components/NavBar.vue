@@ -101,7 +101,7 @@ const logout = () => {
         "
         :options="[
           {
-            name: 'Datos de usaurio',
+            name: 'Datos de usuario',
             icon: IconUserCircle,
             function: () => $router.push('/usuario'),
           },
