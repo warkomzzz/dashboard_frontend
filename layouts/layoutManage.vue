@@ -32,9 +32,14 @@ const ROUTES = [
   },
   {
     title: 'Tablero',
+    to: '/#',
     icon: IconLayoutKanban,
   }
 ]
+
+onMounted(() => {
+  document.documentElement.style.overflow = 'auto';
+}),
 
 </script>
 

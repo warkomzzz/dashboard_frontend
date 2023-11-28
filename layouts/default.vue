@@ -23,6 +23,10 @@ useGlobal();
 const store = usePermissionStore()
 const { permission } = storeToRefs(store)
 
+onMounted(() => {
+  document.documentElement.style.overflow = 'auto';
+});
+
 onUnmounted(() => {
   socket.disconnect();
 });

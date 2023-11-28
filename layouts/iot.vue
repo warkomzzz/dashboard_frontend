@@ -34,6 +34,8 @@ const connection = ref<Connection>({
     .substring(2, 8)}`,
 });
 
+
+
 const connecting = ref(false);
 const client = ref({
   connected: false,
@@ -131,6 +133,7 @@ const startMqttClient = () => {
 
 onMounted(() => {
   startMqttClient();
+  document.documentElement.style.overflow = 'auto';
 });
 
 const { socket } = useSocket();
