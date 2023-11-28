@@ -1,12 +1,9 @@
 <script setup lang="ts">
-import { IconUserCircle } from '@tabler/icons-vue'
+import { IconUserCircle, IconSunFilled, IconMoonFilled, IconLogout } from '@tabler/icons-vue'
 import NotificationList from '@/components/shared/notification/NotificationList.vue'
 import MenuIcon from '@/components/assets/icons/MenuIcon.vue'
 import SwitchComponent from './shared/SwitchComponent.vue'
-import { IconSunFilled } from '@tabler/icons-vue'
-import { IconMoonFilled } from '@tabler/icons-vue'
 import DropdownComponent from './shared/DropdownComponent.vue'
-import { IconLogout } from '@tabler/icons-vue'
 import DialogComponent from '@/components/shared/DialogComponent.vue'
 import { BaseButton } from './shared'
 

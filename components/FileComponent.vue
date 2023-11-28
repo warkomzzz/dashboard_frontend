@@ -2,17 +2,16 @@
 import { IconArrowBack, IconChevronDown } from '@tabler/icons-vue'
 import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/vue'
 import { File } from '@/interfaces/files'
-import CardContainer from '@/components/shared/CardContainer.vue'
+import {CardContainer, BaseButton} from '@/components/shared'
 import { useFile } from '~~/composables/useFile'
-import BaseButton from '@/components/shared/BaseButton.vue'
-import Toastify from 'toastify-js'
-import 'toastify-js/src/toastify.css'
 
 interface Props {
   files: File[] | [] | undefined
   title?: string
   loading: boolean
 }
+
+const { $toast } = useNuxtApp()
 const props = defineProps<Props>()
 const { fileDownloadMutation } = useFile()
 
@@ -42,7 +41,7 @@ const loading = ref(false)
 
 watch(() => loading.value, (value) => {
   if (value) {
-    Toastify({
+    $toast({
       duration: 5000,
       gravity: 'top',
       position: 'center',
@@ -87,7 +86,7 @@ watch(() => loading.value, (value) => {
       style: {
         borderRadius: '10px',
       }
-    }).showToast()
+    })
   }
 })
 
@@ -105,7 +104,7 @@ const donwloadFile = async (id: string, filename: string) => {
   } catch (error) {
     loading.value = false
 
-    Toastify({
+    $toast({
       duration: 5000,
       gravity: 'top',
       position: 'center',
@@ -150,7 +149,7 @@ const donwloadFile = async (id: string, filename: string) => {
       style: {
         borderRadius: '10px',
       }
-    }).showToast()
+    })
   }
 }
 </script>

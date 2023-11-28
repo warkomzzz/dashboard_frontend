@@ -18,18 +18,6 @@ definePageMeta({
   middleware: ['authentication'],
 })
 
-useHead({
-  title: 'Contacto',
-  meta: [
-    {
-      name: 'description',
-      content:
-        'Pagina de contacto, para realizar reclamos, consultas o para contratacion de nuestros servicios',
-    },
-    { name: 'keywords', content: 'Contacto, electrónica, IoT, ingelsa chile' },
-  ],
-})
-
 const ruleFormRef = ref<FormInstance>()
 const ruleForm = reactive({
   name: '',

@@ -1,18 +1,14 @@
 import { storeToRefs } from 'pinia';
 import {
-  QueryClient,
   useMutation,
-  useQuery,
   useQueryClient,
 } from '@tanstack/vue-query';
 import { useAuth } from './useAuth';
-import { Device } from '@/interfaces/device';
 import type { HistoryData, Average } from '@/interfaces/data';
 import { useDataStore } from '~~/store/datas';
-import Toastify from 'toastify-js';
-import 'toastify-js/src/toastify.css';
 
-const { user, logout } = useAuth();
+const { $toast } = useNuxtApp();
+const { user } = useAuth();
 
 interface FetchDataParams {
   dId: string;
@@ -71,7 +67,7 @@ const formatDataFetched = (res: {
     });
 
     if (tableData.length === 0) {
-      Toastify({
+      $toast({
         duration: 5000,
         position: 'center',
         gravity: 'top',
@@ -98,7 +94,7 @@ const formatDataFetched = (res: {
           borderRadius: '10px',
           background: 'linear-gradient(to right, #ff8600, #ffa400)',
         }
-      }).showToast();
+      })
     }
     const datas = res.data.flatMap((element) => {
       return {
@@ -130,7 +126,7 @@ const formatDataFetched = (res: {
       tableData,
     };
   } catch (error) {
-    Toastify({
+    $toast({
       duration: 5000,
       node: (() => {
         const div = document.createElement('div');
@@ -154,7 +150,7 @@ const formatDataFetched = (res: {
         borderRadius: '10px',
         background: 'linear-gradient(to right, #ff5f6d, #ffc371',
       },
-    }).showToast();
+    })
   }
 };
 

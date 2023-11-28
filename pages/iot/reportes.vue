@@ -4,7 +4,6 @@ import { useDevice } from '@/composables/useDevice'
 import { useData } from '@/composables/useData'
 import LineChart from '@/components/iot/Chart/LineChart.vue'
 import { downloadFile } from '@/utils/functions'
-import DataTable from '@/components/iot/DataTable.vue'
 import CardContainer from '@/components/shared/CardContainer.vue'
 import BaseButton from '@/components/shared/BaseButton.vue'
 import SelectComponent from '~~/components/shared/SelectComponent.vue'
@@ -159,7 +158,6 @@ const KEYS = [
         </template>
       </CardContainer>
       <TableComponent :data="data.tableAverage" :columns="COLUMNS" :keys="KEYS" :pagination="true" />
-      <!-- <DataTable :columns="COLUMNS" :table-average="data.tableAverage" /> -->
     </div>
   </div>
 </template>

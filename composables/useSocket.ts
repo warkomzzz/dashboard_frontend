@@ -2,9 +2,8 @@ import { io } from 'socket.io-client';
 import config from '@/utils/config';
 import { useAuth } from '@/composables/useAuth';
 import eventBus from '@/utils/eventBus';
-import Toastify from 'toastify-js';
-import 'toastify-js/src/toastify.css';
 
+const { $toast } = useNuxtApp();
 const { user } = useAuth();
 
 interface Data {
@@ -26,11 +25,13 @@ export const useSocket = () => {
     console.log('Connected');
   });
 
-  socket.on(`${user.value.userData.plantId}/sdata`, (data: Data) => {
-    if (data.length > 1)
+  socket.on(`${user.value.userData.plantId}/sdata`, (data: Data | Data[]) => {
+    if (Array.isArray(data) && data.length > 1)
       eventBus.emit(`${data[0].plantId}/${data[0].dId}/multi/sdata`, data);
-    eventBus.emit(`${data.plantId}/${data.dId}/${data.variable}/sdata`, data);
-    eventBus.emit(`${data.plantId}/${data.dId}/${data.variable}/actdata`, data);
+    else if(!Array.isArray(data)) {
+      eventBus.emit(`${data.plantId}/${data.dId}/${data.variable}/sdata`, data);
+      eventBus.emit(`${data.plantId}/${data.dId}/${data.variable}/actdata`, data);
+    }
   });
 
   socket.on(`${user.value.userData.plantId}/stream`, (data: string) => {
@@ -44,7 +45,7 @@ export const useSocket = () => {
   socket.on(
     `${user.value.userData.plantId}/notification`,
     (data: { alarm: any; value: number }) => {
-      Toastify({
+      $toast({
         duration: 5000,
         node: (() => {
           const node = document.createElement('div');
@@ -69,7 +70,7 @@ export const useSocket = () => {
         style: {
           borderRadius: '10px',
         }
-      }).showToast();
+      })
     },
   );
 

@@ -4,17 +4,8 @@ import BaseButton from '@/components/shared/BaseButton.vue';
 definePageMeta({
   middleware: ['authentication', 'has-iot'],
 });
-useHead({
-  title: 'Machine Learning',
-  meta: [
-    { name: 'description', content: 'Sección del area de Machine Learning' },
-    {
-      name: 'keywords',
-      content:
-        'Machine Learning, Inteligencia artificial, electrónica, IoT, ingelsa chile',
-    },
-  ],
-});
+
+
 </script>
 
 <template>

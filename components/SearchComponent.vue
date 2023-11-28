@@ -1,29 +1,25 @@
 <script setup lang="ts">
-import { IconSearch, IconDownload } from '@tabler/icons-vue';
-import CardContainer from '@/components/shared/CardContainer.vue';
-import BaseButton from '@/components/shared/BaseButton.vue';
-import {} from '@/composables/useAuth';
-import { File } from '@/interfaces/files';
-import InputComponent from '@/components/shared/InputComponent.vue';
-import Toastify from 'toastify-js'
-import 'toastify-js/src/toastify.css'
+import { IconSearch, IconDownload } from '@tabler/icons-vue'
+import { CardContainer, BaseButton, InputComponent } from '@/components/shared'
+import { File } from '@/interfaces/files'
 
-const { fileDownloadMutation } = useFile();
-const search = ref('');
-const loading = ref(false);
-let timeout: any;
-const fileSearched = ref<File[]>();
-const { user } = useAuth();
+const { $toast } = useNuxtApp()
+const { fileDownloadMutation } = useFile()
+const search = ref('')
+const loading = ref(false)
+let timeout: any
+const fileSearched = ref<File[]>()
+const { user } = useAuth()
 
 const searchFiles = () => {
   if (search.value === '') {
-    return (fileSearched.value = []);
+    return (fileSearched.value = [])
   }
 
-  clearInterval(timeout);
+  clearInterval(timeout)
   timeout = setTimeout(async () => {
     if (search.value === '') {
-      return (fileSearched.value = []);
+      return (fileSearched.value = [])
     }
     const response = await $fetch<File[]>(
       `${config.BASE_URL_API}/files/users/search/query`,
@@ -35,35 +31,33 @@ const searchFiles = () => {
           query: search.value,
         },
       },
-    );
-    fileSearched.value = response;
-  }, 1000);
-};
+    )
+    fileSearched.value = response
+  }, 1000)
+}
 
-const isOpen = ref(false);
+const isOpen = ref(false)
 
 function closeModal() {
-  isOpen.value = false;
+  isOpen.value = false
 }
 
 function openModal() {
-  isOpen.value = true;
+  isOpen.value = true
 }
 
-watch(() => loading.value, (value) => {
-  if (value) {
-    Toastify({
-      duration: 5000,
-      gravity: 'top',
-      position: 'center',
-      node: (() => {
-        const node = document.createElement('div')
-        node.classList.add(
-          'flex',
-          'items-center',
-          'gap-2',
-        )
-        node.innerHTML = `
+watch(
+  () => loading.value,
+  (value) => {
+    if (value) {
+      $toast({
+        duration: 5000,
+        gravity: 'top',
+        position: 'center',
+        node: (() => {
+          const node = document.createElement('div')
+          node.classList.add('flex', 'items-center', 'gap-2')
+          node.innerHTML = `
           <svg
             class="animate-spin -ml-1 mr-3 h-5 w-5 text-primary dark:text-whiteContent"
             xmlns="http://www.w3.org/2000/svg"
@@ -91,40 +85,37 @@ watch(() => loading.value, (value) => {
             <span class="text-xs">Por favor espere</span>
           </div>
         `
-        return node
-      })(),
-      stopOnFocus: true,
-      style: {
-        borderRadius: '10px',
-      }
-    }).showToast()
-  }
-})
+          return node
+        })(),
+        stopOnFocus: true,
+        style: {
+          borderRadius: '10px',
+        },
+      })
+    }
+  },
+)
 
 const donwloadFile = async (id: string, filename: string) => {
   try {
-    loading.value = true;
-    const res = await fileDownloadMutation.mutateAsync(id);
-    const url = window.URL.createObjectURL(new Blob([res]));
-    const link = document.createElement('a');
-    link.href = url;
-    link.setAttribute('download', filename);
-    document.body.appendChild(link);
-    link.click();
-    loading.value = false;
+    loading.value = true
+    const res = await fileDownloadMutation.mutateAsync(id)
+    const url = window.URL.createObjectURL(new Blob([res]))
+    const link = document.createElement('a')
+    link.href = url
+    link.setAttribute('download', filename)
+    document.body.appendChild(link)
+    link.click()
+    loading.value = false
   } catch (error) {
-    loading.value = false;
-    Toastify({
+    loading.value = false
+    $toast({
       duration: 5000,
       gravity: 'top',
       position: 'center',
       node: (() => {
         const node = document.createElement('div')
-        node.classList.add(
-          'flex',
-          'items-center',
-          'gap-2',
-        )
+        node.classList.add('flex', 'items-center', 'gap-2')
         node.innerHTML = `
           <svg
             class="animate-spin -ml-1 mr-3 h-5 w-5 text-primary dark:text-whiteContent"
@@ -158,10 +149,10 @@ const donwloadFile = async (id: string, filename: string) => {
       stopOnFocus: true,
       style: {
         borderRadius: '10px',
-      }
-    }).showToast()
+      },
+    })
   }
-};
+}
 </script>
 
 <template>

@@ -4,19 +4,19 @@ import CardContainer from '@/components/shared/CardContainer.vue'
 import { useAuth } from '@/composables/useAuth'
 import BaseButton from '@/components/shared/BaseButton.vue'
 import InputComponent from '@/components/shared/InputComponent.vue'
-import Toastify from 'toastify-js';
-import 'toastify-js/src/toastify.css';
 
 definePageMeta({
   middleware: ['authentication'],
 })
 
 const { user, editUser } = useAuth()
+const { $toast } = useNuxtApp()
 
 const form = ref({
   name: '',
   username: '',
   cellphone: 0,
+  password: '',
 })
 
 watch(
@@ -28,18 +28,18 @@ watch(
   },
   {
     immediate: true,
-  },
+  }
 )
 
 const submitForm = () => {
       editUser({
-        name: name.value,
-        username: username.value,
-        cellphone: cellphone.value,
-        password: password.value.length === 0 ? undefined : password.value,
+        name: form.value.name,
+        username: form.value.username,
+        cellphone: form.value.cellphone,
+        password: form.value.password.length === 0 ? undefined : form.value.password,
       })
         .then(() => {
-          Toastify({
+          $toast({
             text: 'Datos actualizados exitosamente',
             duration: 3000,
             gravity: 'top',
@@ -48,11 +48,11 @@ const submitForm = () => {
               background: 'linear-gradient(to right, #00b09b, #96c93d)',
             },
             stopOnFocus: true,
-          }).showToast();
+          })
           window.location.href = '/';
         })
         .catch(() => {
-          Toastify({
+          $toast({
             text: 'Error al actualizar los datos',
             duration: 3000,
             gravity: 'top',
@@ -61,7 +61,7 @@ const submitForm = () => {
               background: 'linear-gradient(to right, #ff5f6d, #ffc371)',
             },
             stopOnFocus: true,
-          }).showToast();
+          })
         });
     }
 
@@ -97,7 +97,7 @@ const submitForm = () => {
         >
             <InputComponent
               id="name"
-              v-model="name"
+              v-model="form.name"
               label="Nombre"
               placeholder="Ingrese el nombre de usuario"
               :required="true"
@@ -106,7 +106,7 @@ const submitForm = () => {
             />
             <InputComponent
               id="username"
-              v-model="username"
+              v-model="form.username"
               input-type="username"
               label="Nombre de Usuario"
               placeholder="Ingrese su nombre de usuario"
@@ -117,7 +117,7 @@ const submitForm = () => {
 
             <InputComponent
               id="cellphone"
-              v-model="cellphone"
+              v-model="form.cellphone"
               type="number"
               label="Telefono"
               placeholder="Ingrese un numero de telefono"
@@ -127,7 +127,7 @@ const submitForm = () => {
             />
             <InputComponent
               id="password"
-              v-model="password"
+              v-model="form.password"
               type="password"
               label="Contraseña"
               placeholder="Ingrese una contraseña"
