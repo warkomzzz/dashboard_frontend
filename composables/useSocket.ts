@@ -2,8 +2,10 @@ import { io } from 'socket.io-client';
 import config from '@/utils/config';
 import { useAuth } from '@/composables/useAuth';
 import eventBus from '@/utils/eventBus';
+import Toastify from 'toastify-js';
+import 'toastify-js/src/toastify.css';
 
-const { $toast } = useNuxtApp();
+
 const { user } = useAuth();
 
 interface Data {
@@ -45,7 +47,7 @@ export const useSocket = () => {
   socket.on(
     `${user.value.userData.plantId}/notification`,
     (data: { alarm: any; value: number }) => {
-      $toast({
+      Toastify({
         duration: 5000,
         node: (() => {
           const node = document.createElement('div');
@@ -70,7 +72,7 @@ export const useSocket = () => {
         style: {
           borderRadius: '10px',
         }
-      })
+      }).showToast();
     },
   );
 
