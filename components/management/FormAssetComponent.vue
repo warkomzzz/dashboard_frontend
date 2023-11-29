@@ -17,6 +17,8 @@ interface Emits {
   (e: 'asset', asset: any): void
 }
 
+const { $toast } = useNuxtApp()
+
 const props = defineProps<Props>()
 const emits = defineEmits<Emits>()
 
@@ -49,7 +51,28 @@ const filteredAsset = computed(() => {
 
 const addAsset = () => {
   assetAddMutation.mutateAsync(form.value).then(() => {
-    router.push('/trazabilidad-y-gestion-activos')
+    $toast({
+      text: 'Activo agregado exitosamente',
+      duration: 3000,
+      gravity: 'top',
+      position: 'right',
+      style: {
+        background: 'linear-gradient(to right, #00b09b, #96c93d)',
+        borderRadius: '8px',
+      },
+      stopOnFocus: true,
+    })
+  }).catch(() => {
+    $toast({
+      text: 'Error al agregar el activo',
+      duration: 3000,
+      gravity: 'top',
+      position: 'right',
+      style: {
+        background: 'linear-gradient(to right, #ff5f6d, #ffc371',
+      },
+      stopOnFocus: true,
+    })
   })
 }
 
@@ -151,8 +174,9 @@ const addAsset = () => {
           v-model="form.purchaseDate"
           class="text-primary dark:text-white text-sm bg-white dark:bg-gray-700 shadow-md border-none rounded-md p-2 h-auto w-full text-center"
           :config="{
-            dateFormat: 'd-m-Y',
             locale: 'es',
+            altInput: true,
+            disableMobile: true
           }"
           :placeholder="['Fecha de compra']"
         />
@@ -168,8 +192,9 @@ const addAsset = () => {
           v-model="form.warrantyExpiration"
           class="text-primary dark:text-white text-sm bg-white dark:bg-gray-700 shadow-md border-none rounded-md p-2 h-auto w-full text-center"
           :config="{
-            dateFormat: 'd-m-Y',
             locale: 'es',
+            altInput: true,
+            disableMobile: true
           }"
           :placeholder="['Fecha de expiración']"
         />

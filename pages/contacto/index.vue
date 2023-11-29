@@ -6,8 +6,6 @@ import {
   IconMail,
   IconArrowBack,
 } from '@tabler/icons-vue'
-import { ref, reactive } from 'vue'
-import type { FormInstance, FormRules } from 'element-plus'
 import { sendMessage } from '@/utils/functions'
 import CardContainer from '@/components/shared/CardContainer.vue'
 import BaseButton from '@/components/shared/BaseButton.vue'
@@ -18,7 +16,6 @@ definePageMeta({
   middleware: ['authentication'],
 })
 
-const ruleFormRef = ref<FormInstance>()
 const ruleForm = reactive({
   name: '',
   email: '',
@@ -27,54 +24,6 @@ const ruleForm = reactive({
   message: '',
 })
 
-const rules = reactive<FormRules>({
-  name: [
-    {
-      required: true,
-      message: 'Por favor, ingrese un nombre',
-      trigger: 'blur',
-    },
-    {
-      min: 3,
-      max: 10,
-      message: 'La longitud del nombre debe ser entre 3 a 10 caracteres',
-      trigger: 'blur',
-    },
-  ],
-  email: [
-    {
-      required: true,
-      message: 'Por favor, ingrese un correo electrónico',
-      trigger: 'blur',
-    },
-    {
-      type: 'email',
-      message: 'Por favor, ingrese un correo electrónico válido',
-      trigger: ['blur', 'change'],
-    },
-  ],
-  topic: [
-    {
-      required: true,
-      message: 'Por favor, seleccione un asunto',
-      trigger: 'change',
-    },
-  ],
-  subject: [
-    {
-      required: true,
-      message: 'Por favor, ingrese un asunto',
-      trigger: 'change',
-    },
-  ],
-  message: [
-    {
-      required: true,
-      message: 'Por favor, ingrese su mensaje',
-      trigger: 'blur',
-    },
-  ],
-})
 
 const dataContact = [
   {
@@ -103,9 +52,12 @@ const submitForm = async () => {
   /* await sendMessage(ruleForm); */
 }
 
-const resetForm = (formEl: FormInstance | undefined) => {
-  if (!formEl) return
-  formEl.resetFields()
+const resetForm = () => {
+  ruleForm.name = ''
+  ruleForm.email = ''
+  ruleForm.subject = ''
+  ruleForm.topic = ''
+  ruleForm.message = ''
 }
 </script>
 
@@ -193,7 +145,7 @@ const resetForm = (formEl: FormInstance | undefined) => {
               <BaseButton
                 class="py-2 px-6"
                 color="gray"
-                @click="resetForm(ruleFormRef)"
+                @click="resetForm()"
               >
                 <template #name>Reiniciar</template>
               </BaseButton>

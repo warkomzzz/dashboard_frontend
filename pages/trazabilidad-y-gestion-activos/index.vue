@@ -6,7 +6,11 @@ import {
   IconTrash,
 } from '@tabler/icons-vue'
 import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/vue'
-import { CardContainer, BaseButton, DialogComponent } from '@/components/shared/'
+import {
+  CardContainer,
+  BaseButton,
+  DialogComponent,
+} from '@/components/shared/'
 import { useClient } from '@/composables/useClient'
 import { useAssets } from '@/composables/useAssets'
 
@@ -48,7 +52,7 @@ const deleteAsset = () => {
           background: 'linear-gradient(to right, #00b09b, #96c93d)',
         },
         stopOnFocus: true,
-      });
+      })
     })
     .catch(() => {
       $toast({
@@ -60,7 +64,7 @@ const deleteAsset = () => {
           background: 'linear-gradient(to right, #ff5f6d, #ffc371',
         },
         stopOnFocus: true,
-      });
+      })
     })
 }
 </script>
@@ -106,14 +110,16 @@ const deleteAsset = () => {
     </div>
     <CardContainer class="py-3 px-4 m-4" title="Activos">
       <template #main>
-        <div>
+        <div class="flex flex-col">
           <Disclosure
             v-for="plant in client?.plants"
             :key="plant.id"
             v-slot="{ open }"
+            as="div"
+            class="mb-2"
           >
             <div
-              class="flex w-full items-center border-b-[#9ca3af] border-b-[1px] px-4 py-5 text-left text-sm font-medium text-[#9ca3af] focus:outline-none focus-visible:ring focus-visible:ring-opacity-75"
+              class="flex w-full items-center rounded-lg bg-whiteContent dark:bg-darkContent px-4 py-2 text-left text-sm font-medium text-primary dark:text-whiteContent hover:bg-whiteContent/70 focus:outline-none focus-visible:ring focus-visible:ring-purple-500/75"
             >
               <DisclosureButton
                 class="mr-3 rounded-full border-none bg-blue-400 p-2"
@@ -123,17 +129,14 @@ const deleteAsset = () => {
               </DisclosureButton>
               <span class="font-bold">{{ plant.name }}</span>
             </div>
-            <DisclosurePanel
-              v-if="filterAssets(plant.id)?.length > 0"
-              class="px-4 pb-2 text-sm text-gray-500"
-            >
+            <DisclosurePanel v-if="filterAssets(plant.id)?.length > 0">
               <Disclosure
                 v-for="asset in filterAssets(plant.id)"
                 :key="asset._id"
                 v-slot="{ open }"
               >
                 <div
-                  class="flex w-full border-b-[#9ca3af] border-b-[1px] px-4 py-5 text-left text-sm font-medium text-[#9ca3af] focus:outline-none focus-visible:ring focus-visible:ring-opacity-75"
+                  class="flex w-full dark:bg-darkContent/80 bg-whiteContent/80 justify-between rounded-lg mt-2 pr-4 pl-8 py-2 text-left text-sm font-medium text-[#9ca3af] dark:hover:bg-[#1f2937] hover:bg-gray-200 focus:outline-none focus-visible:ring focus-visible:ring-opacity-75 overflow-auto"
                 >
                   <DisclosureButton
                     class="mr-3 rounded-full border-none bg-blue-400 p-2"
@@ -156,7 +159,10 @@ const deleteAsset = () => {
                     <div class="flex gap-2">
                       <BaseButton
                         class="py-1 px-3"
-                        @click="isOpen = true; assetId = asset._id"
+                        @click="
+                          isOpen = true;
+                          assetId = asset._id
+                        "
                       >
                         <template #name>
                           <IconTrash class="w-4 h-4" />
@@ -179,14 +185,13 @@ const deleteAsset = () => {
                 </div>
                 <DisclosurePanel
                   v-if="filterComponents(plant.id, asset._id)?.length > 0"
-                  class="ml-4"
                 >
                   <div
                     v-for="component in filterComponents(plant.id, asset._id)"
                     :key="component._id"
                   >
                     <div
-                      class="flex justify-between items-center p-4 border-b-[1px]"
+                      class="flex items-center w-full dark:bg-darkContent/80 bg-whiteContent/80 justify-between rounded-lg mt-2 pr-4 pl-20 py-2 text-left text-sm font-medium text-[#9ca3af] dark:hover:bg-[#1f2937] hover:bg-gray-200 focus:outline-none focus-visible:ring focus-visible:ring-opacity-75 overflow-auto"
                     >
                       <span class="font-bold">{{ component.name }}</span>
                       <span>{{
@@ -202,7 +207,10 @@ const deleteAsset = () => {
                       <div class="flex gap-2">
                         <BaseButton
                           class="py-1 px-3"
-                          @click="isOpen = true; assetId = component._id"
+                          @click="
+                            isOpen = true;
+                            assetId = component._id
+                          "
                         >
                           <template #name>
                             <IconTrash class="w-4 h-4" />
