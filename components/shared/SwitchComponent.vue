@@ -9,6 +9,9 @@ interface Props {
   iconOn?: any
   iconOff?: any
   size?: string
+  activeText?: string
+  inactiveText?: string
+  loading?: boolean
 }
 
 interface Emit {
@@ -24,25 +27,31 @@ const translate = (value: boolean,) => {
 </script>
 
 <template>
-  <Switch
-    v-model="props.modelValue"
-    @update:model-value="emit('update:modelValue', $event)"
-    :class="[props.modelValue ? props.colorOn : props.colorOff,
-      props.size === 'sm' ? 'w-[40px] h-[20px]' : 'w-[50px] h-[25px]'
-  ]"
-    class="relative inline-flex items-center rounded-full border"
-  >
-    <!-- <span class="sr-only">Enable notifications</span> -->
-    <component :is="props.iconOn"  v-if="props.modelValue"
-      class="absolute left-2 top-[25%] h-3 w-3 text-white pointer-events-none"/>
-    <component :is="props.iconOff"  v-if="!props.modelValue"
-      class="absolute right-2 top-[25%] h-3 w-3 text-white pointer-events-none"/>
-    <span
-      :class="[translate(props.modelValue),
-        props.size === 'sm' ? 'w-[16px] h-[16px]' : 'w-[19px] h-[19px]'
+  <div class="flex justify-center items-center gap-2">
+    <span v-if="props.activeText">{{ props.activeText }}</span>
+    <Switch
+      v-model="props.modelValue"
+      :aria-disabled="props.loading"
+      @update:model-value="emit('update:modelValue', $event)"
+      :class="[props.modelValue ? props.colorOn : props.colorOff,
+        props.size === 'sm' ? 'w-[40px] h-[20px]' : 'w-[50px] h-[25px]',
+        props.loading ? 'cursor-wait' : 'cursor-pointer',
     ]"
-      class="inline-block transform rounded-full bg-white transition"
+      class="relative inline-flex items-center rounded-full border"
+    >
+      <!-- <span class="sr-only">Enable notifications</span> -->
+      <component :is="props.iconOn"  v-if="props.modelValue"
+        class="absolute left-2 top-[25%] h-3 w-3 text-white pointer-events-none"/>
+      <component :is="props.iconOff"  v-if="!props.modelValue"
+        class="absolute right-2 top-[25%] h-3 w-3 text-white pointer-events-none"/>
+      <span
+        :class="[translate(props.modelValue),
+          props.size === 'sm' ? 'w-[16px] h-[16px]' : 'w-[19px] h-[19px]'
+      ]"
+        class="inline-block transform rounded-full bg-white transition"
 
-    />
-  </Switch>
+      />
+    </Switch>
+    <span v-if="props.inactiveText" class="w-min">{{ props.inactiveText }}</span>
+  </div>
 </template>
