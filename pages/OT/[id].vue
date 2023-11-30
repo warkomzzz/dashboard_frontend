@@ -3,6 +3,11 @@ import { IconSchemaOff } from '@tabler/icons-vue'
 import { useRouter } from 'vue-router'
 import { CardContainer, TableComponent, BaseButton } from '~~/components/shared'
 import FormOTComponent from '~~/components/management/FormOTComponent.vue'
+import ModalComponent from '~~/components/shared/ModalComponent.vue'
+import FormTaskComponent from '~~/components/management/FormTaskComponent.vue'
+import { TaskForm } from '../../interfaces/task'
+import { IconTrash } from '@tabler/icons-vue'
+import DialogComponent from '~~/components/shared/DialogComponent.vue'
 
 definePageMeta({
   middleware: ['authentication', 'erp'],
@@ -28,15 +33,17 @@ interface Task {
   userId: string
   status: string
   priority: string
+  observation?: string
   type: string
   createdAt: string
   updatedAt: string
 }
 
 const route = useRouter()
+const isActive = ref<boolean>(false)
 
 const { workOrder } = useWorkOrder(route.currentRoute.value.params.id as string)
-const { tasks } = useTask(route.currentRoute.value.params.id as string)
+const { tasksByOrder, deleteTaskMutate } = useTask(route.currentRoute.value.params.id as string)
 
 const headers = [
   'Nombre',
@@ -59,6 +66,17 @@ const keys = [
 ]
 
 const taskArray = ref<Task[]>()
+
+const isOpen = ref(false)
+const taskId = ref<string>()
+
+function closeModal() {
+  isOpen.value = false
+}
+
+function openModal() {
+  isOpen.value = true
+}
 
 const form = ref<OTForm>({
   orderNumber: '',
@@ -83,10 +101,22 @@ watch(
   { immediate: true },
 )
 
+const formTask = ref<TaskForm>({
+  name: '',
+  workOrderId: '',
+  assetId: '',
+  description: '',
+  userId: '',
+  status: '',
+  priority: '',
+  type: '',
+  observation: '',
+})
+
 watch(
-  () => tasks.value,
+  () => tasksByOrder.value,
   () => {
-    taskArray.value = tasks.value?.map((task) => {
+    taskArray.value = tasksByOrder.value?.map((task) => {
       return {
         ...task,
         workOrderId: task.workOrderId?.orderNumber,
@@ -97,6 +127,20 @@ watch(
   },
   { immediate: true },
 )
+
+const findTask = (id: string) => {
+  const task = tasksByOrder.value?.find((task) => task._id === id)
+  formTask.value = {
+    ...task,
+    workOrderId: task?.workOrderId?._id,
+    assetId: task?.assetId?._id,
+    userId: task?.userId?._id,
+  }
+}
+
+const deleteTask = (id: string) => {
+
+}
 </script>
 
 <template>
@@ -117,9 +161,19 @@ watch(
               <th>Acción</th>
             </template>
             <template #td="{ data }">
-              <td>
-                <BaseButton @click="router.push(`/OT/${data._id}`)">
+              <td class="flex items-center mt-2 gap-2">
+                <BaseButton
+                  @click="findTask(data._id);
+                    isOpen = true
+                  "
+                >
                   <template #name> Editar </template>
+                </BaseButton>
+                <BaseButton
+                  @click="taskId = data._id;
+                    isActive = true"
+                >
+                  <template #name> <IconTrash class="w-4 h-4" /> </template>
                 </BaseButton>
               </td>
             </template>
@@ -127,5 +181,25 @@ watch(
         </template>
       </CardContainer>
     </FormOTComponent>
+    <ModalComponent :is-open="isOpen" :close-modal="closeModal">
+      <template #main>
+        <FormTaskComponent :task="formTask" :edit="true" />
+      </template>
+    </ModalComponent>
+    <DialogComponent
+      title="Advertencia"
+      message="¿Está seguro de eliminar esta tarea?"
+      :is-open="isActive"
+      @update:is-open="isActive = false"
+    >
+      <template #button>
+        <BaseButton color="blue" @click="deleteTaskMutate(taskId!); isActive = false">
+          <template #name> Eliminar tarea </template>
+        </BaseButton>
+        <BaseButton class="text-primary" @click="isActive = false">
+          <template #name> Cancelar </template>
+        </BaseButton>
+      </template>
+    </DialogComponent>
   </div>
 </template>

@@ -15,10 +15,12 @@ export enum TaskType {
 export enum TaskStatus {
   Open = 'Abierta',
   InProgress = 'En progreso',
+  Paused = 'Pausada',
   Closed = 'Cerrada',
 }
 
 export interface TaskForm {
+  _id?: string
   name: string
   workOrderId: string
   assetId: string
@@ -27,6 +29,7 @@ export interface TaskForm {
   status: TaskStatus | ''
   priority: TaskPriority | ''
   type: TaskType | ''
+  observation: string
 }
 
 export interface Task {
@@ -40,6 +43,7 @@ export interface Task {
   type:        string;
   status:      string;
   priority:    string;
+  observation: string;
   createdAt:   string;
   updatedAt:   string;
   __v:         number;
