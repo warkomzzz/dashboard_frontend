@@ -49,20 +49,17 @@ watch(
 
 const { fetchHistory, data } = useData()
 const fetchHistoryData = async () => {
-  console.log(date.value)
   try {
     if (!variable.value || date.value.length === 0) return
     pending.value = true
     await fetchHistory.mutateAsync({
-      startTime:new Date( date.value[1]),
-      endTime: new Date(date.value[0]),
+      startTime: date.value[0],
+      endTime: date.value[1],
       dId: deviceSelected.value!.dId,
       variable: variable.value,
     })
-    date.value = []
     pending.value = false
   } catch (error) {
-    date.value = []
     pending.value = false
   }
 }
@@ -107,19 +104,34 @@ const KEYS = ['dId', 'variableFullName', 'value', 'unit', 'time']
           size="sm"
           @update:model-value="fetchHistoryData()"
         />
-        <flat-pickr
+        <!-- <flat-pickr
           v-model="date"
           class="text-primary dark:text-white text-sm bg-white dark:bg-gray-700 shadow-md border-none rounded-md p-2 h-auto w-full sm:w-[200px] text-center"
           :config="{
             mode: 'range',
             disable: [disabledDate],
             locale: 'es',
+            altInput: true,
+            disableMobile: true
           }"
           :disabled="pending"
           :placeholder="['Inicio - Termino']"
           @on-change="fetchHistoryData()"
 
-        />
+        /> -->
+        <div class="w-full md:w-1/3 sm:w-60">
+          <el-date-picker
+            v-model="date"
+            type="datetimerange"
+            range-separator="-"
+            start-placeholder="Inicio"
+            end-placeholder="Termino"
+            style="width: 100%"
+            :disabled-date="disabledDate"
+            @change="fetchHistoryData()"
+          >
+          </el-date-picker>
+        </div>
         <BaseButton
           class="p-2 w-full sm:w-auto"
           color="red"

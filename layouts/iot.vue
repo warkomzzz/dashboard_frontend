@@ -153,7 +153,9 @@ onUnmounted(() => {
 </script>
 
 <template>
+  <el-config-provider :locale="es">
   <DashboardLayout>
     <slot />
   </DashboardLayout>
+</el-config-provider>
 </template>
