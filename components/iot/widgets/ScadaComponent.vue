@@ -7,34 +7,13 @@
     <template #main>
       <div ref="canvas" class="relative">
         <div class="absolute bottom-16 left-24">
-          <el-switch
-            v-model="isActive1"
-            active-color="#13ce66"
-            inactive-color="#ff4949"
-            active-text="Activo"
-            inactive-text="Inactivo"
-            class="float-right"
-          />
+          <SwitchComponent :dark-mode="false" v-model="isActive1" size="sm" color-on="bg-green-500" color-off="bg-red-500"/>
         </div>
         <div class="absolute bottom-44 right-[280px]">
-          <el-switch
-            v-model="isActive2"
-            active-color="#13ce66"
-            inactive-color="#ff4949"
-            active-text="Activo"
-            inactive-text="Inactivo"
-            class="float-right"
-          />
+          <SwitchComponent :dark-mode="false" v-model="isActive2" size="sm" color-on="bg-green-500" color-off="bg-red-500"/>
         </div>
         <div class="absolute bottom-8 right-[445px]">
-          <el-switch
-            v-model="isActive3"
-            active-color="#13ce66"
-            inactive-color="#ff4949"
-            active-text="Activo"
-            inactive-text="Inactivo"
-            class="float-right"
-          />
+          <SwitchComponent :dark-mode="false" v-model="isActive3" size="sm" color-on="bg-green-500" color-off="bg-red-500"/>
         </div>
       </div>
     </template>
@@ -52,6 +31,7 @@ import {
   SILO_SVG_BASE64,
   SOURCE_SVG_BASE64,
 } from '@/components/iot/widgets/scada/iconComponent/svg';
+import { SwitchComponent } from '~~/components/shared';
 
 const width = ref(1100);
 const height = ref(500);

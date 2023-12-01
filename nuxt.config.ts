@@ -59,6 +59,7 @@ export default defineNuxtConfig({
   // Global CSS: https://go.nuxtjs.dev/config-css
   css: ['@/assets/css/main.css'],
 
+
   modules: [
     '@vueuse/nuxt',
     '@nuxtjs/tailwindcss',

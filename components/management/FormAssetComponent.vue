@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { IconCameraPlus } from '@tabler/icons-vue'
-import {InputComponent, SelectComponent, BaseButton } from '@/components/shared'
+import {InputComponent, SelectComponent, BaseButton, SwitchComponent } from '@/components/shared'
 import LabelComponentVue from '@/components/shared/LabelComponent.vue'
 import type { IForm } from '~~/interfaces/asset'
+import flatPickr from 'vue-flatpickr-component'
+import 'flatpickr/dist/flatpickr.css'
+import 'flatpickr/dist/l10n/es.js'
 
 interface Props {
   asset: IForm
@@ -13,6 +16,8 @@ interface Props {
 interface Emits {
   (e: 'asset', asset: any): void
 }
+
+const { $toast } = useNuxtApp()
 
 const props = defineProps<Props>()
 const emits = defineEmits<Emits>()
@@ -46,7 +51,28 @@ const filteredAsset = computed(() => {
 
 const addAsset = () => {
   assetAddMutation.mutateAsync(form.value).then(() => {
-    router.push('/trazabilidad-y-gestion-activos')
+    $toast({
+      text: 'Activo agregado exitosamente',
+      duration: 3000,
+      gravity: 'top',
+      position: 'right',
+      style: {
+        background: 'linear-gradient(to right, #00b09b, #96c93d)',
+        borderRadius: '8px',
+      },
+      stopOnFocus: true,
+    })
+  }).catch(() => {
+    $toast({
+      text: 'Error al agregar el activo',
+      duration: 3000,
+      gravity: 'top',
+      position: 'right',
+      style: {
+        background: 'linear-gradient(to right, #ff5f6d, #ffc371',
+      },
+      stopOnFocus: true,
+    })
   })
 }
 
@@ -69,7 +95,7 @@ const addAsset = () => {
       >
       <div class="flex items-center justify-center gap-4">
         <span class="text-center block">Habilitado</span>
-        <el-switch v-model="form.enabled" />
+        <SwitchComponent :dark-mode="false" v-model="form.enabled" size="sm" color-on="bg-green-500" color-off="bg-red-500"/>
       </div>
     </section>
     <section class="flex-1">
@@ -137,33 +163,41 @@ const addAsset = () => {
           :required="true"
           class="col-span-2"
         />
-        <div class="flex flex-col">
+        <div class="flex flex-col gap-2">
           <LabelComponentVue for="datePurchase">
             <template #name>
               <span>Fecha de Compra</span>
             </template>
           </LabelComponentVue>
-          <el-date-picker
-            id="datePurchase"
-            v-model="form.purchaseDate"
-            type="date"
-            placeholder="Fecha de compra"
-            size="default"
-          />
+          <flat-pickr
+          id="datePurchase"
+          v-model="form.purchaseDate"
+          class="text-primary dark:text-white text-sm bg-white dark:bg-gray-700 shadow-md border-none rounded-md p-2 h-auto w-full text-center"
+          :config="{
+            locale: 'es',
+            altInput: true,
+            disableMobile: true
+          }"
+          :placeholder="['Fecha de compra']"
+        />
         </div>
-        <div class="flex flex-col">
+        <div class="flex flex-col gap-2">
           <LabelComponentVue for="warranty">
             <template #name>
               <span>Expiración de Garantía</span>
             </template>
           </LabelComponentVue>
-          <el-date-picker
-            id="warranty"
-            v-model="form.warrantyExpiration"
-            type="date"
-            size="default"
-            placeholder="Fecha de expiración"
-          />
+          <flat-pickr
+          id="warranty"
+          v-model="form.warrantyExpiration"
+          class="text-primary dark:text-white text-sm bg-white dark:bg-gray-700 shadow-md border-none rounded-md p-2 h-auto w-full text-center"
+          :config="{
+            locale: 'es',
+            altInput: true,
+            disableMobile: true
+          }"
+          :placeholder="['Fecha de expiración']"
+        />
         </div>
         <InputComponent
           id="year"

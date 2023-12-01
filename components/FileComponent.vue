@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { IconArrowBack, IconChevronDown } from '@tabler/icons-vue'
+import { IconArrowBack, IconChevronDown, IconFile, IconFolderFilled } from '@tabler/icons-vue'
 import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/vue'
 import { File } from '@/interfaces/files'
 import {CardContainer, BaseButton} from '@/components/shared'
@@ -175,7 +175,7 @@ const donwloadFile = async (id: string, filename: string) => {
 
     <div
       v-if="props.files && props.files?.length > 0"
-      class="mx-auto w-full max-w-3xl rounded-2xl dark:bg-darkCard bg-white p-2 mb-2"
+      class="mx-auto w-full max-w-7xl rounded-2xl dark:bg-darkCard bg-white p-2 mb-2"
     >
       <Disclosure
         v-for="(category, idx) in categories"
@@ -187,7 +187,10 @@ const donwloadFile = async (id: string, filename: string) => {
         <DisclosureButton
           class="flex w-full justify-between rounded-lg bg-whiteContent dark:bg-darkContent px-4 py-2 text-left text-sm font-medium text-primary dark:text-whiteContent hover:bg-whiteContent/70 focus:outline-none focus-visible:ring focus-visible:ring-purple-500/75"
         >
-          <span>{{ category }}</span>
+          <div class="inline-flex items-center">
+            <IconFolderFilled class="mr-2" />
+            <span>{{ category }}</span>
+          </div>
           <IconChevronDown
             :size="20"
             :class="open ? 'rotate-180 transform' : ''"
@@ -204,7 +207,10 @@ const donwloadFile = async (id: string, filename: string) => {
             <DisclosureButton
               class="flex w-full dark:bg-darkContent/80 bg-whiteContent/80 justify-between rounded-lg mt-2 px-4 py-2 text-left text-sm font-medium text-[#9ca3af] dark:hover:bg-[#1f2937] hover:bg-gray-200 focus:outline-none focus-visible:ring focus-visible:ring-opacity-75"
             >
-              <span class="ml-3">{{ item }}</span>
+              <div class="inline-flex items-center ml-4">
+                <IconFolderFilled class="mr-2" />
+                <span>{{ item }}</span>
+              </div>
               <IconChevronDown
                 :size="20"
                 :class="open ? 'rotate-180 transform' : ''"
@@ -221,74 +227,9 @@ const donwloadFile = async (id: string, filename: string) => {
                   :disabled="loading"
                   @click="donwloadFile(file._id, file.filename)"
                 >
-                  <img
-                    v-if="file.filename.includes('pdf')"
-                    src="@/static/img/pdf.svg"
-                    class="mr-1"
-                    width="20"
-                    alt="PDF"
-                  />
-                  <img
-                    v-else-if="
-                      file.filename.includes('xlsx') ||
-                      file.filename.includes('xls')
-                    "
-                    src="@/static/img/excel.svg"
-                    class="mr-1"
-                    width="20"
-                    alt="Excel"
-                  />
-                  <img
-                    v-else-if="file.filename.includes('csv')"
-                    src="@/static/img/csv.svg"
-                    class="mr-1"
-                    width="20"
-                    alt="CSV"
-                  />
-                  <img
-                    v-else-if="file.filename.includes('txt')"
-                    src="@/static/img/txt.svg"
-                    class="mr-1"
-                    width="20"
-                    alt="TXT"
-                  />
-                  <img
-                    v-else-if="file.filename.includes('docx')"
-                    src="@/static/img/word.svg"
-                    class="mr-1"
-                    width="20"
-                    alt="Word"
-                  />
-                  <img
-                    v-else-if="file.filename.includes('exe')"
-                    src="@/static/img/exe.svg"
-                    class="mr-1"
-                    width="20"
-                    alt="EXE"
-                  />
-                  <img
-                    v-else-if="file.filename.includes('xml')"
-                    src="@/static/img/xml.svg"
-                    class="mr-1"
-                    width="20"
-                    alt="XML"
-                  />
-                  <img
-                    v-else-if="file.filename.includes('ppt')"
-                    src="@/static/img/ppt.svg"
-                    class="mr-1"
-                    width="20"
-                    alt="PPT"
-                  />
-                  <img
-                    v-else
-                    src="@/static/img/unknow.svg"
-                    class="mr-1"
-                    width="20"
-                    alt="Unknown"
-                  />
+                  <IconFile class="ml-2 min-w-4"/>
                   <span
-                    class="hover:underline active:text-whiteContent dark:text-whiteContent/80 text-primary text-xs font-bold"
+                    class="hover:underline active:text-whiteContent dark:text-whiteContent/80 text-primary text-sm truncate"
                     :class="loading ? 'hover:no-underline cursor-wait' : ''"
                   >
                     {{ file.filename }}

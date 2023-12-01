@@ -2,6 +2,7 @@
 import { Handler } from 'mitt';
 import CardContainer from '@/components/shared/CardContainer.vue';
 import IconComponent from '@/components/iot/IconComponent.vue';
+import { SwitchComponent } from '~~/components/shared';
 interface Props {
   config: {
     selectedDevice: {
@@ -91,7 +92,7 @@ const sendValue = () => {
               : props.config.fontColorDisable || '#67748E'
           "
         />
-        <el-switch v-model="power" :loading="loading" @change="sendValue()" />
+        <SwitchComponent v-model="power" :loading="loading" @update:model-value="sendValue()" :dark-mode="false" color-on="bg-green-500" color-off="bg-red-500" size="sm" />
       </div>
     </template>
   </CardContainer>

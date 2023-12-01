@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Tab, TabGroup, TabList } from '@headlessui/vue';
-import CardContainer from '@/components/shared/CardContainer.vue';
+import {CardContainer, SwitchComponent} from '@/components/shared';
 import { useAuth } from '@/composables/useAuth';
 
 interface Props {
@@ -24,7 +24,7 @@ const value = ref<boolean>(false);
 
 const selectedTab = ref(0);
 
-function changeTab(index) {
+function changeTab(index: number) {
   selectedTab.value = index;
 }
 
@@ -47,12 +47,15 @@ watch(
     class="text-center"
   >
     <template #main>
-      <el-switch
+      <SwitchComponent
         v-model="control"
         class="justify-center text-center"
-        style="--el-switch-on-color: #13ce66; --el-switch-off-color: #0f182c"
+        color-on="bg-green-500"
+        color-off="bg-red-500"
         active-text="Puente"
         inactive-text="Sala de Maquinas"
+        size="sm"
+        :dark-mode="false"
       />
       <TabGroup class="mt-4" :selected-index="selectedTab" @change="changeTab">
         <TabList class="flex space-x-1 rounded-xl p-1">

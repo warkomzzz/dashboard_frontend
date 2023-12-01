@@ -68,7 +68,7 @@ function onPageChange(pageNumber: number) {
               scope="row"
               class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white"
             > <span v-if="typeof key === 'object'">
-                {{ reduceObject(data, key) }} objectsasas
+                {{ reduceObject(data, key) }}
               </span>
               <span v-else>
                 {{ data[key] }}

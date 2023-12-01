@@ -6,8 +6,9 @@ import {
 import { useAuth } from './useAuth';
 import type { HistoryData, Average } from '@/interfaces/data';
 import { useDataStore } from '~~/store/datas';
+import Toastify from 'toastify-js';
+import 'toastify-js/src/toastify.css';
 
-const { $toast } = useNuxtApp();
 const { user } = useAuth();
 
 interface FetchDataParams {
@@ -29,8 +30,8 @@ const fetchHistory = async (
         Authorization: `Bearer ${user.value.token}`,
       },
       params: {
-        startTime: startTime.getTime(),
-        endTime: endTime.getTime(),
+        startTime: new Date(startTime).getTime(),
+        endTime: new Date(endTime).getTime(),
         dId,
         variable,
       },
@@ -67,7 +68,7 @@ const formatDataFetched = (res: {
     });
 
     if (tableData.length === 0) {
-      $toast({
+      Toastify({
         duration: 5000,
         position: 'center',
         gravity: 'top',
@@ -94,7 +95,7 @@ const formatDataFetched = (res: {
           borderRadius: '10px',
           background: 'linear-gradient(to right, #ff8600, #ffa400)',
         }
-      })
+      }).showToast();
     }
     const datas = res.data.flatMap((element) => {
       return {
@@ -126,7 +127,7 @@ const formatDataFetched = (res: {
       tableData,
     };
   } catch (error) {
-    $toast({
+    Toastify({
       duration: 5000,
       node: (() => {
         const div = document.createElement('div');
@@ -150,7 +151,7 @@ const formatDataFetched = (res: {
         borderRadius: '10px',
         background: 'linear-gradient(to right, #ff5f6d, #ffc371',
       },
-    })
+    }).showToast();
   }
 };
 

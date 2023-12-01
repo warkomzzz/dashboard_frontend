@@ -21,7 +21,7 @@ const addAssets = async (asset: IForm): Promise<Asset> => {
     headers: {
       Authorization: `Bearer ${user.value.token}`,
     },
-    body: asset,
+    body: asset
   });
   return response;
 };

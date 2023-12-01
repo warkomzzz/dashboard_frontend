@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { IconSearch, IconDownload } from '@tabler/icons-vue'
 import { CardContainer, BaseButton, InputComponent } from '@/components/shared'
-import { File } from '@/interfaces/files'
+import type { File } from '@/interfaces/files'
 
 const { $toast } = useNuxtApp()
 const { fileDownloadMutation } = useFile()

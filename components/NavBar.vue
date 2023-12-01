@@ -28,9 +28,9 @@ watchEffect(() => {
 watch(menu, (value) => {
   if (value) {
     window.scrollTo(0, 0)
-    document.body.style.overflow = 'hidden'
+    document.documentElement.style.overflow = 'hidden'
   } else {
-    document.body.style.overflow = 'auto'
+    document.documentElement.style.overflow = 'auto'
   }
 })
 onMounted(() => window.addEventListener('resize', updateDimensions))
@@ -46,7 +46,7 @@ const logout = () => {
 
 <template>
   <header
-    class="bg-darkContent h-auto p-2 px-10 border-b-[1px] border-b-whiteContent flex justify-between items-center"
+    class="bg-darkContent h-auto p-2 px-10 border-b-[1px] border-b-whiteContent flex justify-between items-center sticky top-0 z-[9999]"
   >
     <img
       src="@/static/img/logo_ingelsa_negro_Mesa_de_trabajo_1_copia_2_pgrppw.svg"
@@ -73,7 +73,7 @@ const logout = () => {
       <MenuIcon />
     </label>
     <nav
-      class="absolute top-0 left-0 right-0 z-40 lg:z-0 min-h-screen py-24 hidden flex-col items-center peer-checked:flex peer-checked:overflow-y-hidden lg:flex lg:flex-row lg:gap-2 lg:static lg:bg-inherit lg:py-0 lg:min-h-0 bg-slate-800/50 backdrop-blur-lg lg:backdrop-blur-0"
+      class="absolute top-0 left-0 right-0 z-40 lg:z-0 min-h-screen py-24 hidden flex-col items-center peer-checked:flex peer-checked:overflow-hidden lg:flex lg:flex-row lg:gap-2 lg:static lg:bg-inherit lg:py-0 lg:min-h-0 bg-slate-800/50 backdrop-blur-lg lg:backdrop-blur-0"
     >
       <DialogComponent
         title="Cierre de sesión"

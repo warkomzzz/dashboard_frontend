@@ -8,25 +8,13 @@ import CardContainer from '@/components/shared/CardContainer.vue'
 import BaseButton from '@/components/shared/BaseButton.vue'
 import SelectComponent from '~~/components/shared/SelectComponent.vue'
 import TableComponent from '~~/components/shared/table/TableComponent.vue'
+import flatPickr from 'vue-flatpickr-component'
+import 'flatpickr/dist/flatpickr.css'
+import 'flatpickr/dist/l10n/es.js'
 
 definePageMeta({
   layout: 'iot',
   middleware: ['authentication'],
-})
-
-useHead({
-  title: 'IoT',
-  meta: [
-    {
-      name: 'description',
-      content:
-        'En esta pagina podrá consultar los datos historicos de su servicio de telemetria',
-    },
-    {
-      name: 'keywords',
-      content: 'Telemetría, electrónica, IoT, datos, ingelsa chile',
-    },
-  ],
 })
 
 const { deviceSelected } = useDevice()
@@ -85,22 +73,9 @@ const configs = computed(() => {
   }
 })
 
-const COLUMNS = [
-  'ID',
-  'Nombre de variable',
-  'Valor',
-  'Unidad',
-  'Fecha',
-]
+const COLUMNS = ['ID', 'Nombre de variable', 'Valor', 'Unidad', 'Fecha']
 
-const KEYS = [
-  'dId',
-  'variableFullName',
-  'value',
-  'unit',
-  'time',
-]
-
+const KEYS = ['dId', 'variableFullName', 'value', 'unit', 'time']
 </script>
 
 <template>
@@ -129,19 +104,19 @@ const KEYS = [
           size="sm"
           @update:model-value="fetchHistoryData()"
         />
-        <div class="w-full md:w-1/3 sm:w-60">
-          <el-date-picker
-            v-model="date"
-            type="datetimerange"
-            range-separator="-"
-            start-placeholder="Inicio"
-            end-placeholder="Termino"
-            style="width: 100%"
-            :disabled-date="disabledDate"
-            @change="fetchHistoryData()"
-          >
-          </el-date-picker>
-        </div>
+        <flat-pickr
+          v-model="date"
+          class="text-primary dark:text-white text-sm bg-white dark:bg-gray-700 shadow-md border-none rounded-md p-2 h-auto w-full sm:w-[200px] text-center"
+          :config="{
+            mode: 'range',
+            dateFormat: 'd-m-Y',
+            disable: [disabledDate],
+            locale: 'es',
+          }"
+          :disabled="pending"
+          :placeholder="['Inicio - Termino']"
+          @on-change="fetchHistoryData()"
+        />
         <BaseButton
           class="p-2 w-full sm:w-auto"
           color="red"
@@ -157,7 +132,12 @@ const KEYS = [
           <LineChart :config="configs" :datas="data.datas" class="h-[450px]" />
         </template>
       </CardContainer>
-      <TableComponent :data="data.tableAverage" :columns="COLUMNS" :keys="KEYS" :pagination="true" />
+      <TableComponent
+        :data="data.tableAverage"
+        :columns="COLUMNS"
+        :keys="KEYS"
+        :pagination="true"
+      />
     </div>
   </div>
 </template>
