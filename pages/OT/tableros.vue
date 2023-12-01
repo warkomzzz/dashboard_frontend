@@ -8,7 +8,7 @@ definePageMeta({
   layout: 'layout-manage',
 })
 
-const { tasks, updateTaskMutate } = useTasks()
+const { tasks, updateTaskStatusMutate } = useTasks()
 
 const columns = ref()
 
@@ -41,7 +41,7 @@ const onEnd = async (id: string) => {
   const task = tasks.value?.find((task) => task._id === id)
   const status = columns.value?.find((column) => column.tasks.includes(task))
     ?.title
-  await updateTaskMutate({ id: id, status: status })
+  await updateTaskStatusMutate({ id: id, status: status })
 }
 </script>
 
@@ -52,10 +52,11 @@ const onEnd = async (id: string) => {
         <div
           v-for="column in columns"
           :key="column.title"
-          class="rounded-lg px-3 py-3 column-width rounded mr-4"
+          class="rounded-lg px-3 py-3 min-w-[320px] w-[320px] mr-4"
         >
           <p class="font-semibold font-sans tracking-wide text-sm">
             {{ column.title }}
+
           </p>
           <draggable
             :list="column.tasks"
@@ -80,12 +81,6 @@ const onEnd = async (id: string) => {
 </template>
 
 <style scoped>
-.column-width {
-  min-width: 320px;
-  width: 320px;
-}
-/* Unfortunately @apply cannot be setup in codesandbox,
-but you'd use "@apply border opacity-50 border-blue-500 bg-gray-200" here */
 .ghost-card {
   opacity: 0.5;
   background: #f7fafc;

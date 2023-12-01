@@ -78,8 +78,15 @@ export const useTasks = () => {
         queryKey: ['tasksByOrder'],
         exact: false,
       });
+      queryclient.invalidateQueries({
+        queryKey: ['tasks'],
+        exact: true,
+      });
       queryclient.refetchQueries(['tasksByOrder'], {
         exact: false,
+      });
+      queryclient.refetchQueries(['tasks'], {
+        exact: true,
       });
       queryclient.removeQueries(['tasksByOrder', task._id]);
     },

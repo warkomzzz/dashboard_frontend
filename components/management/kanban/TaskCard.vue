@@ -98,8 +98,7 @@ function openModal() {
     </div>
     <ModalComponent :is-open="isOpen" :close-modal="closeModal">
       <template #main>
-        {{ props.task }}
-        <FormTaskComponent :task="{...props.task, workOrderId: props.task.workOrderId?._id, userId: props.task.userId?._id, assetId: props.task.assetId?._id}" :edit="true" />
+        <FormTaskComponent :task="{...props.task, workOrderId: props.task.workOrderId?._id, userId: props.task.userId?._id, assetId: props.task.assetId?._id}" :edit="true" @task="isOpen = false" />
       </template>
     </ModalComponent>
   </div>

@@ -169,7 +169,7 @@ const createTask = async () => {
               <span>Guardar</span>
             </template>
           </BaseButton>
-          <BaseButton v-if="props.edit" @click="updateTaskMutate({_id: props.task._id, ...form})">
+          <BaseButton v-if="props.edit" @click="updateTaskMutate({_id: props.task._id, ...form}); emit('task', false)">
             <template #name>
               <span>Actualizar</span>
             </template>
