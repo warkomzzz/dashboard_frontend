@@ -58,8 +58,10 @@ const fetchHistoryData = async () => {
       dId: deviceSelected.value!.dId,
       variable: variable.value,
     })
+    date.value = []
     pending.value = false
   } catch (error) {
+    date.value = []
     pending.value = false
   }
 }
@@ -109,13 +111,13 @@ const KEYS = ['dId', 'variableFullName', 'value', 'unit', 'time']
           class="text-primary dark:text-white text-sm bg-white dark:bg-gray-700 shadow-md border-none rounded-md p-2 h-auto w-full sm:w-[200px] text-center"
           :config="{
             mode: 'range',
-            dateFormat: 'd-m-Y',
             disable: [disabledDate],
             locale: 'es',
           }"
           :disabled="pending"
           :placeholder="['Inicio - Termino']"
           @on-change="fetchHistoryData()"
+
         />
         <BaseButton
           class="p-2 w-full sm:w-auto"
