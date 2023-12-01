@@ -29,6 +29,7 @@ const { addTasksMutate, updateTaskMutate } = useTasks()
 const STATUS = [
   { label: 'Abierta', value: TaskStatus.Open },
   { label: 'En progreso', value: TaskStatus.InProgress },
+  { label: 'Pausada', value: TaskStatus.Paused },
   { label: 'Cerrada', value: TaskStatus.Closed },
 ]
 

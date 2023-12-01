@@ -16,7 +16,6 @@ const getAssets = async (): Promise<Asset[]> => {
 };
 
 const addAssets = async (asset: IForm): Promise<Asset> => {
-  console.log(asset);
   const response = await $fetch<Asset>(`${config.BASE_URL_API}/assets`, {
     method: 'POST',
     headers: {

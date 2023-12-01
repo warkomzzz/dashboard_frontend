@@ -48,13 +48,13 @@ const onEnd = async (id: string) => {
 <template>
   <div id="app">
     <div class="flex justify-center">
-      <div class="min-h-screen flex overflow-x-scroll py-12">
+      <div class="min-h-screen flex overflow-x-scroll pt-8">
         <div
           v-for="column in columns"
           :key="column.title"
           class="rounded-lg px-3 py-3 min-w-[320px] w-[320px] mr-4"
         >
-          <p class="font-semibold font-sans tracking-wide text-sm">
+          <p class="font-semibold font-sans tracking-wide text-sm mb-4">
             {{ column.title }}
 
           </p>
@@ -65,11 +65,11 @@ const onEnd = async (id: string) => {
             ghost-class="ghost-card"
             group="tasks"
             as="div"
-            class="p-4 mb-6 space-y-6 bg-gray-200 rounded-xl min-w-20"
+            class="p-4 mb-6 space-y-6 bg-gray-200 dark:bg-darkCard rounded-xl min-w-20"
             @end="(event) => onEnd(event.item._underlying_vm_._id)"
           >
             <template #item="{ element: task }">
-                <task-card :task="task" class="mt-3 cursor-move"></task-card>
+                <task-card :task="task" class="cursor-move"></task-card>
             </template>
             <!-- Each element from here will be draggable and animated. Note :key is very important here to be unique both for draggable and animations to be smooth & consistent. -->
             <!-- </transition-group> -->

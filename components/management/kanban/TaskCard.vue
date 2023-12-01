@@ -78,7 +78,10 @@ function openModal() {
       <p class="text-gray-700 font-semibold font-sans tracking-wide text-sm">
         {{ props.task.name }}
       </p>
-      <IconEdit class="w-6 h-6 text-gray-500 cursor-pointer" @click="isOpen = true"/>
+      <IconEdit
+        class="w-6 h-6 text-gray-500 cursor-pointer"
+        @click="isOpen = true"
+      />
     </div>
     <div class="flex mt-4 justify-between items-center">
       <div>
@@ -98,7 +101,16 @@ function openModal() {
     </div>
     <ModalComponent :is-open="isOpen" :close-modal="closeModal">
       <template #main>
-        <FormTaskComponent :task="{...props.task, workOrderId: props.task.workOrderId?._id, userId: props.task.userId?._id, assetId: props.task.assetId?._id}" :edit="true" @task="isOpen = false" />
+        <FormTaskComponent
+          :task="{
+            ...props.task,
+            workOrderId: props.task.workOrderId?._id,
+            userId: props.task.userId?._id,
+            assetId: props.task.assetId?._id,
+          }"
+          :edit="true"
+          @task="isOpen = false"
+        />
       </template>
     </ModalComponent>
   </div>
