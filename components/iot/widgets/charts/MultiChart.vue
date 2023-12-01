@@ -142,7 +142,7 @@ const getUserData = async (
       value.value = +promedio.toFixed(2);
     }
 
-    const aux: any = [];
+    const aux: any[] = [];
     data.forEach((element) => {
       aux.push({
         y: element.value.toFixed(2),
@@ -150,11 +150,13 @@ const getUserData = async (
           timeStyle: 'medium',
         }).format(new Date(element.time)),
       });
+
     });
 
     charts.value.forEach((chart) => {
       if (chart.ncconfig.variable === data[0]?.variable) {
-        chart.datas = aux;
+        const auxFilter = aux.filter((item, i) => item.x !== aux[i - 1]?.x);
+        chart.datas = auxFilter;
       }
     });
   } catch (error) {
