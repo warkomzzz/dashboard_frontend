@@ -49,12 +49,13 @@ watch(
 
 const { fetchHistory, data } = useData()
 const fetchHistoryData = async () => {
+  console.log(date.value)
   try {
     if (!variable.value || date.value.length === 0) return
     pending.value = true
     await fetchHistory.mutateAsync({
-      startTime:new Date( date.value[0]),
-      endTime: new Date(date.value[1]),
+      startTime:new Date( date.value[1]),
+      endTime: new Date(date.value[0]),
       dId: deviceSelected.value!.dId,
       variable: variable.value,
     })
