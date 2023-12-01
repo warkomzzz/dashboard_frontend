@@ -164,7 +164,7 @@ const donwloadFile = async (id: string, filename: string) => {
   </BaseButton>
   <SharedModalComponent :is-open="isOpen" :close-modal="closeModal">
     <template #main>
-      <CardContainer title="Busqueda de archivos">
+      <CardContainer title="Busqueda de archivos" class="max-h-[500px] overflow-y-auto">
         <template #main>
           <InputComponent
             v-model="search"
