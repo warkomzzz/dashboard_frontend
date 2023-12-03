@@ -1,85 +1,85 @@
 <script setup lang="ts">
-import CardContainer from '@/components/shared/CardContainer.vue';
-import eventBus from '@/utils/eventBus';
-import MultiLineChart from '@/components/iot/Chart/MultiLineChart.vue';
-import { fetchData } from '@/utils/dataProvider';
-import { getTimeAgo } from '@/utils/functions';
-import { useHoursStore } from '@/store/hours';
-import IconComponent from '@/components/iot/IconComponent.vue';
+import CardContainer from '@/components/shared/CardContainer.vue'
+import eventBus from '@/utils/eventBus'
+import MultiLineChart from '@/components/iot/Chart/MultiLineChart.vue'
+import { fetchData } from '@/utils/dataProvider'
+import { getTimeAgo } from '@/utils/functions'
+import { useHoursStore } from '@/store/hours'
+import IconComponent from '@/components/iot/IconComponent.vue'
 
 type Data = {
-  x: string;
-  y: number;
-};
+  x: string
+  y: number
+}
 
 interface Charts {
   ncconfig: {
-    variable: string;
-    variableFullName: string;
-    fontColor: string;
-    yAxismin: string;
-    yAxismax: string;
-    unit: string;
-  };
-  datas: Data[];
+    variable: string
+    variableFullName: string
+    fontColor: string
+    yAxismin: string
+    yAxismax: string
+    unit: string
+  }
+  datas: Data[]
 }
 type Config = {
   selectedDevice: {
-    dId: string;
-    name: string;
-    plantId: string;
-  };
-  variable: string;
-  variableFullName: string;
-  icon: string;
-  font: string;
-  fontColor: string;
-  unit: string;
-  decimalPlaces: number;
-  yAxismin: string;
-  yAxismax: string;
-  demo: boolean;
-};
-
-interface Props {
-  config: Config;
-  widgets: Config[];
+    dId: string
+    name: string
+    plantId: string
+  }
+  variable: string
+  variableFullName: string
+  icon: string
+  font: string
+  fontColor: string
+  unit: string
+  decimalPlaces: number
+  yAxismin: string
+  yAxismax: string
+  demo: boolean
 }
 
-const props = defineProps<Props>();
-const value = ref(0);
-const DATA_LENGTH = ref<number>(120);
-const hour = computed(() => useHoursStore().hours);
-const isMounted = ref(true);
-const nowTime = ref(Date.now());
-const time = ref(Date.now());
+interface Props {
+  config: Config
+  widgets: Config[]
+}
+
+const props = defineProps<Props>()
+const value = ref(0)
+const DATA_LENGTH = ref<number>(120)
+const hour = computed(() => useHoursStore().hours)
+const isMounted = ref(true)
+const nowTime = ref(Date.now())
+const time = ref(Date.now())
 const topic = ref(
   `${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/multi/sdata`,
-);
+)
 watch(
   () => props.config,
   () => {
-    topic.value = `${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/multi/sdata`;
+    topic.value = `${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/multi/sdata`
   },
-);
-const charts = ref<Charts[]>([]);
-const Totalizator = ref();
+)
+const charts = ref<Charts[]>([])
+const Totalizator = ref()
 
 onMounted(async () => {
-  eventBus.on(topic.value, procesAdminReceivedData);
+  eventBus.on(topic.value, procesAdminReceivedData)
   props.widgets.forEach(async (_w, i) => {
     await getUserData(
       props.config.selectedDevice.dId,
       props.widgets[i].variable,
       hour.value,
-    );
-  });
-  await getUserData(props.config.selectedDevice.dId, 'multi', hour.value);
-  getNow();
-});
+    )
+  })
+  await getUserData(props.config.selectedDevice.dId, 'multi', hour.value)
+  getNow()
+})
 onUnmounted(() => {
-  eventBus.off(topic.value);
-});
+  eventBus.off(topic.value)
+})
 
 watch(hour, () => {
   props.widgets.forEach(async (w, i) => {
@@ -87,11 +87,11 @@ watch(hour, () => {
       props.config.selectedDevice.dId,
       props.widgets[i].variable,
       hour.value,
-    );
-  });
-  DATA_LENGTH.value = hour.value * 2;
-  getUserData(props.config.selectedDevice.dId, 'multi', hour.value);
-});
+    )
+  })
+  DATA_LENGTH.value = hour.value * 2
+  getUserData(props.config.selectedDevice.dId, 'multi', hour.value)
+})
 
 props.widgets.forEach((w) => {
   charts.value.push({
@@ -104,8 +104,8 @@ props.widgets.forEach((w) => {
       unit: w.unit,
     },
     datas: [],
-  });
-});
+  })
+})
 
 charts.value.push({
   ncconfig: {
@@ -117,7 +117,7 @@ charts.value.push({
     unit: props.config.unit,
   },
   datas: [],
-});
+})
 
 const getUserData = async (
   dId: string,
@@ -128,79 +128,82 @@ const getUserData = async (
     dId,
     variable,
     chartTimeAgo,
-  };
+  }
   try {
-    const { data } = await fetchData(params);
+    const { data } = await fetchData(params)
     if (variable === 'multi') {
-      Totalizator.value = data[data.length - 1].totalizator;
-      const aux = data.slice(-5);
+      Totalizator.value = data[data.length - 1].totalizator
+      const aux = data.slice(-5)
       const sum = aux.reduce(
         (a: number, b: { value: number }) => a + b.value,
         0,
-      );
-      const promedio = sum / aux.length;
-      value.value = +promedio.toFixed(2);
+      )
+      const promedio = sum / aux.length
+      value.value = +promedio.toFixed(2)
     }
 
-    const aux: any[] = [];
+    const aux: any[] = []
     data.forEach((element) => {
       aux.push({
         y: element.value.toFixed(2),
         x: new Intl.DateTimeFormat('es-CL', {
           timeStyle: 'medium',
         }).format(new Date(element.time)),
-      });
+      })
+    })
 
-    });
+    charts.value.forEach((chart) => {
+      chart.datas = aux
+    })
   } catch (error) {
-    console.log('reconectando');
+    console.log('reconectando')
   }
-};
+}
 
 const procesAdminReceivedData = (data: any[]) => {
-  if (data.length === 0) return;
-  time.value = Date.now();
+  if (data.length === 0) return
+  time.value = Date.now()
   setTimeout(() => {
     if (data) {
       data.forEach((d) => {
-        const aux = [];
+        const aux = []
         aux.push({
           x: new Intl.DateTimeFormat('es-CL', {
             timeStyle: 'short',
             dateStyle: 'short',
           }).format(new Date(d.time)),
           y: +d.value.toFixed(2),
-        });
+        })
 
         charts.value.forEach((chart) => {
           if (chart.ncconfig.variable === d.variable) {
-            chart.datas.push(...aux);
+            chart.datas.push(...aux)
             if (chart.datas.length > DATA_LENGTH.value) {
-              chart.datas.shift();
+              chart.datas.shift()
             }
           }
           if (d.variable === 'multi') {
-            Totalizator.value = d.totalizator;
-            const aux = chart.datas.slice(-5);
+            Totalizator.value = d.totalizator
+            const aux = chart.datas.slice(-5)
             const sum = aux.reduce(
               (a: number, b: { y: number }) => +a + +b.y,
               0,
-            );
-            const promedio = sum / aux.length;
-            value.value = +promedio.toFixed(2);
+            )
+            const promedio = sum / aux.length
+            value.value = +promedio.toFixed(2)
           }
-        });
-      });
+        })
+      })
     }
-  }, 1000);
-};
+  }, 1000)
+}
 
 const getNow = () => {
-  nowTime.value = Date.now();
+  nowTime.value = Date.now()
   setTimeout(() => {
-    getNow();
-  }, 1000);
-};
+    getNow()
+  }, 1000)
+}
 </script>
 
 <template>
