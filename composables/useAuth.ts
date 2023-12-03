@@ -50,7 +50,7 @@ export const useAuth = () => {
       if (res) {
         const { token, userData } = res;
         localStorage.setItem('auth', JSON.stringify({ token, userData }));
-        user.value = { token, userData };
+        store.setUser({ token, userData });
       }
     } catch (error) {
       logout();

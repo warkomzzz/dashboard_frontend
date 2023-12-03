@@ -11,11 +11,12 @@ definePageMeta({
 const video = ref(null);
 const preview = ref(null);
 const context = ref(null);
+const quality = ref(0.75);
 
 onMounted(() => {
   context.value = preview.value.getContext('2d');
-  preview.value.width = 512;
-  preview.value.height = 384;
+  preview.value.width = 360;
+  preview.value.height = 232;
 });
 
 const { socket } = useSocket();
@@ -43,7 +44,7 @@ const handleButton = () => {
     loadVideo(stream);
     setInterval(() => {
       showVideo();
-    }, 100);
+    }, 250);
   });
 };
 </script>

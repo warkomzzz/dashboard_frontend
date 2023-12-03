@@ -132,7 +132,9 @@ const sendDataTwo = () => {
     :widget="true"
   >
     <template #main>
-      <div class="flex justify-between items-center">
+      <div class="flex items-center h-full"
+        :class="!user.userData.control ? 'justify-center' : 'justify-between'"
+      >
         <IconComponent
           :icon="props.config.icon"
           size="40"

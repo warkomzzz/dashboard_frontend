@@ -4,7 +4,7 @@ import 'element-plus/theme-chalk/dark/css-vars.css'
 import { connect, MqttClient } from 'mqtt'
 import DashboardLayout from '@/components/iot/Layout.vue'
 import { useAuth } from '@/composables/useAuth'
-const { user } = useAuth()
+const { user, validateJWT } = useAuth()
 
 interface Connection {
   host: string
@@ -129,9 +129,10 @@ const startMqttClient = () => {
   }
 }
 
-onMounted(() => {
+onMounted(async () => {
   startMqttClient()
   document.documentElement.style.overflow = 'auto'
+  await validateJWT()
 })
 
 const { socket } = useSocket()

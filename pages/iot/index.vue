@@ -221,9 +221,9 @@ const fixWidget = (widget: WidgetElement) => {
               : null
           "
         >
-          <IconDragDrop
+          <!-- <IconDragDrop
             class="handle absolute top-2 left-2 z-50 cursor-move text-darkCard dark:text-whiteContent"
-          />
+          /> -->
           <rtnumberchart
             v-if="widget.widget === 'numberchart'"
             :config="fixWidget(widget)"
@@ -255,6 +255,7 @@ const fixWidget = (widget: WidgetElement) => {
           />
           <ButtonWidgetComponent
             v-if="widget.widget === 'button'"
+            class="h-full"
             :config="fixWidget(widget)"
           />
           <IotWidgetsVideoWidget

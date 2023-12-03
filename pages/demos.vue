@@ -18,8 +18,7 @@ const DEMOS = [
   },
 ]
 
-const router = useRouter()
-const { user, validateJWT } = useAuth()
+const { user } = useAuth()
 
 const switchPlant = async (plantId: string) => {
   const response = await $fetch(
@@ -36,8 +35,7 @@ const switchPlant = async (plantId: string) => {
   )
 
   if (response) {
-    await validateJWT()
-    router.push('/')
+    window.location.href = '/'
   }
 }
 </script>
