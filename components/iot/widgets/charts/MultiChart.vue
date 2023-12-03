@@ -152,13 +152,6 @@ const getUserData = async (
       });
 
     });
-
-    charts.value.forEach((chart) => {
-      if (chart.ncconfig.variable === data[0]?.variable) {
-        const auxFilter = aux.filter((item, i) => item.x !== aux[i - 1]?.x);
-        chart.datas = auxFilter;
-      }
-    });
   } catch (error) {
     console.log('reconectando');
   }
