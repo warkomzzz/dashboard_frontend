@@ -153,7 +153,9 @@ const getUserData = async (
     })
 
     charts.value.forEach((chart) => {
-      chart.datas = aux
+      if (chart.ncconfig.variable === data[0]?.variable) {
+        chart.datas = aux;
+      }
     })
   } catch (error) {
     console.log('reconectando')
