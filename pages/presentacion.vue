@@ -151,7 +151,7 @@ const donwloadFile = async (id: string, filename: string) => {
       <h1 class="text-2xl md:text-4xl font-bold mb-4 text-primary dark:text-whiteContent text-center">Bienvenido a Ingelsa</h1>
 
       <video id="videoPlayer" controls loop autoplay class="max-w-4xl w-full rounded-md mt-2">
-        <source :src="`${config.BASE_URL_API}/videos/INGELSA_PRESENTACIÓN_VIDEO (COMPLETA).mp4`" type="video/mp4" />
+        <source :src="`${config.BASE_URL_API}/videos/INGELSA_PRESENTACION_VIDEO (COMPLETA).mp4`" type="video/mp4" />
       </video>
       <div>
         <h2 class="text-md text-center text-primary my-2">Puedes descargar nuestras presentaciones para mayor información.</h2>
