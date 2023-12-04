@@ -15,10 +15,33 @@ const downloadFile = async (id: string): Promise<any> => {
 
   return res;
 };
+const downloadFileSupervisor = async (id: string): Promise<any> => {
+  const res = await $fetch<File[]>(`${config.BASE_URL_API}/files/supervisor/${id}`, {
+    headers: {
+      Authorization: `Bearer ${user.value.token}`,
+    },
+    responseType: 'blob',
+  });
+
+  return res;
+};
 
 const getManual = async (): Promise<File[]> => {
   const res = await $fetch<File[]>(
     `${config.BASE_URL_API}/files/users/manuals`,
+    {
+      headers: {
+        Authorization: `Bearer ${user.value.token}`,
+      },
+    },
+  );
+
+  return res;
+};
+
+const getPresentation = async (): Promise<File[]> => {
+  const res = await $fetch<File[]>(
+    `${config.BASE_URL_API}/files/users/presentations`,
     {
       headers: {
         Authorization: `Bearer ${user.value.token}`,
@@ -82,7 +105,7 @@ const getRespaldo = async (): Promise<File[]> => {
 
 export const useFile = () => {
   const store = useFileStore();
-  const { manuals, documents, certifications, plans, respaldos } = storeToRefs(store);
+  const { manuals, documents, certifications, plans, respaldos, presentations } = storeToRefs(store);
 
   const { data: manualFetched } = useQuery(['manuals'], () => getManual(), {
     staleTime: 1000 * 60 * 5,
@@ -101,6 +124,10 @@ export const useFile = () => {
   });
 
   const { data: respaldoFetched } = useQuery(['respaldos'], () => getRespaldo(), {
+    staleTime: 1000 * 60 * 5,
+  });
+
+  const { data: presentationFetched } = useQuery(['presentations'], () => getPresentation(), {
     staleTime: 1000 * 60 * 5,
   });
 
@@ -144,14 +171,25 @@ export const useFile = () => {
     { immediate: true },
   );
 
+  watch(
+    presentationFetched,
+    (value) => {
+      store.setPresentations(value!);
+    },
+    { immediate: true },
+  );
+
   const fileDownloadMutation = useMutation(downloadFile);
+  const fileDownloadSupervisorMutation = useMutation(downloadFileSupervisor);
 
   return {
     fileDownloadMutation,
+    fileDownloadSupervisorMutation,
     manuals,
     documents,
     certifications,
     plans,
     respaldos,
+    presentations,
   };
 };

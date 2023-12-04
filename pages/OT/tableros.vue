@@ -52,7 +52,7 @@ const onEnd = async (id: string) => {
         <div
           v-for="column in columns"
           :key="column.title"
-          class="rounded-lg px-3 py-3 min-w-[320px] w-[320px] mr-4"
+          class="rounded-lg px-3 py-3 min-w-[320px] w-[320px]"
         >
           <p class="font-semibold font-sans tracking-wide text-sm mb-4">
             {{ column.title }}

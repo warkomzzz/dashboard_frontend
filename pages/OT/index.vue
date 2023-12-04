@@ -70,7 +70,6 @@ watch(
     <div class="flex gap-2 justify-end">
       <BaseButton
         class="mr-4 my-4 py-1 px-3 flex items-center"
-        color="green"
         @click="$router.push('/OT/registrar')"
       >
         <template #name>

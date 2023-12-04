@@ -10,6 +10,7 @@ import RespaldoIcon from './RespaldoIcon.vue';
 import TrazabilidadIcon from './TrazabilidadIcon.vue';
 import OrdenTrabajoIcon from './OrdenTrabajoIcon.vue';
 import DemoIcon from './DemoIcon.vue';
+import IngelsaIcon from './IngelsaIcon.vue';
 
 export {
   CertificationIcon,
@@ -23,5 +24,6 @@ export {
   RespaldoIcon,
   TrazabilidadIcon,
   OrdenTrabajoIcon,
-  DemoIcon
+  DemoIcon,
+  IngelsaIcon
 };

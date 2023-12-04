@@ -8,6 +8,7 @@ import FormTaskComponent from '~~/components/management/FormTaskComponent.vue'
 import { TaskForm } from '../../interfaces/task'
 import { IconTrash } from '@tabler/icons-vue'
 import DialogComponent from '~~/components/shared/DialogComponent.vue'
+import { WorkOrder } from '../../interfaces/workorder';
 
 definePageMeta({
   middleware: ['authentication', 'erp'],
@@ -41,8 +42,9 @@ interface Task {
 
 const route = useRouter()
 const isActive = ref<boolean>(false)
+const { $toast } = useNuxtApp()
 
-const { workOrder } = useWorkOrder(route.currentRoute.value.params.id as string)
+const { workOrder, updateWorkOrderMutation } = useWorkOrder(route.currentRoute.value.params.id as string)
 const { tasksByOrder, deleteTaskMutate } = useTask(route.currentRoute.value.params.id as string)
 
 const headers = [
@@ -138,6 +140,31 @@ const findTask = (id: string) => {
   }
 }
 
+const updateWorkOrder = async (workOrder: WorkOrder) => {
+  try {
+    await updateWorkOrderMutation(workOrder)
+    $toast({
+      text: 'Orden de trabajo actualizada correctamente',
+      duration: 3000,
+      style: {
+        background: 'linear-gradient(to right, #00b09b, #96c93d)',
+        borderRadius: '8px',
+      },
+    })
+    route.push('/OT')
+  } catch (error) {
+    $toast({
+      text: 'Error al actualizar la orden de trabajo',
+      duration: 3000,
+      style: {
+        background: 'linear-gradient(to right, #ff5858, #f09819)',
+        borderRadius: '8px',
+      },
+    })
+    console.log(error)
+  }
+}
+
 const deleteTask = (id: string) => {
 
 }
@@ -145,7 +172,7 @@ const deleteTask = (id: string) => {
 
 <template>
   <div class="h-[calc(100vh-156px)] flex flex-col justify-center">
-    <FormOTComponent :edit="true" :work-order="form">
+    <FormOTComponent :edit="true" :work-order="form" @work-order="updateWorkOrder">
       <div v-if="taskArray?.length === 0">
         <IconSchemaOff class="w-12 h-12 mx-auto text-darkCard" />
         <p class="text-center text-gray-500">No hay tareas registradas</p>

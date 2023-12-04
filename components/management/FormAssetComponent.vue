@@ -40,8 +40,6 @@ const STATUS = [
 
 const { assets, assetAddMutation } = useAssets()
 
-const router = useRouter()
-
 const filteredAsset = computed(() => {
   return assets.value?.filter(
     (asset) =>

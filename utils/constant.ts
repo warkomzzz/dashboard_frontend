@@ -10,6 +10,7 @@ import {
   PlansIcon,
   RespaldoIcon,
   TrazabilidadIcon,
+  IngelsaIcon,
 } from '~~/components/assets/icons';
 
 interface Hours {
@@ -79,6 +80,11 @@ export const MENUS: Menu[] = [
     icon: MachineLearningIcon,
     route: '/machine-learning',
   },
+  {
+    title: 'Presentación',
+    icon: IngelsaIcon,
+    route: '/presentacion',
+  }
 ];
 
 export const HOURS: Hours[] = [
