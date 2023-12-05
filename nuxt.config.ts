@@ -66,7 +66,14 @@ export default defineNuxtConfig({
     '@pinia/nuxt',
     '@element-plus/nuxt',
     '@nuxtjs/robots',
+    '@nuxt/image',
   ],
+
+  image: {
+    cloudinary: {
+      baseURL: 'https://res.cloudinary.com/dwnzoup02/image/upload/'
+    }
+  },
 
   plugins: [
     '@/plugins/toastify.ts',

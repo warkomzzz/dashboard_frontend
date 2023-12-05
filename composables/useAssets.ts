@@ -37,6 +37,25 @@ const deleteAsset = async (id: string): Promise<Asset> => {
   return response;
 };
 
+const uploadImage = async ({ file, id, assetId }: { file: any; id: string; assetId: string }): Promise<Asset> => {
+
+  const formData = new FormData();
+  formData.append('image', file);
+  formData.append('id', id);
+  formData.append('assetId', assetId);
+
+  const response = await $fetch<Asset>(`${config.BASE_URL_API}/assets/upload-image`, {
+    headers: {
+      Authorization: `Bearer ${user.value.token}`,
+      contentType: 'multipart/form-data',
+    },
+    method: 'POST',
+    body: formData,
+  })
+
+  return response;
+}
+
 export const useAssets = () => {
   const store = useAssetStore();
   const { assets } = storeToRefs(store);
@@ -60,6 +79,22 @@ export const useAssets = () => {
       queryClient.setQueryData(['asset', asset._id], asset);
     },
   });
+
+  const uploadImageMutation = useMutation(uploadImage,
+    {
+      onSuccess: (asset: Asset) => {
+        queryClient.invalidateQueries({
+          queryKey: ['assets'],
+          exact: false,
+        });
+        queryClient.refetchQueries(['assets'], {
+          exact: false,
+        });
+
+        queryClient.setQueryData(['asset', asset._id], asset);
+      },
+    },
+  );
 
   const deleteAssetMutation = useMutation((id: string) => deleteAsset(id), {
     onSuccess: (asset: Asset) => {
@@ -87,5 +122,6 @@ export const useAssets = () => {
     isLoading,
     assetAddMutation,
     deleteAssetMutation: deleteAssetMutation.mutateAsync,
+    uploadImageMutation: uploadImageMutation.mutateAsync,
   };
 };

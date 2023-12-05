@@ -7,6 +7,7 @@ definePageMeta({
 });
 
 const form = ref<IForm>({
+  _id: '',
   name: '',
   serialNumber: '',
   manufacturer: '',
@@ -21,7 +22,11 @@ const form = ref<IForm>({
   asset: '',
   description: '',
   notes: '',
-  url: '',
+  image: {
+    asset_id: '',
+    public_id: '',
+    secure_url: '',
+  },
   plantName: '',
   purchaseDate: null,
   warrantyExpiration: null,

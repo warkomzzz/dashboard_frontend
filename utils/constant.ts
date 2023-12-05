@@ -79,11 +79,6 @@ export const MENUS: Menu[] = [
     title: 'Machine Learning',
     icon: MachineLearningIcon,
     route: '/machine-learning',
-  },
-  {
-    title: 'Presentación',
-    icon: IngelsaIcon,
-    route: '/presentacion',
   }
 ];
 

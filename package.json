@@ -36,6 +36,7 @@
     "@googlemaps/js-api-loader": "^1.16.2",
     "@headlessui/tailwindcss": "^0.2.0",
     "@headlessui/vue": "^1.7.16",
+    "@nuxt/image": "^1.1.0",
     "@nuxtjs/robots": "3.0.0",
     "@pinia/nuxt": "0.5.1",
     "@tabler/icons-vue": "2.10.0",

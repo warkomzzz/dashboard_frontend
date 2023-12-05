@@ -30,7 +30,6 @@ const ValidateDemo = (item: string) => {
 
 onMounted(() => {
   ValidateDemo('Demos')
-  ValidateDemo('Presentación')
 })
 </script>
 

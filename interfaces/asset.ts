@@ -28,7 +28,8 @@ export interface Asset {
 }
 
 export interface IForm {
-  [key: string]: string | number | boolean | Date | null;
+  [key: string]: string | number | boolean | Date | Object | null;
+  _id: string;
   name: string;
   serialNumber: string;
   manufacturer: string;
@@ -45,6 +46,10 @@ export interface IForm {
   warrantyExpiration: Date | null;
   description: string;
   notes: string;
-  url: string;
+  image: {
+    asset_id: string;
+    public_id: string;
+    secure_url: string;
+  };
   plantName: string;
 }
