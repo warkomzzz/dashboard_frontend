@@ -84,9 +84,10 @@ const KEYS = ['dId', 'variableFullName', 'value', 'unit', 'time']
       v-if="pending"
       class="w-full h-[80vh] flex justify-center items-center"
     >
-      <img
+      <NuxtImg
         class="motion-safe:animate-spin-slow"
-        src="https://res.cloudinary.com/dwnzoup02/image/upload/v1683226647/assets_project/logo_ingelsa_Mesa_de_trabajo_1_copia_2_td7wui.png"
+        provider="cloudinary"
+        src="/v1683226647/assets_project/logo_ingelsa_Mesa_de_trabajo_1_copia_2_td7wui.png"
         width="100"
         height="100"
         alt="Ingelsa Logo"

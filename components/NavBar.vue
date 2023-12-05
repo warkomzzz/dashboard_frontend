@@ -48,8 +48,8 @@ const logout = () => {
   <header
     class="bg-darkContent h-auto p-2 px-10 border-b-[1px] border-b-whiteContent flex justify-between items-center sticky top-0 z-[9999]"
   >
-    <img
-      src="@/static/img/logo_ingelsa_negro_Mesa_de_trabajo_1_copia_2_pgrppw.svg"
+    <NuxtImg
+      src="/logo_ingelsa_negro_Mesa_de_trabajo_1_copia_2_pgrppw.svg"
       alt="app-logo"
       class="h-16 cursor-pointer rounded-md"
       @click="$router.push('/')"

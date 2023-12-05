@@ -66,7 +66,7 @@ const switchPlant = async (plantId: string) => {
               class="font-bold text-lg text-primary dark:text-whiteContent"
               >{{ demo.name }}</span
             >
-            <img :src="demo.img" alt="" class="flex-1" />
+            <NuxtImg :src="demo.img" alt="" loading="lazy" class="flex-1" />
           </template>
         </CardContainer>
       </div>

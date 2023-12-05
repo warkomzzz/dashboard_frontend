@@ -70,6 +70,7 @@ export default defineNuxtConfig({
   ],
 
   image: {
+    dir: 'static/img',
     cloudinary: {
       baseURL: 'https://res.cloudinary.com/dwnzoup02/image/upload/'
     }

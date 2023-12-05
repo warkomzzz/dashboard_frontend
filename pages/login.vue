@@ -123,9 +123,10 @@ const login = async () => {
     >
       <template #main>
         <a class="w-full p-12" href="https://ingelsa-chile.cl">
-          <img
+          <NuxtImg
             class="w-full"
-            src="@/static/img/logo_ingelsa.png"
+            src="/logo_ingelsa.png"
+            loading="lazy"
             alt="Plataforma Digital | Ingelsa Chile"
             title="Plataforma Digital | Ingelsa Chile"
           />

@@ -10,8 +10,9 @@
       class="flex flex-col w-full h-full bg-[url('@/components/assets/img/logo_ingelsa_Mesa_de_trabajo_1_copia_2_td7wui.svg')] bg-no-repeat bg-[length:300px] bg-[bottom_-10rem_left_5rem] rounded-br-xl"
     >
       <div class="relative flex justify-center p-6 items-center z-40">
-        <img
-          :src="deviceSelected?.client.logoImageUrl"
+        <NuxtImg
+          :src="deviceSelected?.client.logoImageUrl ? deviceSelected?.client.logoImageUrl : '@/components/assets/img/logo_ingelsa_Mesa_de_trabajo_1_copia_2_td7wui.svg'"
+          loading="lazy"
           alt="Logo Cliente"
           class="rounded-xl w-full"
         />
