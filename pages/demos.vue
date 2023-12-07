@@ -43,7 +43,7 @@ const switchPlant = async (plantId: string) => {
 </script>
 
 <template>
-  <div class="flex flex-col justify-between">
+  <div class="flex flex-col justify-between min-h-[calc(100vh-81px-61px)]">
     <div class="flex gap-2">
       <BaseButton
         class="my-4 py-1 px-3 flex items-center"
@@ -56,11 +56,11 @@ const switchPlant = async (plantId: string) => {
       </BaseButton>
     </div>
     <section
-      class="grid md:grid-cols-2 grid-rows-2 px-4 md:grid-rows-none gap-6 max-w-sm md:max-w-4xl mx-auto"
+      class="grid md:grid-cols-2 grid-rows-2 px-4 md:grid-rows-none gap-6 max-w-sm md:max-w-4xl mx-auto py-4"
     >
       <div v-for="demo in DEMOS" :key="demo.plantId" class="group flex">
         <div
-          class="p-0 gap-2 transition group-hover:scale-110 cursor-pointer max-h-[500px] bg-white dark:bg-darkCard rounded-xl shadow-xl flex flex-col"
+          class="p-0 gap-2 transition group-hover:scale-95 cursor-pointer max-h-[500px] bg-white dark:bg-darkCard rounded-xl shadow-xl flex flex-col"
           @click="switchPlant(demo.plantId)"
         >
           <NuxtImg

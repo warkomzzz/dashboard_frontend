@@ -48,19 +48,16 @@ onMounted(() => {
       <CardContainer
         v-for="item in menuHome"
         :key="item.title"
-        class="hover:bg-[#D6DAE7] dark:hover:bg-[#242A39] cursor-pointer w-[300px] h-[110px] flex flex-col justify-center gap-2 py-5"
+        class="transition hover:scale-105 px-4 cursor-pointer w-[300px] h-[110px] flex flex-col justify-center gap-2 py-5"
         @click="$router.push(item.route)"
       >
         <template #main>
-          <div class="flex gap-2 items-center">
+          <div class="flex flex-col gap-2 items-center">
             <component :is="item.icon" class="w-10" />
             <h2 class="text-slate-600 dark:text-white font-extrabold">
               {{ item.title }}
             </h2>
           </div>
-          <p class="text-sm text-darkCard dark:text-whiteContent">
-            {{ item.description }}
-          </p>
         </template>
       </CardContainer>
     </section>

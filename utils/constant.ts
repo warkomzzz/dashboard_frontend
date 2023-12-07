@@ -63,9 +63,9 @@ export const MENUS: Menu[] = [
     description: 'Certificaciones de los equipos',
   },
   {
-    title: 'Trazabilidad y Gestión de Activos',
+    title: 'Gestión de activos',
     icon: TrazabilidadIcon,
-    route: '/trazabilidad-y-gestion-activos',
+    route: '/gestion-activos',
     description: 'Trazabilidad y Gestión de Activos',
   },
   {

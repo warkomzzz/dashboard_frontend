@@ -32,7 +32,6 @@ const props = defineProps<Props>()
       >
         <IconBellFilled
           :class="props.colorIcon"
-          class="dark:text-whiteContent/70 text-primary"
         />
         <span
           v-if="notifications?.length > 0 && props.width > 1024"

@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import es from 'element-plus/dist/locale/es.mjs'
 import 'element-plus/theme-chalk/dark/css-vars.css'
 import { useGlobal } from '@/composables/useGlobal'
 import { useSocket } from '@/composables/useSocket'

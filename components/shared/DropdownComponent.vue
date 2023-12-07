@@ -22,7 +22,7 @@ const props = defineProps<Props>()
     <Menu as="div" class="relative inline-block text-left">
       <div>
         <MenuButton
-          class="inline-flex w-max justify-center rounded-md px-4 py-2 text-sm font-medium items-center text-darkCard dark:text-white hover:bg-[#D6DAE7] dark:hover:bg-black/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/75"
+          class="flex w-max justify-center rounded-md px-4 py-2 text-sm font-medium items-center text-darkCard dark:text-white hover:bg-[#D6DAE7] dark:hover:bg-black/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/75"
         >
             {{ props.title }}
           <IconChevronDown
