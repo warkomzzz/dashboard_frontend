@@ -18,15 +18,15 @@ const props = defineProps<Props>()
 
 
 <template>
-  <div class="">
+  <div>
     <Menu as="div" class="relative inline-block text-left">
       <div>
         <MenuButton
-          class="inline-flex w-full justify-center rounded-md px-4 py-2 text-sm font-medium text-white hover:bg-black/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/75"
+          class="inline-flex w-max justify-center rounded-md px-4 py-2 text-sm font-medium items-center text-darkCard dark:text-white hover:bg-[#D6DAE7] dark:hover:bg-black/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/75"
         >
-          {{ props.title }}
+            {{ props.title }}
           <IconChevronDown
-            class="-mr-1 ml-2 h-5 w-5 text-blue-200 hover:text-violet-100"
+            class="-mr-1 ml-2 h-5 w-5 text-darkCard dark:text-blue-200"
             aria-hidden="true"
           />
         </MenuButton>
@@ -58,7 +58,9 @@ const props = defineProps<Props>()
                   class="mr-2 h-5 w-5 text-darkCard"
                   aria-hidden="true"
                 />
-                {{ option.name }}
+                <span>
+                  {{ option.name }}
+                </span>
               </button>
             </MenuItem>
 

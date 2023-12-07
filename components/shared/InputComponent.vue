@@ -31,7 +31,7 @@ const showPassword = ref(false)
       class="block mb-1 text-sm font-medium text-primary dark:text-white"
       >{{ props.label }}</label
     >
-    <div class="relative">
+    <div :class="props.icon ? 'relative' : ''">
       <span v-if="props.icon" class="absolute left-3 top-2">
         <component :is="props.icon" class="w-6 h-6 text-gray-400" />
       </span>

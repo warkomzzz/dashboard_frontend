@@ -10,7 +10,6 @@ import {
   PlansIcon,
   RespaldoIcon,
   TrazabilidadIcon,
-  IngelsaIcon,
 } from '~~/components/assets/icons';
 
 interface Hours {
@@ -22,6 +21,7 @@ interface Menu {
   title: string;
   icon: any;
   route: string;
+  description?: string;
 }
 
 export const MENUS: Menu[] = [
@@ -29,56 +29,68 @@ export const MENUS: Menu[] = [
     title: 'Manuales',
     icon: ManualIcon,
     route: '/manuales',
+    description: 'Manuales de usuario y de instalación',
+
   },
   {
     title: 'Documentos',
     icon: DocumentIcon,
     route: '/documentos',
+    description: 'Documentos de uso y de instalación',
   },
   {
     title: 'Planos',
     icon: PlansIcon,
     route: '/planos',
+    description: 'Planos de instalación',
   },
   {
     title: 'Respaldo',
     icon: RespaldoIcon,
     route: '/respaldos',
+    description: 'Respaldo de información',
   },
   {
     title: 'IoT',
     icon: IotIcon,
     route: '/iot',
+    description: 'Plataforma de monitoreo de sensores y actuadores'
   },
   {
     title: 'Certificaciones',
     icon: CertificationIcon,
     route: '/certificaciones',
+    description: 'Certificaciones de los equipos',
   },
   {
     title: 'Trazabilidad y Gestión de Activos',
     icon: TrazabilidadIcon,
     route: '/trazabilidad-y-gestion-activos',
+    description: 'Trazabilidad y Gestión de Activos',
   },
   {
     title: 'Ordenes de Trabajo',
     icon: OrdenTrabajoIcon,
     route: '/OT',
+    description: 'Gestión de ordenes de trabajo',
   },
   {
     title: 'Demos',
     icon: DemoIcon,
     route: '/demos',
+    description: 'Demos de nuestros productos',
   },
   {
     title: 'Contacto',
     icon: ContactIcon,
     route: '/contacto',
+    description: 'Contacto con el equipo de soporte',
   },
   {
     title: 'Machine Learning',
     icon: MachineLearningIcon,
     route: '/machine-learning',
+    description: 'Sección de Machine Learning',
   }
 ];
 

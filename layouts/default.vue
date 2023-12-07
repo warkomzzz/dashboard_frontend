@@ -47,7 +47,7 @@ onUnmounted(() => {
       <slot />
     </div>
     <footer class="h-auto w-full">
-      <hr class="mb-4 border-b-1 border-darkContent dark:border-whiteContent" />
+      <hr class="w-full h-px mx-0 mb-4 bg-transparent border-0 opacity-25 bg-gradient-to-r from-transparent via-black/40 to-transparent dark:bg-gradient-to-r dark:from-transparent dark:via-white dark:to-transparent"/>
       <h3 class="pb-4 text-primary dark:text-whiteContent text-center">
         Copyright © 2023 Ingelsa Chile.
       </h3>

@@ -28,7 +28,7 @@ const props = defineProps<Props>()
   <Menu as="div" class="relative inline-block text-left">
     <div>
       <MenuButton
-        class="inline-flex w-full justify-center items-center rounded-md px-4 py-2 text-sm font-medium text-white hover:bg-black/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/75"
+        class="inline-flex w-full justify-center items-center rounded-md px-4 py-2 text-sm font-medium text-white dark:hover:bg-black/30 hover:bg-[#D6DAE7] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/75"
       >
         <IconBellFilled
           :class="props.colorIcon"

@@ -9,12 +9,14 @@ const DEMOS = [
   {
     name: 'Demo Telemetría',
     plantId: 'ef17024a-9ec0-4451-96cb-11331a2eadd2',
-    img: 'https://res.cloudinary.com/dwnzoup02/image/upload/v1700244184/assets_project/img_home_ingelsa/7_qyqmms.jpg',
+    img: '/v1700244184/assets_project/img_home_ingelsa/7_qyqmms.jpg',
+    description: 'Medición de variables de proceso y control de equipos',
   },
   {
     name: 'Demo Barco',
     plantId: 'a06bc070-8063-46cf-b72e-0e92b07f221e',
-    img: 'https://res.cloudinary.com/dwnzoup02/image/upload/f_auto,q_auto/v1/assets_project/e9onnnwo3ugv8miiysdh',
+    img: '/f_auto,q_auto/v1/assets_project/e9onnnwo3ugv8miiysdh',
+    description: 'Prototipo de control de variables de proceso en un barco'
   },
 ]
 
@@ -57,18 +59,28 @@ const switchPlant = async (plantId: string) => {
       class="grid md:grid-cols-2 grid-rows-2 px-4 md:grid-rows-none gap-6 max-w-sm md:max-w-4xl mx-auto"
     >
       <div v-for="demo in DEMOS" :key="demo.plantId" class="group flex">
-        <CardContainer
-          class="py-3 px-4 items-center justify-center gap-2 transition group-hover:scale-110 cursor-pointer max-h-[500px]"
+        <div
+          class="p-0 gap-2 transition group-hover:scale-110 cursor-pointer max-h-[500px] bg-white dark:bg-darkCard rounded-xl shadow-xl flex flex-col"
           @click="switchPlant(demo.plantId)"
         >
-          <template #main>
-            <span
-              class="font-bold text-lg text-primary dark:text-whiteContent"
-              >{{ demo.name }}</span
-            >
-            <NuxtImg :src="demo.img" alt="" loading="lazy" class="flex-1" />
-          </template>
-        </CardContainer>
+          <NuxtImg
+            provider="cloudinary"
+            :src="demo.img"
+            alt=""
+            loading="lazy"
+            format="webp"
+            class="flex-1 rounded-t-xl w-full"
+          />
+          <article class="p-4">
+            <span class="font-bold text-lg text-primary dark:text-whiteContent">{{
+              demo.name
+            }}</span>
+            <p class="text-sm text-primary dark:text-whiteContent">
+              {{ demo.description }}
+            </p>
+
+          </article>
+        </div>
       </div>
     </section>
     <div></div>
