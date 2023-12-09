@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import CardContainer from '@/components/shared/CardContainer.vue'
 import BaseButton from '@/components/shared/BaseButton.vue'
 import { useSocket } from '~~/composables/useSocket'
@@ -8,39 +8,38 @@ definePageMeta({
   middleware: ['authentication', 'stream'],
 })
 
-const video = ref(null)
-const preview = ref(null)
-const context = ref(null)
-const quality = ref(0.75)
+const video = ref<HTMLMediaElement>()
+const preview = ref<HTMLCanvasElement>()
+const context = ref<CanvasRenderingContext2D>()
 
 onMounted(() => {
-  context.value = preview.value.getContext('2d')
-  preview.value.width = 360
-  preview.value.height = 232
+  context.value = preview.value?.getContext('2d') as CanvasRenderingContext2D
+  preview.value!.width = 360
+  preview.value!.height = 232
 })
 
 const { socket } = useSocket()
-function loadVideo(stream) {
-  video.value.srcObject = stream
-  video.value.onloadedmetadata = () => {
-    video.value.play()
+function loadVideo(stream: MediaStream) {
+  video.value!.srcObject = stream
+  video.value!.onloadedmetadata = () => {
+    video.value!.play()
   }
 }
 
 function showVideo() {
-  if (video.value.readyState === video.value.HAVE_ENOUGH_DATA) {
-    context.value.drawImage(
-      video.value,
+  if (video.value?.readyState === video.value?.HAVE_ENOUGH_DATA) {
+    context.value?.drawImage(
+      video.value as HTMLVideoElement,
       0,
       0,
-      preview.value.width,
-      preview.value.height,
+      preview.value!.width,
+      preview.value!.height,
     )
-    socket.emit('video-stream', preview.value.toDataURL('image/webp'))
+    socket.emit('video-stream', preview.value?.toDataURL('image/webp'))
   }
 }
 function handleButton() {
-  navigator.mediaDevices.getUserMedia({ video: true }).then((stream) => {
+  navigator.mediaDevices.getUserMedia({ video: true }).then((stream: MediaStream) => {
     loadVideo(stream)
     setInterval(() => {
       showVideo()
