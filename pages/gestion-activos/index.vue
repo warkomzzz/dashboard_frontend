@@ -104,7 +104,7 @@ function deleteAsset() {
       <div class="flex items-center gap-2 ml-auto mr-4">
         <BaseButton
           class="py-1 px-3"
-          @click="$router.push('/trazabilidad-y-gestion-activos/registrar')"
+          @click="$router.push('/gestion-activos/registrar')"
         >
           <template #name>
             <span>Agregar activo</span>
@@ -176,7 +176,7 @@ function deleteAsset() {
                         class="py-1 px-3"
                         @click="
                           $router.push(
-                            `/trazabilidad-y-gestion-activos/${asset._id}`,
+                            `/gestion-activos/${asset._id}`,
                           )
                         "
                       >
