@@ -3,9 +3,8 @@ import { storeToRefs } from 'pinia'
 import type { Asset, IForm } from '~~/interfaces/asset'
 import { useAssetStore } from '~/stores/assets'
 
-const { user } = useAuth()
-
 async function getAssets(): Promise<Asset[]> {
+  const { user } = useAuth()
   const response = await $fetch<Asset[]>(`${config.BASE_URL_API}/assets`, {
     headers: {
       Authorization: `Bearer ${user.value.token}`,
@@ -16,6 +15,7 @@ async function getAssets(): Promise<Asset[]> {
 }
 
 async function addAssets(asset: IForm): Promise<Asset> {
+  const { user } = useAuth()
   const response = await $fetch<Asset>(`${config.BASE_URL_API}/assets`, {
     method: 'POST',
     headers: {
@@ -27,6 +27,7 @@ async function addAssets(asset: IForm): Promise<Asset> {
 }
 
 async function deleteAsset(id: string): Promise<Asset> {
+  const { user } = useAuth()
   const response = await $fetch<Asset>(`${config.BASE_URL_API}/assets/${id}`, {
     method: 'DELETE',
     headers: {
@@ -38,6 +39,7 @@ async function deleteAsset(id: string): Promise<Asset> {
 }
 
 async function uploadImage({ file, id, assetId }: { file: any, id: string, assetId: string }): Promise<Asset> {
+  const { user } = useAuth()
   const formData = new FormData()
   formData.append('image', file)
   formData.append('id', id)

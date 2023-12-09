@@ -3,9 +3,8 @@ import { storeToRefs } from 'pinia'
 import type { Asset, IForm } from '~~/interfaces/asset'
 import { useAssetStore } from '~/stores/assets'
 
-const { user } = useAuth()
-
 async function getAsset(id: string): Promise<Asset> {
+  const { user } = useAuth()
   const response = await $fetch<Asset>(`${config.BASE_URL_API}/assets/${id}`, {
     headers: {
       Authorization: `Bearer ${user.value.token}`,
@@ -16,6 +15,7 @@ async function getAsset(id: string): Promise<Asset> {
 }
 
 async function updateAsset(asset: IForm, id: string): Promise<Asset> {
+  const { user } = useAuth()
   const response = await $fetch<Asset>(`${config.BASE_URL_API}/assets/${id}`, {
     method: 'PATCH',
     headers: {

@@ -4,9 +4,8 @@ import type { Task } from '~~/interfaces/task'
 import { useAuth } from '~/composables/useAuth'
 import { useTaskStore } from '~/stores/tasks'
 
-const { user } = useAuth()
-
 async function getTasks(workOrderId: string): Promise<Task[]> {
+  const { user } = useAuth()
   const response = await $fetch<Task[]>(`${config.BASE_URL_API}/tasks/work-order?workOrderId=${workOrderId}`, {
     headers: {
       Authorization: `Bearer ${user.value.token}`,
@@ -17,6 +16,7 @@ async function getTasks(workOrderId: string): Promise<Task[]> {
 }
 
 async function deleteTask(id: string) {
+  const { user } = useAuth()
   const response = await $fetch<Task>(`${config.BASE_URL_API}/tasks/${id}`, {
     method: 'DELETE',
     headers: {

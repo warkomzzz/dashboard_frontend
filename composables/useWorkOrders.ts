@@ -4,9 +4,8 @@ import { useAuth } from './useAuth'
 import { useWorkOrderStore } from '~/stores/workorders'
 import type { WorkOrder, WorkerCreate } from '~~/interfaces/workorder'
 
-const { user } = useAuth()
-
 async function getWorkOrders(): Promise<WorkOrder[]> {
+  const { user } = useAuth()
   const response = await $fetch<WorkOrder[]>(`${config.BASE_URL_API}/work-order`, {
     headers: {
       Authorization: `Bearer ${user.value.token}`,
@@ -16,6 +15,7 @@ async function getWorkOrders(): Promise<WorkOrder[]> {
 }
 
 async function addWorkOrders(workOrder: WorkerCreate): Promise<WorkOrder> {
+  const { user } = useAuth()
   const response = await $fetch<WorkOrder>(`${config.BASE_URL_API}/work-order`, {
     method: 'POST',
     headers: {

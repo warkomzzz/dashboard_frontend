@@ -9,8 +9,6 @@ import type { Average, HistoryData } from '@/interfaces/data'
 import { useDataStore } from '~/stores/datas'
 import 'toastify-js/src/toastify.css'
 
-const { user } = useAuth()
-
 interface FetchDataParams {
   dId: string
   variable: string
@@ -18,6 +16,7 @@ interface FetchDataParams {
 }
 
 async function fetchHistory(startTime: Date, endTime: Date, dId: string, variable: string): Promise<HistoryData> {
+  const { user } = useAuth()
   const res = await $fetch<HistoryData>(
     `${config.BASE_URL_API}/datas/users/report`,
     {
@@ -182,6 +181,7 @@ export function useData() {
   })
 
   const fetchData = async (params: FetchDataParams) => {
+    const { user } = useAuth()
     const res = await $fetch(`${config.BASE_URL_API}/data`, {
       headers: {
         Authorization: `Bearer ${user.value.token}`,
