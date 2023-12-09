@@ -2,7 +2,8 @@
 import 'element-plus/theme-chalk/dark/css-vars.css'
 import CardContainer from '@/components/shared/CardContainer.vue'
 import { MENUS } from '~~/utils/constant'
-import { useAuth } from '@/composables/useAuth';
+import { useAuth } from '@/composables/useAuth'
+
 definePageMeta({
   middleware: ['authentication'],
 })
@@ -21,22 +22,21 @@ useHead({
 const { user } = useAuth()
 const menuHome = ref(MENUS)
 
-const ValidateDemo = (item: string) => {
+function ValidateDemo(item: string) {
   if (user.value.userData._id === '64905f6e4886ea889deeab15') {
     menuHome.value = MENUS
-  } else {
-    menuHome.value =
-      menuHome.value.length > 0
-        ? menuHome.value.filter((menu) => menu.title !== item)
-        : MENUS.filter((menu) => menu.title !== item)
+  }
+  else {
+    menuHome.value
+      = menuHome.value.length > 0
+        ? menuHome.value.filter(menu => menu.title !== item)
+        : MENUS.filter(menu => menu.title !== item)
   }
 }
 
 onMounted(() => {
   ValidateDemo('Demos')
 })
-
-
 </script>
 
 <template>
@@ -61,7 +61,6 @@ onMounted(() => {
         </template>
       </CardContainer>
     </section>
-    <div></div>
+    <div />
   </main>
 </template>
-
