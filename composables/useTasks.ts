@@ -116,6 +116,6 @@ export function useTasks() {
     addTasksMutate: mutation.mutateAsync,
     isLoading,
     updateTaskMutate: updateTaskMutation.mutate,
-    updateTaskStatusMutate: updateTaskStatusMutation.mutate,
+    updateTaskStatusMutate: updateTaskStatusMutation.mutateAsync,
   }
 }

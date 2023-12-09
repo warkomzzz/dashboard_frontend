@@ -52,6 +52,22 @@ const filteredAsset = computed(() => {
 })
 
 function addAsset() {
+  if (form.value.description === '' || form.value.notes === '' || form.value.category === '' || form.value.location === '' || form.value.status === '' || form.value.name === '' || form.value.serialNumber === '' || form.value.manufacturer === '' || form.value.model === '' || form.value.provider === '' || form.value.year === '' || form.value.hours === '' || form.value.description === '' || form.value.notes === '') {
+    $toast({
+      text: 'Debe llenar todos los campos',
+      duration: 3000,
+      gravity: 'top',
+      position: 'center',
+      close: true,
+      style: {
+        color: '#fff',
+        borderRadius: '10px',
+        background: 'linear-gradient(to right, #ff5f6d, #ffc371',
+      },
+      stopOnFocus: true,
+    })
+    return
+  }
   assetAddMutation
     .mutateAsync(form.value)
     .then(() => {
@@ -69,14 +85,16 @@ function addAsset() {
     })
     .catch(() => {
       $toast({
-        text: 'Error al agregar el activo',
+        text: `Error al agregar el activo`,
         duration: 3000,
         gravity: 'top',
-        position: 'right',
+        position: 'center',
+        close: true,
         style: {
-          background: 'linear-gradient(to right, #ff5f6d, #ffc371',
+          color: '#fff',
+          borderRadius: '10px',
+          background: 'linear-gradient(to right, #ff416c, #ff4b2b)',
         },
-        stopOnFocus: true,
       })
     })
 }

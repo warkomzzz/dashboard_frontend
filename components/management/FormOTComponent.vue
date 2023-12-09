@@ -21,6 +21,8 @@ const emits = defineEmits<Emits>()
 
 const form = ref(props.workOrder)
 
+const { $toast } = useNuxtApp()
+
 const STATUS = [
   { label: 'Abierto', value: 'Abierto' },
   { label: 'En Progreso', value: 'En progreso' },
@@ -33,17 +35,45 @@ const { user } = useAuth()
 const { addWorkOrderMutation } = useWorkOrders()
 
 async function saveWorkOrder() {
-  await addWorkOrderMutation(form.value)
-  form.value = {
-    orderNumber: '',
-    description: '',
-    assignedTo: '',
-    assignedBy: '',
-    status: '',
-    priority: '',
-    value: undefined,
+  try {
+    if (!form.value.orderNumber)
+      throw new Error('Debe ingresar un numero de orden')
+    if (!form.value.description)
+      throw new Error('Debe ingresar una descripción')
+    if (!form.value.assignedTo)
+      throw new Error('Debe seleccionar un usuario')
+    if (!form.value.assignedBy)
+      throw new Error('Debe seleccionar un usuario')
+    if (!form.value.status)
+      throw new Error('Debe seleccionar un estado')
+    if (!form.value.priority)
+      throw new Error('Debe seleccionar una prioridad')
+    await addWorkOrderMutation(form.value)
+    form.value = {
+      orderNumber: '',
+      description: '',
+      assignedTo: '',
+      assignedBy: '',
+      status: '',
+      priority: '',
+      value: undefined,
+    }
+    await getLastOrderNumber()
   }
-  await getLastOrderNumber()
+  catch (error: any) {
+    $toast({
+      text: error.message,
+      duration: 3000,
+      gravity: 'top',
+      position: 'center',
+      close: true,
+      style: {
+        borderRadius: '10px',
+        background: 'linear-gradient(to right, #ff5f6d, #ffc371',
+      },
+      stopOnFocus: true,
+    })
+  }
 }
 
 async function getLastOrderNumber() {

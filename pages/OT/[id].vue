@@ -141,10 +141,23 @@ function findTask(id: string) {
 
 async function updateWorkOrder(workOrder: WorkOrder) {
   try {
+    if (!form.value.orderNumber)
+      throw new Error('Debe ingresar un numero de orden')
+    if (!form.value.description)
+      throw new Error('Debe ingresar una descripción')
+    if (!form.value.assignedTo)
+      throw new Error('Debe seleccionar un usuario')
+    if (!form.value.assignedBy)
+      throw new Error('Debe seleccionar un usuario')
+    if (!form.value.status)
+      throw new Error('Debe seleccionar un estado')
     await updateWorkOrderMutation(workOrder)
     $toast({
       text: 'Orden de trabajo actualizada correctamente',
       duration: 3000,
+      gravity: 'top',
+      position: 'center',
+      close: true,
       style: {
         background: 'linear-gradient(to right, #00b09b, #96c93d)',
         borderRadius: '8px',
@@ -152,16 +165,19 @@ async function updateWorkOrder(workOrder: WorkOrder) {
     })
     route.push('/OT')
   }
-  catch (error) {
+  catch (error: any) {
     $toast({
-      text: 'Error al actualizar la orden de trabajo',
+      text: error.message,
       duration: 3000,
+      gravity: 'top',
+      position: 'center',
+      close: true,
       style: {
-        background: 'linear-gradient(to right, #ff5858, #f09819)',
-        borderRadius: '8px',
+        borderRadius: '10px',
+        background: 'linear-gradient(to right, #ff5f6d, #ffc371',
       },
+      stopOnFocus: true,
     })
-    console.log(error)
   }
 }
 

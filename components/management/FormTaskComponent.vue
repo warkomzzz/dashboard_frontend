@@ -19,6 +19,7 @@ interface Emits {
 
 const props = defineProps<Props>()
 const emit = defineEmits<Emits>()
+const { $toast } = useNuxtApp()
 
 const form = ref<TaskForm>(props.task)
 
@@ -50,6 +51,25 @@ const TYPES = [
 
 async function createTask() {
   try {
+    if (!form.value.name)
+      throw new Error('Debe ingresar un nombre')
+    if (!form.value.description)
+      throw new Error('Debe ingresar una descripción')
+    if (!form.value.workOrderId)
+      throw new Error('Debe seleccionar una orden de trabajo')
+    if (!form.value.userId)
+      throw new Error('Debe seleccionar un técnico')
+    if (!form.value.assetId)
+      throw new Error('Debe seleccionar un activo')
+    if (!form.value.status)
+      throw new Error('Debe seleccionar un estado')
+    if (!form.value.priority)
+      throw new Error('Debe seleccionar una prioridad')
+    if (!form.value.type)
+      throw new Error('Debe seleccionar un tipo')
+    if (!form.value.observation)
+      throw new Error('Debe ingresar una observación')
+
     await addTasksMutate(form.value)
     form.value = {
       name: '',
@@ -63,8 +83,58 @@ async function createTask() {
       observation: '',
     }
   }
-  catch (error) {
-    console.log(error)
+  catch (error: any) {
+    $toast({
+      text: error.message,
+      duration: 3000,
+      gravity: 'top',
+      position: 'center',
+      close: true,
+      style: {
+        borderRadius: '10px',
+        background: 'linear-gradient(to right, #ff5f6d, #ffc371',
+      },
+      stopOnFocus: true,
+    })
+  }
+}
+
+async function updateTask() {
+  try {
+    if (!form.value.name)
+      throw new Error('Debe ingresar un nombre')
+    if (!form.value.description)
+      throw new Error('Debe ingresar una descripción')
+    if (!form.value.workOrderId)
+      throw new Error('Debe seleccionar una orden de trabajo')
+    if (!form.value.userId)
+      throw new Error('Debe seleccionar un técnico')
+    if (!form.value.assetId)
+      throw new Error('Debe seleccionar un activo')
+    if (!form.value.status)
+      throw new Error('Debe seleccionar un estado')
+    if (!form.value.priority)
+      throw new Error('Debe seleccionar una prioridad')
+    if (!form.value.type)
+      throw new Error('Debe seleccionar un tipo')
+    if (!form.value.observation)
+      throw new Error('Debe ingresar una observación')
+    await updateTaskMutate({ _id: props.task._id, ...form.value })
+    emit('task', false)
+  }
+  catch (error: any) {
+    $toast({
+      text: error.message,
+      duration: 3000,
+      gravity: 'top',
+      position: 'center',
+      close: true,
+      style: {
+        borderRadius: '10px',
+        background: 'linear-gradient(to right, #ff5f6d, #ffc371',
+      },
+      stopOnFocus: true,
+    })
   }
 }
 </script>
@@ -171,7 +241,7 @@ async function createTask() {
               <span>Guardar</span>
             </template>
           </BaseButton>
-          <BaseButton v-if="props.edit" @click="updateTaskMutate({ _id: props.task._id, ...form }); emit('task', false)">
+          <BaseButton v-if="props.edit" @click="updateTask()">
             <template #name>
               <span>Actualizar</span>
             </template>
