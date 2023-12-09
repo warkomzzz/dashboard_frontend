@@ -130,14 +130,6 @@ const logout = () => {
           @click="logout()"
           >Cerrar Sesión</span
         >
-        <Button
-          v-if="width < 1024"
-          class="inline-flex w-full justify-center items-center rounded-md px-4 py-2 text-sm font-medium text-white dark:hover:bg-black/30 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/75"
-          @click="theme = !theme"
-          >
-          <IconMoonFilled v-if="!theme" class="w-5 h-5 text-darkCard" />
-          <IconSunFilled v-if="theme" class="w-5 h-5" />
-        </Button>
       </nav>
     </header>
     <hr class="w-full h-px mx-0 bg-transparent border-0 opacity-25 bg-gradient-to-r from-transparent via-black/40 to-transparent dark:bg-gradient-to-r dark:from-transparent dark:via-white dark:to-transparent"/>

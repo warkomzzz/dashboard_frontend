@@ -5,7 +5,7 @@ import {
 } from '@tanstack/vue-query';
 import { useAuth } from './useAuth';
 import type { HistoryData, Average } from '@/interfaces/data';
-import { useDataStore } from '~~/store/datas';
+import { useDataStore } from '~/stores/datas';
 import Toastify from 'toastify-js';
 import 'toastify-js/src/toastify.css';
 

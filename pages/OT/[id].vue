@@ -5,10 +5,10 @@ import { CardContainer, TableComponent, BaseButton } from '~~/components/shared'
 import FormOTComponent from '~~/components/management/FormOTComponent.vue'
 import ModalComponent from '~~/components/shared/ModalComponent.vue'
 import FormTaskComponent from '~~/components/management/FormTaskComponent.vue'
-import { TaskForm } from '../../interfaces/task'
+import type { TaskForm } from '../../interfaces/task'
 import { IconTrash } from '@tabler/icons-vue'
 import DialogComponent from '~~/components/shared/DialogComponent.vue'
-import { WorkOrder } from '../../interfaces/workorder';
+import type { WorkOrder } from '../../interfaces/workorder';
 
 definePageMeta({
   middleware: ['authentication', 'erp'],

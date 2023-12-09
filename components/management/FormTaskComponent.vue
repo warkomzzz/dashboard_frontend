@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { TaskForm, TaskStatus, TaskPriority, TaskType } from '@/interfaces/task'
+import type { TaskForm, TaskStatus, TaskPriority, TaskType } from '@/interfaces/task'
 import {
   BaseButton,
   CardContainer,

@@ -1,4 +1,4 @@
-import { useWorkOrderStore } from '@/store/workorders';
+import { useWorkOrderStore } from '~/stores/workorders';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query';
 import { storeToRefs } from 'pinia';
 import type { WorkOrder } from '~~/interfaces/workorder';

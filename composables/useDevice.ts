@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/vue-query';
 import { storeToRefs } from 'pinia';
 import { useAuth } from './useAuth';
 import type { Device, Screen } from '@/interfaces/device';
-import { useDevicesStore } from '@/store/devices';
+import { useDevicesStore } from '~/stores/devices';
 
 const { user } = useAuth();
 const selectDevice = async () => {

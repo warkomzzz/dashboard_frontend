@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Screen, WidgetElement } from '@/interfaces/device'
+import type { Screen, WidgetElement } from '@/interfaces/device'
 import { useDevice } from '@/composables/useDevice'
 import { useData } from '@/composables/useData'
 import LineChart from '@/components/iot/Chart/LineChart.vue'

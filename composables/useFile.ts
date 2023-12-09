@@ -1,6 +1,6 @@
 import { useMutation, useQuery } from '@tanstack/vue-query';
-import { File } from '@/interfaces/files';
-import { useFileStore } from '~~/store/files';
+import type { File } from '@/interfaces/files';
+import { useFileStore } from '~/stores/files';
 import { storeToRefs } from 'pinia';
 
 const { user } = useAuth();

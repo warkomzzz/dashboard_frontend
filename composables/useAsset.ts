@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query';
 import { storeToRefs } from 'pinia';
 import type { Asset, IForm } from '~~/interfaces/asset';
-import { useAssetStore } from '~~/store/assets';
+import { useAssetStore } from '~/stores/assets';
 
 const { user } = useAuth();
 

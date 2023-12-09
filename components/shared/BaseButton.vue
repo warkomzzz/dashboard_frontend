@@ -44,7 +44,7 @@ const props = defineProps<Props>();
 <template>
   <button
     :type="props.type"
-    class="inline-block border border-solid rounded-[3px] px-3 py-2 text-xs min-h-fit uppercase font-semibold text-darkContent dark:text-white hover:bottom-0 hover:text-white hover:bg-darkContent dark:hover:bg-white dark:hover:text-darkContent hover:shadow-lg transition duration-200 ease-in-out active:scale-95 focus:outline-none focus:ring-2 focus:ring-darkContent dark:focus:ring-white focus:ring-opacity-50 dark:focus:ring-opacity-50 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-darkContent"
+    class="inline-block border border-solid rounded-lg px-3 py-2 text-xs min-h-fit uppercase font-semibold text-darkContent dark:text-white hover:bottom-0 hover:text-white hover:bg-darkContent dark:hover:bg-white dark:hover:text-darkContent hover:shadow-lg transition duration-200 ease-in-out active:scale-95 focus:outline-none focus:ring-2 focus:ring-darkContent dark:focus:ring-white focus:ring-opacity-50 dark:focus:ring-opacity-50 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-darkContent"
     :class="[
       props.color === 'blue' &&
         'border-blue-500 bg-blue-500 text-white hover:bg-blue-400 dark:hover:bg-blue-400',

@@ -1,7 +1,7 @@
 import type { Task } from "~~/interfaces/task";
 import { useAuth } from "~/composables/useAuth";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/vue-query";
-import { useTaskStore } from "~~/store/tasks";
+import { useTaskStore } from "~/stores/tasks";
 import { storeToRefs } from "pinia";
 
 const { user } = useAuth();

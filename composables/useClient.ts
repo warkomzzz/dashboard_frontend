@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/vue-query';
 import { storeToRefs } from 'pinia';
 import type { Client } from '~~/interfaces/client';
-import { useClientStore } from '~~/store/clients';
+import { useClientStore } from '~/stores/clients';
 
 const { user } = useAuth();
 const getClient = async (): Promise<Client> => {

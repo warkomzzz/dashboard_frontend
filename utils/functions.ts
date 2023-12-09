@@ -1,6 +1,7 @@
 import { utils, write } from 'xlsx';
 import config from './config';
-import { useAuthStore } from '~~/store/auth';
+import { useAuthStore } from '~/stores/auth';
+import { createPinia } from 'pinia';
 
 const getTimeAgo = (seconds: number) => {
   if (seconds < 0) {
@@ -31,11 +32,17 @@ interface Message {
   topic: string;
 }
 
+
+
 const sendMessage = async (message: Message) => {
+
+  const pinia = createPinia();
+  const store = useAuthStore(pinia);
+
   await useFetch(`${config.BASE_URL_API}/auth/contact`, {
     method: 'POST',
     headers: {
-      token: useAuthStore().user.token,
+      token: store.user.token,
     },
     body: message,
   });

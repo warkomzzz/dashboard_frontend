@@ -1,6 +1,6 @@
 import { useAuth } from '../composables/useAuth';
 import config from './config';
-import { Data, SingleData } from '@/interfaces/data';
+import type { Data, SingleData } from '@/interfaces/data';
 
 const { user } = useAuth();
 const fetchData = async (params: Object) => {

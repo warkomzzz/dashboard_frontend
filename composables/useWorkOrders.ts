@@ -1,7 +1,7 @@
 import { storeToRefs } from 'pinia';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query';
 import { useAuth } from './useAuth';
-import { useWorkOrderStore } from '~~/store/workorders';
+import { useWorkOrderStore } from '~/stores/workorders';
 import type { WorkOrder, WorkerCreate } from '~~/interfaces/workorder';
 
 const { user } = useAuth();

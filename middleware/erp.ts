@@ -1,4 +1,4 @@
-import { usePermissionStore } from "~~/store/permission";
+import { usePermissionStore } from "~/stores/permission";
 
 export default defineNuxtRouteMiddleware(() => {
   const { user } = useAuth();

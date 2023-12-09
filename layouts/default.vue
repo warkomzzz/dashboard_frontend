@@ -4,7 +4,7 @@ import { useGlobal } from '@/composables/useGlobal'
 import { useSocket } from '@/composables/useSocket'
 import NavBar from '@/components/NavBar.vue'
 import DialogComponent from '@/components/shared/DialogComponent.vue'
-import { usePermissionStore } from '../store/permission'
+import { usePermissionStore } from '../stores/permission'
 import { storeToRefs } from 'pinia'
 
 const { socket } = useSocket()

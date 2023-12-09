@@ -1,8 +1,8 @@
 import { storeToRefs } from 'pinia';
 import { useQuery } from '@tanstack/vue-query';
 import { useAuth } from './useAuth';
-import { useFileStore } from '~~/store/files';
-import { File } from '~~/interfaces/files';
+import { useFileStore } from '~/stores/files';
+import type { File } from '~~/interfaces/files';
 
 const { user } = useAuth();
 

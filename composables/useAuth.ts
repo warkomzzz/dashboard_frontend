@@ -1,6 +1,6 @@
 import { storeToRefs } from 'pinia';
 import type { Auth, UserData } from '@/interfaces/auth';
-import { useAuthStore } from '@/store/auth';
+import { useAuthStore } from '~/stores/auth';
 
 interface credential {
   name: string;
@@ -50,10 +50,11 @@ export const useAuth = () => {
       if (res) {
         const { token, userData } = res;
         localStorage.setItem('auth', JSON.stringify({ token, userData }));
+        console.log('token refreshed');
         store.setUser({ token, userData });
       }
     } catch (error) {
-      logout();
+      console.log(error);
     }
   };
 

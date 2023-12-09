@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia';
-import { File } from '../interfaces/files';
+import type { File } from '../interfaces/files';
 
 export const useFileStore = defineStore('files', () => {
   const manuals = ref<File[]>();

@@ -5,7 +5,7 @@ import eventBus from '@/utils/eventBus';
 import LineChart from '@/components/iot/Chart/LineChart.vue';
 import { fetchData } from '@/utils/dataProvider';
 import { getTimeAgo } from '@/utils/functions';
-import { useHoursStore } from '@/store/hours';
+import { useHoursStore } from '@/stores/hours';
 import IconComponent from '@/components/iot/IconComponent.vue';
 
 type Data = {
@@ -188,3 +188,4 @@ const getNow = () => {
     </template>
   </CardContainer>
 </template>
+~/stores/hours

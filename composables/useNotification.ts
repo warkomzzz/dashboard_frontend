@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query';
 import { storeToRefs } from 'pinia';
 import { useAuth } from './useAuth';
 import type { Notification } from '@/interfaces/notification';
-import { useNotificationStore } from '@/store/notifications';
+import { useNotificationStore } from '~/stores/notifications';
 
 const { user } = useAuth();
 

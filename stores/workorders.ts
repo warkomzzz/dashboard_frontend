@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia';
-import { WorkOrder } from '~~/interfaces/workorder';
+import type { WorkOrder } from '~~/interfaces/workorder';
 
 export const useWorkOrderStore = defineStore('workorder', () => {
   const workOrders = ref<WorkOrder[]>([]);

@@ -9,7 +9,7 @@
     <div
       class="flex flex-col w-full h-full bg-[url('@/components/assets/img/logo_ingelsa_Mesa_de_trabajo_1_copia_2_td7wui.svg')] bg-no-repeat bg-[length:300px] bg-[bottom_-10rem_left_5rem] rounded-br-xl"
     >
-      <div class="relative flex justify-center p-6 items-center z-40">
+      <div class="relative flex justify-center p-6 items-center h-[6rem]">
         <NuxtImg
           :src="deviceSelected?.client.logoImageUrl ? deviceSelected?.client.logoImageUrl : '@/components/assets/img/logo_ingelsa_Mesa_de_trabajo_1_copia_2_td7wui.svg'"
           loading="lazy"
@@ -17,7 +17,7 @@
           class="rounded-xl w-full"
         />
       </div>
-      <div class="ml-3 mr-3 border-b-2"></div>
+      <hr class="w-full h-px mx-0 bg-transparent border-0 opacity-25 bg-gradient-to-r from-transparent via-white to-transparent"/>
       <ul class="mt-5 block list-none">
         <sidenav-items :routes="props.routes" />
       </ul>

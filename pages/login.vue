@@ -3,7 +3,7 @@ import { IconLock, IconUserCircle } from '@tabler/icons-vue'
 import { useRouter } from 'vue-router'
 import { CardContainer, BaseButton, InputComponent } from '@/components/shared'
 import config from '@/utils/config'
-import { Auth } from '@/interfaces/auth'
+import type { Auth } from '@/interfaces/auth'
 
 const { $toast } = useNuxtApp()
 const route = useRoute()
@@ -172,3 +172,4 @@ const login = async () => {
     </CardContainer>
   </div>
 </template>
+../stores/auth

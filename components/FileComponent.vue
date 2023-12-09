@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { IconArrowBack, IconChevronDown, IconFile, IconFolderFilled } from '@tabler/icons-vue'
 import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/vue'
-import { File } from '@/interfaces/files'
+import type { File } from '@/interfaces/files'
 import {CardContainer, BaseButton} from '@/components/shared'
 import { useFile } from '~~/composables/useFile'
 

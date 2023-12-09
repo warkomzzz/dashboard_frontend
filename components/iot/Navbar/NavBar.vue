@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { IconMenu2, IconLogout } from '@tabler/icons-vue';
 import { useDevice } from '@/composables/useDevice';
-import { useHoursStore } from '@/store/hours';
+import { useHoursStore } from '@/stores/hours';
 import BaseButton from '@/components/shared/BaseButton.vue';
 import NotificationList from '@/components/shared/notification/NotificationList.vue';
 import SelectComponent from '~~/components/shared/SelectComponent.vue';
@@ -139,7 +139,7 @@ const toggle = inject<any>('toggle');
           >Cerrar Sesión</span
         >
         <BaseButton
-          class="p-1 py-0 lg:flex items-center justify-center hidden mr-4"
+          class="p-1 py-[11px] lg:flex items-center justify-center hidden mr-4"
           @click="isLogout = true"
         >
           <template #name>
@@ -151,3 +151,4 @@ const toggle = inject<any>('toggle');
     </div>
   </header>
 </template>
+~/stores/hours

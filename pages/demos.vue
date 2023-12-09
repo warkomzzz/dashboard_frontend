@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { IconArrowBack } from '@tabler/icons-vue'
-import { BaseButton, CardContainer } from '~~/components/shared'
+import { BaseButton } from '~~/components/shared'
 definePageMeta({
   middleware: ['authentication', 'demo'],
 })

@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import draggabble from 'vuedraggable';
-import { IconDragDrop } from '@tabler/icons-vue';
-import { WidgetElement } from '@/interfaces/device';
+import type { WidgetElement } from '@/interfaces/device';
 import { useDevice } from '@/composables/useDevice';
 import rtnumberchart from '@/components/iot/widgets/charts/AdminChart.vue';
 import MultiChart from '@/components/iot/widgets/charts/MultiChart.vue';

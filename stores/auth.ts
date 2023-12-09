@@ -1,9 +1,9 @@
 import { defineStore } from 'pinia';
 import { ref } from 'vue';
-import { Auth } from '../interfaces/auth';
+import type { Auth } from '@/interfaces/auth';
 
 export const useAuthStore = defineStore('Auth', () => {
-  const authDefault = {
+  const authDefault:any = {
     token: '',
     userData: {
       role: '',
