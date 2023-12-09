@@ -2,7 +2,7 @@
   <div>
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      class="w-6 h-6 first fill-white stroke-white"
+      class="w-6 h-6 first fill-darkCard stroke-darkCard dark:fill-white dark:stroke-white"
       width="24"
       height="24"
       viewBox="0 0 24 24"
@@ -19,7 +19,7 @@
     </svg>
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      class="hidden w-6 h-6 last fill-white stroke-white"
+      class="hidden w-6 h-6 last fill-darkCard stroke-darkCard dark:fill-white dark:stroke-white"
       viewBox="0 0 24 24"
       stroke="currentColor"
       stroke-width="2"
