@@ -44,7 +44,7 @@ onMounted(() => {
     class="flex flex-col gap-10 justify-between items-center py-4 min-h-[calc(100vh-(81px+65px))]"
   >
     <SearchComponent />
-    <section class="flex flex-wrap justify-center items-center gap-4 max-w-8xl">
+    <section class="flex flex-wrap justify-center items-center gap-4 max-w-7xl">
       <CardContainer
         v-for="item in menuHome"
         :key="item.title"
