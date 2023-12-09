@@ -1,11 +1,10 @@
 <script lang="ts" setup>
-import { IconArrowBack } from '@tabler/icons-vue';
-import BaseButton from '@/components/shared/BaseButton.vue';
+import { IconArrowBack } from '@tabler/icons-vue'
+import BaseButton from '@/components/shared/BaseButton.vue'
+
 definePageMeta({
   middleware: ['authentication', 'has-iot'],
-});
-
-
+})
 </script>
 
 <template>
@@ -19,9 +18,10 @@ definePageMeta({
       </template>
     </BaseButton>
     <div class="flex flex-col items-center justify-center">
-      <img
+      <NuxtImg
         class="motion-safe:animate-bounce"
-        src="https://res.cloudinary.com/dwnzoup02/image/upload/v1683226647/assets_project/logo_ingelsa_Mesa_de_trabajo_1_copia_2_td7wui.png"
+        provider="cloudinary"
+        src="/v1683226647/assets_project/logo_ingelsa_Mesa_de_trabajo_1_copia_2_td7wui.png"
         width="200"
         height="200"
         alt="Ingelsa Logo"
@@ -35,6 +35,6 @@ definePageMeta({
         Estamos trabajando en esta sección, pronto estará disponible.
       </h4>
     </div>
-    <div></div>
+    <div />
   </div>
 </template>

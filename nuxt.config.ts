@@ -1,11 +1,11 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
-import { NodeGlobalsPolyfillPlugin } from '@esbuild-plugins/node-globals-polyfill';
-import nodePolyfills from 'rollup-plugin-polyfill-node'; // https://nuxt.com/docs/api/configuration/nuxt-config
+import { NodeGlobalsPolyfillPlugin } from '@esbuild-plugins/node-globals-polyfill'
+
+import nodePolyfills from 'rollup-plugin-polyfill-node'
+
+// https://nuxt.com/docs/api/configuration/nuxt-config
 
 export default defineNuxtConfig({
-  typescript: {
-    strict: true,
-  },
   ssr: false,
   // Global page headers: https://go.nuxtjs.dev/config-head
   app: {
@@ -59,14 +59,20 @@ export default defineNuxtConfig({
   // Global CSS: https://go.nuxtjs.dev/config-css
   css: ['@/assets/css/main.css'],
 
-
   modules: [
     '@vueuse/nuxt',
-    '@nuxtjs/tailwindcss',
-    '@pinia/nuxt',
     '@element-plus/nuxt',
-    '@nuxtjs/robots',
+    '@nuxt/image',
+    '@pinia/nuxt',
+    '@nuxtjs/tailwindcss',
   ],
+
+  image: {
+    dir: 'static/img',
+    cloudinary: {
+      baseURL: 'https://res.cloudinary.com/dwnzoup02/image/upload/',
+    },
+  },
 
   plugins: [
     '@/plugins/toastify.ts',
@@ -115,4 +121,4 @@ export default defineNuxtConfig({
       MQTT_HOST: process.env.MQTT_HOST,
     },
   },
-});
+})

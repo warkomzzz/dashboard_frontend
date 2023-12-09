@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { IconSearch, IconDownload } from '@tabler/icons-vue'
-import { CardContainer, BaseButton, InputComponent } from '@/components/shared'
+import { IconDownload, IconSearch } from '@tabler/icons-vue'
+import { BaseButton, CardContainer, InputComponent } from '@/components/shared'
 import type { File } from '@/interfaces/files'
 
 const { $toast } = useNuxtApp()
@@ -11,16 +11,15 @@ let timeout: any
 const fileSearched = ref<File[]>()
 const { user } = useAuth()
 
-const searchFiles = () => {
-  if (search.value === '') {
+function searchFiles() {
+  if (search.value === '')
     return (fileSearched.value = [])
-  }
 
   clearInterval(timeout)
   timeout = setTimeout(async () => {
-    if (search.value === '') {
+    if (search.value === '')
       return (fileSearched.value = [])
-    }
+
     const response = await $fetch<File[]>(
       `${config.BASE_URL_API}/files/users/search/query`,
       {
@@ -96,7 +95,7 @@ watch(
   },
 )
 
-const donwloadFile = async (id: string, filename: string) => {
+async function donwloadFile(id: string, filename: string) {
   try {
     loading.value = true
     const res = await fileDownloadMutation.mutateAsync(id)
@@ -107,7 +106,8 @@ const donwloadFile = async (id: string, filename: string) => {
     document.body.appendChild(link)
     link.click()
     loading.value = false
-  } catch (error) {
+  }
+  catch (error) {
     loading.value = false
     $toast({
       duration: 5000,
@@ -167,8 +167,8 @@ const donwloadFile = async (id: string, filename: string) => {
       <CardContainer title="Busqueda de archivos" class="max-h-[500px] overflow-y-auto">
         <template #main>
           <InputComponent
-            v-model="search"
             id="search"
+            v-model="search"
             class="w-full"
             type="text"
             form-type="input"

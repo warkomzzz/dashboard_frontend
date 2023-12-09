@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { TaskForm, TaskStatus, TaskPriority, TaskType } from '@/interfaces/task'
+import { TaskPriority, TaskStatus, TaskType } from '@/interfaces/task'
+import type { TaskForm } from '@/interfaces/task'
 import {
   BaseButton,
   CardContainer,
@@ -8,7 +9,7 @@ import {
 } from '~~/components/shared'
 
 interface Props {
-  task: TaskForm,
+  task: TaskForm
   edit: boolean
 }
 
@@ -47,7 +48,7 @@ const TYPES = [
   { label: 'Instalación', value: TaskType.Installation },
 ]
 
-const createTask = async () => {
+async function createTask() {
   try {
     await addTasksMutate(form.value)
     form.value = {
@@ -61,11 +62,11 @@ const createTask = async () => {
       type: TaskType.Inspection,
       observation: '',
     }
-  } catch (error) {
+  }
+  catch (error) {
     console.log(error)
   }
 }
-
 </script>
 
 <template>
@@ -74,18 +75,18 @@ const createTask = async () => {
       <template #main>
         <div class="grid grid-cols-3 gap-2">
           <InputComponent
+            id="name"
             v-model="form.name"
             placeholder="Ingrese el nombre de la tarea"
-            id="name"
             label="Nombre"
             form-type="input"
             required
             type="text"
           />
           <InputComponent
+            id="description"
             v-model="form.description"
             placeholder="Ingrese la descripción de la tarea"
-            id="description"
             label="Descripción"
             form-type="input"
             required
@@ -94,9 +95,9 @@ const createTask = async () => {
           />
 
           <SelectComponent
+            id="workOrderId"
             v-model="form.workOrderId"
             placeholder="Orden de Trabajo"
-            id="workOrderId"
             label="Orden de Trabajo"
             prop="_id"
             name="orderNumber"
@@ -104,59 +105,59 @@ const createTask = async () => {
           />
 
           <SelectComponent
+            id="userId"
+            v-model="form.userId"
             :options="client?.users ?? []"
             prop="_id"
             name="name"
-            v-model="form.userId"
             placeholder="Técnico a cargo"
-            id="userId"
             label="Técnico a cargo"
           />
 
           <SelectComponent
+            id="assetId"
+            v-model="form.assetId"
             :options="assets"
             prop="_id"
             name="name"
-            v-model="form.assetId"
             placeholder="Seleccione el activo"
-            id="assetId"
             label="Activo"
           />
 
           <SelectComponent
+            id="status"
+            v-model="form.status"
             :options="STATUS"
             prop="value"
             name="label"
-            v-model="form.status"
             placeholder="Seleccione el estado de la tarea"
-            id="status"
             label="Estado"
           />
 
           <SelectComponent
+            id="priority"
+            v-model="form.priority"
             :options="PRIORITIES"
             prop="value"
             name="label"
-            v-model="form.priority"
             placeholder="Seleccione la prioridad de la tarea"
-            id="priority"
             label="Prioridad"
           />
 
           <SelectComponent
+            id="type"
+            v-model="form.type"
             :options="TYPES"
             prop="value"
             name="label"
-            v-model="form.type"
             placeholder="Seleccione el tipo de tarea"
-            id="type"
             label="Tipo"
           />
 
           <InputComponent
+            id="observation"
             v-model="form.observation"
             placeholder="Ingrese la observación de la tarea"
-            id="observation"
             label="Observaciones"
             form-type="textarea"
             required
@@ -170,7 +171,7 @@ const createTask = async () => {
               <span>Guardar</span>
             </template>
           </BaseButton>
-          <BaseButton v-if="props.edit" @click="updateTaskMutate({_id: props.task._id, ...form}); emit('task', false)">
+          <BaseButton v-if="props.edit" @click="updateTaskMutate({ _id: props.task._id, ...form }); emit('task', false)">
             <template #name>
               <span>Actualizar</span>
             </template>

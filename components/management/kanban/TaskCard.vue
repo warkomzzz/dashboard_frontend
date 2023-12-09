@@ -3,6 +3,7 @@ import { IconEdit } from '@tabler/icons-vue'
 import Badge from './BadgeComponent.vue'
 import ModalComponent from '~~/components/shared/ModalComponent.vue'
 import FormTaskComponent from '~~/components/management/FormTaskComponent.vue'
+
 interface Props {
   task: {
     id: number
@@ -86,17 +87,21 @@ function openModal() {
     <div class="flex mt-4 justify-between items-center">
       <div>
         <span class="text-sm text-gray-600">{{ props.task.userId.name }}</span>
-        <badge v-if="props.task.type" :color="badgeColorType">{{
-          props.task.type
-        }}</badge>
+        <Badge v-if="props.task.type" :color="badgeColorType">
+          {{
+            props.task.type
+          }}
+        </Badge>
       </div>
       <div>
         <span class="text-sm text-gray-600">{{
           props.task.workOrderId.orderNumber
         }}</span>
-        <badge v-if="props.task.priority" :color="badgeColorPriority">{{
-          props.task.priority
-        }}</badge>
+        <Badge v-if="props.task.priority" :color="badgeColorPriority">
+          {{
+            props.task.priority
+          }}
+        </Badge>
       </div>
     </div>
     <ModalComponent :is-open="isOpen" :close-modal="closeModal">

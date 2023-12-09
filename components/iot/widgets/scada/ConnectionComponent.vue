@@ -1,11 +1,11 @@
 <script setup lang="ts">
 interface Props {
-  pathData: string;
-  color: string;
-  strokeWidth: number;
+  pathData: string
+  color: string
+  strokeWidth: number
 }
 
-const props = defineProps<Props>();
+const props = defineProps<Props>()
 </script>
 
 <template>

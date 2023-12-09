@@ -1,42 +1,42 @@
 <script setup lang="ts">
-import { Tab, TabGroup, TabList } from '@headlessui/vue';
-import {CardContainer, SwitchComponent} from '@/components/shared';
-import { useAuth } from '@/composables/useAuth';
+import { Tab, TabGroup, TabList } from '@headlessui/vue'
+import { CardContainer, SwitchComponent } from '@/components/shared'
+import { useAuth } from '@/composables/useAuth'
 
 interface Props {
   config: {
-    variableFullName: string;
-    variable: string;
+    variableFullName: string
+    variable: string
     selectedDevice: {
-      dId: string;
-      plantId: string;
-    };
-    textControlOne: string;
-    textControlTwo: string;
-    textButtonOne: string;
-    textButtonTwo: string;
-  };
+      dId: string
+      plantId: string
+    }
+    textControlOne: string
+    textControlTwo: string
+    textButtonOne: string
+    textButtonTwo: string
+  }
 }
-const { user } = useAuth();
-const props = defineProps<Props>();
-const control = ref<boolean>(false);
-const value = ref<boolean>(false);
+const props = defineProps<Props>()
+const { user } = useAuth()
+const control = ref<boolean>(false)
+const value = ref<boolean>(false)
 
-const selectedTab = ref(0);
+const selectedTab = ref(0)
 
 function changeTab(index: number) {
-  selectedTab.value = index;
+  selectedTab.value = index
 }
 
 const topic = ref(
   `${user.value.userData.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`,
-);
+)
 watch(
   () => props.config,
   () => {
-    topic.value = `${user.value.userData.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`;
+    topic.value = `${user.value.userData.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`
   },
-);
+)
 </script>
 
 <template>

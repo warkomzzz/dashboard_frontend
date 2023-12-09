@@ -1,32 +1,32 @@
-import { useMutation, useQuery } from '@tanstack/vue-query';
-import { File } from '@/interfaces/files';
-import { useFileStore } from '~~/store/files';
-import { storeToRefs } from 'pinia';
+import { useMutation, useQuery } from '@tanstack/vue-query'
+import { storeToRefs } from 'pinia'
+import type { File } from '@/interfaces/files'
+import { useFileStore } from '~/stores/files'
 
-const { user } = useAuth();
+const { user } = useAuth()
 
-const downloadFile = async (id: string): Promise<any> => {
+async function downloadFile(id: string): Promise<any> {
   const res = await $fetch<File[]>(`${config.BASE_URL_API}/files/users/${id}`, {
     headers: {
       Authorization: `Bearer ${user.value.token}`,
     },
     responseType: 'blob',
-  });
+  })
 
-  return res;
-};
-const downloadFileSupervisor = async (id: string): Promise<any> => {
+  return res
+}
+async function downloadFileSupervisor(id: string): Promise<any> {
   const res = await $fetch<File[]>(`${config.BASE_URL_API}/files/supervisor/${id}`, {
     headers: {
       Authorization: `Bearer ${user.value.token}`,
     },
     responseType: 'blob',
-  });
+  })
 
-  return res;
-};
+  return res
+}
 
-const getManual = async (): Promise<File[]> => {
+async function getManual(): Promise<File[]> {
   const res = await $fetch<File[]>(
     `${config.BASE_URL_API}/files/users/manuals`,
     {
@@ -34,25 +34,12 @@ const getManual = async (): Promise<File[]> => {
         Authorization: `Bearer ${user.value.token}`,
       },
     },
-  );
+  )
 
-  return res;
-};
+  return res
+}
 
-const getPresentation = async (): Promise<File[]> => {
-  const res = await $fetch<File[]>(
-    `${config.BASE_URL_API}/files/users/presentations`,
-    {
-      headers: {
-        Authorization: `Bearer ${user.value.token}`,
-      },
-    },
-  );
-
-  return res;
-};
-
-const getDocument = async (): Promise<File[]> => {
+async function getDocument(): Promise<File[]> {
   const res = await $fetch<File[]>(
     `${config.BASE_URL_API}/files/users/documents`,
     {
@@ -60,22 +47,22 @@ const getDocument = async (): Promise<File[]> => {
         Authorization: `Bearer ${user.value.token}`,
       },
     },
-  );
+  )
 
-  return res;
-};
+  return res
+}
 
-const getPlan = async (): Promise<File[]> => {
+async function getPlan(): Promise<File[]> {
   const res = await $fetch<File[]>(`${config.BASE_URL_API}/files/users/plans`, {
     headers: {
       Authorization: `Bearer ${user.value.token}`,
     },
-  });
+  })
 
-  return res;
-};
+  return res
+}
 
-const getCertification = async (): Promise<File[]> => {
+async function getCertification(): Promise<File[]> {
   const res = await $fetch<File[]>(
     `${config.BASE_URL_API}/files/users/certifications`,
     {
@@ -83,12 +70,12 @@ const getCertification = async (): Promise<File[]> => {
         Authorization: `Bearer ${user.value.token}`,
       },
     },
-  );
+  )
 
-  return res;
-};
+  return res
+}
 
-const getRespaldo = async (): Promise<File[]> => {
+async function getRespaldo(): Promise<File[]> {
   const res = await $fetch<File[]>(
     `${config.BASE_URL_API}/files/users/respaldos`,
     {
@@ -96,91 +83,77 @@ const getRespaldo = async (): Promise<File[]> => {
         Authorization: `Bearer ${user.value.token}`,
       },
     },
-  );
+  )
 
-  return res;
-};
+  return res
+}
 
-
-
-export const useFile = () => {
-  const store = useFileStore();
-  const { manuals, documents, certifications, plans, respaldos, presentations } = storeToRefs(store);
+export function useFile() {
+  const store = useFileStore()
+  const { manuals, documents, certifications, plans, respaldos } = storeToRefs(store)
 
   const { data: manualFetched } = useQuery(['manuals'], () => getManual(), {
     staleTime: 1000 * 60 * 5,
-  });
+  })
 
   const { data: documentFetched } = useQuery(['documents'], () => getDocument(), {
     staleTime: 1000 * 60 * 5,
-  });
+  })
 
   const { data: planFetched } = useQuery(['plans'], () => getPlan(), {
     staleTime: 1000 * 60 * 5,
-  });
+  })
 
   const { data: certificationFetched } = useQuery(['certifications'], () => getCertification(), {
     staleTime: 1000 * 60 * 5,
-  });
+  })
 
   const { data: respaldoFetched } = useQuery(['respaldos'], () => getRespaldo(), {
     staleTime: 1000 * 60 * 5,
-  });
-
-  const { data: presentationFetched } = useQuery(['presentations'], () => getPresentation(), {
-    staleTime: 1000 * 60 * 5,
-  });
+  })
 
   watch(
     manualFetched,
     (value) => {
-      store.setManuals(value!);
+      store.setManuals(value!)
     },
     { immediate: true },
-  );
+  )
 
   watch(
     documentFetched,
     (value) => {
-      store.setDocuments(value!);
+      store.setDocuments(value!)
     },
     { immediate: true },
-  );
+  )
 
   watch(
     planFetched,
     (value) => {
-      store.setPlans(value!);
+      store.setPlans(value!)
     },
     { immediate: true },
-  );
+  )
 
   watch(
     certificationFetched,
     (value) => {
-      store.setCertifications(value!);
+      store.setCertifications(value!)
     },
     { immediate: true },
-  );
+  )
 
   watch(
     respaldoFetched,
     (value) => {
-      store.setRespaldos(value!);
+      store.setRespaldos(value!)
     },
     { immediate: true },
-  );
+  )
 
-  watch(
-    presentationFetched,
-    (value) => {
-      store.setPresentations(value!);
-    },
-    { immediate: true },
-  );
-
-  const fileDownloadMutation = useMutation(downloadFile);
-  const fileDownloadSupervisorMutation = useMutation(downloadFileSupervisor);
+  const fileDownloadMutation = useMutation(downloadFile)
+  const fileDownloadSupervisorMutation = useMutation(downloadFileSupervisor)
 
   return {
     fileDownloadMutation,
@@ -190,6 +163,5 @@ export const useFile = () => {
     certifications,
     plans,
     respaldos,
-    presentations,
-  };
-};
+  }
+}

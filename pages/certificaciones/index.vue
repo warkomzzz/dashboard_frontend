@@ -1,11 +1,11 @@
 <script lang="ts" setup>
-import { useFile } from '@/composables/useFile';
+import { useFile } from '@/composables/useFile'
 
 definePageMeta({
   middleware: ['authentication'],
-});
+})
 
-const { certifications } = useFile();
+const { certifications } = useFile()
 </script>
 
 <template>

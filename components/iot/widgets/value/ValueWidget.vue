@@ -1,3 +1,67 @@
+<script setup lang="ts">
+import type { Handler } from 'mitt'
+import CardContainer from '@/components/shared/CardContainer.vue'
+
+interface Props {
+  config: {
+    selectedDevice: {
+      dId: string
+      name: string
+      plantId: string
+    }
+    variable: string
+    variableFullName: string
+    icon: string
+    font: string
+    fontColor: string
+    unit: string
+    decimalPlaces: number
+    demo: boolean
+  }
+}
+
+const props = defineProps<Props>()
+const value = ref<number>()
+
+const topic = ref(
+  `${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`,
+)
+watch(
+  () => props.config,
+  () => {
+    topic.value = `${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`
+  },
+)
+
+onMounted(async () => {
+  eventBus.on(topic.value, updateChart)
+  await getUserData()
+})
+
+onUnmounted(() => {
+  eventBus.off(topic.value)
+})
+
+const updateChart: Handler = (data: any) => {
+  value.value = data.value.toFixed(2)
+}
+
+async function getUserData() {
+  const params = {
+    dId: props.config.selectedDevice.dId,
+    variable: props.config.variable,
+    chartTimeAgo: 60,
+  }
+  try {
+    const { data } = await fetchSingleData(params)
+    value.value = +data.value.toFixed(2)
+  }
+  catch (error) {
+    console.log('Reconectando...')
+  }
+}
+</script>
+
 <template>
   <CardContainer
     class="py-0 h-min flex flex-col items-center justify-center"
@@ -13,66 +77,3 @@
     </template>
   </CardContainer>
 </template>
-
-<script setup lang="ts">
-import { Handler } from 'mitt';
-import CardContainer from '@/components/shared/CardContainer.vue';
-
-interface Props {
-  config: {
-    selectedDevice: {
-      dId: string;
-      name: string;
-      plantId: string;
-    };
-    variable: string;
-    variableFullName: string;
-    icon: string;
-    font: string;
-    fontColor: string;
-    unit: string;
-    decimalPlaces: number;
-    demo: boolean;
-  };
-}
-
-const props = defineProps<Props>();
-const value = ref<number>();
-
-const topic = ref(
-  `${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`,
-);
-watch(
-  () => props.config,
-  () => {
-    topic.value = `${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`;
-  },
-);
-
-onMounted(async () => {
-  eventBus.on(topic.value, updateChart);
-  await getUserData();
-});
-
-onUnmounted(() => {
-  eventBus.off(topic.value);
-});
-
-const updateChart: Handler = (data: any) => {
-  value.value = data.value.toFixed(2);
-};
-
-const getUserData = async () => {
-  const params = {
-    dId: props.config.selectedDevice.dId,
-    variable: props.config.variable,
-    chartTimeAgo: 60,
-  };
-  try {
-    const { data } = await fetchSingleData(params);
-    value.value = +data.value.toFixed(2);
-  } catch (error) {
-    console.log('Reconectando...');
-  }
-};
-</script>

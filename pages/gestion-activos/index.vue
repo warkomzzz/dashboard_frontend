@@ -1,14 +1,14 @@
 <script lang="ts" setup>
 import {
   IconArrowBack,
-  IconPlus,
   IconMinus,
+  IconPlus,
   IconTrash,
 } from '@tabler/icons-vue'
 import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/vue'
 import {
-  CardContainer,
   BaseButton,
+  CardContainer,
   DialogComponent,
 } from '@/components/shared/'
 import { useClient } from '@/composables/useClient'
@@ -22,25 +22,25 @@ const { client } = useClient()
 const { assets, deleteAssetMutation } = useAssets()
 
 const { $toast } = useNuxtApp()
-const filterAssets = (id: string) => {
+function filterAssets(id: string) {
   return assets.value?.filter(
-    (asset) => asset.location === id && asset.category === 'asset',
+    asset => asset.location === id && asset.category === 'asset',
   )
 }
 
-const filterComponents = (plantId: string, id: string) => {
+function filterComponents(plantId: string, id: string) {
   return assets.value?.filter(
-    (asset) =>
-      asset.location === plantId &&
-      asset.asset === id &&
-      asset.category === 'component',
+    asset =>
+      asset.location === plantId
+      && asset.asset === id
+      && asset.category === 'component',
   )
 }
 
 const isOpen = ref<boolean>(false)
 const assetId = ref<string>()
 
-const deleteAsset = () => {
+function deleteAsset() {
   deleteAssetMutation(assetId.value!)
     .then(() => {
       $toast({
@@ -79,10 +79,14 @@ const deleteAsset = () => {
     >
       <template #button>
         <BaseButton color="blue" @click="deleteAsset()">
-          <template #name> Eliminar activo </template>
+          <template #name>
+            Eliminar activo
+          </template>
         </BaseButton>
         <BaseButton class="text-primary" @click="isOpen = false">
-          <template #name> Cancelar </template>
+          <template #name>
+            Cancelar
+          </template>
         </BaseButton>
       </template>
     </DialogComponent>

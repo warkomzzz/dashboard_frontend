@@ -1,36 +1,36 @@
 <script setup lang="ts">
-import { use } from 'echarts/core';
-import { CanvasRenderer } from 'echarts/renderers';
+import { use } from 'echarts/core'
+import { CanvasRenderer } from 'echarts/renderers'
 import {
+  LegendComponent,
   TitleComponent,
   TooltipComponent,
-  LegendComponent,
-} from 'echarts/components';
-import VChart from 'vue-echarts';
-import * as echarts from 'echarts';
+} from 'echarts/components'
+import VChart from 'vue-echarts'
+import * as echarts from 'echarts'
 
-use([CanvasRenderer, TitleComponent, TooltipComponent, LegendComponent]);
+const props = defineProps<Props>()
+
+use([CanvasRenderer, TitleComponent, TooltipComponent, LegendComponent])
 
 interface Props {
   config: {
     selectedDevice?: {
-      dId: string;
-      name: string;
-      plantId: string;
-    };
-    variable: string;
-    variableFullName: string;
-    unit: string;
-    icon?: string;
-    font?: string;
-    decimalPlaces?: number;
-    demo?: boolean;
-    fontColor: string;
-  };
-  datas: any;
+      dId: string
+      name: string
+      plantId: string
+    }
+    variable: string
+    variableFullName: string
+    unit: string
+    icon?: string
+    font?: string
+    decimalPlaces?: number
+    demo?: boolean
+    fontColor: string
+  }
+  datas: any
 }
-
-const props = defineProps<Props>();
 
 const option = ref<echarts.EChartsOption>({
   tooltip: {
@@ -39,8 +39,8 @@ const option = ref<echarts.EChartsOption>({
       type: 'cross',
       snap: true,
     },
-    position: function (pt: any) {
-      return [pt[0], '10%'];
+    position(pt: any) {
+      return [pt[0], '10%']
     },
   },
 
@@ -94,7 +94,7 @@ const option = ref<echarts.EChartsOption>({
         color: props.config.fontColor,
       },
       areaStyle: {
-        // eslint-disable-next-line import/namespace
+
         color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
           {
             offset: 0,
@@ -109,18 +109,18 @@ const option = ref<echarts.EChartsOption>({
       data: props.datas?.map((data: any) => data.y),
     },
   ],
-});
+})
 
 watch(
   props,
   () => {
-    option.value.series[0].data = props.datas?.map((data: any) => data.y);
-    option.value.xAxis.data = props.datas?.map((data: any) => data.x);
+    option.value.series[0].data = props.datas?.map((data: any) => data.y)
+    option.value.xAxis.data = props.datas?.map((data: any) => data.x)
   },
   { immediate: true },
-);
+)
 </script>
 
 <template>
-  <v-chart class="h-72" :option="option" autoresize />
+  <VChart class="h-72" :option="option" autoresize />
 </template>

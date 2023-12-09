@@ -33,30 +33,28 @@ export interface TaskForm {
 }
 
 export interface Task {
-  _id:         string;
-  name:        string;
-  workOrderId: WorkOrderID;
-  assetId:     ID;
-  userId:      ID;
-  clientId:    string;
-  description: string;
-  type:        string;
-  status:      string;
-  priority:    string;
-  observation: string;
-  createdAt:   string;
-  updatedAt:   string;
-  __v:         number;
+  _id: string
+  name: string
+  workOrderId: WorkOrderID
+  assetId: ID
+  userId: ID
+  clientId: string
+  description: string
+  type: string
+  status: string
+  priority: string
+  observation: string
+  createdAt: string
+  updatedAt: string
+  __v: number
 }
 
 export interface ID {
-  _id:  string;
-  name: string;
+  _id: string
+  name: string
 }
 
 export interface WorkOrderID {
-  _id:         string;
-  orderNumber: string;
+  _id: string
+  orderNumber: string
 }
-
-

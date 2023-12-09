@@ -1,17 +1,19 @@
 <script setup lang="ts">
-import { use } from 'echarts/core';
-import { CanvasRenderer } from 'echarts/renderers';
-import { GaugeChart } from 'echarts/charts';
+import { use } from 'echarts/core'
+import { CanvasRenderer } from 'echarts/renderers'
+import { GaugeChart } from 'echarts/charts'
 import {
+  LegendComponent,
   TitleComponent,
   TooltipComponent,
-  LegendComponent,
-} from 'echarts/components';
-import VChart from 'vue-echarts';
-import { Handler } from 'mitt';
-// eslint-disable-next-line import/named
-import { EChartsOption } from 'echarts';
-import CardContainer from '~~/components/shared/CardContainer.vue';
+} from 'echarts/components'
+import VChart from 'vue-echarts'
+import type { Handler } from 'mitt'
+
+import type { EChartsOption } from 'echarts'
+import CardContainer from '~~/components/shared/CardContainer.vue'
+
+const props = defineProps<Props>()
 
 use([
   CanvasRenderer,
@@ -19,71 +21,71 @@ use([
   TitleComponent,
   TooltipComponent,
   LegendComponent,
-]);
+])
 
 interface Props {
   config: {
     selectedDevice: {
-      dId: string;
-      name: string;
-      plantId: string;
-    };
-    variable: string;
-    variableFullName: string;
-    unit: string;
-    decimalPlaces: number;
-    demo: boolean;
-    yAxismin: number;
-    yAxismax: number;
-    fontColor: string;
-  };
+      dId: string
+      name: string
+      plantId: string
+    }
+    variable: string
+    variableFullName: string
+    unit: string
+    decimalPlaces: number
+    demo: boolean
+    yAxismin: number
+    yAxismax: number
+    fontColor: string
+  }
 }
 
-const props = defineProps<Props>();
-const valueGauge = ref<number>();
+const valueGauge = ref<number>()
 
 const topic = ref(
   `${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`,
-);
+)
 watch(
   () => props.config,
   () => {
-    topic.value = `${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`;
+    topic.value = `${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`
   },
-);
+)
 
 onMounted(async () => {
-  eventBus.on(topic.value, updateChart);
-  await getUserData();
-});
+  eventBus.on(topic.value, updateChart)
+  await getUserData()
+})
 
 onUnmounted(() => {
-  eventBus.off(topic.value);
-});
+  eventBus.off(topic.value)
+})
 
 const updateChart: Handler = (value: any) => {
-  option.value.series[0].data[0].value = value.value.toFixed(2);
-  valueGauge.value = value.value.toFixed(2);
-};
+  option.value.series[0].data[0].value = value.value.toFixed(2)
+  valueGauge.value = value.value.toFixed(2)
+}
 
-const getUserData = async () => {
+async function getUserData() {
   const params = {
     dId: props.config.selectedDevice.dId,
     variable: props.config.variable,
     chartTimeAgo: 60,
-  };
-  try {
-    const { data } = await fetchSingleData(params);
-    option.value.series[0].data[0].value = data.value.toFixed(2);
-    valueGauge.value = +data.value.toFixed(2);
-  } catch (error) {
-    console.log('Reconectando...');
   }
-};
+  try {
+    const { data } = await fetchSingleData(params)
+    option.value.series[0].data[0].value = data.value.toFixed(2)
+    valueGauge.value = +data.value.toFixed(2)
+  }
+  catch (error) {
+    console.log('Reconectando...')
+  }
+}
 const option = ref<EChartsOption>({
   color: [props.config.fontColor, '#ccc'],
   tooltip: {
-    formatter: '{a} <br/>{c}' + props.config.unit,
+    formatter: `{a} <br/>{c}${props.config.unit}`,
   },
   series: [
     {
@@ -109,7 +111,7 @@ const option = ref<EChartsOption>({
       splitNumber: 5,
     },
   ],
-});
+})
 </script>
 
 <template>
@@ -118,7 +120,7 @@ const option = ref<EChartsOption>({
     :title="`${props.config.variableFullName}`"
   >
     <template #main>
-      <v-chart class="h-44 w-44" :option="option" />
+      <VChart class="h-44 w-44" :option="option" />
       <span
         class="dark:text-gray-300 text-gray-500 font-semibold absolute bottom-3 text-sm"
       >

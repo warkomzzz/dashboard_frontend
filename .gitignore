@@ -10,3 +10,4 @@ dist
 sw.*
 package-lock.json
 target
+.vscode

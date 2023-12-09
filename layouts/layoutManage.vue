@@ -1,13 +1,8 @@
 <script setup lang="ts">
-import SideNavigation from '~/components/iot/Sidebar/SideBar.vue';
-import TopNavigation from '~/components/iot/Navbar/NavBar.vue';
-import DashboardProvider from '~/components/iot/provider/Provider.vue';
-import { IconHome } from '@tabler/icons-vue';
-import { IconPlus } from '@tabler/icons-vue';
-import { IconSubtask } from '@tabler/icons-vue';
-import { IconClipboardText } from '@tabler/icons-vue';
-import NavbarComponent from '~~/components/management/NavbarComponent.vue';
-import { IconLayoutKanban } from '@tabler/icons-vue';
+import { IconClipboardText, IconHome, IconLayoutKanban, IconPlus, IconSubtask } from '@tabler/icons-vue'
+import DashboardProvider from '~/components/iot/provider/Provider.vue'
+import NavbarComponent from '~~/components/management/NavbarComponent.vue'
+import SideNavigation from '~/components/iot/Sidebar/SideBar.vue'
 
 const ROUTES = [
   {
@@ -34,17 +29,16 @@ const ROUTES = [
     title: 'Tablero',
     to: '/OT/tableros',
     icon: IconLayoutKanban,
-  }
+  },
 ]
 
 onMounted(() => {
-  document.documentElement.style.overflow = 'auto';
-});
-
+  document.documentElement.style.overflow = 'auto'
+})
 </script>
 
 <template>
-  <dashboard-provider>
+  <DashboardProvider>
     <div
       class="h-screen overflow-hidden relative bg-whiteContent dark:bg-darkContent z-0"
     >
@@ -60,5 +54,5 @@ onMounted(() => {
         </div>
       </div>
     </div>
-  </dashboard-provider>
+  </DashboardProvider>
 </template>

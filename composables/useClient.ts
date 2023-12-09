@@ -1,10 +1,10 @@
-import { useQuery } from '@tanstack/vue-query';
-import { storeToRefs } from 'pinia';
-import type { Client } from '~~/interfaces/client';
-import { useClientStore } from '~~/store/clients';
+import { useQuery } from '@tanstack/vue-query'
+import { storeToRefs } from 'pinia'
+import type { Client } from '~~/interfaces/client'
+import { useClientStore } from '~/stores/clients'
 
-const { user } = useAuth();
-const getClient = async (): Promise<Client> => {
+const { user } = useAuth()
+async function getClient(): Promise<Client> {
   const response = await $fetch<Client>(
     `${config.BASE_URL_API}/clients/supervisor`,
     {
@@ -12,27 +12,27 @@ const getClient = async (): Promise<Client> => {
         Authorization: `Bearer ${user.value.token}`,
       },
     },
-  );
+  )
 
-  return response;
-};
+  return response
+}
 
-export const useClient = () => {
-  const store = useClientStore();
-  const { client } = storeToRefs(store);
+export function useClient() {
+  const store = useClientStore()
+  const { client } = storeToRefs(store)
 
-  const { data, isLoading } = useQuery(['client'], () => getClient());
+  const { data, isLoading } = useQuery(['client'], () => getClient())
 
   watch(
     data,
     (value) => {
-      store.setClient(value!);
+      store.setClient(value!)
     },
     { immediate: true },
-  );
+  )
 
   return {
     client,
     isLoading,
-  };
-};
+  }
+}

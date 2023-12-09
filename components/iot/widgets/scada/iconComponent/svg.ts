@@ -36,9 +36,9 @@ const TANK_SVG = `<?xml version="1.0" encoding="UTF-8"?>
   <polygon class="cls-2" points="88.27 54.56 70.78 105.89 50.83 105.89 34.25 54.56 88.27 54.56"/>
   <polygon class="cls-4" points="94.47 28.64 94.24 32.14 89.02 54.56 88.72 50.13 94.47 28.64"/>
   <rect class="cls-3" x="56.22" y="38.28" width="11.76" height="2.94" transform="translate(117.85 -8.5) rotate(106.5)"/>
-</svg>`;
+</svg>`
 
-export const TANK_SVG_BASE64 = `data:image/svg+xml;base64,${btoa(TANK_SVG)}`;
+export const TANK_SVG_BASE64 = `data:image/svg+xml;base64,${btoa(TANK_SVG)}`
 
 const SILO_SVG = `<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 100 100" xml:space="preserve"><desc>Copyright Opto 22</desc>
 <g style="transform-origin: 0px 0px" transform="translate(100,0) rotate(0) scale(-1,1)">
@@ -103,9 +103,9 @@ const SILO_SVG = `<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/
 		l-0.035,0.712v3.091c0,0.877,0.711,1.032,1.587,1.032c0.316,0,0.608-0.022,0.856-0.088V2.972z"></path>
 </g>
 </g>
-</svg>`;
+</svg>`
 
-export const SILO_SVG_BASE64 = `data:image/svg+xml;base64,${btoa(SILO_SVG)}`;
+export const SILO_SVG_BASE64 = `data:image/svg+xml;base64,${btoa(SILO_SVG)}`
 
 const PUMP1_SVG = `<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 100 100" xml:space="preserve"><desc>Copyright Opto 22</desc>
 <g style="transform-origin: 0px 0px" transform="translate(100,0) rotate(0) scale(-1,1)">
@@ -150,9 +150,9 @@ const PUMP1_SVG = `<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000
 			c0.762,0,1.812,0,2.967,0c2.312,0,4.205,2.074,4.205,4.61v-4.434C100,35.648,98.108,33.574,95.795,33.574z"></path>
 	</g>
 </g>
-</svg>`;
+</svg>`
 
-export const PUMP1_SVG_BASE64 = `data:image/svg+xml;base64,${btoa(PUMP1_SVG)}`;
+export const PUMP1_SVG_BASE64 = `data:image/svg+xml;base64,${btoa(PUMP1_SVG)}`
 
 const PUMP2_SVG = `<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 100 100" xml:space="preserve"><desc>Copyright Opto 22</desc>
 <g style="transform-origin: 0px 0px" transform="translate(100,100) rotate(90) scale(-1,1)">
@@ -215,9 +215,9 @@ const PUMP2_SVG = `<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000
 		<polygon fill="#f2f2f2" points="39.268,94.758 65.803,94.758 65.803,93.836 34.196,93.836 34.196,100.057 39.268,100.057 		"></polygon>
 	</g>
 </g>
-</svg>`;
+</svg>`
 
-export const PUMP2_SVG_BASE64 = `data:image/svg+xml;base64,${btoa(PUMP2_SVG)}`;
+export const PUMP2_SVG_BASE64 = `data:image/svg+xml;base64,${btoa(PUMP2_SVG)}`
 
 const DIFUSOR_SVG = `<?xml version="1.0" encoding="UTF-8"?>
       <svg id="Capa_1" data-name="Capa 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 185.03 169.23">
@@ -255,11 +255,11 @@ const DIFUSOR_SVG = `<?xml version="1.0" encoding="UTF-8"?>
           <path class="cls-3" d="m81.71,71s11.38,5.06,22.75.43"/>
           <path class="cls-3" d="m68.11,75.75c10.29,7.93,42.79,9.98,50.27-.68"/>
         </g>
-      </svg>`;
+      </svg>`
 
 export const DIFUSOR_SVG_BASE64 = `data:image/svg+xml;base64,${btoa(
   DIFUSOR_SVG,
-)}`;
+)}`
 
 const SOURCE_SVG = `<?xml version="1.0" encoding="UTF-8"?>
       <svg id="Capa_1" data-name="Capa 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 118.57 195.57">
@@ -296,7 +296,7 @@ const SOURCE_SVG = `<?xml version="1.0" encoding="UTF-8"?>
         <rect class="cls-4" x="69.08" y="78.41" width="10.24" height="5.88"/>
         <circle class="cls-4" cx="74.1" cy="64.29" r="3.09"/>
         <circle class="cls-4" cx="65.12" cy="64.29" r="3.09"/>
-      </svg>`;
+      </svg>`
 export const SOURCE_SVG_BASE64 = `data:image/svg+xml;base64,${btoa(
   SOURCE_SVG,
-)}`;
+)}`

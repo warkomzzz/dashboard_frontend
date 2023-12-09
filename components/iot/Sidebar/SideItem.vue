@@ -1,3 +1,19 @@
+<script setup>
+import { IconPointFilled } from '@tabler/icons-vue'
+
+const props = defineProps({
+  title: {
+    type: String,
+    default: '',
+  },
+  to: {
+    type: String,
+    default: '',
+  },
+})
+const { title, to } = toRefs(props)
+</script>
+
 <template>
   <li class="flex">
     <nuxt-link :to="to">
@@ -21,18 +37,3 @@
     </nuxt-link>
   </li>
 </template>
-
-<script setup>
-import { IconPointFilled } from '@tabler/icons-vue';
-const props = defineProps({
-  title: {
-    type: String,
-    default: '',
-  },
-  to: {
-    type: String,
-    default: '',
-  },
-});
-const { title, to } = toRefs(props);
-</script>

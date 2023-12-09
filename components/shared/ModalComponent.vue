@@ -4,14 +4,14 @@ import {
   DialogPanel,
   TransitionChild,
   TransitionRoot,
-} from '@headlessui/vue';
+} from '@headlessui/vue'
 
 interface Props {
-  isOpen: boolean;
-  closeModal: boolean;
+  isOpen: boolean
+  closeModal: boolean
 }
 
-const props = defineProps<Props>();
+const props = defineProps<Props>()
 </script>
 
 <template>

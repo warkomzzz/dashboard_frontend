@@ -1,9 +1,14 @@
 <script setup lang="ts">
 import { IconCameraPlus } from '@tabler/icons-vue'
-import {InputComponent, SelectComponent, BaseButton, SwitchComponent } from '@/components/shared'
+import flatPickr from 'vue-flatpickr-component'
+import {
+  BaseButton,
+  InputComponent,
+  SelectComponent,
+  SwitchComponent,
+} from '@/components/shared'
 import LabelComponentVue from '@/components/shared/LabelComponent.vue'
 import type { IForm } from '~~/interfaces/asset'
-import flatPickr from 'vue-flatpickr-component'
 import 'flatpickr/dist/flatpickr.css'
 import 'flatpickr/dist/l10n/es.js'
 
@@ -17,12 +22,11 @@ interface Emits {
   (e: 'asset', asset: any): void
 }
 
-const { $toast } = useNuxtApp()
-
 const props = defineProps<Props>()
 const emits = defineEmits<Emits>()
-
+const { $toast } = useNuxtApp()
 const form = ref(props.asset)
+const fileInput = ref<HTMLInputElement | null>(null)
 
 const { client } = useClient()
 
@@ -38,62 +42,88 @@ const STATUS = [
   { label: 'Inactivo', value: 'inactive' },
 ]
 
-const { assets, assetAddMutation } = useAssets()
+const { assets, assetAddMutation, uploadImageMutation } = useAssets()
 
 const filteredAsset = computed(() => {
   return assets.value?.filter(
-    (asset) =>
+    asset =>
       asset.location === form.value.location && asset.category === 'asset',
   )
 })
 
-const addAsset = () => {
-  assetAddMutation.mutateAsync(form.value).then(() => {
-    $toast({
-      text: 'Activo agregado exitosamente',
-      duration: 3000,
-      gravity: 'top',
-      position: 'right',
-      style: {
-        background: 'linear-gradient(to right, #00b09b, #96c93d)',
-        borderRadius: '8px',
-      },
-      stopOnFocus: true,
+function addAsset() {
+  assetAddMutation
+    .mutateAsync(form.value)
+    .then(() => {
+      $toast({
+        text: 'Activo agregado exitosamente',
+        duration: 3000,
+        gravity: 'top',
+        position: 'right',
+        style: {
+          background: 'linear-gradient(to right, #00b09b, #96c93d)',
+          borderRadius: '8px',
+        },
+        stopOnFocus: true,
+      })
     })
-  }).catch(() => {
-    $toast({
-      text: 'Error al agregar el activo',
-      duration: 3000,
-      gravity: 'top',
-      position: 'right',
-      style: {
-        background: 'linear-gradient(to right, #ff5f6d, #ffc371',
-      },
-      stopOnFocus: true,
+    .catch(() => {
+      $toast({
+        text: 'Error al agregar el activo',
+        duration: 3000,
+        gravity: 'top',
+        position: 'right',
+        style: {
+          background: 'linear-gradient(to right, #ff5f6d, #ffc371',
+        },
+        stopOnFocus: true,
+      })
     })
-  })
 }
 
-
+async function uploadImage(e: Event) {
+  const file = (e.target as HTMLInputElement).files?.[0]
+  if (file)
+    await uploadImageMutation({ file, id: form.value._id, assetId: form.value.image.asset_id })
+}
 </script>
 
 <template>
   <div class="flex min-h-[calc(100vh-140px)]">
-    <section class="p-4 border-r-2 text-primary text-sm text-center">
-      <!--Cambiar o agregar Foto de activo -->
-      <div class="relative">
+    <section v-if="props.edit" class="p-4 pl-0 border-r-2 text-primary text-sm text-center">
+      <!-- Cambiar o agregar Foto de activo -->
+      <div class="relative mb-2">
         <!-- image of no photo -->
-        <img src="https://via.placeholder.com/150" alt="No photo" />
-        <button class="rounded-full border-2 p-2 absolute bottom-0 right-0">
-          <IconCameraPlus />
-        </button>
+        <NuxtImg
+          provider="cloudinary"
+          :src="form.image.public_id ? form.image.public_id : '/f_auto,q_auto/scvm8qdkso8snhajjhsz'"
+          alt="Foto de activo"
+          class="w-[150px] h-[150px] rounded-full object-cover"
+        />
+        <div class="absolute right-0 bottom-0">
+          <div
+            class="relative w-[50px] h-[50px] rounded-full border flex justify-center items-center overflow-hidden shadow-md bg-darkCard hover:bg-slate-700"
+          >
+            <input
+              ref="fileInput"
+              type="file"
+              class="absolute w-full h-full opacity-0 cursor-pointer"
+              @change="uploadImage"
+            >
+            <IconCameraPlus class="text-white cursor-pointer" />
+          </div>
+        </div>
       </div>
-      <span class="text-xs"
-        >Fuera de servicio: {{ form.enabled ? 'No' : 'Si' }}</span
-      >
+      <span class="text-xs">Fuera de servicio: {{ form.enabled ? 'No' : 'Si' }}</span>
       <div class="flex items-center justify-center gap-4">
         <span class="text-center block">Habilitado</span>
-        <SwitchComponent :dark-mode="false" v-model="form.enabled" size="sm" color-on="bg-green-500" color-off="bg-red-500"/>
+        <SwitchComponent
+          v-model="form.enabled"
+          :dark-mode="false"
+          size="sm"
+          color-on="bg-green-500"
+          color-off="bg-red-500"
+        />
       </div>
     </section>
     <section class="flex-1">
@@ -168,16 +198,16 @@ const addAsset = () => {
             </template>
           </LabelComponentVue>
           <flat-pickr
-          id="datePurchase"
-          v-model="form.purchaseDate"
-          class="text-primary dark:text-white text-sm bg-white dark:bg-gray-700 shadow-md border-none rounded-md p-2 h-auto w-full text-center"
-          :config="{
-            locale: 'es',
-            altInput: true,
-            disableMobile: true
-          }"
-          :placeholder="['Fecha de compra']"
-        />
+            id="datePurchase"
+            v-model="form.purchaseDate"
+            class="text-primary dark:text-white text-sm bg-white dark:bg-gray-700 shadow-md border-none rounded-md p-2 h-auto w-full text-center"
+            :config="{
+              locale: 'es',
+              altInput: true,
+              disableMobile: true,
+            }"
+            :placeholder="['Fecha de compra']"
+          />
         </div>
         <div class="flex flex-col gap-2">
           <LabelComponentVue for="warranty">
@@ -186,16 +216,16 @@ const addAsset = () => {
             </template>
           </LabelComponentVue>
           <flat-pickr
-          id="warranty"
-          v-model="form.warrantyExpiration"
-          class="text-primary dark:text-white text-sm bg-white dark:bg-gray-700 shadow-md border-none rounded-md p-2 h-auto w-full text-center"
-          :config="{
-            locale: 'es',
-            altInput: true,
-            disableMobile: true
-          }"
-          :placeholder="['Fecha de expiración']"
-        />
+            id="warranty"
+            v-model="form.warrantyExpiration"
+            class="text-primary dark:text-white text-sm bg-white dark:bg-gray-700 shadow-md border-none rounded-md p-2 h-auto w-full text-center"
+            :config="{
+              locale: 'es',
+              altInput: true,
+              disableMobile: true,
+            }"
+            :placeholder="['Fecha de expiración']"
+          />
         </div>
         <InputComponent
           id="year"

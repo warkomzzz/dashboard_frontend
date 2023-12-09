@@ -1,32 +1,32 @@
 <script setup lang="ts">
-import ButtonWidget from './ButtonWidget.vue';
-import IconComponent from '@/components/iot/IconComponent.vue';
+import ButtonWidget from './ButtonWidget.vue'
+import IconComponent from '@/components/iot/IconComponent.vue'
 
 interface Props {
   config: {
     SelectedDevice: {
-      name: string;
-      dId: string;
-      plantId: string;
-    };
-    variableFullName: string;
-    variable: string;
-    widget: string;
-    textButton: string;
-    fontColor: string;
-    icon: string;
-  };
+      name: string
+      dId: string
+      plantId: string
+    }
+    variableFullName: string
+    variable: string
+    widget: string
+    textButton: string
+    fontColor: string
+    icon: string
+  }
 }
 
-const props = defineProps<Props>();
+const props = defineProps<Props>()
 
-const send = ref<boolean>(false);
-const handleButton = () => {
-  send.value = true;
+const send = ref<boolean>(false)
+function handleButton() {
+  send.value = true
   setTimeout(() => {
-    send.value = false;
-  }, 300);
-};
+    send.value = false
+  }, 300)
+}
 </script>
 
 <template>

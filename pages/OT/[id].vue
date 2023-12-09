@@ -1,14 +1,13 @@
 <script setup lang="ts">
-import { IconSchemaOff } from '@tabler/icons-vue'
+import { IconSchemaOff, IconTrash } from '@tabler/icons-vue'
 import { useRouter } from 'vue-router'
-import { CardContainer, TableComponent, BaseButton } from '~~/components/shared'
+import type { TaskForm } from '../../interfaces/task'
+import type { WorkOrder } from '../../interfaces/workorder'
+import { BaseButton, CardContainer, TableComponent } from '~~/components/shared'
 import FormOTComponent from '~~/components/management/FormOTComponent.vue'
 import ModalComponent from '~~/components/shared/ModalComponent.vue'
 import FormTaskComponent from '~~/components/management/FormTaskComponent.vue'
-import { TaskForm } from '../../interfaces/task'
-import { IconTrash } from '@tabler/icons-vue'
 import DialogComponent from '~~/components/shared/DialogComponent.vue'
-import { WorkOrder } from '../../interfaces/workorder';
 
 definePageMeta({
   middleware: ['authentication', 'erp'],
@@ -130,8 +129,8 @@ watch(
   { immediate: true },
 )
 
-const findTask = (id: string) => {
-  const task = tasksByOrder.value?.find((task) => task._id === id)
+function findTask(id: string) {
+  const task = tasksByOrder.value?.find(task => task._id === id)
   formTask.value = {
     ...task,
     workOrderId: task?.workOrderId?._id,
@@ -140,7 +139,7 @@ const findTask = (id: string) => {
   }
 }
 
-const updateWorkOrder = async (workOrder: WorkOrder) => {
+async function updateWorkOrder(workOrder: WorkOrder) {
   try {
     await updateWorkOrderMutation(workOrder)
     $toast({
@@ -152,7 +151,8 @@ const updateWorkOrder = async (workOrder: WorkOrder) => {
       },
     })
     route.push('/OT')
-  } catch (error) {
+  }
+  catch (error) {
     $toast({
       text: 'Error al actualizar la orden de trabajo',
       duration: 3000,
@@ -165,7 +165,7 @@ const updateWorkOrder = async (workOrder: WorkOrder) => {
   }
 }
 
-const deleteTask = (id: string) => {
+function deleteTask(id: string) {
 
 }
 </script>
@@ -175,7 +175,9 @@ const deleteTask = (id: string) => {
     <FormOTComponent :edit="true" :work-order="form" @work-order="updateWorkOrder">
       <div v-if="taskArray?.length === 0">
         <IconSchemaOff class="w-12 h-12 mx-auto text-darkCard" />
-        <p class="text-center text-gray-500">No hay tareas registradas</p>
+        <p class="text-center text-gray-500">
+          No hay tareas registradas
+        </p>
       </div>
       <CardContainer v-else>
         <template #main>
@@ -191,16 +193,20 @@ const deleteTask = (id: string) => {
               <td class="flex items-center mt-2 gap-2">
                 <BaseButton
                   @click="findTask(data._id);
-                    isOpen = true
+                          isOpen = true
                   "
                 >
-                  <template #name> Editar </template>
+                  <template #name>
+                    Editar
+                  </template>
                 </BaseButton>
                 <BaseButton
                   @click="taskId = data._id;
-                    isActive = true"
+                          isActive = true"
                 >
-                  <template #name> <IconTrash class="w-4 h-4" /> </template>
+                  <template #name>
+                    <IconTrash class="w-4 h-4" />
+                  </template>
                 </BaseButton>
               </td>
             </template>
@@ -221,10 +227,14 @@ const deleteTask = (id: string) => {
     >
       <template #button>
         <BaseButton color="blue" @click="deleteTaskMutate(taskId!); isActive = false">
-          <template #name> Eliminar tarea </template>
+          <template #name>
+            Eliminar tarea
+          </template>
         </BaseButton>
         <BaseButton class="text-primary" @click="isActive = false">
-          <template #name> Cancelar </template>
+          <template #name>
+            Cancelar
+          </template>
         </BaseButton>
       </template>
     </DialogComponent>

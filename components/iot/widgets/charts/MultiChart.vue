@@ -4,10 +4,10 @@ import eventBus from '@/utils/eventBus'
 import MultiLineChart from '@/components/iot/Chart/MultiLineChart.vue'
 import { fetchData } from '@/utils/dataProvider'
 import { getTimeAgo } from '@/utils/functions'
-import { useHoursStore } from '@/store/hours'
+import { useHoursStore } from '@/stores/hours'
 import IconComponent from '@/components/iot/IconComponent.vue'
 
-type Data = {
+interface Data {
   x: string
   y: number
 }
@@ -23,7 +23,7 @@ interface Charts {
   }
   datas: Data[]
 }
-type Config = {
+interface Config {
   selectedDevice: {
     dId: string
     name: string
@@ -119,11 +119,7 @@ charts.value.push({
   datas: [],
 })
 
-const getUserData = async (
-  dId: string,
-  variable: string,
-  chartTimeAgo: number,
-) => {
+async function getUserData(dId: string, variable: string, chartTimeAgo: number) {
   const params = {
     dId,
     variable,
@@ -153,17 +149,18 @@ const getUserData = async (
     })
 
     charts.value.forEach((chart) => {
-      if (chart.ncconfig.variable === data[0]?.variable) {
-        chart.datas = aux;
-      }
+      if (chart.ncconfig.variable === data[0]?.variable)
+        chart.datas = aux
     })
-  } catch (error) {
+  }
+  catch (error) {
     console.log('reconectando')
   }
 }
 
-const procesAdminReceivedData = (data: any[]) => {
-  if (data.length === 0) return
+function procesAdminReceivedData(data: any[]) {
+  if (data.length === 0)
+    return
   time.value = Date.now()
   setTimeout(() => {
     if (data) {
@@ -180,9 +177,8 @@ const procesAdminReceivedData = (data: any[]) => {
         charts.value.forEach((chart) => {
           if (chart.ncconfig.variable === d.variable) {
             chart.datas.push(...aux)
-            if (chart.datas.length > DATA_LENGTH.value) {
+            if (chart.datas.length > DATA_LENGTH.value)
               chart.datas.shift()
-            }
           }
           if (d.variable === 'multi') {
             Totalizator.value = d.totalizator
@@ -200,7 +196,7 @@ const procesAdminReceivedData = (data: any[]) => {
   }, 1000)
 }
 
-const getNow = () => {
+function getNow() {
   nowTime.value = Date.now()
   setTimeout(() => {
     getNow()
@@ -245,18 +241,17 @@ const getNow = () => {
       <div
         class="justify-between items-center w-full text-primary dark:text-slate-300 px-4 py-2"
         :class="
-          props.config.variableFullName.includes('NIVEL') ||
-          props.config.variableFullName.includes('TEMPERATURA') ||
-          props.config.variableFullName.includes('HUMEDAD')
+          props.config.variableFullName.includes('NIVEL')
+            || props.config.variableFullName.includes('TEMPERATURA')
+            || props.config.variableFullName.includes('HUMEDAD')
             ? 'hidden'
             : 'flex'
         "
       >
         <span>Totalizador</span>
-        <span class="text-primary dark:text-slate-300"
-          >{{ Totalizator?.toFixed(2) ?? '---' }} m<sup>3</sup></span
-        >
+        <span class="text-primary dark:text-slate-300">{{ Totalizator?.toFixed(2) ?? '---' }} m<sup>3</sup></span>
       </div>
     </template>
   </CardContainer>
 </template>
+~/stores/hours

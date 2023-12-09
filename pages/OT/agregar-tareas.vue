@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { TaskForm } from '@/interfaces/task'
-import FormTaskComponent from '~~/components/management/FormTaskComponent.vue';
+import type { TaskForm } from '@/interfaces/task'
+import FormTaskComponent from '~~/components/management/FormTaskComponent.vue'
+
 definePageMeta({
   middleware: ['authentication', 'erp'],
   layout: 'layout-manage',
@@ -17,9 +18,6 @@ const form = ref<TaskForm>({
   type: '',
   observation: '',
 })
-
-
-
 </script>
 
 <template>

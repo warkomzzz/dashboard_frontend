@@ -1,24 +1,24 @@
 <script setup lang="ts">
 interface Event {
-  (e: 'drag-start'): void;
-  emit: (e: 'drag-start', event: MouseEvent) => void;
+  (e: 'drag-start'): void
+  emit: (e: 'drag-start', event: MouseEvent) => void
 }
 
 interface EventToggle {
-  (e: 'toggle'): void;
-  emit: (e: 'toggle') => void;
+  (e: 'toggle'): void
+  emit: (e: 'toggle') => void
 }
 
 interface Props {
   position: {
-    cx: number;
-    cy: number;
-    r: number;
-  };
-  color: string;
+    cx: number
+    cy: number
+    r: number
+  }
+  color: string
 }
 
-const props = defineProps<Props>();
+const props = defineProps<Props>()
 /* const events = defineEmits<Event>(); */
 /* const eventToggle = defineEmits<EventToggle>() */
 /* const dragStart = (event) => {

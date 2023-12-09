@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { IForm } from '~~/interfaces/asset'
-import FormAssetComponent from '@/components/management/FormAssetComponent.vue';
+import FormAssetComponent from '@/components/management/FormAssetComponent.vue'
 
 definePageMeta({
   middleware: ['authentication', 'erp'],
@@ -11,6 +11,7 @@ const router = useRouter()
 const { asset, updateAssetMutation } = useAsset(route.params.id as string)
 
 const form = ref<IForm>({
+  _id: '',
   name: '',
   serialNumber: '',
   manufacturer: '',
@@ -25,7 +26,11 @@ const form = ref<IForm>({
   asset: '',
   description: '',
   notes: '',
-  url: '',
+  image: {
+    asset_id: '',
+    public_id: '',
+    secure_url: '',
+  },
   plantName: '',
   purchaseDate: null,
   warrantyExpiration: null,
@@ -40,10 +45,10 @@ watch(
       })
     }
   },
-  { immediate: true }
+  { immediate: true },
 )
 
-const updateAsset = (asset: IForm) => {
+function updateAsset(asset: IForm) {
   updateAssetMutation(asset).then(() => {
     router.push('/trazabilidad-y-gestion-activos')
   })
@@ -52,7 +57,7 @@ const updateAsset = (asset: IForm) => {
 
 <template>
   <FormAssetComponent
-    :id="($route.params.id as string)"
+    :id="$route.params.id as string"
     :asset="form"
     :edit="true"
     @asset="updateAsset"

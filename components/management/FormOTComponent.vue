@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import {
+  BaseButton,
   CardContainer,
   InputComponent,
   SelectComponent,
-  BaseButton,
 } from '@/components/shared'
 
 interface Props {
@@ -22,18 +22,17 @@ const emits = defineEmits<Emits>()
 const form = ref(props.workOrder)
 
 const STATUS = [
-{ label: 'Abierto', value: 'Abierto' },
+  { label: 'Abierto', value: 'Abierto' },
   { label: 'En Progreso', value: 'En progreso' },
   { label: 'Cerrado', value: 'Cerrado' },
 ]
-
 
 const { client } = useClient()
 const { user } = useAuth()
 
 const { addWorkOrderMutation } = useWorkOrders()
 
-const saveWorkOrder = async () => {
+async function saveWorkOrder() {
   await addWorkOrderMutation(form.value)
   form.value = {
     orderNumber: '',
@@ -47,18 +46,20 @@ const saveWorkOrder = async () => {
   await getLastOrderNumber()
 }
 
-const getLastOrderNumber = async () => {
+async function getLastOrderNumber() {
   const response: {
     _id: string
     orderNumber: string
   } = await $fetch(
-    `${config.BASE_URL_API}/work-order/order/last-order-number`, {
+    `${config.BASE_URL_API}/work-order/order/last-order-number`,
+    {
       headers: {
-        Authorization: `Bearer ${user.value?.token}`
-      }
-    }
+        Authorization: `Bearer ${user.value?.token}`,
+      },
+    },
   )
-  if (!response.orderNumber) return (form.value.orderNumber = 'OT-0001')
+  if (!response.orderNumber)
+    return (form.value.orderNumber = 'OT-0001')
   const lastOrderNumber = +response.orderNumber.split('-')[1]
   form.value.orderNumber = `OT-${
     '0'.repeat(
@@ -71,15 +72,15 @@ const getLastOrderNumber = async () => {
             : lastOrderNumber
               ? 1
               : 0,
-    ) +
-    (lastOrderNumber + 1)
+    )
+    + (lastOrderNumber + 1)
   }`
 }
 
 onMounted(async () => {
-  if (props.edit) {
+  if (props.edit)
     return (form.value = props.workOrder)
-  }
+
   await getLastOrderNumber()
 })
 </script>
@@ -90,9 +91,9 @@ onMounted(async () => {
       <template #main>
         <section class="grid grid-cols-3 gap-4 py-4">
           <InputComponent
+            id="orderNumber"
             v-model="form.orderNumber"
             placeholder="Numero de Orden"
-            id="orderNumber"
             label="Numero de Orden"
             form-type="input"
             type="text"
@@ -100,18 +101,18 @@ onMounted(async () => {
             :required="true"
           />
           <InputComponent
+            id="description"
             v-model="form.description"
             placeholder="Descripción"
-            id="description"
             label="Descripción"
             form-type="input"
             type="text"
             :required="true"
           />
           <SelectComponent
+            id="assignTo"
             v-model="form.assignedTo"
             placeholder="Asignado a"
-            id="assignTo"
             label="Asignado a"
             :required="true"
             :options="client?.users ?? []"
@@ -120,9 +121,9 @@ onMounted(async () => {
           />
 
           <SelectComponent
+            id="assignBy"
             v-model="form.assignedBy"
             placeholder="Asignado por"
-            id="assignBy"
             label="Asignado por"
             :required="true"
             :options="client?.users ?? []"
@@ -131,9 +132,9 @@ onMounted(async () => {
           />
 
           <SelectComponent
+            id="status"
             v-model="form.status"
             placeholder="Estado"
-            id="status"
             label="Estado"
             :options="STATUS"
             prop="value"

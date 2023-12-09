@@ -1,5 +1,5 @@
-import Toastify from 'toastify-js';
-import 'toastify-js/src/toastify.css';
+import Toastify from 'toastify-js'
+import 'toastify-js/src/toastify.css'
 
 export default defineNuxtPlugin(() => {
   return {
@@ -7,7 +7,7 @@ export default defineNuxtPlugin(() => {
       toast: (options: Toastify.Options) =>
         Toastify({
           ...options,
-        }).showToast()
-    }
+        }).showToast(),
+    },
   }
-});
+})

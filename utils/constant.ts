@@ -10,18 +10,18 @@ import {
   PlansIcon,
   RespaldoIcon,
   TrazabilidadIcon,
-  IngelsaIcon,
-} from '~~/components/assets/icons';
+} from '~~/components/assets/icons'
 
 interface Hours {
-  value: number;
-  label: string;
+  value: number
+  label: string
 }
 
 interface Menu {
-  title: string;
-  icon: any;
-  route: string;
+  title: string
+  icon: any
+  route: string
+  description?: string
 }
 
 export const MENUS: Menu[] = [
@@ -29,63 +29,70 @@ export const MENUS: Menu[] = [
     title: 'Manuales',
     icon: ManualIcon,
     route: '/manuales',
+    description: 'Manuales de usuario y de instalación',
+
   },
   {
     title: 'Documentos',
     icon: DocumentIcon,
     route: '/documentos',
+    description: 'Documentos de uso y de instalación',
   },
   {
     title: 'Planos',
     icon: PlansIcon,
     route: '/planos',
+    description: 'Planos de instalación',
   },
   {
     title: 'Respaldo',
     icon: RespaldoIcon,
     route: '/respaldos',
+    description: 'Respaldo de información',
   },
   {
     title: 'IoT',
     icon: IotIcon,
     route: '/iot',
+    description: 'Plataforma de monitoreo de sensores y actuadores',
   },
   {
     title: 'Certificaciones',
     icon: CertificationIcon,
     route: '/certificaciones',
+    description: 'Certificaciones de los equipos',
   },
   {
-    title: 'Trazabilidad y Gestión de Activos',
+    title: 'Gestión de activos',
     icon: TrazabilidadIcon,
-    route: '/trazabilidad-y-gestion-activos',
+    route: '/gestion-activos',
+    description: 'Trazabilidad y Gestión de Activos',
   },
   {
     title: 'Ordenes de Trabajo',
     icon: OrdenTrabajoIcon,
     route: '/OT',
+    description: 'Gestión de ordenes de trabajo',
   },
   {
     title: 'Demos',
     icon: DemoIcon,
     route: '/demos',
+    description: 'Demos de nuestros productos',
   },
   {
     title: 'Contacto',
     icon: ContactIcon,
     route: '/contacto',
+    description: 'Contacto con el equipo de soporte',
   },
   {
     title: 'Machine Learning',
     icon: MachineLearningIcon,
     route: '/machine-learning',
+    description: 'Sección de Machine Learning',
   },
-  {
-    title: 'Presentación',
-    icon: IngelsaIcon,
-    route: '/presentacion',
-  }
-];
+]
 
 export const HOURS: Hours[] = [
   { value: 60, label: '1 hora' },
@@ -112,4 +119,4 @@ export const HOURS: Hours[] = [
   { value: 1320, label: '22 horas' },
   { value: 1380, label: '23 horas' },
   { value: 1440, label: '24 horas' },
-];
+]

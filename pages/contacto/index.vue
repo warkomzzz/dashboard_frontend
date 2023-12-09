@@ -1,12 +1,11 @@
 <script lang="ts" setup>
 import {
-  IconMapPinFilled,
-  IconUserCircle,
+  IconArrowBack,
   IconDeviceMobile,
   IconMail,
-  IconArrowBack,
+  IconMapPinFilled,
+  IconUserCircle,
 } from '@tabler/icons-vue'
-import { sendMessage } from '@/utils/functions'
 import CardContainer from '@/components/shared/CardContainer.vue'
 import BaseButton from '@/components/shared/BaseButton.vue'
 import InputComponent from '@/components/shared/InputComponent.vue'
@@ -23,7 +22,6 @@ const ruleForm = reactive({
   topic: '',
   message: '',
 })
-
 
 const dataContact = [
   {
@@ -48,11 +46,11 @@ const dataContact = [
   },
 ]
 
-const submitForm = async () => {
+async function submitForm() {
   /* await sendMessage(ruleForm); */
 }
 
-const resetForm = () => {
+function resetForm() {
   ruleForm.name = ''
   ruleForm.email = ''
   ruleForm.subject = ''
@@ -79,25 +77,27 @@ const resetForm = () => {
         <div class="flex flex-col gap-3 justify-between lg:flex-row">
           <div class="w-full flex flex-col gap-4">
             <InputComponent
-              placeholder="Ingrese su nombre"
+              id="name"
               v-model="ruleForm.name"
-              @update:modelValue="(value) => (ruleForm.name = value)"
+              placeholder="Ingrese su nombre"
               :required="true"
               type="text"
-              id="name"
               label="Nombre"
-              formType="input"
+              form-type="input"
+              @update:model-value="(value) => (ruleForm.name = value)"
             />
             <InputComponent
+              id="email"
               v-model="ruleForm.email"
               placeholder="Ingrese su correo electrónico"
               type="email"
-              id="email"
               label="Correo electrónico"
               :required="true"
-              formType="input"
+              form-type="input"
             />
             <SelectComponent
+              id="topic"
+              v-model="ruleForm.topic"
               :options="[
                 {
                   label: '¿Problemas con la plataforma?',
@@ -112,27 +112,25 @@ const resetForm = () => {
                   value: 'other',
                 },
               ]"
-              @update:modelValue="(value) => (ruleForm.topic = value)"
-              v-model="ruleForm.topic"
-              id="topic"
               label="Asunto"
               prop="value"
               name="label"
               placeholder="Seleccione un asunto"
+              @update:model-value="(value) => (ruleForm.topic = value)"
             />
             <InputComponent
+              id="subject"
               v-model="ruleForm.subject"
               placeholder="Ingrese el motivo de su solicitud"
               type="text"
-              id="subject"
               label="Asunto"
               :required="true"
-              formType="input"
+              form-type="input"
             />
             <InputComponent
-              v-model="ruleForm.message"
-              formType="textarea"
               id="message"
+              v-model="ruleForm.message"
+              form-type="textarea"
               placeholder="Ingrese su mensaje"
               label="Mensaje"
               :required="true"
@@ -140,14 +138,18 @@ const resetForm = () => {
             />
             <div class="flex gap-1 justify-center w-full">
               <BaseButton class="py-2 px-6" color="blue" @click="submitForm">
-                <template #name>Enviar</template>
+                <template #name>
+                  Enviar
+                </template>
               </BaseButton>
               <BaseButton
                 class="py-2 px-6"
                 color="gray"
                 @click="resetForm()"
               >
-                <template #name>Reiniciar</template>
+                <template #name>
+                  Reiniciar
+                </template>
               </BaseButton>
             </div>
           </div>
@@ -161,7 +163,9 @@ const resetForm = () => {
                 <component :is="item.icon" class="w-6 h-6" color="#FFF" />
               </header>
               <main>
-                <h4 class="font-bold text-center text-primary dark:text-whiteContent">{{ item.title }}</h4>
+                <h4 class="font-bold text-center text-primary dark:text-whiteContent">
+                  {{ item.title }}
+                </h4>
                 <p class="text-sm text-center dark:text-whiteContent/80 text-primary/80">
                   {{ item.content }}
                 </p>
@@ -171,6 +175,6 @@ const resetForm = () => {
         </div>
       </template>
     </CardContainer>
-    <div></div>
+    <div />
   </div>
 </template>
