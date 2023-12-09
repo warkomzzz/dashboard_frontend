@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import { IconLock, IconUserCircle } from '@tabler/icons-vue'
+import { IconLock } from '@tabler/icons-vue'
 import { useRouter } from 'vue-router'
 import { BaseButton, CardContainer, InputComponent } from '@/components/shared'
 import config from '@/utils/config'
 import type { Auth } from '@/interfaces/auth'
-import ToastComponent from '~/components/shared/ToastComponent.vue'
 
 const { $toast } = useNuxtApp()
 const route = useRoute()
@@ -114,7 +113,7 @@ async function login() {
             title="Plataforma Digital | Ingelsa Chile"
           />
         </a>
-        <form @submit="onSubmit" @submit.prevent>
+        <form @submit="login()" @submit.prevent>
           <div
             class="flex flex-col justify-center items-center gap-4 px-12 py-6"
           >
@@ -126,7 +125,6 @@ async function login() {
               type="text"
               form-type="input"
               required
-              :icon="IconUserCircle"
             />
             <InputComponent
               id="password"
@@ -137,9 +135,8 @@ async function login() {
               show-password
               form-type="input"
               required
-              :icon="IconLock"
             />
-            <BaseButton class="w-full py-3" type="submit" @click="login()">
+            <BaseButton class="w-full py-3" type="submit">
               <template #name>
                 <div class="flex items-center justify-center">
                   <IconLock class="w-5 h-5" />
