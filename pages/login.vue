@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router'
 import { BaseButton, CardContainer, InputComponent } from '@/components/shared'
 import config from '@/utils/config'
 import type { Auth } from '@/interfaces/auth'
+import ToastComponent from '~/components/shared/ToastComponent.vue'
 
 const { $toast } = useNuxtApp()
 const route = useRoute()
@@ -60,28 +61,18 @@ async function login() {
     }
     window.localStorage.setItem('auth', JSON.stringify(authData))
     $toast({
-      node: (() => {
-        const node = document.createElement('div')
-        node.classList.add(
-          'flex',
-          'flex-col',
-          'gap-1',
-          'items-center',
-        )
-        node.innerHTML = `
-          <span class="text-md font-bold">Autenticación exitosa</span>
-          <span class="text-xs">Bienvenido ${res.userData.name}</span>
-        `
-        return node
-      })(),
+      text: `Autenticación exitosa | Bienvenido ${res.userData.name}`,
       stopOnFocus: true,
       duration: 3000,
       gravity: 'top',
-      position: 'right',
+      position: 'center',
+      close: true,
       style: {
         color: '#fff',
         borderRadius: '10px',
         background: 'linear-gradient(to right, #00b09b, #96c93d)',
+        textAlign: 'center',
+        width: '100%',
       },
     })
 
@@ -89,25 +80,13 @@ async function login() {
       router.push('/demos')
     else router.push('/')
   }
-  catch (error) {
+  catch (error: any) {
     $toast({
-      node: (() => {
-        const node = document.createElement('div')
-        node.classList.add(
-          'flex',
-          'flex-col',
-          'gap-1',
-          'items-center',
-        )
-        node.innerHTML = `
-          <span class="text-md font-bold">Credenciales incorrectas</span>
-          <span class="text-xs">Por favor, intente nuevamente</span>
-        `
-        return node
-      })(),
+      text: `Error al iniciar sesión | Credenciales incorrectas`,
       duration: 3000,
       gravity: 'top',
-      position: 'right',
+      position: 'center',
+      close: true,
       style: {
         color: '#fff',
         borderRadius: '10px',
@@ -174,4 +153,3 @@ async function login() {
     </CardContainer>
   </div>
 </template>
-../stores/auth
