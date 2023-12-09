@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import CardContainer from '@/components/shared/CardContainer.vue';
+import CardContainer from '@/components/shared/CardContainer.vue'
+
 interface Props {
-  indicators: any[];
+  indicators: any[]
 }
 
-const props = defineProps<Props>();
+const props = defineProps<Props>()
 </script>
 
 <template>

@@ -10,18 +10,18 @@ import {
   PlansIcon,
   RespaldoIcon,
   TrazabilidadIcon,
-} from '~~/components/assets/icons';
+} from '~~/components/assets/icons'
 
 interface Hours {
-  value: number;
-  label: string;
+  value: number
+  label: string
 }
 
 interface Menu {
-  title: string;
-  icon: any;
-  route: string;
-  description?: string;
+  title: string
+  icon: any
+  route: string
+  description?: string
 }
 
 export const MENUS: Menu[] = [
@@ -54,7 +54,7 @@ export const MENUS: Menu[] = [
     title: 'IoT',
     icon: IotIcon,
     route: '/iot',
-    description: 'Plataforma de monitoreo de sensores y actuadores'
+    description: 'Plataforma de monitoreo de sensores y actuadores',
   },
   {
     title: 'Certificaciones',
@@ -91,8 +91,8 @@ export const MENUS: Menu[] = [
     icon: MachineLearningIcon,
     route: '/machine-learning',
     description: 'Sección de Machine Learning',
-  }
-];
+  },
+]
 
 export const HOURS: Hours[] = [
   { value: 60, label: '1 hora' },
@@ -119,4 +119,4 @@ export const HOURS: Hours[] = [
   { value: 1320, label: '22 horas' },
   { value: 1380, label: '23 horas' },
   { value: 1440, label: '24 horas' },
-];
+]

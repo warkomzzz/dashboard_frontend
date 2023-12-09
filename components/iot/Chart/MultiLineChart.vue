@@ -1,44 +1,44 @@
 <script setup lang="ts">
-import { use } from 'echarts/core';
-import { CanvasRenderer } from 'echarts/renderers';
+import { use } from 'echarts/core'
+import { CanvasRenderer } from 'echarts/renderers'
 import {
+  LegendComponent,
   TitleComponent,
   TooltipComponent,
-  LegendComponent,
-} from 'echarts/components';
-import VChart from 'vue-echarts';
+} from 'echarts/components'
+import VChart from 'vue-echarts'
 
-use([CanvasRenderer, TitleComponent, TooltipComponent, LegendComponent]);
+const props = defineProps<Props>()
 
-type Data = {
-  x: string;
-  y: number;
-};
+use([CanvasRenderer, TitleComponent, TooltipComponent, LegendComponent])
 
-type Chart = {
+interface Data {
+  x: string
+  y: number
+}
+
+interface Chart {
   ncconfig: {
-    variable: string;
-    variableFullName: string;
-    fontColor: string;
-    yAxismin: string;
-    yAxismax: string;
-    unit: string;
-  };
-  datas: Data[];
-};
+    variable: string
+    variableFullName: string
+    fontColor: string
+    yAxismin: string
+    yAxismax: string
+    unit: string
+  }
+  datas: Data[]
+}
 
 interface Props {
   config: {
-    variable: string;
-    fontColor: string;
-    yAxismin: string;
-    yAxismax: string;
-    unit: string;
-  };
-  charts: Chart[];
+    variable: string
+    fontColor: string
+    yAxismin: string
+    yAxismax: string
+    unit: string
+  }
+  charts: Chart[]
 }
-
-const props = defineProps<Props>();
 
 const option = ref<echarts.EChartsOption>({
   tooltip: {
@@ -132,20 +132,20 @@ const option = ref<echarts.EChartsOption>({
       data: [],
     },
   ],
-});
+})
 
 watch(
   props,
   () => {
-    option.value.xAxis.data = props.charts[0].datas.map((data: any) => data.x);
+    option.value.xAxis.data = props.charts[0].datas.map((data: any) => data.x)
     props.charts.forEach((chart: any, index: number) => {
-      option.value.series[index].data = chart.datas.map((data: any) => data.y);
-    });
+      option.value.series[index].data = chart.datas.map((data: any) => data.y)
+    })
   },
   { immediate: true },
-);
+)
 </script>
 
 <template>
-  <v-chart class="h-72" :option="option" autoresize />
+  <VChart class="h-72" :option="option" autoresize />
 </template>

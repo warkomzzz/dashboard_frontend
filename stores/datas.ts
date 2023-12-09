@@ -1,13 +1,13 @@
-import { defineStore } from 'pinia';
+import { defineStore } from 'pinia'
 
 export const useDataStore = defineStore('data', () => {
-  const data = ref<{ datas: any; tableAverage: any; tableData: any }[]>([]);
+  const data = ref<{ datas: any, tableAverage: any, tableData: any }[]>([])
 
   return {
     data,
 
     setData(newData: any) {
-      data.value = newData;
+      data.value = newData
     },
-  };
-});
+  }
+})

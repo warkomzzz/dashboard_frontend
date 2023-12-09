@@ -1,56 +1,54 @@
-import { io } from 'socket.io-client';
-import config from '@/utils/config';
-import { useAuth } from '@/composables/useAuth';
-import eventBus from '@/utils/eventBus';
-import Toastify from 'toastify-js';
-import 'toastify-js/src/toastify.css';
+import { io } from 'socket.io-client'
+import Toastify from 'toastify-js'
+import config from '@/utils/config'
+import { useAuth } from '@/composables/useAuth'
+import eventBus from '@/utils/eventBus'
+import 'toastify-js/src/toastify.css'
 
-
-const { user } = useAuth();
+const { user } = useAuth()
 
 interface Data {
-  plantId: string;
-  dId: string;
-  variable: string;
-  value: number;
-  deviceName: string;
+  plantId: string
+  dId: string
+  variable: string
+  value: number
+  deviceName: string
 }
 
-export const useSocket = () => {
+export function useSocket() {
   const socket = io(config.BASE_URL, {
     extraHeaders: {
       authorization: `${user.value.token}`,
     },
-  });
+  })
 
   socket.on('connect', () => {
-    console.log('Connected');
-  });
+    console.log('Connected')
+  })
 
   socket.on(`${user.value.userData.plantId}/sdata`, (data: Data | Data[]) => {
-    if (Array.isArray(data) && data.length > 1)
-      eventBus.emit(`${data[0].plantId}/${data[0].dId}/multi/sdata`, data);
-    else if(!Array.isArray(data)) {
-      eventBus.emit(`${data.plantId}/${data.dId}/${data.variable}/sdata`, data);
-      eventBus.emit(`${data.plantId}/${data.dId}/${data.variable}/actdata`, data);
+    if (Array.isArray(data) && data.length > 1) { eventBus.emit(`${data[0].plantId}/${data[0].dId}/multi/sdata`, data) }
+    else if (!Array.isArray(data)) {
+      eventBus.emit(`${data.plantId}/${data.dId}/${data.variable}/sdata`, data)
+      eventBus.emit(`${data.plantId}/${data.dId}/${data.variable}/actdata`, data)
     }
-  });
+  })
 
   socket.on(`${user.value.userData.plantId}/stream`, (data: string) => {
-    eventBus.emit(`${user.value.userData.plantId}/stream`, data);
-  });
+    eventBus.emit(`${user.value.userData.plantId}/stream`, data)
+  })
 
   socket.on('disconnect', () => {
-    console.log('socket disconnected');
-  });
+    console.log('socket disconnected')
+  })
 
   socket.on(
     `${user.value.userData.plantId}/notification`,
-    (data: { alarm: any; value: number }) => {
+    (data: { alarm: any, value: number }) => {
       Toastify({
         duration: 5000,
         node: (() => {
-          const node = document.createElement('div');
+          const node = document.createElement('div')
           node.innerHTML = `
           <div class="flex flex-col>
           <div class="flex flex-row">
@@ -64,17 +62,17 @@ export const useSocket = () => {
             </div>
           </div>
         </div>
-          `;
-          return node;
+          `
+          return node
         })(),
         position: 'center',
         gravity: 'top',
         style: {
           borderRadius: '10px',
-        }
-      }).showToast();
+        },
+      }).showToast()
     },
-  );
+  )
 
-  return { socket };
-};
+  return { socket }
+}

@@ -24,24 +24,22 @@ interface Emits {
 const props = defineProps<Props>()
 const emit = defineEmits<Emits>()
 
-const handleSelect = (value: string) => {
+function handleSelect(value: string) {
   emit('update:modelValue', value)
 }
 
-const options = ref<{label: string, value: any}[]>([])
+const options = ref<{ label: string, value: any }[]>([])
 
 watch(
   () => props.options,
   (value) => {
-    options.value = value?.map((o) => ({
+    options.value = value?.map(o => ({
       label: o[props.name],
       value: o[props.prop],
     }))
   },
-  { immediate: true }
+  { immediate: true },
 )
-
-
 </script>
 
 <template>
@@ -51,21 +49,20 @@ watch(
       :value="props.modelValue"
       @update:model-value="handleSelect"
     >
-    <label
-      v-if="props.label"
-      class="block mb-1 text-sm font-medium text-primary dark:text-white"
-      >{{ props.label }}</label
-    >
+      <label
+        v-if="props.label"
+        class="block mb-1 text-sm font-medium text-primary dark:text-white"
+      >{{ props.label }}</label>
       <div class="relative">
         <ListboxButton
           class="relative w-full cursor-default rounded-md bg-white dark:bg-gray-700 pl-3 pr-10 text-left shadow-md focus:outline-none focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-white/75 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-300 sm:text-sm"
           :class="[
             props.size === 'sm' ? 'py-2' : 'py-[11px]',
           ]"
-          >
+        >
           <span class="block truncate">{{
-            options?.find((o) => o.value === props.modelValue)?.label ??
-            props.placeholder
+            options?.find((o) => o.value === props.modelValue)?.label
+              ?? props.placeholder
           }}</span>
           <span
             class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2"
@@ -83,25 +80,22 @@ watch(
             class="absolute z-20 mt-1 max-h-60 w-full overflow-auto rounded-md bg-white dark:bg-gray-700 py-1 text-base shadow-lg ring-1 ring-black/5 focus:outline-none sm:text-sm"
           >
             <ListboxOption
-              v-slot="{ active, selected }"
               v-for="option in options"
+              v-slot="{ active, selected }"
               :key="option.label"
               :value="option.value"
               as="template"
             >
               <li
-                :class="[
+                class="relative cursor-default select-none py-2 pl-10 pr-4" :class="[
                   active ? 'bg-blue-100 text-blue-900' : 'text-gray-900 dark:text-white',
-                  'relative cursor-default select-none py-2 pl-10 pr-4',
                 ]"
               >
                 <span
-                  :class="[
+                  class="block truncate" :class="[
                     selected ? 'font-medium' : 'font-normal',
-                    'block truncate',
                   ]"
-                  >{{ option.label }}</span
-                >
+                >{{ option.label }}</span>
                 <span
                   v-if="selected"
                   class="absolute inset-y-0 left-0 flex items-center pl-3 text-amber-600"

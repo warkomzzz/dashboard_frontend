@@ -1,82 +1,82 @@
 <script setup lang="ts">
 import {
-  IconRulerMeasure,
-  IconDropletFilled,
-  IconCloudRain,
-  IconWind,
-  IconTemperature,
-  IconSunHigh,
-  IconWindmillFilled,
-  IconRipple,
-  IconBulb,
   IconBolt,
+  IconBulb,
   IconCircleFilled,
-  IconCircuitVoltmeter,
   IconCircuitAmmeter,
   IconCircuitMotor,
+  IconCircuitVoltmeter,
   IconClockPlay,
-} from '@tabler/icons-vue';
+  IconCloudRain,
+  IconDropletFilled,
+  IconRipple,
+  IconRulerMeasure,
+  IconSunHigh,
+  IconTemperature,
+  IconWind,
+  IconWindmillFilled,
+} from '@tabler/icons-vue'
 
 interface Props {
-  icon: string;
-  size: string;
-  color: string;
+  icon: string
+  size: string
+  color: string
 }
 
-const props = defineProps<Props>();
-const icon = ref();
+const props = defineProps<Props>()
+const icon = ref()
 
 switch (props.icon) {
   case 'ruler-measure':
-    icon.value = IconRulerMeasure;
-    break;
+    icon.value = IconRulerMeasure
+    break
   case 'droplet':
-    icon.value = IconDropletFilled;
-    break;
+    icon.value = IconDropletFilled
+    break
   case 'cloudrain':
-    icon.value = IconCloudRain;
-    break;
+    icon.value = IconCloudRain
+    break
   case 'wind':
-    icon.value = IconWind;
-    break;
+    icon.value = IconWind
+    break
   case 'temperature':
-    icon.value = IconTemperature;
-    break;
+    icon.value = IconTemperature
+    break
   case 'sun':
-    icon.value = IconSunHigh;
-    break;
+    icon.value = IconSunHigh
+    break
   case 'windmill':
-    icon.value = IconWindmillFilled;
-    break;
+    icon.value = IconWindmillFilled
+    break
   case 'ripple':
-    icon.value = IconRipple;
-    break;
+    icon.value = IconRipple
+    break
   case 'bulb':
-    icon.value = IconBulb;
-    break;
+    icon.value = IconBulb
+    break
   case 'bolt':
-    icon.value = IconBolt;
-    break;
+    icon.value = IconBolt
+    break
   case 'circle':
-    icon.value = IconCircleFilled;
-    break;
+    icon.value = IconCircleFilled
+    break
   case 'volt':
-    icon.value = IconCircuitVoltmeter;
-    break;
+    icon.value = IconCircuitVoltmeter
+    break
   case 'current':
-    icon.value = IconCircuitAmmeter;
-    break;
+    icon.value = IconCircuitAmmeter
+    break
   case 'motor':
-    icon.value = IconCircuitMotor;
-    break;
+    icon.value = IconCircuitMotor
+    break
   case 'hour':
-    icon.value = IconClockPlay;
-    break;
+    icon.value = IconClockPlay
+    break
   case 'power':
-    icon.value = IconBolt;
-    break;
+    icon.value = IconBolt
+    break
   default:
-    break;
+    break
 }
 </script>
 

@@ -1,14 +1,14 @@
-import { defineStore } from "pinia";
+import { defineStore } from 'pinia'
 
 export const usePermissionStore = defineStore('permission', () => {
-  const permission = ref<boolean>(true);
+  const permission = ref<boolean>(true)
 
   return {
     permission,
 
-    setPermission(newPermission:boolean) {
-      permission.value = newPermission;
+    setPermission(newPermission: boolean) {
+      permission.value = newPermission
     },
 
-  };
-});
+  }
+})

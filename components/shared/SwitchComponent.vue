@@ -21,7 +21,7 @@ interface Emit {
 const props = defineProps<Props>()
 const emit = defineEmits<Emit>()
 
-const translate = (value: boolean,) => {
+function translate(value: boolean) {
   return value && props.size === 'sm' ? 'translate-x-[21px]' : value && props.size !== 'sm' ? 'translate-x-[28px]' : 'translate-x-[1px]'
 }
 </script>
@@ -32,24 +32,27 @@ const translate = (value: boolean,) => {
     <Switch
       v-model="props.modelValue"
       :aria-disabled="props.loading"
-      @update:model-value="emit('update:modelValue', $event)"
       :class="[props.modelValue ? props.colorOn : props.colorOff,
-        props.size === 'sm' ? 'w-[40px] h-[20px]' : 'w-[50px] h-[25px]',
-        props.loading ? 'cursor-wait' : 'cursor-pointer',
-    ]"
+               props.size === 'sm' ? 'w-[40px] h-[20px]' : 'w-[50px] h-[25px]',
+               props.loading ? 'cursor-wait' : 'cursor-pointer',
+      ]"
       class="relative inline-flex items-center rounded-full border"
+      @update:model-value="emit('update:modelValue', $event)"
     >
       <!-- <span class="sr-only">Enable notifications</span> -->
-      <component :is="props.iconOn"  v-if="props.modelValue"
-        class="absolute left-2 top-[25%] h-3 w-3 text-white pointer-events-none"/>
-      <component :is="props.iconOff"  v-if="!props.modelValue"
-        class="absolute right-2 top-[25%] h-3 w-3 text-white pointer-events-none"/>
+      <component
+        :is="props.iconOn" v-if="props.modelValue"
+        class="absolute left-2 top-[25%] h-3 w-3 text-white pointer-events-none"
+      />
+      <component
+        :is="props.iconOff" v-if="!props.modelValue"
+        class="absolute right-2 top-[25%] h-3 w-3 text-white pointer-events-none"
+      />
       <span
         :class="[translate(props.modelValue),
-          props.size === 'sm' ? 'w-[16px] h-[16px]' : 'w-[19px] h-[19px]'
-      ]"
+                 props.size === 'sm' ? 'w-[16px] h-[16px]' : 'w-[19px] h-[19px]',
+        ]"
         class="inline-block transform rounded-full bg-white transition"
-
       />
     </Switch>
     <span v-if="props.inactiveText" class="w-min">{{ props.inactiveText }}</span>

@@ -1,73 +1,73 @@
 <script setup lang="ts">
-import { IconMenu2, IconLogout } from '@tabler/icons-vue';
-import { useDevice } from '@/composables/useDevice';
-import { useHoursStore } from '@/stores/hours';
-import BaseButton from '@/components/shared/BaseButton.vue';
-import NotificationList from '@/components/shared/notification/NotificationList.vue';
-import SelectComponent from '~~/components/shared/SelectComponent.vue';
-import { HOURS } from '@/utils/constant';
-import MenuIcon from '@/components/assets/icons/MenuIcon.vue';
-import DialogComponent from '@/components/shared/DialogComponent.vue';
+import { IconLogout, IconMenu2 } from '@tabler/icons-vue'
+import { useDevice } from '@/composables/useDevice'
+import { useHoursStore } from '@/stores/hours'
+import BaseButton from '@/components/shared/BaseButton.vue'
+import NotificationList from '@/components/shared/notification/NotificationList.vue'
+import SelectComponent from '~~/components/shared/SelectComponent.vue'
+import { HOURS } from '@/utils/constant'
+import MenuIcon from '@/components/assets/icons/MenuIcon.vue'
+import DialogComponent from '@/components/shared/DialogComponent.vue'
 
-const { deviceSelected, screens, getSelectedScreen, screenName } = useDevice();
+const { deviceSelected, screens, getSelectedScreen, screenName } = useDevice()
 
-const menu = ref(false);
+const menu = ref(false)
 
-const width = ref(window.innerWidth);
-const height = ref(window.innerHeight);
-const state = inject<any>('state');
+const width = ref(window.innerWidth)
+const height = ref(window.innerHeight)
+const state = inject<any>('state')
 
-const updateDimensions = () => {
-  width.value = window.innerWidth;
-  height.value = window.innerHeight;
-};
+function updateDimensions() {
+  width.value = window.innerWidth
+  height.value = window.innerHeight
+}
 
-onMounted(() => window.addEventListener('resize', updateDimensions));
-onUnmounted(() => window.removeEventListener('resize', updateDimensions));
+onMounted(() => window.addEventListener('resize', updateDimensions))
+onUnmounted(() => window.removeEventListener('resize', updateDimensions))
 
 watch(menu, (value) => {
   if (value) {
-    window.scrollTo(0, 0);
-    document.body.style.overflow = 'hidden';
-  } else {
-    document.body.style.overflow = 'auto';
+    window.scrollTo(0, 0)
+    document.body.style.overflow = 'hidden'
   }
-});
+  else {
+    document.body.style.overflow = 'auto'
+  }
+})
 
-const hourValue = ref<number>(60);
+const hourValue = ref<number>(60)
 
-const isLogout = ref<boolean>(false);
+const isLogout = ref<boolean>(false)
 
-const logout = () => {
+function logout() {
+  localStorage.clear()
+  window.location.href = '/'
+}
 
-    localStorage.clear();
-    window.location.href = '/';
-};
-
-const toggle = inject<any>('toggle');
+const toggle = inject<any>('toggle')
 </script>
 
 <template>
   <header class="h-12 flex justify-end relative w-full z-[9999]">
     <DialogComponent
-        title="Cierre de sesión"
-        message="¿Estás seguro de cerrar sesión?"
-        :is-open="isLogout"
-        @update:is-open="isLogout = false"
-      >
-        <template #button>
-          <BaseButton color="blue" @click="logout">
-            <template #name>
-              Cerrar sesión
-            </template>
-          </BaseButton>
-          <BaseButton class="text-primary" @click="isLogout = false">
-            <template #name>
-              Cancelar
-            </template>
-          </BaseButton>
-        </template>
-      </DialogComponent>
+      title="Cierre de sesión"
+      message="¿Estás seguro de cerrar sesión?"
+      :is-open="isLogout"
+      @update:is-open="isLogout = false"
+    >
+      <template #button>
+        <BaseButton color="blue" @click="logout">
+          <template #name>
+            Cerrar sesión
+          </template>
+        </BaseButton>
+        <BaseButton class="text-primary" @click="isLogout = false">
+          <template #name>
+            Cancelar
+          </template>
+        </BaseButton>
+      </template>
+    </DialogComponent>
     <div
       class="flex items-center justify-between xl:justify-end pl-1 relative w-full sm:ml-0 sm:pr-2 pt-2 xl:w-[calc(100%-238px)]"
     >
@@ -86,7 +86,7 @@ const toggle = inject<any>('toggle');
         hidden
         type="checkbox"
         class="hidden peer"
-      />
+      >
       <label
         for="menu"
         class="relative z-50 lg:hidden peer-checked:[&>div>.first]:hidden peer-checked:[&>div>.last]:block [&>div>.first]:stroke-darkCard dark:[&>div>.first]:stroke-whiteContent"
@@ -107,9 +107,9 @@ const toggle = inject<any>('toggle');
           {{ deviceSelected?.client?.plants[0].name.toUpperCase() }}
         </h1>
         <SelectComponent
-        v-if=" screens && screens.length > 1 && $route.fullPath === '/iot'"
-          :options="screens ?? []"
+          v-if=" screens && screens.length > 1 && $route.fullPath === '/iot'"
           v-model="screenName"
+          :options="screens ?? []"
           name="name"
           prop="name"
           size="sm"
@@ -127,7 +127,6 @@ const toggle = inject<any>('toggle');
           class="w-[150px]"
           size="sm"
           @update:model-value="useHoursStore().setHour(hourValue)"
-
         />
         <NotificationList
           color-icon="dark:text-whiteContent text-darkContent"
@@ -136,15 +135,16 @@ const toggle = inject<any>('toggle');
         <span
           class="font-sans text-xs font-bold uppercase rounded-lg static lg:hidden text-whiteContent/70 p-2 text-center cursor-pointer transition-all hover:bg-slate-500/10 active:bg-slate-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
           @click="isLogout = true"
-          >Cerrar Sesión</span
-        >
+        >Cerrar Sesión</span>
         <BaseButton
           class="p-1 py-[11px] lg:flex items-center justify-center hidden mr-4"
           @click="isLogout = true"
         >
           <template #name>
             <IconLogout :size="15" />
-            <p class="text-xs truncate ml-2">Cerrar sesión</p>
+            <p class="text-xs truncate ml-2">
+              Cerrar sesión
+            </p>
           </template>
         </BaseButton>
       </nav>

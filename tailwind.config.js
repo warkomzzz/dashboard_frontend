@@ -8,56 +8,56 @@ module.exports = {
     './plugins/**/*.{js,ts}',
     './nuxt.config.{js,ts}',
     './app.vue',
-    './node_modules/flowbite/**/*.{js,ts}'
+    './node_modules/flowbite/**/*.{js,ts}',
   ],
   theme: {
     extend: {
       animation: {
         'spin-slow': 'spin 3s linear infinite',
       },
-      backgroundColor: (theme) => ({
+      backgroundColor: theme => ({
         ...theme('colors'),
         primary: '#67748E',
         whiteContent: '#f5f6fa',
         darkContent: '#252E42',
         darkCard: '#2F3A52',
       }),
-      fill: (theme) => ({
+      fill: theme => ({
         ...theme('colors'),
         primary: '#67748E',
         whiteContent: '#f5f6fa',
         darkContent: '#252E42',
         darkCard: '#2F3A52',
       }),
-      textColor: (theme) => ({
+      textColor: theme => ({
         ...theme('colors'),
         primary: '#67748E',
         whiteContent: '#f5f6fa',
         darkContent: '#252E42',
         darkCard: '#2F3A52',
       }),
-      stroke: (theme) => ({
+      stroke: theme => ({
         ...theme('colors'),
         primary: '#67748E',
         whiteContent: '#f5f6fa',
         darkContent: '#252E42',
         darkCard: '#2F3A52',
       }),
-      borderColor: (theme) => ({
+      borderColor: theme => ({
         ...theme('colors'),
         primary: '#67748E',
         whiteContent: '#f5f6fa',
         darkContent: '#252E42',
         darkCard: '#2F3A52',
       }),
-      ringColor: (theme) => ({
+      ringColor: theme => ({
         ...theme('colors'),
         primary: '#67748E',
         whiteContent: '#f5f6fa',
         darkContent: '#252E42',
         darkCard: '#2F3A52',
       }),
-      ringOffsetColor: (theme) => ({
+      ringOffsetColor: theme => ({
         ...theme('colors'),
         primary: '#67748E',
         whiteContent: '#f5f6fa',
@@ -70,6 +70,6 @@ module.exports = {
     // Or with a custom prefix:
     // eslint-disable-next-line @typescript-eslint/no-var-requires
     require('@headlessui/tailwindcss')({ prefix: 'ui' }),
-    require('flowbite/plugin')
+    require('flowbite/plugin'),
   ],
-};
+}

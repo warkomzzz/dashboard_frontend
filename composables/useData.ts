@@ -1,28 +1,23 @@
-import { storeToRefs } from 'pinia';
+import { storeToRefs } from 'pinia'
 import {
   useMutation,
   useQueryClient,
-} from '@tanstack/vue-query';
-import { useAuth } from './useAuth';
-import type { HistoryData, Average } from '@/interfaces/data';
-import { useDataStore } from '~/stores/datas';
-import Toastify from 'toastify-js';
-import 'toastify-js/src/toastify.css';
+} from '@tanstack/vue-query'
+import Toastify from 'toastify-js'
+import { useAuth } from './useAuth'
+import type { Average, HistoryData } from '@/interfaces/data'
+import { useDataStore } from '~/stores/datas'
+import 'toastify-js/src/toastify.css'
 
-const { user } = useAuth();
+const { user } = useAuth()
 
 interface FetchDataParams {
-  dId: string;
-  variable: string;
-  chartTime: string;
+  dId: string
+  variable: string
+  chartTime: string
 }
 
-const fetchHistory = async (
-  startTime: Date,
-  endTime: Date,
-  dId: string,
-  variable: string,
-): Promise<HistoryData> => {
+async function fetchHistory(startTime: Date, endTime: Date, dId: string, variable: string): Promise<HistoryData> {
   const res = await $fetch<HistoryData>(
     `${config.BASE_URL_API}/datas/users/report`,
     {
@@ -36,36 +31,36 @@ const fetchHistory = async (
         variable,
       },
     },
-  );
-  return res;
-};
+  )
+  return res
+}
 
-const formatDataFetched = (res: {
-  average: Average[];
+function formatDataFetched(res: {
+  average: Average[]
   data: {
-    _id: any;
-    dId: string;
-    variableFullName: string;
-    value: number;
-    unit: string;
-    time: string;
-  }[];
-}) => {
+    _id: any
+    dId: string
+    variableFullName: string
+    value: number
+    unit: string
+    time: string
+  }[]
+}) {
   try {
-    const tableAverage: Average[] = res.average ?? [];
-    const tableData = res?.data;
+    const tableAverage: Average[] = res.average ?? []
+    const tableData = res?.data
     tableAverage.forEach((element, index) => {
       tableAverage[index].time = new Date(
-        new Date(element.time).getTime() +
-        new Date().getTimezoneOffset() * 60 * 1000 * 1,
+        new Date(element.time).getTime()
+          + new Date().getTimezoneOffset() * 60 * 1000 * 1,
       ).toLocaleDateString('es-ES', {
         year: 'numeric',
         month: '2-digit',
         day: '2-digit',
-      });
-      tableAverage[index].value = Number(element.value.toFixed(2));
-      tableAverage[index]._id = index;
-    });
+      })
+      tableAverage[index].value = Number(element.value.toFixed(2))
+      tableAverage[index]._id = index
+    })
 
     if (tableData.length === 0) {
       Toastify({
@@ -73,7 +68,7 @@ const formatDataFetched = (res: {
         position: 'center',
         gravity: 'top',
         node: (() => {
-          const div = document.createElement('div');
+          const div = document.createElement('div')
 
           div.innerHTML = `
           <div class="flex flex-col>
@@ -88,14 +83,14 @@ const formatDataFetched = (res: {
               </div>
             </div>
           </div>
-          `;
-          return div;
+          `
+          return div
         })(),
         style: {
           borderRadius: '10px',
           background: 'linear-gradient(to right, #ff8600, #ffa400)',
-        }
-      }).showToast();
+        },
+      }).showToast()
     }
     const datas = res.data.flatMap((element) => {
       return {
@@ -104,8 +99,8 @@ const formatDataFetched = (res: {
           timeStyle: 'short',
           dateStyle: 'short',
         }).format(new Date(element.time)),
-      };
-    });
+      }
+    })
 
     res.data?.forEach((element, index) => {
       tableData[index].time = new Date(
@@ -117,20 +112,21 @@ const formatDataFetched = (res: {
         hour: '2-digit',
         minute: '2-digit',
         second: '2-digit',
-      });
-      tableData[index].value = Number(element.value.toFixed(2));
-      tableData[index]._id = index;
-    });
+      })
+      tableData[index].value = Number(element.value.toFixed(2))
+      tableData[index]._id = index
+    })
     return {
       datas,
       tableAverage,
       tableData,
-    };
-  } catch (error) {
+    }
+  }
+  catch (error) {
     Toastify({
       duration: 5000,
       node: (() => {
-        const div = document.createElement('div');
+        const div = document.createElement('div')
         div.innerHTML = `
         <div class="flex flex-col">
           <div class="flex flex-row">
@@ -144,46 +140,46 @@ const formatDataFetched = (res: {
             </div>
           </div>
         </div>
-        `;
-        return div;
+        `
+        return div
       })(),
       style: {
         borderRadius: '10px',
         background: 'linear-gradient(to right, #ff5f6d, #ffc371',
       },
-    }).showToast();
+    }).showToast()
   }
-};
+}
 
-export const useData = () => {
-  const store = useDataStore();
+export function useData() {
+  const store = useDataStore()
 
-  const { data } = storeToRefs(store);
-  const queryClient = useQueryClient();
+  const { data } = storeToRefs(store)
+  const queryClient = useQueryClient()
   const historyData = useMutation({
     mutationFn: (data: {
-      startTime: Date;
-      endTime: Date;
-      dId: string;
-      variable: string;
+      startTime: Date
+      endTime: Date
+      dId: string
+      variable: string
     }) => fetchHistory(data.startTime, data.endTime, data.dId, data.variable),
     onSuccess: (data) => {
-      store.setData(formatDataFetched(data));
+      store.setData(formatDataFetched(data))
       queryClient.invalidateQueries({
         queryKey: ['data'],
         exact: false,
-      });
+      })
 
       queryClient.refetchQueries(['data'], {
         exact: false,
-      });
+      })
 
-      queryClient.setQueryData(['data'], data);
+      queryClient.setQueryData(['data'], data)
     },
     onSettled: () => {
       // Cuando termina con error o successs
     },
-  });
+  })
 
   const fetchData = async (params: FetchDataParams) => {
     const res = await $fetch(`${config.BASE_URL_API}/data`, {
@@ -191,13 +187,13 @@ export const useData = () => {
         Authorization: `Bearer ${user.value.token}`,
       },
       params,
-    });
-    return res;
-  };
+    })
+    return res
+  }
 
   return {
     fetchData,
     data,
     fetchHistory: historyData,
-  };
-};
+  }
+}

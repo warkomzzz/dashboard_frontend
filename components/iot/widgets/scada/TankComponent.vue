@@ -8,24 +8,24 @@
     <defs>
       <style>
         .cls-1 {
-          stroke-width: 1.23px;
+        stroke-width: 1.23px;
         }
 
         .cls-1,
         .cls-2,
         .cls-3 {
-          fill: #999;
-          stroke: #000;
-          stroke-miterlimit: 10;
+        fill: #999;
+        stroke: #000;
+        stroke-miterlimit: 10;
         }
 
         .cls-2 {
-          stroke-width: 1.36px;
+        stroke-width: 1.36px;
         }
 
         .cls-4 {
-          fill: #595957;
-          stroke-width: 0px;
+        fill: #595957;
+        stroke-width: 0px;
         }
       </style>
     </defs>

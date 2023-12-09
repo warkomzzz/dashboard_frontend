@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { IconLock, IconUserCircle } from '@tabler/icons-vue'
 import { useRouter } from 'vue-router'
-import { CardContainer, BaseButton, InputComponent } from '@/components/shared'
+import { BaseButton, CardContainer, InputComponent } from '@/components/shared'
 import config from '@/utils/config'
 import type { Auth } from '@/interfaces/auth'
 
@@ -45,7 +45,7 @@ watch(
     credential.password = value.trim()
   },
 )
-const login = async () => {
+async function login() {
   try {
     const res = await $fetch<Auth>(`${config.BASE_URL_API}/auth/login`, {
       method: 'POST',
@@ -66,13 +66,13 @@ const login = async () => {
           'flex',
           'flex-col',
           'gap-1',
-          'items-center'
+          'items-center',
         )
         node.innerHTML = `
           <span class="text-md font-bold">Autenticación exitosa</span>
           <span class="text-xs">Bienvenido ${res.userData.name}</span>
         `
-        return node;
+        return node
       })(),
       stopOnFocus: true,
       duration: 3000,
@@ -85,9 +85,11 @@ const login = async () => {
       },
     })
 
-    if (res.userData._id === '64905f6e4886ea889deeab15') router.push('/demos')
+    if (res.userData._id === '64905f6e4886ea889deeab15')
+      router.push('/demos')
     else router.push('/')
-  } catch (error) {
+  }
+  catch (error) {
     $toast({
       node: (() => {
         const node = document.createElement('div')
@@ -95,13 +97,13 @@ const login = async () => {
           'flex',
           'flex-col',
           'gap-1',
-          'items-center'
+          'items-center',
         )
         node.innerHTML = `
           <span class="text-md font-bold">Credenciales incorrectas</span>
           <span class="text-xs">Por favor, intente nuevamente</span>
         `
-        return node;
+        return node
       })(),
       duration: 3000,
       gravity: 'top',
@@ -148,6 +150,7 @@ const login = async () => {
               :icon="IconUserCircle"
             />
             <InputComponent
+              id="password"
               v-model="credential.password"
               type="password"
               class="w-full"
@@ -155,7 +158,6 @@ const login = async () => {
               show-password
               form-type="input"
               required
-              id="password"
               :icon="IconLock"
             />
             <BaseButton class="w-full py-3" type="submit" @click="login()">

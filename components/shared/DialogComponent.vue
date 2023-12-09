@@ -1,6 +1,34 @@
+<script setup lang="ts">
+import {
+  Dialog,
+  DialogPanel,
+  DialogTitle,
+  TransitionChild,
+  TransitionRoot,
+} from '@headlessui/vue'
+import { IconAlertCircleFilled } from '@tabler/icons-vue'
+
+interface Props {
+  title: string
+  message: string
+  isOpen: boolean
+}
+
+interface Emits {
+  (event: 'update:isOpen', value: boolean): boolean
+}
+
+const props = defineProps<Props>()
+const emit = defineEmits<Emits>()
+
+function closeModal() {
+  emit('update:isOpen', false)
+}
+</script>
+
 <template>
   <TransitionRoot appear :show="props.isOpen" as="template">
-    <Dialog as="div" @close="closeModal" class="relative z-10">
+    <Dialog as="div" class="relative z-10" @close="closeModal">
       <TransitionChild
         as="template"
         enter="duration-300 ease-out"
@@ -42,7 +70,7 @@
                     <p class="text-sm text-primary">
                       {{ props.message }}
                     </p>
-                </div>
+                  </div>
                 </div>
               </div>
 
@@ -56,31 +84,3 @@
     </Dialog>
   </TransitionRoot>
 </template>
-
-<script setup lang="ts">
-import {
-  TransitionRoot,
-  TransitionChild,
-  Dialog,
-  DialogPanel,
-  DialogTitle,
-} from '@headlessui/vue'
-import { IconAlertCircleFilled } from '@tabler/icons-vue'
-
-interface Props {
-  title: string
-  message: string
-  isOpen: boolean
-}
-
-interface Emits {
-  (event: 'update:isOpen', value: boolean): boolean
-}
-
-const props = defineProps<Props>()
-const emit = defineEmits<Emits>()
-
-function closeModal() {
-  emit('update:isOpen', false)
-}
-</script>

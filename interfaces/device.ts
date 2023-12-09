@@ -1,4 +1,4 @@
-import { Client } from './client';
+import type { Client } from './client'
 
 export enum Font {
   TextLg = 'text-lg',
@@ -73,85 +73,85 @@ export enum ScreenType {
 }
 
 export interface ArrayElement {
-  variableFullName: string;
-  variable: string;
-  type?: ArrayType;
-  unit: Unit;
-  variableType: VariableType;
-  widget: WidgetEnum;
-  icon: Icon;
-  font: Font;
-  fontColor: FontColor;
-  variableSendFreq: string;
-  yAxismin: number;
-  yAxismax: number | string;
-  width: string;
-  multi: boolean;
+  variableFullName: string
+  variable: string
+  type?: ArrayType
+  unit: Unit
+  variableType: VariableType
+  widget: WidgetEnum
+  icon: Icon
+  font: Font
+  fontColor: FontColor
+  variableSendFreq: string
+  yAxismin: number
+  yAxismax: number | string
+  width: string
+  multi: boolean
 }
 
 export interface SelectedDevice {
-  name: string;
-  dId: string;
-  plantId: string;
+  name: string
+  dId: string
+  plantId: string
 }
 
 export interface WidgetElement {
-  multi: boolean;
-  demo: boolean;
-  _id: string;
-  variableFullName: string;
-  variable: string;
-  variableType: VariableType;
-  variableSendFreq?: number;
-  unit?: Unit;
-  widget: WidgetEnum;
-  icon?: Icon;
-  yAxismin?: number;
-  yAxismax?: number;
-  font?: Font;
-  fontColor?: FontColor;
-  selectedDevice?: SelectedDevice;
-  decimalPlaces?: number;
-  type?: ArrayType;
-  chartTimeAgo?: number;
-  width?: string;
-  array?: ArrayElement[];
-  messageOne?: string;
-  messageTwo?: string;
-  fontColorOne?: FontColor;
-  fontColorTwo?: FontColor;
-  textButtonOne?: string;
-  textButtonTwo?: string;
-  device?: string;
+  multi: boolean
+  demo: boolean
+  _id: string
+  variableFullName: string
+  variable: string
+  variableType: VariableType
+  variableSendFreq?: number
+  unit?: Unit
+  widget: WidgetEnum
+  icon?: Icon
+  yAxismin?: number
+  yAxismax?: number
+  font?: Font
+  fontColor?: FontColor
+  selectedDevice?: SelectedDevice
+  decimalPlaces?: number
+  type?: ArrayType
+  chartTimeAgo?: number
+  width?: string
+  array?: ArrayElement[]
+  messageOne?: string
+  messageTwo?: string
+  fontColorOne?: FontColor
+  fontColorTwo?: FontColor
+  textButtonOne?: string
+  textButtonTwo?: string
+  device?: string
 }
 
 export interface Screen {
-  _id?: string;
-  name: string;
-  type: ScreenType;
-  widgets: WidgetElement[];
-  value?: string;
+  _id?: string
+  name: string
+  type: ScreenType
+  widgets: WidgetElement[]
+  value?: string
 }
 
 export interface Template {
-  _id: string;
-  screens: Screen[];
-  name: string;
-  description: string;
-  createdTime: number | string;
-  __v: number;
-  createdAt: string;
+  _id: string
+  screens: Screen[]
+  name: string
+  description: string
+  createdTime: number | string
+  __v: number
+  createdAt: string
 }
 
 export interface Device {
-  _id: string;
-  name: string;
-  dId: string;
-  plantId: string;
-  createdTime: number | string;
-  password: string;
-  __v: number;
-  saverRule: null;
-  template: Template;
-  client: Client;
+  _id: string
+  name: string
+  dId: string
+  plantId: string
+  createdTime: number | string
+  password: string
+  __v: number
+  saverRule: null
+  template: Template
+  client: Client
 }

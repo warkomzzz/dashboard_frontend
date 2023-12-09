@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import FormOTComponent from '~~/components/management/FormOTComponent.vue';
+import FormOTComponent from '~~/components/management/FormOTComponent.vue'
 
 definePageMeta({
   middleware: ['authentication', 'erp'],
@@ -34,9 +34,8 @@ const form = ref<OTForm>({
   priority: '',
   value: undefined,
 })
-
 </script>
 
 <template>
-  <FormOTComponent :workOrder="form" :edit="false" />
+  <FormOTComponent :work-order="form" :edit="false" />
 </template>

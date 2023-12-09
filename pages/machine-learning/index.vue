@@ -1,11 +1,10 @@
 <script lang="ts" setup>
-import { IconArrowBack } from '@tabler/icons-vue';
-import BaseButton from '@/components/shared/BaseButton.vue';
+import { IconArrowBack } from '@tabler/icons-vue'
+import BaseButton from '@/components/shared/BaseButton.vue'
+
 definePageMeta({
   middleware: ['authentication', 'has-iot'],
-});
-
-
+})
 </script>
 
 <template>
@@ -36,6 +35,6 @@ definePageMeta({
         Estamos trabajando en esta sección, pronto estará disponible.
       </h4>
     </div>
-    <div></div>
+    <div />
   </div>
 </template>

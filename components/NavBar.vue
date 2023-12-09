@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import {
-  IconUserCircle,
-  IconSunFilled,
-  IconMoonFilled,
   IconLogout,
+  IconMoonFilled,
+  IconSunFilled,
+  IconUserCircle,
 } from '@tabler/icons-vue'
+import DropdownComponent from './shared/DropdownComponent.vue'
+import { BaseButton } from './shared'
 import NotificationList from '@/components/shared/notification/NotificationList.vue'
 import MenuIcon from '@/components/assets/icons/MenuIcon.vue'
-import DropdownComponent from './shared/DropdownComponent.vue'
 import DialogComponent from '@/components/shared/DialogComponent.vue'
-import { BaseButton } from './shared'
 import LogoIngelsaSVG from '~~/static/img/LogoIngelsaSVG.vue'
 
 const theme = useDark()
@@ -19,22 +19,22 @@ const menu = ref(false)
 const width = ref(window.innerWidth)
 const height = ref(window.innerHeight)
 
-const updateDimensions = () => {
+function updateDimensions() {
   width.value = window.innerWidth
   height.value = window.innerHeight
 }
 
 watchEffect(() => {
-  if (width.value > 1024) {
+  if (width.value > 1024)
     menu.value = false
-  }
 })
 
 watch(menu, (value) => {
   if (value) {
     window.scrollTo(0, 0)
     document.documentElement.style.overflow = 'hidden'
-  } else {
+  }
+  else {
     document.documentElement.style.overflow = 'auto'
   }
 })
@@ -43,7 +43,7 @@ onUnmounted(() => window.removeEventListener('resize', updateDimensions))
 
 const isLogout = ref<boolean>(false)
 
-const logout = () => {
+function logout() {
   localStorage.clear()
   window.location.href = '/'
 }
@@ -51,11 +51,10 @@ const logout = () => {
 
 <template>
   <div class="sticky top-0">
-
     <header
       class="bg-whiteContent dark:bg-darkContent h-auto p-2 px-10 flex justify-between items-center z-[9999]"
     >
-      <LogoIngelsaSVG @click="$router.push('/')" class="h-16 cursor-pointer rounded-md"/>
+      <LogoIngelsaSVG class="h-16 cursor-pointer rounded-md" @click="$router.push('/')" />
       <h1
         class="text-lg text-darkCard dark:text-whiteContent font-extrabold text-center lg:flex hidden"
       >
@@ -67,7 +66,7 @@ const logout = () => {
         hidden
         type="checkbox"
         class="peer hidden"
-      />
+      >
       <label
         for="menu"
         class="relative z-50 lg:hidden peer-checked:[&>div>.first]:hidden peer-checked:[&>div>.last]:block"
@@ -85,17 +84,21 @@ const logout = () => {
         >
           <template #button>
             <BaseButton color="blue" @click="logout">
-              <template #name> Cerrar sesión </template>
+              <template #name>
+                Cerrar sesión
+              </template>
             </BaseButton>
             <BaseButton class="text-primary" @click="isLogout = false">
-              <template #name> Cancelar </template>
+              <template #name>
+                Cancelar
+              </template>
             </BaseButton>
           </template>
         </DialogComponent>
         <DropdownComponent
           v-if="
-            width > 1024 &&
-            $route.path !== '/trazabilidad-y-gestion-activos/registrar'
+            width > 1024
+              && $route.path !== '/trazabilidad-y-gestion-activos/registrar'
           "
           :options="[
             {
@@ -114,7 +117,7 @@ const logout = () => {
         <Button
           class="inline-flex w-full justify-center items-center rounded-md px-4 py-2 text-sm font-medium text-white dark:hover:bg-black/30 hover:bg-[#D6DAE7] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/75"
           @click="theme = !theme"
-          >
+        >
           <IconMoonFilled v-if="!theme" class="w-5 h-5 text-darkCard" />
           <IconSunFilled v-if="theme" class="w-5 h-5" />
         </Button>
@@ -123,15 +126,13 @@ const logout = () => {
         <span
           class="rounded-lg static lg:hidden text-whiteContent/70 p-2 text-center cursor-pointer transition-all hover:bg-slate-500/10 active:bg-slate-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
           @click="$router.push('/usuario')"
-          >Datos Personales</span
-        >
+        >Datos Personales</span>
         <span
           class="rounded-lg static lg:hidden text-whiteContent/70 p-2 text-center cursor-pointer transition-all hover:bg-slate-500/10 active:bg-slate-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
           @click="logout()"
-          >Cerrar Sesión</span
-        >
+        >Cerrar Sesión</span>
       </nav>
     </header>
-    <hr class="w-full h-px mx-0 bg-transparent border-0 opacity-25 bg-gradient-to-r from-transparent via-black/40 to-transparent dark:bg-gradient-to-r dark:from-transparent dark:via-white dark:to-transparent"/>
+    <hr class="w-full h-px mx-0 bg-transparent border-0 opacity-25 bg-gradient-to-r from-transparent via-black/40 to-transparent dark:bg-gradient-to-r dark:from-transparent dark:via-white dark:to-transparent">
   </div>
 </template>

@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import es from 'element-plus/dist/locale/es.mjs'
 import 'element-plus/theme-chalk/dark/css-vars.css'
-import { connect, MqttClient } from 'mqtt'
+import type { MqttClient } from 'mqtt'
+import { connect } from 'mqtt'
 import DashboardLayout from '@/components/iot/Layout.vue'
 import { useAuth } from '@/composables/useAuth'
+
 const { user, validateJWT } = useAuth()
 
 interface Connection {
@@ -41,7 +43,7 @@ const client = ref({
 const subscribedSuccess = ref(false)
 const retryTimes = ref(0)
 
-const initData = () => {
+function initData() {
   client.value = {
     connected: false,
   } as MqttClient
@@ -50,7 +52,7 @@ const initData = () => {
   subscribedSuccess.value = false
 }
 
-const handleOnReConnect = () => {
+function handleOnReConnect() {
   retryTimes.value += 1
   if (retryTimes.value > 5) {
     try {
@@ -58,7 +60,8 @@ const handleOnReConnect = () => {
       initData()
       startMqttClient()
       console.log('connection maxReconnectTimes limit, stop retry')
-    } catch (error) {
+    }
+    catch (error) {
       console.log('handleOnReConnect catch error:', error)
     }
   }
@@ -66,7 +69,7 @@ const handleOnReConnect = () => {
 
 const connectUrl = `${connection.value.prefix}${connection.value.host}`
 
-const startMqttClient = () => {
+function startMqttClient() {
   try {
     connecting.value = true
     connection.value = {
@@ -123,7 +126,8 @@ const startMqttClient = () => {
         client.value!.publish(toSend.topic, toSend.payload.value)
       })
     }
-  } catch (error) {
+  }
+  catch (error) {
     connecting.value = false
     console.log('Reconectando...')
   }
@@ -146,7 +150,8 @@ onUnmounted(() => {
         initData()
         console.log('MQTT client disconnected')
       })
-    } catch (error) {
+    }
+    catch (error) {
       console.log('Disconnected Failed')
     }
   }
@@ -155,8 +160,8 @@ onUnmounted(() => {
 
 <template>
   <el-config-provider :locale="es">
-  <DashboardLayout>
-    <slot />
-  </DashboardLayout>
-</el-config-provider>
+    <DashboardLayout>
+      <slot />
+    </DashboardLayout>
+  </el-config-provider>
 </template>

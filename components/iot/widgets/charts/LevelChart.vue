@@ -1,31 +1,22 @@
-<template>
-  <CardContainer
-    class="items-center"
-    :title="`${props.config.variableFullName}`"
-  >
-    <template #main>
-      <v-chart class="h-52 w-48" :option="option" autoresize />
-    </template>
-  </CardContainer>
-</template>
-
 <script setup lang="ts">
-import { use } from 'echarts/core';
-import { CanvasRenderer } from 'echarts/renderers';
-import { BarChart } from 'echarts/charts';
-import * as echarts from 'echarts';
-// eslint-disable-next-line import/named
-import { EChartsOption } from 'echarts';
+import { use } from 'echarts/core'
+import { CanvasRenderer } from 'echarts/renderers'
+import { BarChart } from 'echarts/charts'
+import * as echarts from 'echarts'
+
+import type { EChartsOption } from 'echarts'
 import {
+  GridComponent,
+  LegendComponent,
+  MarkLineComponent,
   TitleComponent,
   TooltipComponent,
-  LegendComponent,
-  GridComponent,
-  MarkLineComponent,
-} from 'echarts/components';
-import VChart from 'vue-echarts';
-import { Handler } from 'mitt';
-import CardContainer from '@/components/shared/CardContainer.vue';
+} from 'echarts/components'
+import VChart from 'vue-echarts'
+import type { Handler } from 'mitt'
+import CardContainer from '@/components/shared/CardContainer.vue'
+
+const props = defineProps<Props>()
 
 use([
   CanvasRenderer,
@@ -35,64 +26,63 @@ use([
   MarkLineComponent,
   GridComponent,
   BarChart,
-]);
+])
 
 interface Props {
   config: {
     selectedDevice: {
-      dId: string;
-      name: string;
-      plantId: string;
-    };
-    variable: string;
-    variableFullName: string;
-    unit: string;
-    decimalPlaces: number;
-    demo: boolean;
-    yAxismin: number;
-    yAxismax: number;
-    fontColor: string;
-  };
+      dId: string
+      name: string
+      plantId: string
+    }
+    variable: string
+    variableFullName: string
+    unit: string
+    decimalPlaces: number
+    demo: boolean
+    yAxismin: number
+    yAxismax: number
+    fontColor: string
+  }
 }
-
-const props = defineProps<Props>();
 
 const topic = ref(
   `${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`,
-);
+)
 watch(
   () => props.config,
   () => {
-    topic.value = `${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`;
+    topic.value = `${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`
   },
-);
+)
 
 onMounted(async () => {
-  eventBus.on(topic.value, updateChart);
-  await getUserData();
-});
+  eventBus.on(topic.value, updateChart)
+  await getUserData()
+})
 
 onUnmounted(() => {
-  eventBus.off(topic.value);
-});
+  eventBus.off(topic.value)
+})
 
 const updateChart: Handler = (value: any) => {
-  option.value.series[0].data[0] = value.value?.toFixed(2);
-};
+  option.value.series[0].data[0] = value.value?.toFixed(2)
+}
 
-const getUserData = async () => {
+async function getUserData() {
   const params = {
     dId: props.config.selectedDevice.dId,
     variable: props.config.variable,
     chartTimeAgo: 60,
-  };
-  try {
-    const { data } = await fetchSingleData(params);
-    option.value.series[0].data[0] = data.value?.toFixed(2);
-  } catch (error) {
-    console.log('Reconectando...');
   }
-};
+  try {
+    const { data } = await fetchSingleData(params)
+    option.value.series[0].data[0] = data.value?.toFixed(2)
+  }
+  catch (error) {
+    console.log('Reconectando...')
+  }
+}
 
 const option = ref<EChartsOption>({
   xAxis: {
@@ -119,12 +109,12 @@ const option = ref<EChartsOption>({
         position: 'top',
         color: props.config.fontColor,
         formatter: (params: any) => {
-          return `${params.value} ${props.config.unit}`;
+          return `${params.value} ${props.config.unit}`
         },
       },
       showBackground: true,
       itemStyle: {
-        // eslint-disable-next-line import/namespace
+
         color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
           { offset: 0, color: '#ffe' },
           { offset: 1, color: props.config.fontColor },
@@ -132,5 +122,16 @@ const option = ref<EChartsOption>({
       },
     },
   ],
-});
+})
 </script>
+
+<template>
+  <CardContainer
+    class="items-center"
+    :title="`${props.config.variableFullName}`"
+  >
+    <template #main>
+      <VChart class="h-52 w-48" :option="option" autoresize />
+    </template>
+  </CardContainer>
+</template>

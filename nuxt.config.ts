@@ -1,6 +1,9 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
-import { NodeGlobalsPolyfillPlugin } from '@esbuild-plugins/node-globals-polyfill';
-import nodePolyfills from 'rollup-plugin-polyfill-node'; // https://nuxt.com/docs/api/configuration/nuxt-config
+import { NodeGlobalsPolyfillPlugin } from '@esbuild-plugins/node-globals-polyfill'
+
+import nodePolyfills from 'rollup-plugin-polyfill-node'
+
+// https://nuxt.com/docs/api/configuration/nuxt-config
 
 export default defineNuxtConfig({
   ssr: false,
@@ -56,7 +59,6 @@ export default defineNuxtConfig({
   // Global CSS: https://go.nuxtjs.dev/config-css
   css: ['@/assets/css/main.css'],
 
-
   modules: [
     '@vueuse/nuxt',
     '@element-plus/nuxt',
@@ -68,8 +70,8 @@ export default defineNuxtConfig({
   image: {
     dir: 'static/img',
     cloudinary: {
-      baseURL: 'https://res.cloudinary.com/dwnzoup02/image/upload/'
-    }
+      baseURL: 'https://res.cloudinary.com/dwnzoup02/image/upload/',
+    },
   },
 
   plugins: [
@@ -119,4 +121,4 @@ export default defineNuxtConfig({
       MQTT_HOST: process.env.MQTT_HOST,
     },
   },
-});
+})

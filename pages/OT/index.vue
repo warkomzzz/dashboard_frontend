@@ -91,7 +91,9 @@ watch(
           <template #td="{ data }">
             <td>
               <BaseButton @click="router.push(`/OT/${data._id}`)">
-                <template #name> Editar </template>
+                <template #name>
+                  Editar
+                </template>
               </BaseButton>
             </td>
           </template>

@@ -1,20 +1,20 @@
-import { defineStore } from "pinia";
-import type { Task } from "~~/interfaces/task";
+import { defineStore } from 'pinia'
+import type { Task } from '~~/interfaces/task'
 
 export const useTaskStore = defineStore('tasks', () => {
-  const tasks = ref<Task[]>();
-  const tasksByOrder = ref<Task[]>();
+  const tasks = ref<Task[]>()
+  const tasksByOrder = ref<Task[]>()
 
   return {
     tasks,
     tasksByOrder,
 
     setTasks(newTasks: Task[]) {
-      tasks.value = newTasks;
+      tasks.value = newTasks
     },
 
     setTasksByOrder(newTasks: Task[]) {
-      tasksByOrder.value = newTasks;
+      tasksByOrder.value = newTasks
     },
-  };
-});
+  }
+})

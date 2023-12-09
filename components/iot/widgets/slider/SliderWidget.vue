@@ -14,9 +14,10 @@ interface Props {
   }
 }
 
+const props = defineProps<Props>()
+
 const { user } = useAuth()
 
-const props = defineProps<Props>()
 const value = ref<number>()
 
 const topic = ref(
@@ -29,7 +30,7 @@ watch(
   },
 )
 
-const handleSlider = (value: number) => {
+function handleSlider(value: number) {
   eventBus.emit('mqtt-send', value)
 }
 </script>
@@ -43,13 +44,13 @@ const handleSlider = (value: number) => {
       <div class="relative">
         <input
           id="medium-range"
-          type="range"
           v-model="value"
+          type="range"
           class="w-full h-2 mb-6 bg-gray-200 rounded-lg appearance-none cursor-pointer dark:bg-gray-700"
           :min="props.config.minValue"
           :max="props.config.maxValue"
           @change="() => handleSlider"
-        />
+        >
         <span class="text-sm text-gray-500 dark:text-gray-400 absolute start-0 -bottom-2">{{ props.config.minValue }}</span>
         <span class="text-sm text-gray-500 dark:text-gray-400 absolute end-0 -bottom-2">{{ props.config.maxValue }}</span>
       </div>

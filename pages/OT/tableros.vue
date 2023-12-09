@@ -18,30 +18,30 @@ watch(
     columns.value = [
       {
         title: 'Abierta',
-        tasks: tasks.value?.filter((task) => task.status === 'Abierta'),
+        tasks: tasks.value?.filter(task => task.status === 'Abierta'),
       },
       {
         title: 'En progreso',
-        tasks: tasks.value?.filter((task) => task.status === 'En progreso'),
+        tasks: tasks.value?.filter(task => task.status === 'En progreso'),
       },
       {
         title: 'Pausada',
-        tasks: tasks.value?.filter((task) => task.status === 'Pausada'),
+        tasks: tasks.value?.filter(task => task.status === 'Pausada'),
       },
       {
         title: 'Cerrada',
-        tasks: tasks.value?.filter((task) => task.status === 'Cerrada'),
+        tasks: tasks.value?.filter(task => task.status === 'Cerrada'),
       },
     ]
   },
   { immediate: true },
 )
 
-const onEnd = async (id: string) => {
-  const task = tasks.value?.find((task) => task._id === id)
-  const status = columns.value?.find((column) => column.tasks.includes(task))
+async function onEnd(id: string) {
+  const task = tasks.value?.find(task => task._id === id)
+  const status = columns.value?.find(column => column.tasks.includes(task))
     ?.title
-  await updateTaskStatusMutate({ id: id, status: status })
+  await updateTaskStatusMutate({ id, status })
 }
 </script>
 
@@ -56,7 +56,6 @@ const onEnd = async (id: string) => {
         >
           <p class="font-semibold font-sans tracking-wide text-sm mb-4">
             {{ column.title }}
-
           </p>
           <draggable
             :list="column.tasks"
@@ -69,7 +68,7 @@ const onEnd = async (id: string) => {
             @end="(event) => onEnd(event.item._underlying_vm_._id)"
           >
             <template #item="{ element: task }">
-                <task-card :task="task" class="cursor-move"></task-card>
+              <TaskCard :task="task" class="cursor-move" />
             </template>
             <!-- Each element from here will be draggable and animated. Note :key is very important here to be unique both for draggable and animations to be smooth & consistent. -->
             <!-- </transition-group> -->

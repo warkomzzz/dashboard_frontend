@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { IconDatabaseOff } from '@tabler/icons-vue';
-import PaginationComponent from './PaginationComponent.vue';
+import { IconDatabaseOff } from '@tabler/icons-vue'
+import PaginationComponent from './PaginationComponent.vue'
 
 interface Props {
   columns: string[]
@@ -11,32 +11,31 @@ interface Props {
 
 const props = defineProps<Props>()
 
-const reduceObject = (obj: any, path: string[]) => {
+function reduceObject(obj: any, path: string[]) {
   return path.reduce((acc, key) => {
     return acc[key]
   }, obj)
 }
 
-const itemsPerPage = 8;
+const itemsPerPage = 8
 
-const startOffSet = ref(0);
-const endOffSet = ref(startOffSet.value + itemsPerPage);
+const startOffSet = ref(0)
+const endOffSet = ref(startOffSet.value + itemsPerPage)
 
-watch(startOffSet, nOff => {
-  endOffSet.value = startOffSet.value + itemsPerPage;
-});
+watch(startOffSet, (nOff) => {
+  endOffSet.value = startOffSet.value + itemsPerPage
+})
 
-const pageCount = Math.ceil(props.data?.length / itemsPerPage);
+const pageCount = Math.ceil(props.data?.length / itemsPerPage)
 
 const currentData = computed(() =>
-  props.data?.slice(startOffSet.value, endOffSet.value)
-);
+  props.data?.slice(startOffSet.value, endOffSet.value),
+)
 
 function onPageChange(pageNumber: number) {
-  const newOffSet = (pageNumber - 1) * itemsPerPage;
-  startOffSet.value = newOffSet;
+  const newOffSet = (pageNumber - 1) * itemsPerPage
+  startOffSet.value = newOffSet
 }
-
 </script>
 
 <template>
@@ -53,7 +52,9 @@ function onPageChange(pageNumber: number) {
           class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"
         >
           <tr>
-            <th v-for="column in props.columns" scope="col" class="px-6 py-3">{{ column }}</th>
+            <th v-for="column in props.columns" scope="col" class="px-6 py-3">
+              {{ column }}
+            </th>
             <slot name="th" />
           </tr>
         </thead>
@@ -67,7 +68,8 @@ function onPageChange(pageNumber: number) {
               :key="index"
               scope="row"
               class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white"
-            > <span v-if="typeof key === 'object'">
+            >
+              <span v-if="typeof key === 'object'">
                 {{ reduceObject(data, key) }}
               </span>
               <span v-else>
@@ -79,7 +81,6 @@ function onPageChange(pageNumber: number) {
         </tbody>
       </table>
     </div>
-    <PaginationComponent class="self-center" v-if="currentData && props.pagination" :page-count="pageCount" @on-page-change="onPageChange"/>
-
+    <PaginationComponent v-if="currentData && props.pagination" class="self-center" :page-count="pageCount" @on-page-change="onPageChange" />
   </div>
 </template>

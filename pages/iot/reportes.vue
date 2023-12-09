@@ -8,7 +8,6 @@ import CardContainer from '@/components/shared/CardContainer.vue'
 import BaseButton from '@/components/shared/BaseButton.vue'
 import SelectComponent from '~~/components/shared/SelectComponent.vue'
 import TableComponent from '~~/components/shared/table/TableComponent.vue'
-import flatPickr from 'vue-flatpickr-component'
 import 'flatpickr/dist/flatpickr.css'
 import 'flatpickr/dist/l10n/es.js'
 
@@ -22,7 +21,7 @@ const pending = ref(false)
 const date = ref<Date[]>([])
 const variable = ref<string>()
 
-const disabledDate = (time: any) => {
+function disabledDate(time: any) {
   return time.getTime() < new Date(new Date().getTime() - 3600 * 1000 * 24 * 31)
 }
 const array = ref<WidgetElement[]>()
@@ -48,9 +47,10 @@ watch(
 )
 
 const { fetchHistory, data } = useData()
-const fetchHistoryData = async () => {
+async function fetchHistoryData() {
   try {
-    if (!variable.value || date.value.length === 0) return
+    if (!variable.value || date.value.length === 0)
+      return
     pending.value = true
     await fetchHistory.mutateAsync({
       startTime: date.value[0],
@@ -59,7 +59,8 @@ const fetchHistoryData = async () => {
       variable: variable.value,
     })
     pending.value = false
-  } catch (error) {
+  }
+  catch (error) {
     pending.value = false
   }
 }
@@ -130,8 +131,7 @@ const KEYS = ['dId', 'variableFullName', 'value', 'unit', 'time']
             style="width: 100%"
             :disabled-date="disabledDate"
             @change="fetchHistoryData()"
-          >
-          </el-date-picker>
+          />
         </div>
         <BaseButton
           class="p-2 w-full sm:w-auto"

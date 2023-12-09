@@ -28,43 +28,42 @@ watch(
   },
   {
     immediate: true,
-  }
+  },
 )
 
-const submitForm = () => {
-      editUser({
-        name: form.value.name,
-        username: form.value.username,
-        cellphone: form.value.cellphone,
-        password: form.value.password.length === 0 ? undefined : form.value.password,
+function submitForm() {
+  editUser({
+    name: form.value.name,
+    username: form.value.username,
+    cellphone: form.value.cellphone,
+    password: form.value.password.length === 0 ? undefined : form.value.password,
+  })
+    .then(() => {
+      $toast({
+        text: 'Datos actualizados exitosamente',
+        duration: 3000,
+        gravity: 'top',
+        position: 'right',
+        style: {
+          background: 'linear-gradient(to right, #00b09b, #96c93d)',
+        },
+        stopOnFocus: true,
       })
-        .then(() => {
-          $toast({
-            text: 'Datos actualizados exitosamente',
-            duration: 3000,
-            gravity: 'top',
-            position: 'right',
-            style: {
-              background: 'linear-gradient(to right, #00b09b, #96c93d)',
-            },
-            stopOnFocus: true,
-          })
-          window.location.href = '/';
-        })
-        .catch(() => {
-          $toast({
-            text: 'Error al actualizar los datos',
-            duration: 3000,
-            gravity: 'top',
-            position: 'right',
-            style: {
-              background: 'linear-gradient(to right, #ff5f6d, #ffc371)',
-            },
-            stopOnFocus: true,
-          })
-        });
-    }
-
+      window.location.href = '/'
+    })
+    .catch(() => {
+      $toast({
+        text: 'Error al actualizar los datos',
+        duration: 3000,
+        gravity: 'top',
+        position: 'right',
+        style: {
+          background: 'linear-gradient(to right, #ff5f6d, #ffc371)',
+        },
+        stopOnFocus: true,
+      })
+    })
+}
 </script>
 
 <template>
@@ -95,56 +94,56 @@ const submitForm = () => {
           class="grid grid-cols-none grid-flow-row lg:grid-cols-2 gap-4"
           status-icon
         >
-            <InputComponent
-              id="name"
-              v-model="form.name"
-              label="Nombre"
-              placeholder="Ingrese el nombre de usuario"
-              :required="true"
-              form-type="input"
-              type="text"
-            />
-            <InputComponent
-              id="username"
-              v-model="form.username"
-              input-type="username"
-              label="Nombre de Usuario"
-              placeholder="Ingrese su nombre de usuario"
-              :required="true"
-              form-type="input"
-              type="text"
-            />
+          <InputComponent
+            id="name"
+            v-model="form.name"
+            label="Nombre"
+            placeholder="Ingrese el nombre de usuario"
+            :required="true"
+            form-type="input"
+            type="text"
+          />
+          <InputComponent
+            id="username"
+            v-model="form.username"
+            input-type="username"
+            label="Nombre de Usuario"
+            placeholder="Ingrese su nombre de usuario"
+            :required="true"
+            form-type="input"
+            type="text"
+          />
 
-            <InputComponent
-              id="cellphone"
-              v-model="form.cellphone"
-              type="number"
-              label="Telefono"
-              placeholder="Ingrese un numero de telefono"
-              :required="false"
-              form-type="input"
-
-            />
-            <InputComponent
-              id="password"
-              v-model="form.password"
-              type="password"
-              label="Contraseña"
-              placeholder="Ingrese una contraseña"
-              :required="false"
-              form-type="input"
-
-            />
+          <InputComponent
+            id="cellphone"
+            v-model="form.cellphone"
+            type="number"
+            label="Telefono"
+            placeholder="Ingrese un numero de telefono"
+            :required="false"
+            form-type="input"
+          />
+          <InputComponent
+            id="password"
+            v-model="form.password"
+            type="password"
+            label="Contraseña"
+            placeholder="Ingrese una contraseña"
+            :required="false"
+            form-type="input"
+          />
         </el-form>
 
         <BaseButton
           class="max-w-md mx-auto mt-6"
           @click="submitForm()"
         >
-          <template #name> Editar Usuario </template>
+          <template #name>
+            Editar Usuario
+          </template>
         </BaseButton>
       </template>
     </CardContainer>
-    <div></div>
+    <div />
   </div>
 </template>

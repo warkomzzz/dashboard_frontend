@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { IconMenu2, IconLogout } from '@tabler/icons-vue'
+import { IconLogout, IconMenu2 } from '@tabler/icons-vue'
 import BaseButton from '@/components/shared/BaseButton.vue'
 import NotificationList from '@/components/shared/notification/NotificationList.vue'
 import MenuIcon from '@/components/assets/icons/MenuIcon.vue'
@@ -11,7 +11,7 @@ const width = ref(window.innerWidth)
 const height = ref(window.innerHeight)
 const state = inject<any>('state')
 
-const updateDimensions = () => {
+function updateDimensions() {
   width.value = window.innerWidth
   height.value = window.innerHeight
 }
@@ -23,14 +23,15 @@ watch(menu, (value) => {
   if (value) {
     window.scrollTo(0, 0)
     document.body.style.overflow = 'hidden'
-  } else {
+  }
+  else {
     document.body.style.overflow = 'auto'
   }
 })
 
 const isLogout = ref<boolean>(false)
 
-const logout = () => {
+function logout() {
   localStorage.clear()
   window.location.href = '/'
 }
@@ -48,10 +49,14 @@ const toggle = inject<any>('toggle')
     >
       <template #button>
         <BaseButton color="blue" @click="logout">
-          <template #name> Cerrar sesión </template>
+          <template #name>
+            Cerrar sesión
+          </template>
         </BaseButton>
         <BaseButton class="text-primary" @click="isLogout = false">
-          <template #name> Cancelar </template>
+          <template #name>
+            Cancelar
+          </template>
         </BaseButton>
       </template>
     </DialogComponent>
@@ -73,7 +78,7 @@ const toggle = inject<any>('toggle')
         hidden
         type="checkbox"
         class="hidden peer"
-      />
+      >
       <label
         for="menu"
         class="relative z-50 lg:hidden peer-checked:[&>div>.first]:hidden peer-checked:[&>div>.last]:block [&>div>.first]:stroke-darkCard dark:[&>div>.first]:stroke-whiteContent"
@@ -101,15 +106,16 @@ const toggle = inject<any>('toggle')
         <span
           class="font-sans text-xs font-bold uppercase rounded-lg static lg:hidden text-whiteContent/70 p-2 text-center cursor-pointer transition-all hover:bg-slate-500/10 active:bg-slate-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
           @click="isLogout = true"
-          >Cerrar Sesión</span
-        >
+        >Cerrar Sesión</span>
         <BaseButton
           class="p-1 py-0 lg:flex items-center justify-center hidden mr-4"
           @click="isLogout = true"
         >
           <template #name>
             <IconLogout :size="15" />
-            <p class="text-xs truncate ml-2">Cerrar sesión</p>
+            <p class="text-xs truncate ml-2">
+              Cerrar sesión
+            </p>
           </template>
         </BaseButton>
       </nav>

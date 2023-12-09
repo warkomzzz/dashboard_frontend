@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { IconArrowBack } from '@tabler/icons-vue'
 import { BaseButton } from '~~/components/shared'
+
 definePageMeta({
   middleware: ['authentication', 'demo'],
 })
@@ -16,13 +17,13 @@ const DEMOS = [
     name: 'Demo Barco',
     plantId: 'a06bc070-8063-46cf-b72e-0e92b07f221e',
     img: '/f_auto,q_auto/v1/assets_project/e9onnnwo3ugv8miiysdh',
-    description: 'Prototipo de control de variables de proceso en un barco'
+    description: 'Prototipo de control de variables de proceso en un barco',
   },
 ]
 
 const { user } = useAuth()
 
-const switchPlant = async (plantId: string) => {
+async function switchPlant(plantId: string) {
   const response = await $fetch(
     `${config.BASE_URL_API}/auth/supervisor/switch-plant`,
     {
@@ -36,9 +37,8 @@ const switchPlant = async (plantId: string) => {
     },
   )
 
-  if (response) {
+  if (response)
     window.location.href = '/'
-  }
 }
 </script>
 
@@ -78,11 +78,10 @@ const switchPlant = async (plantId: string) => {
             <p class="text-sm text-primary dark:text-whiteContent">
               {{ demo.description }}
             </p>
-
           </article>
         </div>
       </div>
     </section>
-    <div></div>
+    <div />
   </div>
 </template>
