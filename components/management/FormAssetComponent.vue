@@ -51,10 +51,56 @@ const filteredAsset = computed(() => {
   )
 })
 
-function addAsset() {
-  if (form.value.description === '' || form.value.notes === '' || form.value.category === '' || form.value.location === '' || form.value.status === '' || form.value.name === '' || form.value.serialNumber === '' || form.value.manufacturer === '' || form.value.model === '' || form.value.provider === '' || form.value.year === '' || form.value.hours === '' || form.value.description === '' || form.value.notes === '') {
+async function addAsset() {
+  try {
+    if (!form.value.category)
+      throw new Error('Debe seleccionar una categoria')
+    if (!form.value.name)
+      throw new Error('Debe ingresar un nombre')
+    if (!form.value.serialNumber)
+      throw new Error('Debe ingresar un numero de serie')
+    if (!form.value.manufacturer)
+      throw new Error('Debe ingresar un fabricante')
+    if (!form.value.model)
+      throw new Error('Debe ingresar un modelo')
+    if (!form.value.provider)
+      throw new Error('Debe ingresar un proveedor')
+    if (!form.value.purchaseDate)
+      throw new Error('Debe ingresar una fecha de compra')
+    if (!form.value.warrantyExpiration)
+      throw new Error('Debe ingresar una fecha de expiracion')
+    if (!form.value.year)
+      throw new Error('Debe ingresar un año')
+    if (!form.value.hours)
+      throw new Error('Debe ingresar las horas de uso promedio diario')
+    if (!form.value.location)
+      throw new Error('Debe seleccionar una ubicacion')
+    if (!form.value.status)
+      throw new Error('Debe seleccionar un estado')
+    if (!form.value.description)
+      throw new Error('Debe ingresar una descripcion')
+    if (!form.value.notes)
+      throw new Error('Debe ingresar una observacion')
+
+    await assetAddMutation.mutateAsync(form.value)
+
     $toast({
-      text: 'Debe llenar todos los campos',
+      // Como poner un emoji con el teclado en mac
+      text: '✔ Activo agregado exitosamente',
+      duration: 3000,
+      gravity: 'top',
+      position: 'right',
+      style: {
+        background: 'linear-gradient(to right, #00b09b, #96c93d)',
+        borderRadius: '8px',
+      },
+      stopOnFocus: true,
+
+    })
+  }
+  catch (error: any) {
+    $toast({
+      text: `⚠️ ${error.message}`,
       duration: 3000,
       gravity: 'top',
       position: 'center',
@@ -66,37 +112,7 @@ function addAsset() {
       },
       stopOnFocus: true,
     })
-    return
   }
-  assetAddMutation
-    .mutateAsync(form.value)
-    .then(() => {
-      $toast({
-        text: 'Activo agregado exitosamente',
-        duration: 3000,
-        gravity: 'top',
-        position: 'right',
-        style: {
-          background: 'linear-gradient(to right, #00b09b, #96c93d)',
-          borderRadius: '8px',
-        },
-        stopOnFocus: true,
-      })
-    })
-    .catch(() => {
-      $toast({
-        text: `Error al agregar el activo`,
-        duration: 3000,
-        gravity: 'top',
-        position: 'center',
-        close: true,
-        style: {
-          color: '#fff',
-          borderRadius: '10px',
-          background: 'linear-gradient(to right, #ff416c, #ff4b2b)',
-        },
-      })
-    })
 }
 
 async function uploadImage(e: Event) {
