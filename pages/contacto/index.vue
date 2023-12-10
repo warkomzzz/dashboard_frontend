@@ -23,6 +23,8 @@ const ruleForm = reactive({
   message: '',
 })
 
+const { $toast } = useNuxtApp()
+
 const dataContact = [
   {
     icon: IconMapPinFilled,
@@ -47,7 +49,49 @@ const dataContact = [
 ]
 
 async function submitForm() {
-  /* await sendMessage(ruleForm); */
+  try {
+    if (!ruleForm.name)
+      throw new Error('Debe ingresar un nombre')
+    if (!ruleForm.email)
+      throw new Error('Debe ingresar un correo electrónico')
+    if (!ruleForm.email.includes('@') || !ruleForm.email.includes('.') || ruleForm.email.length < 5)
+      throw new Error('Debe ingresar un correo electrónico válido')
+    if (!ruleForm.subject)
+      throw new Error('Debe ingresar un asunto')
+    if (!ruleForm.topic)
+      throw new Error('Debe seleccionar un asunto')
+    if (!ruleForm.message)
+      throw new Error('Debe ingresar un mensaje')
+
+    await sendMessage(ruleForm)
+    $toast({
+      text: '✔️ Mensaje enviado correctamente',
+      gravity: 'top',
+      position: 'center',
+      close: true,
+      duration: 3000,
+      style: {
+        color: '#fff',
+        borderRadius: '10px',
+        background: 'linear-gradient(to right, #00b09b, #96c93d)',
+      },
+    })
+    resetForm()
+  }
+  catch (error: any) {
+    $toast({
+      text: `⚠️ ${error.message}`,
+      duration: 3000,
+      gravity: 'top',
+      position: 'center',
+      close: true,
+      style: {
+        color: '#fff',
+        borderRadius: '10px',
+        background: 'linear-gradient(to right, #ff5f6d, #ffc371',
+      },
+    })
+  }
 }
 
 function resetForm() {
