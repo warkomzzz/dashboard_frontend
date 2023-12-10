@@ -115,8 +115,11 @@ async function uploadImage(e: Event) {
         <NuxtImg
           provider="cloudinary"
           :src="form.image.public_id ? form.image.public_id : '/f_auto,q_auto/scvm8qdkso8snhajjhsz'"
+          loading="eager"
           alt="Foto de activo"
-          class="w-[150px] h-[150px] rounded-full object-cover"
+          width="150"
+          height="150"
+          class="rounded-full object-cover"
         />
         <div class="absolute right-0 bottom-0">
           <div

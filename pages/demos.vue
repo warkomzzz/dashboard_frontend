@@ -58,19 +58,19 @@ async function switchPlant(plantId: string) {
     <section
       class="grid md:grid-cols-2 grid-rows-2 px-4 md:grid-rows-none gap-6 max-w-sm md:max-w-4xl mx-auto py-4"
     >
-      <div v-for="demo in DEMOS" :key="demo.plantId" class="group flex">
+      <div v-for="(demo, index) in DEMOS" :key="demo.plantId" class="group flex">
         <div
           class="p-0 gap-2 transition group-hover:scale-95 cursor-pointer max-h-[500px] bg-white dark:bg-darkCard rounded-xl shadow-xl flex flex-col"
           @click="switchPlant(demo.plantId)"
         >
-          <NuxtImg
-            provider="cloudinary"
-            :src="demo.img"
-            alt=""
-            loading="lazy"
-            format="webp"
-            class="flex-1 rounded-t-xl w-full"
-          />
+          <img
+            :src="`https://res.cloudinary.com/dwnzoup02/image/upload/${demo.img}`"
+            :alt="demo.name"
+            :loading="index === 0 ? 'eager' : 'lazy'"
+            class="object-cover object-top w-full h-full rounded-t-xl"
+            height="366"
+            width="488"
+          >
           <article class="p-4">
             <span class="font-bold text-lg text-primary dark:text-whiteContent">{{
               demo.name

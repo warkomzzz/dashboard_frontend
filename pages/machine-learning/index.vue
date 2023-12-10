@@ -22,8 +22,9 @@ definePageMeta({
         class="motion-safe:animate-bounce"
         provider="cloudinary"
         src="/v1683226647/assets_project/logo_ingelsa_Mesa_de_trabajo_1_copia_2_td7wui.png"
-        width="200"
-        height="200"
+        loading="eager"
+        width="150"
+        height="150"
         alt="Ingelsa Logo"
       />
       <h1

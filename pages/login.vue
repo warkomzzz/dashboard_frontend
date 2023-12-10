@@ -102,20 +102,20 @@ async function login() {
       class="px-6 mx-auto xl:w-1/4 lg:w-1/3 md:w-2/4 sm:w-[80%] w-[90%]"
     >
       <template #main>
-        <a class="w-full p-12" href="https://ingelsa-chile.cl">
-          <NuxtImg
-            class="w-full"
-            provider="cloudinary"
-            src="/f_auto,q_auto/v1/assets_project/logo_ingelsa"
-            format="webp"
-            loading="lazy"
+        <a class="w-full px-4 py-12" href="https://ingelsa-chile.cl">
+          <img
+            src="https://res.cloudinary.com/dwnzoup02/image/upload/f_auto,q_auto/v1/assets_project/logo_ingelsa"
+            loading="eager"
+            width="100%"
+            height="100%"
+            class="object-contain max-w-[300px] max-h-[300px] mx-auto"
             alt="Plataforma Digital | Ingelsa Chile"
             title="Plataforma Digital | Ingelsa Chile"
-          />
+          >
         </a>
         <form @submit="login()" @submit.prevent>
           <div
-            class="flex flex-col justify-center items-center gap-4 px-12 py-6"
+            class="flex flex-col justify-center items-center gap-4 px-4 py-6"
           >
             <InputComponent
               id="username"
