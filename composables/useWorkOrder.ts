@@ -3,9 +3,8 @@ import { storeToRefs } from 'pinia'
 import { useWorkOrderStore } from '~/stores/workorders'
 import type { WorkOrder } from '~~/interfaces/workorder'
 
-const { user } = useAuth()
-
 async function getWorkOrder(id: string): Promise<WorkOrder> {
+  const { user } = useAuth()
   const response = await $fetch<WorkOrder>(`${config.BASE_URL_API}/work-order/${id}`, {
     headers: {
       Authorization: `Bearer ${user.value.token}`,
@@ -15,6 +14,7 @@ async function getWorkOrder(id: string): Promise<WorkOrder> {
 }
 
 async function updateWorkOrders(id: string, workOrder: WorkOrder): Promise<WorkOrder> {
+  const { user } = useAuth()
   const response = await $fetch<WorkOrder>(`${config.BASE_URL_API}/work-order/${id}`, {
     method: 'PATCH',
     headers: {

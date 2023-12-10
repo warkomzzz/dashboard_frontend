@@ -3,9 +3,8 @@ import { storeToRefs } from 'pinia'
 import type { Task, TaskForm } from '~~/interfaces/task'
 import { useTaskStore } from '~/stores/tasks'
 
-const { user } = useAuth()
-
 async function getTasks() {
+  const { user } = useAuth()
   const response = await $fetch<Task[]>(`${config.BASE_URL_API}/tasks`, {
     headers: {
       Authorization: `Bearer ${user.value.token}`,
@@ -16,6 +15,7 @@ async function getTasks() {
 }
 
 async function createTasks(data: TaskForm) {
+  const { user } = useAuth()
   const response = await $fetch<Task>(`${config.BASE_URL_API}/tasks`, {
     method: 'POST',
     headers: {
@@ -28,6 +28,7 @@ async function createTasks(data: TaskForm) {
 }
 
 async function updateTask(data: TaskForm) {
+  const { user } = useAuth()
   const response = await $fetch<Task>(`${config.BASE_URL_API}/tasks/${data._id}`, {
     method: 'PATCH',
     headers: {
@@ -40,6 +41,7 @@ async function updateTask(data: TaskForm) {
 }
 
 async function updateTaskStatus({ id, status }: { id: string, status: string }): Promise<Task> {
+  const { user } = useAuth()
   const response = await $fetch<Task>(`${config.BASE_URL_API}/tasks/${id}`, {
     method: 'PATCH',
     headers: {
@@ -114,6 +116,6 @@ export function useTasks() {
     addTasksMutate: mutation.mutateAsync,
     isLoading,
     updateTaskMutate: updateTaskMutation.mutate,
-    updateTaskStatusMutate: updateTaskStatusMutation.mutate,
+    updateTaskStatusMutate: updateTaskStatusMutation.mutateAsync,
   }
 }

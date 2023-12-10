@@ -4,9 +4,8 @@ import { useAuth } from './useAuth'
 import type { Notification } from '@/interfaces/notification'
 import { useNotificationStore } from '~/stores/notifications'
 
-const { user } = useAuth()
-
 async function getNotifications(): Promise<Notification[]> {
+  const { user } = useAuth()
   const res = await $fetch<Notification[]>(
     `${config.BASE_URL_API}/notifications`,
     {
@@ -19,6 +18,7 @@ async function getNotifications(): Promise<Notification[]> {
 }
 
 async function readNotification(id: string): Promise<Notification> {
+  const { user } = useAuth()
   const res = await $fetch<Notification>(
     `${config.BASE_URL_API}/notifications/${id}`,
     {
@@ -50,7 +50,7 @@ export function useNotification() {
       })
 
       queryClient.setQueryData(
-        ['notifications', notification.id],
+        ['notifications', notification._id],
         notification,
       )
     },

@@ -50,12 +50,11 @@ export function useAuth() {
       if (res) {
         const { token, userData } = res
         localStorage.setItem('auth', JSON.stringify({ token, userData }))
-        console.log('token refreshed')
         store.setUser({ token, userData })
       }
     }
     catch (error) {
-      console.log(error)
+      logout()
     }
   }
 

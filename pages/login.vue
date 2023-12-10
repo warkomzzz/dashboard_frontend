@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { IconLock, IconUserCircle } from '@tabler/icons-vue'
+import { IconLock } from '@tabler/icons-vue'
 import { useRouter } from 'vue-router'
 import { BaseButton, CardContainer, InputComponent } from '@/components/shared'
 import config from '@/utils/config'
@@ -60,28 +60,18 @@ async function login() {
     }
     window.localStorage.setItem('auth', JSON.stringify(authData))
     $toast({
-      node: (() => {
-        const node = document.createElement('div')
-        node.classList.add(
-          'flex',
-          'flex-col',
-          'gap-1',
-          'items-center',
-        )
-        node.innerHTML = `
-          <span class="text-md font-bold">Autenticación exitosa</span>
-          <span class="text-xs">Bienvenido ${res.userData.name}</span>
-        `
-        return node
-      })(),
+      text: `Autenticación exitosa | Bienvenido ${res.userData.name}`,
       stopOnFocus: true,
       duration: 3000,
       gravity: 'top',
-      position: 'right',
+      position: 'center',
+      close: true,
       style: {
         color: '#fff',
         borderRadius: '10px',
         background: 'linear-gradient(to right, #00b09b, #96c93d)',
+        textAlign: 'center',
+        width: '100%',
       },
     })
 
@@ -89,25 +79,13 @@ async function login() {
       router.push('/demos')
     else router.push('/')
   }
-  catch (error) {
+  catch (error: any) {
     $toast({
-      node: (() => {
-        const node = document.createElement('div')
-        node.classList.add(
-          'flex',
-          'flex-col',
-          'gap-1',
-          'items-center',
-        )
-        node.innerHTML = `
-          <span class="text-md font-bold">Credenciales incorrectas</span>
-          <span class="text-xs">Por favor, intente nuevamente</span>
-        `
-        return node
-      })(),
+      text: `Error al iniciar sesión | Credenciales incorrectas`,
       duration: 3000,
       gravity: 'top',
-      position: 'right',
+      position: 'center',
+      close: true,
       style: {
         color: '#fff',
         borderRadius: '10px',
@@ -124,20 +102,18 @@ async function login() {
       class="px-6 mx-auto xl:w-1/4 lg:w-1/3 md:w-2/4 sm:w-[80%] w-[90%]"
     >
       <template #main>
-        <a class="w-full p-12" href="https://ingelsa-chile.cl">
-          <NuxtImg
-            class="w-full"
-            provider="cloudinary"
-            src="/f_auto,q_auto/v1/assets_project/logo_ingelsa"
-            format="webp"
-            loading="lazy"
+        <a class="w-full px-4 py-12" href="https://ingelsa-chile.cl">
+          <img
+            src="https://res.cloudinary.com/dwnzoup02/image/upload/f_auto,q_auto/v1/assets_project/logo_ingelsa"
+            loading="eager"
+            class="object-contain max-w-[300px] max-h-[300px] mx-auto"
             alt="Plataforma Digital | Ingelsa Chile"
             title="Plataforma Digital | Ingelsa Chile"
-          />
+          >
         </a>
-        <form @submit="onSubmit" @submit.prevent>
+        <form @submit="login()" @submit.prevent>
           <div
-            class="flex flex-col justify-center items-center gap-4 px-12 py-6"
+            class="flex flex-col justify-center items-center gap-4 px-4 py-6"
           >
             <InputComponent
               id="username"
@@ -147,7 +123,6 @@ async function login() {
               type="text"
               form-type="input"
               required
-              :icon="IconUserCircle"
             />
             <InputComponent
               id="password"
@@ -158,9 +133,8 @@ async function login() {
               show-password
               form-type="input"
               required
-              :icon="IconLock"
             />
-            <BaseButton class="w-full py-3" type="submit" @click="login()">
+            <BaseButton class="w-full py-3" type="submit">
               <template #name>
                 <div class="flex items-center justify-center">
                   <IconLock class="w-5 h-5" />
@@ -174,4 +148,3 @@ async function login() {
     </CardContainer>
   </div>
 </template>
-../stores/auth

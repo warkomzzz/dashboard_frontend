@@ -5,8 +5,6 @@ import { useAuth } from '@/composables/useAuth'
 import eventBus from '@/utils/eventBus'
 import 'toastify-js/src/toastify.css'
 
-const { user } = useAuth()
-
 interface Data {
   plantId: string
   dId: string
@@ -16,6 +14,7 @@ interface Data {
 }
 
 export function useSocket() {
+  const { user } = useAuth()
   const socket = io(config.BASE_URL, {
     extraHeaders: {
       authorization: `${user.value.token}`,

@@ -3,8 +3,8 @@ import { storeToRefs } from 'pinia'
 import type { Client } from '~~/interfaces/client'
 import { useClientStore } from '~/stores/clients'
 
-const { user } = useAuth()
 async function getClient(): Promise<Client> {
+  const { user } = useAuth()
   const response = await $fetch<Client>(
     `${config.BASE_URL_API}/clients/supervisor`,
     {

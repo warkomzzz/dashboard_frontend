@@ -86,9 +86,6 @@ function submitForm() {
     >
       <template #main>
         <el-form
-          ref="ruleFormRef"
-          :model="{ name, username, cellphone, password }"
-          :rules="rules"
           label-width="120px"
           label-position="top"
           class="grid grid-cols-none grid-flow-row lg:grid-cols-2 gap-4"

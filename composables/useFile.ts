@@ -3,9 +3,8 @@ import { storeToRefs } from 'pinia'
 import type { File } from '@/interfaces/files'
 import { useFileStore } from '~/stores/files'
 
-const { user } = useAuth()
-
 async function downloadFile(id: string): Promise<any> {
+  const { user } = useAuth()
   const res = await $fetch<File[]>(`${config.BASE_URL_API}/files/users/${id}`, {
     headers: {
       Authorization: `Bearer ${user.value.token}`,
@@ -16,6 +15,7 @@ async function downloadFile(id: string): Promise<any> {
   return res
 }
 async function downloadFileSupervisor(id: string): Promise<any> {
+  const { user } = useAuth()
   const res = await $fetch<File[]>(`${config.BASE_URL_API}/files/supervisor/${id}`, {
     headers: {
       Authorization: `Bearer ${user.value.token}`,
@@ -27,6 +27,7 @@ async function downloadFileSupervisor(id: string): Promise<any> {
 }
 
 async function getManual(): Promise<File[]> {
+  const { user } = useAuth()
   const res = await $fetch<File[]>(
     `${config.BASE_URL_API}/files/users/manuals`,
     {
@@ -40,6 +41,7 @@ async function getManual(): Promise<File[]> {
 }
 
 async function getDocument(): Promise<File[]> {
+  const { user } = useAuth()
   const res = await $fetch<File[]>(
     `${config.BASE_URL_API}/files/users/documents`,
     {
@@ -53,6 +55,7 @@ async function getDocument(): Promise<File[]> {
 }
 
 async function getPlan(): Promise<File[]> {
+  const { user } = useAuth()
   const res = await $fetch<File[]>(`${config.BASE_URL_API}/files/users/plans`, {
     headers: {
       Authorization: `Bearer ${user.value.token}`,
@@ -63,6 +66,7 @@ async function getPlan(): Promise<File[]> {
 }
 
 async function getCertification(): Promise<File[]> {
+  const { user } = useAuth()
   const res = await $fetch<File[]>(
     `${config.BASE_URL_API}/files/users/certifications`,
     {
@@ -76,6 +80,7 @@ async function getCertification(): Promise<File[]> {
 }
 
 async function getRespaldo(): Promise<File[]> {
+  const { user } = useAuth()
   const res = await $fetch<File[]>(
     `${config.BASE_URL_API}/files/users/respaldos`,
     {

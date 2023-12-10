@@ -51,34 +51,68 @@ const filteredAsset = computed(() => {
   )
 })
 
-function addAsset() {
-  assetAddMutation
-    .mutateAsync(form.value)
-    .then(() => {
-      $toast({
-        text: 'Activo agregado exitosamente',
-        duration: 3000,
-        gravity: 'top',
-        position: 'right',
-        style: {
-          background: 'linear-gradient(to right, #00b09b, #96c93d)',
-          borderRadius: '8px',
-        },
-        stopOnFocus: true,
-      })
+async function addAsset() {
+  try {
+    if (!form.value.category)
+      throw new Error('Debe seleccionar una categoria')
+    if (!form.value.name)
+      throw new Error('Debe ingresar un nombre')
+    if (!form.value.serialNumber)
+      throw new Error('Debe ingresar un numero de serie')
+    if (!form.value.manufacturer)
+      throw new Error('Debe ingresar un fabricante')
+    if (!form.value.model)
+      throw new Error('Debe ingresar un modelo')
+    if (!form.value.provider)
+      throw new Error('Debe ingresar un proveedor')
+    if (!form.value.purchaseDate)
+      throw new Error('Debe ingresar una fecha de compra')
+    if (!form.value.warrantyExpiration)
+      throw new Error('Debe ingresar una fecha de expiracion')
+    if (!form.value.year)
+      throw new Error('Debe ingresar un año')
+    if (!form.value.hours)
+      throw new Error('Debe ingresar las horas de uso promedio diario')
+    if (!form.value.location)
+      throw new Error('Debe seleccionar una ubicacion')
+    if (!form.value.status)
+      throw new Error('Debe seleccionar un estado')
+    if (!form.value.description)
+      throw new Error('Debe ingresar una descripcion')
+    if (!form.value.notes)
+      throw new Error('Debe ingresar una observacion')
+
+    await assetAddMutation.mutateAsync(form.value)
+
+    $toast({
+      // Como poner un emoji con el teclado en mac
+      text: '✔ Activo agregado exitosamente',
+      duration: 3000,
+      gravity: 'top',
+      position: 'right',
+      style: {
+        background: 'linear-gradient(to right, #00b09b, #96c93d)',
+        borderRadius: '8px',
+      },
+      stopOnFocus: true,
+
     })
-    .catch(() => {
-      $toast({
-        text: 'Error al agregar el activo',
-        duration: 3000,
-        gravity: 'top',
-        position: 'right',
-        style: {
-          background: 'linear-gradient(to right, #ff5f6d, #ffc371',
-        },
-        stopOnFocus: true,
-      })
+  }
+  catch (error: any) {
+    $toast({
+      text: `⚠️ ${error.message}`,
+      duration: 3000,
+      gravity: 'top',
+      position: 'center',
+      close: true,
+      style: {
+        color: '#fff',
+        borderRadius: '10px',
+        background: 'linear-gradient(to right, #ff5f6d, #ffc371',
+      },
+      stopOnFocus: true,
     })
+  }
 }
 
 async function uploadImage(e: Event) {
@@ -97,8 +131,11 @@ async function uploadImage(e: Event) {
         <NuxtImg
           provider="cloudinary"
           :src="form.image.public_id ? form.image.public_id : '/f_auto,q_auto/scvm8qdkso8snhajjhsz'"
+          loading="eager"
           alt="Foto de activo"
-          class="w-[150px] h-[150px] rounded-full object-cover"
+          width="150"
+          height="150"
+          class="rounded-full object-cover"
         />
         <div class="absolute right-0 bottom-0">
           <div

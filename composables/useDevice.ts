@@ -4,8 +4,8 @@ import { useAuth } from './useAuth'
 import type { Device, Screen } from '@/interfaces/device'
 import { useDevicesStore } from '~/stores/devices'
 
-const { user } = useAuth()
 async function selectDevice() {
+  const { user } = useAuth()
   const res = await $fetch<Device>(
     `${config.BASE_URL_API}/devices/users/default`,
     {
