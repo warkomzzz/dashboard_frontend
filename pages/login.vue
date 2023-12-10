@@ -106,8 +106,6 @@ async function login() {
           <img
             src="https://res.cloudinary.com/dwnzoup02/image/upload/f_auto,q_auto/v1/assets_project/logo_ingelsa"
             loading="eager"
-            width="100%"
-            height="100%"
             class="object-contain max-w-[300px] max-h-[300px] mx-auto"
             alt="Plataforma Digital | Ingelsa Chile"
             title="Plataforma Digital | Ingelsa Chile"
