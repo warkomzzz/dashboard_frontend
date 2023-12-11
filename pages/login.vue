@@ -99,17 +99,18 @@ async function login() {
 <template>
   <div class="flex justify-center items-center h-screen mt-2">
     <CardContainer
-      class="px-6 mx-auto xl:w-1/4 lg:w-1/3 md:w-2/4 sm:w-[80%] w-[90%]"
+      class="px-6 mx-auto xl:w-1/4 lg:w-1/3 md:w-2/4 sm:w-[80%] w-[90%] max-w-[400px]"
     >
       <template #main>
         <a class="w-full px-4 py-12" href="https://ingelsa-chile.cl">
           <img
-            src="https://res.cloudinary.com/dwnzoup02/image/upload/f_auto,q_auto/v1/assets_project/logo_ingelsa"
+            src="https://res.cloudinary.com/dwnzoup02/image/upload/f_auto,q_auto/v1/assets_project/logo_ingelsa.webp"
             loading="eager"
-            class="object-contain max-w-[300px] max-h-[300px] mx-auto"
+            class="w-full h-full object-contain"
             alt="Plataforma Digital | Ingelsa Chile"
             title="Plataforma Digital | Ingelsa Chile"
           >
+          <AssetsImgIngelsaLogoLogin class="max-w-[300px] max-h-[300px]" />
         </a>
         <form @submit="login()" @submit.prevent>
           <div
