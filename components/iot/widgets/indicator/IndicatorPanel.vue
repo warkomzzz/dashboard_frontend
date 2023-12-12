@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import CardContainer from '@/components/shared/CardContainer.vue'
+import type { WidgetElement } from '@/interfaces/device'
 
 interface Props {
-  indicators: any[]
+  indicators: WidgetElement[]
 }
 
 const props = defineProps<Props>()
