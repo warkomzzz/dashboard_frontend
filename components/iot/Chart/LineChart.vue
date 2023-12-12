@@ -8,6 +8,7 @@ import {
 } from 'echarts/components'
 import VChart from 'vue-echarts'
 import * as echarts from 'echarts'
+import type { DataChart } from '@/interfaces/data'
 
 const props = defineProps<Props>()
 
@@ -20,16 +21,16 @@ interface Props {
       name: string
       plantId: string
     }
-    variable: string
-    variableFullName: string
-    unit: string
+    variable?: string
+    variableFullName?: string
+    unit?: string
     icon?: string
     font?: string
     decimalPlaces?: number
     demo?: boolean
-    fontColor: string
+    fontColor?: string
   }
-  datas: any
+  datas: DataChart[]
 }
 
 const option = ref<echarts.EChartsOption>({
@@ -102,7 +103,7 @@ const option = ref<echarts.EChartsOption>({
           },
           {
             offset: 1,
-            color: props.config.fontColor,
+            color: props.config.fontColor ?? '#F56565',
           },
         ]),
       },
@@ -114,8 +115,10 @@ const option = ref<echarts.EChartsOption>({
 watch(
   props,
   () => {
-    option.value.series[0].data = props.datas?.map((data: any) => data.y)
-    option.value.xAxis.data = props.datas?.map((data: any) => data.x)
+    if (Array.isArray(option.value.series) && option.value.xAxis) {
+      option.value.series[0].data = props.datas?.map((data: DataChart) => data.y)
+      option.value.xAxis.data = props.datas.map((data: DataChart) => data.y)
+    }
   },
   { immediate: true },
 )
