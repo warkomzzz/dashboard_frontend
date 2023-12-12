@@ -5,9 +5,9 @@ definePageMeta({
   middleware: ['authentication'],
 })
 
-const { plans } = useFile()
+const { plans, planLoading } = useFile()
 </script>
 
 <template>
-  <FileComponent :files="plans" title="Planos" />
+  <FileComponent :files="plans" title="Planos" :loading="planLoading" />
 </template>

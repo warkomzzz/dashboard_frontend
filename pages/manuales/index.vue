@@ -5,9 +5,9 @@ definePageMeta({
   middleware: ['authentication'],
 })
 
-const { manuals } = useFile()
+const { manuals, manualLoading } = useFile()
 </script>
 
 <template>
-  <FileComponent :files="manuals" title="Manuales" />
+  <FileComponent :files="manuals" title="Manuales" :loading="manualLoading" />
 </template>
