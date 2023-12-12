@@ -20,16 +20,16 @@ useHead({
 })
 
 const { user } = useAuth()
-const menuHome = ref(MENUS)
+let menuHome = MENUS
 
 function ValidateDemo(item: string) {
   if (user.value.userData._id === '64905f6e4886ea889deeab15') {
-    menuHome.value = MENUS
+    menuHome = MENUS
   }
   else {
-    menuHome.value
-      = menuHome.value.length > 0
-        ? menuHome.value.filter(menu => menu.title !== item)
+    menuHome
+      = menuHome.length > 0
+        ? menuHome.filter(menu => menu.title !== item)
         : MENUS.filter(menu => menu.title !== item)
   }
 }
