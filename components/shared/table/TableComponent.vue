@@ -44,7 +44,7 @@ function onPageChange(pageNumber: number) {
 
 <template>
   <div class="flex flex-col items-stretch gap-4 mt-4">
-    <div v-if="!currentData" class="w-full text-center text-xs text-primary mt-4">
+    <div v-if="currentData && currentData.length === 0" class="w-full text-center text-xs text-primary mt-4">
       <IconDatabaseOff class="w-8 h-8 mx-auto" />
       <span>No hay datos</span>
     </div>
@@ -86,6 +86,6 @@ function onPageChange(pageNumber: number) {
         </tbody>
       </table>
     </div>
-    <PaginationComponent v-if="currentData && props.pagination" class="self-center" :page-count="pageCount" @on-page-change="onPageChange" />
+    <PaginationComponent v-if="currentData && currentData.length > 0 && props.pagination" class="self-center" :page-count="pageCount" @on-page-change="onPageChange" />
   </div>
 </template>
