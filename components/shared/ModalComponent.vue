@@ -8,7 +8,7 @@ import {
 
 interface Props {
   isOpen: boolean
-  closeModal: boolean
+  closeModal: () => void
 }
 
 const props = defineProps<Props>()
