@@ -18,15 +18,14 @@ definePageMeta({
       </template>
     </BaseButton>
     <div class="flex flex-col items-center justify-center">
-      <NuxtImg
+      <img
         class="motion-safe:animate-bounce"
-        provider="cloudinary"
-        src="/v1683226647/assets_project/logo_ingelsa_Mesa_de_trabajo_1_copia_2_td7wui.png"
+        src="@/components/assets/img/icon_ingelsa.svg"
         loading="eager"
         width="150"
         height="150"
         alt="Ingelsa Logo"
-      />
+      >
       <h1
         class="text-4xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-[#026688] to-[#f3c675] mb-4"
       >
