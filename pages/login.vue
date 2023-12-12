@@ -110,7 +110,6 @@ async function login() {
             alt="Plataforma Digital | Ingelsa Chile"
             title="Plataforma Digital | Ingelsa Chile"
           >
-          <AssetsImgIngelsaLogoLogin class="max-w-[300px] max-h-[300px]" />
         </a>
         <form @submit="login()" @submit.prevent>
           <div
