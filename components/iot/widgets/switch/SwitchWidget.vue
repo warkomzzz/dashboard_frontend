@@ -3,21 +3,10 @@ import type { Handler } from 'mitt'
 import CardContainer from '@/components/shared/CardContainer.vue'
 import IconComponent from '@/components/iot/IconComponent.vue'
 import { SwitchComponent } from '~~/components/shared'
+import type { WidgetElement } from '@/interfaces/device'
 
 interface Props {
-  config: {
-    selectedDevice: {
-      name: string
-      plantId: string
-      dId: string
-    }
-    variable: string
-    variableFullName: string
-    fontColorDisable: string
-    fontColorEnable: string
-    widget: string
-    icon: string
-  }
+  config: WidgetElement
 }
 
 const props = defineProps<Props>()
@@ -28,24 +17,24 @@ const power = ref(false)
 const { user } = useAuth()
 
 const topic = ref(
-  `${user.value.userData.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`,
+  `${user.value.userData.plantId}/${props.config.selectedDevice?.dId}/${props.config.variable}/sdata`,
 )
 watch(
   () => props.config,
   () => {
-    topic.value = `${user.value.userData.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`
+    topic.value = `${user.value.userData.plantId}/${props.config.selectedDevice?.dId}/${props.config.variable}/sdata`
   },
 )
 
 onMounted(async () => {
   eventBus.on(topic.value, procesAdminReceivedData)
-  await getState(props.config.selectedDevice.dId, props.config.variable)
+  await getState(props.config.selectedDevice?.dId ?? '', props.config.variable)
 })
 onUnmounted(() => {
   eventBus.off(topic.value)
 })
 
-const procesAdminReceivedData: Handler = (data: any) => {
+function procesAdminReceivedData(data: any) {
   send.value = data?.value
   power.value = data?.value
   loading.value = false
@@ -67,7 +56,7 @@ async function getState(dId: string, variable: string) {
 function sendValue() {
   loading.value = true
   const data = {
-    topic: `${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/actdata`,
+    topic: `${props.config.selectedDevice?.plantId}/${props.config.selectedDevice?.dId}/${props.config.variable}/actdata`,
     payload: {
       value: send.value.toString(),
     },
@@ -85,10 +74,10 @@ function sendValue() {
     <template #main>
       <div class="flex justify-between px-4 items-center w-full">
         <IconComponent
-          :icon="props.config.icon"
+          :icon="props.config.icon ?? ''"
           size="25"
           :color="
-            send
+            send && props.config.fontColorEnable && props.config.fontColorDisable
               ? props.config.fontColorEnable || '#08f0c1'
               : props.config.fontColorDisable || '#67748E'
           "

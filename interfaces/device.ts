@@ -65,6 +65,7 @@ export enum WidgetEnum {
   Slider = 'slider',
   ValueIndicator = 'valueIndicator',
   ControlPanel = 'ControlPanel',
+  Scada = 'scada',
 }
 
 export enum ScreenType {
@@ -83,7 +84,7 @@ export interface ArrayElement {
   font: Font
   fontColor: FontColor
   variableSendFreq: string
-  yAxismin: number
+  yAxismin: number | string
   yAxismax: number | string
   width: string
   multi: boolean
@@ -96,18 +97,18 @@ export interface SelectedDevice {
 }
 
 export interface WidgetElement {
-  multi: boolean
-  demo: boolean
-  _id: string
+  multi?: boolean
+  demo?: boolean
+  _id?: string
   variableFullName: string
   variable: string
-  variableType: VariableType
+  variableType?: VariableType
   variableSendFreq?: number
   unit?: Unit
-  widget: WidgetEnum
+  widget?: WidgetEnum
   icon?: Icon
-  yAxismin?: number
-  yAxismax?: number
+  yAxismin?: number | string
+  yAxismax?: number | string
   font?: Font
   fontColor?: FontColor
   selectedDevice?: SelectedDevice
@@ -122,7 +123,14 @@ export interface WidgetElement {
   fontColorTwo?: FontColor
   textButtonOne?: string
   textButtonTwo?: string
+  textButton?: string
   device?: string
+  minValue?: number
+  maxValue?: number
+  textControlTwo?: string
+  textControlOne?: string
+  fontColorEnable?: FontColor
+  fontColorDisable?: FontColor
 }
 
 export interface Screen {

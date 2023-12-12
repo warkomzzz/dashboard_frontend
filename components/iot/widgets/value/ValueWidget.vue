@@ -1,35 +1,22 @@
 <script setup lang="ts">
 import type { Handler } from 'mitt'
 import CardContainer from '@/components/shared/CardContainer.vue'
+import type { WidgetElement } from '@/interfaces/device'
 
 interface Props {
-  config: {
-    selectedDevice: {
-      dId: string
-      name: string
-      plantId: string
-    }
-    variable: string
-    variableFullName: string
-    icon: string
-    font: string
-    fontColor: string
-    unit: string
-    decimalPlaces: number
-    demo: boolean
-  }
+  config: WidgetElement
 }
 
 const props = defineProps<Props>()
 const value = ref<number>()
 
 const topic = ref(
-  `${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`,
+  `${props.config.selectedDevice?.plantId}/${props.config.selectedDevice?.dId}/${props.config.variable}/sdata`,
 )
 watch(
   () => props.config,
   () => {
-    topic.value = `${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`
+    topic.value = `${props.config.selectedDevice?.plantId}/${props.config.selectedDevice?.dId}/${props.config.variable}/sdata`
   },
 )
 
@@ -42,13 +29,13 @@ onUnmounted(() => {
   eventBus.off(topic.value)
 })
 
-const updateChart: Handler = (data: any) => {
+function updateChart(data: any) {
   value.value = data.value.toFixed(2)
 }
 
 async function getUserData() {
   const params = {
-    dId: props.config.selectedDevice.dId,
+    dId: props.config.selectedDevice?.dId ?? '',
     variable: props.config.variable,
     chartTimeAgo: 60,
   }
@@ -56,9 +43,7 @@ async function getUserData() {
     const { data } = await fetchSingleData(params)
     value.value = +data.value.toFixed(2)
   }
-  catch (error) {
-    console.log('Reconectando...')
-  }
+  catch (error) {}
 }
 </script>
 

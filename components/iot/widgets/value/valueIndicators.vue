@@ -1,30 +1,21 @@
 <script setup lang="ts">
 import type { Handler } from 'mitt'
+import type { WidgetElement } from '@/interfaces/device'
 
 interface Props {
-  config: {
-    variable: string
-    variableFullName: string
-    selectedDevice: {
-      dId: string
-      plantId: string
-    }
-    unit: string
-    fontColor: string
-    icon: string
-  }
+  config: WidgetElement
 }
 
 const props = defineProps<Props>()
 const value = ref<number>()
 
 const topic = ref(
-  `${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`,
+  `${props.config.selectedDevice?.plantId}/${props.config.selectedDevice?.dId}/${props.config.variable}/sdata`,
 )
 watch(
   () => props.config,
   () => {
-    topic.value = `${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`
+    topic.value = `${props.config.selectedDevice?.plantId}/${props.config.selectedDevice?.dId}/${props.config.variable}/sdata`
   },
 )
 
@@ -37,13 +28,13 @@ onUnmounted(() => {
   eventBus.off(topic.value)
 })
 
-const updateChart: Handler = (data: any) => {
+function updateChart(data: any) {
   value.value = +data.value?.toFixed(2)
 }
 
 async function getUserData() {
   const params = {
-    dId: props.config.selectedDevice.dId,
+    dId: props.config.selectedDevice?.dId ?? '',
     variable: props.config.variable,
     chartTimeAgo: 60,
   }
@@ -51,14 +42,13 @@ async function getUserData() {
     const { data } = await fetchSingleData(params)
     value.value = +data.value.toFixed(2)
   }
-  catch (error) {
-    console.log('Reconectando...')
-  }
+  catch (error) {}
 }
 const isOpen = ref(false)
 
 function closeModal() {
   isOpen.value = false
+  return isOpen.value
 }
 function openModal() {
   isOpen.value = true
