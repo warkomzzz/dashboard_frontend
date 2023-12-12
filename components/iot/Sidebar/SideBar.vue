@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { IconMoonFilled, IconSunFilled } from '@tabler/icons-vue'
+import type { SVGProps } from '@tabler/icons-vue'
 import sidenavItems from '~/components/iot/Sidebar/SideItems.vue'
 import { useDevice } from '@/composables/useDevice'
 import SwitchComponent from '@/components/shared/SwitchComponent.vue'
@@ -9,13 +10,14 @@ interface Props {
   routes: {
     title: string
     to: string
+    icon: SVGProps
   }[]
 }
 
 const props = defineProps<Props>()
 
 const { deviceSelected } = useDevice()
-const state = inject('state')
+const state = inject<any>('state')
 const style = {
   left: 'left-0',
   right: 'right-0',
@@ -27,7 +29,7 @@ const theme = useDark()
   <aside
     class="bg-darkCard w-56 fixed inset-0 z-[9999] my-2 ml-4 h-[calc(100vh-16px)] rounded-xl transition-transform duration-300 xl:translate-x-0 bg-[url('@/components/assets/img/logo_ingelsa_Mesa_de_trabajo_1_copia_2_td7wui.svg')] bg-no-repeat bg-[length:300px] bg-[bottom_5rem_right_7rem]"
     :class="[
-      style[props.mobilePosition],
+      style.left,
       state.open ? 'translate-x-0' : '-translate-x-80',
     ]"
   >
