@@ -12,7 +12,7 @@ async function fetchData(params: { dId: string, variable: string, chartTimeAgo: 
   })
   return res
 }
-async function fetchSingleData(params: { dId: string, variable: string }) {
+async function fetchSingleData(params: { dId: string, variable: string, chartTimeAgo: number }) {
   const { user } = useAuth()
   const res = await $fetch<SingleData>(
     `${config.BASE_URL_API}/datas/users/data/single`,
