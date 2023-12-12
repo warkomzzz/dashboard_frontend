@@ -171,7 +171,7 @@ async function updateTask() {
             label="Orden de Trabajo"
             prop="_id"
             name="orderNumber"
-            :options="workOrders"
+            :options="workOrders ?? []"
           />
 
           <SelectComponent
@@ -187,7 +187,7 @@ async function updateTask() {
           <SelectComponent
             id="assetId"
             v-model="form.assetId"
-            :options="assets"
+            :options="assets ?? []"
             prop="_id"
             name="name"
             placeholder="Seleccione el activo"

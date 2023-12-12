@@ -93,7 +93,7 @@ const toggle = inject<any>('toggle')
         <MenuIcon class="p-3" />
       </label>
       <h1
-        class="font-bold text-center hidden lg:inline-block flex-1 text-primary dark:text-whiteContent text-lg"
+        class="font-extrabold text-center hidden lg:inline-block flex-1 text-darkCard dark:text-whiteContent text-lg"
       >
         {{ deviceSelected?.client?.plants[0].name.toUpperCase() }}
       </h1>
