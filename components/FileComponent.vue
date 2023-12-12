@@ -8,7 +8,6 @@ import { useFile } from '~~/composables/useFile'
 interface Props {
   files: File[] | [] | undefined
   title?: string
-  loading: boolean
 }
 
 const props = defineProps<Props>()

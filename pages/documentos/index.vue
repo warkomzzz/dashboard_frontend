@@ -9,5 +9,5 @@ const { documents } = useFile()
 </script>
 
 <template>
-  <FileComponent :files="documents" title="Documentos" :loading="isLoading" />
+  <FileComponent :files="documents" title="Documentos" />
 </template>

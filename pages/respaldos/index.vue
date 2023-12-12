@@ -9,5 +9,5 @@ const { respaldos } = useFile()
 </script>
 
 <template>
-  <FileComponent :files="respaldos" title="Respaldos" :loading="isLoading" />
+  <FileComponent :files="respaldos" title="Respaldos" />
 </template>

@@ -12,6 +12,5 @@ const { certifications } = useFile()
   <FileComponent
     :files="certifications"
     title="Certificaciones"
-    :loading="isLoading"
   />
 </template>
