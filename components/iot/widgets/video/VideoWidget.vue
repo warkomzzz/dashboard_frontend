@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { Handler } from 'mitt'
 import CardContainer from '@/components/shared/CardContainer.vue'
 import type { WidgetElement } from '@/interfaces/device'
 

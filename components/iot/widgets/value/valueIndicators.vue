@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { Handler } from 'mitt'
 import type { WidgetElement } from '@/interfaces/device'
 
 interface Props {
@@ -48,7 +47,6 @@ const isOpen = ref(false)
 
 function closeModal() {
   isOpen.value = false
-  return isOpen.value
 }
 function openModal() {
   isOpen.value = true
