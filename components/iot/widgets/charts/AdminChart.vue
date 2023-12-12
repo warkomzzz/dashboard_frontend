@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { Handler } from 'mitt'
 import CardContainer from '@/components/shared/CardContainer.vue'
 import eventBus from '@/utils/eventBus'
 import LineChart from '@/components/iot/Chart/LineChart.vue'
@@ -7,28 +6,11 @@ import { fetchData } from '@/utils/dataProvider'
 import { getTimeAgo } from '@/utils/functions'
 import { useHoursStore } from '@/stores/hours'
 import IconComponent from '@/components/iot/IconComponent.vue'
-
-interface Data {
-  x: string
-  y: number
-}
+import type { WidgetElement } from '@/interfaces/device'
+import type { DataChart } from '~/interfaces/data'
 
 interface Props {
-  config: {
-    selectedDevice: {
-      dId: string
-      name: string
-      plantId: string
-    }
-    variable: string
-    variableFullName: string
-    icon: string
-    font: string
-    fontColor: string
-    unit: string
-    decimalPlaces: number
-    demo: boolean
-  }
+  config: WidgetElement
 }
 
 const props = defineProps<Props>()
@@ -37,15 +19,15 @@ const hour = computed(() => useHoursStore().hours)
 const nowTime = ref(Date.now())
 const time = ref(Date.now())
 const topic = ref(
-  `${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`,
+  `${props.config.selectedDevice?.plantId}/${props.config.selectedDevice?.dId}/${props.config.variable}/sdata`,
 )
 watch(
   () => props.config,
   () => {
-    topic.value = `${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`
+    topic.value = `${props.config.selectedDevice?.plantId}/${props.config.selectedDevice?.dId}/${props.config.variable}/sdata`
   },
 )
-const datas = ref<Data[]>([])
+const datas = ref<DataChart[]>([])
 const Totalizator = ref()
 const DATA_LENGTH = ref<number>(120)
 
@@ -65,7 +47,7 @@ watch(hour, async () => {
 
 async function getUserData() {
   const params = {
-    dId: props.config.selectedDevice.dId,
+    dId: props.config.selectedDevice?.dId ?? '',
     variable: props.config.variable,
     chartTimeAgo: hour.value,
   }
@@ -77,7 +59,7 @@ async function getUserData() {
     const promedio = sum / aux.length
     value.value = +promedio.toFixed(2)
     if (
-      props.config.selectedDevice.dId === 'SALMONESAYSEN_ROLLIZO'
+      props.config.selectedDevice?.dId === 'SALMONESAYSEN_ROLLIZO'
       && props.config.variable === 'NfH9f8fRSh'
     )
       value.value = aux[aux.length - 1]?.value
@@ -96,12 +78,10 @@ async function getUserData() {
       datas.value.push(...aux)
     })
   }
-  catch (error) {
-    console.log('Reconectando...')
-  }
+  catch (error) {}
 }
 
-const procesAdminReceivedData: Handler = (data: any) => {
+function procesAdminReceivedData(data: any) {
   time.value = Date.now()
   setTimeout(() => {
     if (data) {
@@ -125,7 +105,7 @@ const procesAdminReceivedData: Handler = (data: any) => {
       const promedio = sum / auxAverage.length
       value.value = +promedio.toFixed(2)
       if (
-        props.config.selectedDevice.dId === 'SALMONESAYSEN_ROLLIZO'
+        props.config.selectedDevice?.dId === 'SALMONESAYSEN_ROLLIZO'
         && props.config.variable === 'NfH9f8fRSh'
       )
         value.value = data.value
@@ -153,9 +133,9 @@ function getNow() {
       <div class="flex w-full justify-between px-2 py-2 items-center">
         <div class="flex items-center">
           <IconComponent
-            :icon="props.config.icon"
+            :icon="props.config.icon ?? ''"
             size="32"
-            :color="props.config.fontColor"
+            :color="props.config.fontColor ?? ''"
           />
           <span
             class="text-primary dark:text-slate-300 text-sm"
