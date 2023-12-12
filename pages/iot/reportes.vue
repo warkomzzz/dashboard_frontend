@@ -68,7 +68,7 @@ const configs = computed(() => {
     unit: data.value?.tableData[0]?.unit,
     variableFullName: data.value?.tableData[0]?.variableFullName,
     variable: data.value?.tableData[0]?.variable,
-    fontColor: '#F56565',
+    fontColor: '#f08a08',
   }
 })
 
