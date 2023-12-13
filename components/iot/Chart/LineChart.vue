@@ -7,7 +7,7 @@ import {
   TooltipComponent,
 } from 'echarts/components'
 import VChart from 'vue-echarts'
-import * as echarts from 'echarts'
+import { graphic } from 'echarts'
 import type { DataChart } from '@/interfaces/data'
 
 const props = defineProps<Props>()
@@ -96,7 +96,7 @@ const option = ref<echarts.EChartsOption>({
       },
       areaStyle: {
 
-        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+        color: new graphic.LinearGradient(0, 0, 0, 1, [
           {
             offset: 0,
             color: '#fff',
