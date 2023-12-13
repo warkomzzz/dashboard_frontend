@@ -20,16 +20,16 @@ useHead({
 })
 
 const { user } = useAuth()
-let menuHome = MENUS
+const menuHome = shallowRef(MENUS)
 
 function ValidateDemo(item: string) {
   if (user.value.userData._id === '64905f6e4886ea889deeab15') {
-    menuHome = MENUS
+    menuHome.value = MENUS
   }
   else {
-    menuHome
-      = menuHome.length > 0
-        ? menuHome.filter(menu => menu.title !== item)
+    menuHome.value
+      = menuHome.value.length > 0
+        ? menuHome.value.filter(menu => menu.title !== item)
         : MENUS.filter(menu => menu.title !== item)
   }
 }
