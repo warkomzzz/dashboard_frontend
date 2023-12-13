@@ -117,7 +117,7 @@ watch(
   () => {
     if (Array.isArray(option.value.series) && option.value.xAxis) {
       option.value.series[0].data = props.datas?.map((data: DataChart) => data.y)
-      option.value.xAxis.data = props.datas.map((data: DataChart) => data.y)
+      option.value.xAxis.data = props.datas.map((data: DataChart) => data.x)
     }
   },
   { immediate: true },
