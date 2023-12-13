@@ -2,26 +2,15 @@
 import type { Handler } from 'mitt'
 import eventBus from '~~/utils/eventBus'
 import IconComponent from '@/components/iot/IconComponent.vue'
+import type { WidgetElement } from '@/interfaces/device'
 
 interface Props {
-  config: {
-    selectedDevice: {
-      name: string
-      plantId: string
-      dId: string
-    }
-    variable: string
-    variableFullName: string
-    widget: string
-    icon: string
-    font: string
-    fontColor: string
-  }
+  config: WidgetElement
 }
 
 const props = defineProps<Props>()
 const { user } = useAuth()
-const topic = `${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`
+const topic = `${props.config.selectedDevice?.plantId}/${props.config.selectedDevice?.dId}/${props.config.variable}/sdata`
 const value = ref(false)
 const handleEvent: Handler = (data: any) => {
   value.value = data?.value
@@ -29,7 +18,7 @@ const handleEvent: Handler = (data: any) => {
 
 onMounted(async () => {
   eventBus.on(topic, handleEvent)
-  await getState(props.config.selectedDevice.dId, props.config.variable)
+  await getState(props.config.selectedDevice?.dId ?? '', props.config.variable)
 })
 onUnmounted(() => {
   eventBus.off(topic)
@@ -53,9 +42,9 @@ async function getState(dId: string, variable: string) {
       {{ props.config.variableFullName }}
     </span>
     <IconComponent
-      :icon="props.config.icon"
+      :icon="props.config.icon ?? ''"
       size="25"
-      :color="value ? props.config.fontColor : '#67748E'"
+      :color="value && props.config.fontColor ? props.config.fontColor : '#67748E'"
     />
   </div>
 </template>

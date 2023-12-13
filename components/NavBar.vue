@@ -114,13 +114,13 @@ function logout() {
           ]"
           :title="user.userData.name"
         />
-        <Button
+        <button
           class="inline-flex w-full justify-center items-center rounded-md px-4 py-2 text-sm font-medium text-white dark:hover:bg-black/30 hover:bg-[#D6DAE7] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/75"
           @click="theme = !theme"
         >
           <IconMoonFilled v-if="!theme" class="w-5 h-5 text-darkCard" />
           <IconSunFilled v-if="theme" class="w-5 h-5" />
-        </Button>
+        </button>
         <NotificationList color-icon="dark:text-whiteContent text-darkContent " :width="width" />
 
         <span

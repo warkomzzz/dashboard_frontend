@@ -1,5 +1,6 @@
 import { utils, write } from 'xlsx'
 import config from './config'
+import type { Average, TableData } from '~/interfaces/data'
 
 function getTimeAgo(seconds: number) {
   if (seconds < 0)
@@ -42,18 +43,12 @@ async function sendMessage(message: Message) {
   })
 }
 
-interface TableData {
-  _id: string
-  dId: string
-  variableFullName: string
-  value: number
-  unit: string
-  time: string
-}
-
-function downloadFile(data: TableData[], average: TableData[]) {
+function downloadFile(data: TableData[], average: Average[]) {
+  const { $toast } = useNuxtApp()
   try {
-    // Convertir datos a formato XLSX
+    if (!data || !average || data.length === 0 || average.length === 0)
+      throw new Error('No hay datos para descargar')
+
     const newTableData = data.map((obj: TableData) => {
       const { _id, dId, variableFullName, value, unit, time, ...rest } = obj
       return {
@@ -67,7 +62,7 @@ function downloadFile(data: TableData[], average: TableData[]) {
       }
     })
 
-    const newTableAverage = average.map((obj) => {
+    const newTableAverage = average.map((obj: Average) => {
       const { _id, dId, variableFullName, value, unit, time, ...rest } = obj
       return {
         Id: _id,
@@ -99,8 +94,19 @@ function downloadFile(data: TableData[], average: TableData[]) {
     link.download = `Historico_${newTableData[0].Id_de_Dispositivo}_${newTableData[0].Variable}.xlsx`
     link.click()
   }
-  catch (error) {
-    console.log(error)
+  catch (error: any) {
+    $toast({
+      text: error.message,
+      duration: 3000,
+      gravity: 'top',
+      position: 'center',
+      close: true,
+      style: {
+        borderRadius: '10px',
+        background: 'linear-gradient(to right, #ff5f6d, #ffc371',
+      },
+      stopOnFocus: true,
+    })
   }
 }
 

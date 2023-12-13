@@ -13,8 +13,8 @@ import {
   TooltipComponent,
 } from 'echarts/components'
 import VChart from 'vue-echarts'
-import type { Handler } from 'mitt'
 import CardContainer from '@/components/shared/CardContainer.vue'
+import type { WidgetElement } from '@/interfaces/device'
 
 const props = defineProps<Props>()
 
@@ -29,30 +29,16 @@ use([
 ])
 
 interface Props {
-  config: {
-    selectedDevice: {
-      dId: string
-      name: string
-      plantId: string
-    }
-    variable: string
-    variableFullName: string
-    unit: string
-    decimalPlaces: number
-    demo: boolean
-    yAxismin: number
-    yAxismax: number
-    fontColor: string
-  }
+  config: WidgetElement
 }
 
 const topic = ref(
-  `${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`,
+  `${props.config.selectedDevice?.plantId}/${props.config.selectedDevice?.dId}/${props.config.variable}/sdata`,
 )
 watch(
   () => props.config,
   () => {
-    topic.value = `${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`
+    topic.value = `${props.config.selectedDevice?.plantId}/${props.config.selectedDevice?.dId}/${props.config.variable}/sdata`
   },
 )
 
@@ -64,25 +50,6 @@ onMounted(async () => {
 onUnmounted(() => {
   eventBus.off(topic.value)
 })
-
-const updateChart: Handler = (value: any) => {
-  option.value.series[0].data[0] = value.value?.toFixed(2)
-}
-
-async function getUserData() {
-  const params = {
-    dId: props.config.selectedDevice.dId,
-    variable: props.config.variable,
-    chartTimeAgo: 60,
-  }
-  try {
-    const { data } = await fetchSingleData(params)
-    option.value.series[0].data[0] = data.value?.toFixed(2)
-  }
-  catch (error) {
-    console.log('Reconectando...')
-  }
-}
 
 const option = ref<EChartsOption>({
   xAxis: {
@@ -117,12 +84,29 @@ const option = ref<EChartsOption>({
 
         color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
           { offset: 0, color: '#ffe' },
-          { offset: 1, color: props.config.fontColor },
+          { offset: 1, color: props.config.fontColor ?? '' },
         ]),
       },
     },
   ],
 })
+
+function updateChart(value: any) {
+  option.value.series[0].data[0] = value.value?.toFixed(2)
+}
+
+async function getUserData() {
+  const params = {
+    dId: props.config.selectedDevice?.dId ?? '',
+    variable: props.config.variable,
+    chartTimeAgo: 60,
+  }
+  try {
+    const { data } = await fetchSingleData(params)
+    option.value.series[0].data[0] = data.value?.toFixed(2)
+  }
+  catch (error) {}
+}
 </script>
 
 <template>

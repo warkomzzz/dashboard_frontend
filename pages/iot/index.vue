@@ -1,12 +1,7 @@
 <script setup lang="ts">
-import draggabble from 'vuedraggable'
 import type { WidgetElement } from '@/interfaces/device'
 import { useDevice } from '@/composables/useDevice'
-import rtnumberchart from '@/components/iot/widgets/charts/AdminChart.vue'
-import MultiChart from '@/components/iot/widgets/charts/MultiChart.vue'
-import indicatorWidget from '@/components/iot/widgets/indicator/IndicatorWidget.vue'
-import SwitchWidget from '@/components/iot/widgets/switch/SwitchWidget.vue'
-import ButtonWidgetComponent from '@/components/iot/widgets/button/ButtonWidgetComponent.vue'
+import { AdminChart, ButtonWidgetComponent, ControlPanel, GaugeWidget, IndicatorPanel, IndicatorWidget, LevelChart, MultiChart, SliderWidget, SwitchWidget, ValueWidget, VideoWidget } from '@/components/iot/widgets'
 
 definePageMeta({
   layout: 'iot',
@@ -15,22 +10,11 @@ definePageMeta({
 
 useHead({
   title: 'IoT',
-  meta: [
-    {
-      name: 'description',
-      content:
-        'En esta pagina podrá visualizar su servicio de telemetria contratado en tiempo real',
-    },
-    {
-      name: 'keywords',
-      content: 'Telemetría, electrónica, IoT, ingelsa chile',
-    },
-  ],
 })
 
 const { deviceSelected, screenSelected } = useDevice()
 const array = ref<WidgetElement[]>()
-const indicators = ref<any[]>()
+const indicators = ref<WidgetElement[]>()
 watchEffect(() => {
   array.value = screenSelected.value?.widgets
   array.value = array.value?.filter(w => !w.multi)
@@ -43,18 +27,17 @@ watchEffect(() => {
 })
 
 const devices = computed(() => {
-  return Array.from(new Set(array.value?.map((item: any) => item.device)))
+  return Array.from(new Set(array.value?.map((item: WidgetElement) => item.device)))
 })
 
 function deviceFilter(index: number) {
   let device = array.value?.filter(
-    (item: any) => item.device === devices.value[index],
+    (item: WidgetElement) => item.device === devices.value[index],
   )
 
   const indicatorTypes = Array.from(
     new Set(
-      indicatorFilter(index)?.map((arr: WidgetElement[]) =>
-        arr.map((item: WidgetElement) => item.type),
+      indicatorFilter(index)?.map((arr: WidgetElement[] | undefined) => arr?.map((item: WidgetElement) => item.type),
       ),
     ),
   )
@@ -63,11 +46,11 @@ function deviceFilter(index: number) {
       (item: any) => item.type === type,
     )
 
-    indicators.forEach((arr: any[]) => {
-      arr.forEach((indicator: any, index: number) => {
+    indicators.forEach((arr: WidgetElement[] | undefined) => {
+      arr?.forEach((indicator: WidgetElement, index: number) => {
         if (index > 0) {
           device = device?.filter(
-            (item: any) => item.variable !== indicator.variable,
+            (item: WidgetElement) => item.variable !== indicator.variable,
           )
         }
       })
@@ -78,23 +61,21 @@ function deviceFilter(index: number) {
 
 function indicatorFilter(index: number) {
   const indicatorsFilter = indicators.value?.filter(
-    (item: any) => item.device === devices.value[index],
+    (item: WidgetElement) => item.device === devices.value[index],
   )
   const indicatorTypes = Array.from(
-    new Set(indicatorsFilter?.map((item: any) => item.type)),
+    new Set(indicatorsFilter?.map((item: WidgetElement) => item.type)),
   )
-
   const indicatorFixed = indicatorsFilter?.map((type) => {
     return fixWidget(type)
   })
-
   const indicatorFixedType = indicatorTypes.map((item: any) => {
     return indicatorFixed?.filter((indicator: any) => indicator.type === item)
   })
   return indicatorFixedType
 }
 
-function fixWidget(widget: WidgetElement) {
+function fixWidget(widget: WidgetElement): WidgetElement {
   const widgetCopy = JSON.parse(JSON.stringify(widget))
   widgetCopy.selectedDevice = {}
   widgetCopy.selectedDevice.dId = deviceSelected.value?.dId
@@ -138,7 +119,7 @@ function fixWidget(widget: WidgetElement) {
         <div>
           <div v-for="widget in deviceFilter(index)" :key="widget.variable">
             <div class="mb-2">
-              <rtnumberchart
+              <AdminChart
                 v-if="widget.widget === 'numberchart'"
                 :config="fixWidget(widget)"
               />
@@ -147,30 +128,30 @@ function fixWidget(widget: WidgetElement) {
                 :config="fixWidget(widget)"
                 :widgets="widget.array"
               />
-              <IotWidgetsGaugeWidget
+              <GaugeWidget
                 v-if="widget.widget === 'gauge'"
                 :config="fixWidget(widget)"
               />
-              <IotWidgetsChartsLevelChart
+              <LevelChart
                 v-if="widget.widget === 'level'"
                 :config="fixWidget(widget)"
               />
-              <IotWidgetsSliderWidget
+              <SliderWidget
                 v-if="widget.widget === 'slider'"
                 :config="fixWidget(widget)"
               />
-              <IotWidgetsSwitchControlPanel
+              <ControlPanel
                 v-if="widget.widget === 'ControlPanel'"
                 :config="fixWidget(widget)"
               />
-              <IotWidgetsValueWidget
+              <ValueWidget
                 v-if="widget.widget === 'value'"
                 :config="fixWidget(widget)"
               />
               <div v-for="(item, idx) in indicatorFilter(index)" :key="idx">
-                <IotWidgetsIndicatorPanel
-                  v-if="widget.variable === item[0].variable"
-                  :indicators="item"
+                <IndicatorPanel
+                  v-if="widget.variable === item?.[0].variable"
+                  :indicators="item ? item : []"
                 />
               </div>
               <SwitchWidget
@@ -181,7 +162,7 @@ function fixWidget(widget: WidgetElement) {
                 v-if="widget.widget === 'button'"
                 :config="fixWidget(widget)"
               />
-              <IotWidgetsVideoWidget
+              <VideoWidget
                 v-if="widget.widget === 'video'"
                 :config="fixWidget(widget)"
               />
@@ -190,80 +171,70 @@ function fixWidget(widget: WidgetElement) {
         </div>
       </div>
     </div>
-    <draggabble
-      v-else
-      v-model="array"
-      tag="div"
-      class="w-full grid grid-cols-4 sm:grid-cols-12 auto-rows-auto gap-2"
-      item-key="variable"
-      handle=".handle"
-    >
-      <template #item="{ element: widget }">
-        <div
-          class="relative"
-          :class="
-            widget.widget === 'numberchart'
-              || widget.widget === 'multinumberchart'
-              ? 'col-span-4 sm:col-span-6 xl:col-span-4 row-span-3'
-              : widget.widget === 'gauge' || widget.widget === 'level'
-                ? 'col-span-4 sm:col-span-6  xl:col-span-4 row-span-2'
-                : widget.widget === 'button'
-                  || widget.widget === 'value'
-                  || widget.widget === 'indicator'
-                  || widget.widget === 'switch'
-                  ? 'col-span-4 sm:col-span-3 xl:col-span-2 row-span-1'
-                  : widget.widget === 'video'
-                    ? 'col-span-4 sm:col-span-9 xl:col-start-3 xl:col-span-8'
-                    : widget.widget === 'scada'
-                      ? 'col-span-4 sm:col-span-12'
-                      : null
-          "
-        >
-          <!-- <IconDragDrop
-            class="handle absolute top-2 left-2 z-50 cursor-move text-darkCard dark:text-whiteContent"
-          /> -->
-          <rtnumberchart
-            v-if="widget.widget === 'numberchart'"
-            :config="fixWidget(widget)"
-          />
-          <MultiChart
-            v-if="widget.widget === 'multinumberchart'"
-            :config="fixWidget(widget)"
-            :widgets="widget.array"
-          />
-          <IotWidgetsGaugeWidget
-            v-if="widget.widget === 'gauge'"
-            :config="fixWidget(widget)"
-          />
-          <IotWidgetsChartsLevelChart
-            v-if="widget.widget === 'level'"
-            :config="fixWidget(widget)"
-          />
-          <IotWidgetsValueWidget
-            v-if="widget.widget === 'value'"
-            :config="fixWidget(widget)"
-          />
-          <indicatorWidget
-            v-if="widget.widget === 'indicator'"
-            :config="fixWidget(widget)"
-          />
-          <SwitchWidget
-            v-if="widget.widget === 'switch'"
-            :config="fixWidget(widget)"
-          />
-          <ButtonWidgetComponent
-            v-if="widget.widget === 'button'"
-            class="h-full"
-            :config="fixWidget(widget)"
-          />
-          <IotWidgetsVideoWidget
-            v-if="widget.widget === 'video'"
-            :config="fixWidget(widget)"
-          />
-          <IotWidgetsScadaComponent v-if="widget.widget === 'scada'" />
-        </div>
-      </template>
+    <div v-else class="w-full grid grid-cols-4 sm:grid-cols-12 auto-rows-auto gap-2">
+      <div
+        v-for="widget in array"
+
+        :key="widget.variable"
+        class="relative"
+        :class="
+          widget.widget === 'numberchart'
+            || widget.widget === 'multinumberchart'
+            ? 'col-span-4 sm:col-span-6 xl:col-span-4 row-span-3'
+            : widget.widget === 'gauge' || widget.widget === 'level'
+              ? 'col-span-4 sm:col-span-6  xl:col-span-4 row-span-2'
+              : widget.widget === 'button'
+                || widget.widget === 'value'
+                || widget.widget === 'indicator'
+                || widget.widget === 'switch'
+                ? 'col-span-4 sm:col-span-3 xl:col-span-2 row-span-1'
+                : widget.widget === 'video'
+                  ? 'col-span-4 sm:col-span-9 xl:col-start-3 xl:col-span-8'
+                  : widget.widget === 'scada'
+                    ? 'col-span-4 sm:col-span-12'
+                    : null
+        "
       >
-    </draggabble>
+        <AdminChart
+          v-if="widget.widget === 'numberchart'"
+          :config="fixWidget(widget)"
+        />
+        <MultiChart
+          v-if="widget.widget === 'multinumberchart'"
+          :config="fixWidget(widget)"
+          :widgets="widget.array"
+        />
+        <GaugeWidget
+          v-if="widget.widget === 'gauge'"
+          :config="fixWidget(widget)"
+        />
+        <LevelChart
+          v-if="widget.widget === 'level'"
+          :config="fixWidget(widget)"
+        />
+        <IotWidgetsValueWidget
+          v-if="widget.widget === 'value'"
+          :config="fixWidget(widget)"
+        />
+        <IndicatorWidget
+          v-if="widget.widget === 'indicator'"
+          :config="fixWidget(widget)"
+        />
+        <SwitchWidget
+          v-if="widget.widget === 'switch'"
+          :config="fixWidget(widget)"
+        />
+        <ButtonWidgetComponent
+          v-if="widget.widget === 'button'"
+          class="h-full"
+          :config="fixWidget(widget)"
+        />
+        <VideoWidget
+          v-if="widget.widget === 'video'"
+          :config="fixWidget(widget)"
+        />
+        <IotWidgetsScadaComponent v-if="widget.widget === 'scada'" />
+      </div>
+    </div>
   </div>
 </template>

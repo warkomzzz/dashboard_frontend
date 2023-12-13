@@ -4,25 +4,10 @@ import ButtonWidget from './ButtonWidget.vue'
 import eventBus from '~~/utils/eventBus'
 import CardContainer from '@/components/shared/CardContainer.vue'
 import IconComponent from '@/components/iot/IconComponent.vue'
+import type { WidgetElement } from '@/interfaces/device'
 
 interface Props {
-  config: {
-    selectedDevice: {
-      name: string
-      plantId: string
-      dId: string
-    }
-    variable: string
-    variableFullName: string
-    widget: string
-    icon: string
-    textButtonOne: string
-    textButtonTwo: string
-    fontColorOne: string
-    fontColorTwo: string
-    messageOne: string
-    messageTwo: string
-  }
+  config: WidgetElement
 }
 
 const props = defineProps<Props>()
@@ -76,24 +61,24 @@ switch (props.config.fontColorTwo) {
 }
 
 const topic = ref(
-  `${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`,
+  `${props.config.selectedDevice?.plantId}/${props.config.selectedDevice?.dId}/${props.config.variable}/sdata`,
 )
 watch(
   () => props.config,
   () => {
-    topic.value = `${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`
+    topic.value = `${props.config.selectedDevice?.plantId}/${props.config.selectedDevice?.dId}/${props.config.variable}/sdata`
   },
 )
 
 onMounted(async () => {
   eventBus.on(topic.value, procesAdminReceivedData)
-  await getState(props.config.selectedDevice.dId, props.config.variable)
+  await getState(props.config.selectedDevice?.dId ?? '', props.config.variable)
 })
 onUnmounted(() => {
   eventBus.off(topic.value)
 })
 
-const procesAdminReceivedData: Handler = (data: any) => {
+function procesAdminReceivedData(data: any) {
   send.value = data?.value
 }
 
@@ -111,14 +96,14 @@ async function getState(dId: string, variable: string) {
 
 function sendDataOne() {
   const toSend = {
-    topic: `${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/actdata`,
+    topic: `${props.config.selectedDevice?.plantId}/${props.config.selectedDevice?.dId}/${props.config.variable}/actdata`,
     payload: { value: props.config.messageOne },
   }
   eventBus.emit('mqtt-send', toSend)
 }
 function sendDataTwo() {
   const toSend = {
-    topic: `${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/actdata`,
+    topic: `${props.config.selectedDevice?.plantId}/${props.config.selectedDevice?.dId}/${props.config.variable}/actdata`,
     payload: { value: props.config.messageTwo },
   }
   eventBus.emit('mqtt-send', toSend)
@@ -137,9 +122,9 @@ function sendDataTwo() {
         :class="!user.userData.control ? 'justify-center' : 'justify-between'"
       >
         <IconComponent
-          :icon="props.config.icon"
+          :icon="props.config.icon ?? ''"
           size="40"
-          :color="send ? props.config.fontColorOne : '#67748E'"
+          :color="send && props.config.fontColorOne ? props.config.fontColorOne : '#67748E'"
         />
         <div v-if="user.userData.control" class="flex flex-col gap-2">
           <ButtonWidget

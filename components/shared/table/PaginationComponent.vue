@@ -6,11 +6,11 @@ import PageNumber from './PageNumber.vue'
 
 const props = withDefaults(
   defineProps<{
-    large: boolean
-    dark: boolean
-    defaultPage: number
-    bufferCount: number
-    pageCount: number
+    large?: boolean
+    dark?: boolean
+    defaultPage?: number
+    bufferCount?: number
+    pageCount?: number
   }>(),
   {
     large: false,
@@ -22,7 +22,7 @@ const props = withDefaults(
 )
 
 const emit = defineEmits({
-  onPageChange: (pageNumber: number) => PageNumber,
+  onPageChange: (numberPage: number) => numberPage,
 })
 
 const currentPage = ref(props.defaultPage)
@@ -43,13 +43,13 @@ const pages = computed(() => {
 })
 
 function nextPage(): void {
-  if (currentPage.value != props.pageCount)
+  if (currentPage.value !== props.pageCount)
     currentPage.value++
 }
 
 function previousPage(): void {
   // TODO: verify this condition
-  if (currentPage.value != 1)
+  if (currentPage.value !== 1)
     currentPage.value--
 }
 

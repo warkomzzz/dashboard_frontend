@@ -5,7 +5,7 @@ import {
 } from '@tanstack/vue-query'
 import Toastify from 'toastify-js'
 import { useAuth } from './useAuth'
-import type { Average, HistoryData } from '@/interfaces/data'
+import type { Average, HistoryData, TableData } from '@/interfaces/data'
 import { useDataStore } from '~/stores/datas'
 import 'toastify-js/src/toastify.css'
 
@@ -36,14 +36,7 @@ async function fetchHistory(startTime: Date, endTime: Date, dId: string, variabl
 
 function formatDataFetched(res: {
   average: Average[]
-  data: {
-    _id: any
-    dId: string
-    variableFullName: string
-    value: number
-    unit: string
-    time: string
-  }[]
+  data: TableData[]
 }) {
   try {
     const tableAverage: Average[] = res.average ?? []

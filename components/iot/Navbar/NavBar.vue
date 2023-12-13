@@ -2,9 +2,8 @@
 import { IconLogout, IconMenu2 } from '@tabler/icons-vue'
 import { useDevice } from '@/composables/useDevice'
 import { useHoursStore } from '@/stores/hours'
-import BaseButton from '@/components/shared/BaseButton.vue'
+import { BaseButton, SelectComponent } from '@/components/shared'
 import NotificationList from '@/components/shared/notification/NotificationList.vue'
-import SelectComponent from '~~/components/shared/SelectComponent.vue'
 import { HOURS } from '@/utils/constant'
 import MenuIcon from '@/components/assets/icons/MenuIcon.vue'
 import DialogComponent from '@/components/shared/DialogComponent.vue'
@@ -94,7 +93,7 @@ const toggle = inject<any>('toggle')
         <MenuIcon class="p-3" />
       </label>
       <h1
-        class="font-bold text-center hidden lg:inline-block flex-1 text-primary dark:text-whiteContent text-lg"
+        class="font-extrabold text-center hidden lg:inline-block flex-1 text-darkCard dark:text-whiteContent text-lg"
       >
         {{ deviceSelected?.client?.plants[0].name.toUpperCase() }}
       </h1>

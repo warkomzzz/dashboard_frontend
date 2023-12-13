@@ -1,17 +1,10 @@
 <script setup lang="ts">
 import { useAuth } from '@/composables/useAuth'
 import CardContainer from '@/components/shared/CardContainer.vue'
+import type { WidgetElement } from '@/interfaces/device'
 
 interface Props {
-  config: {
-    selectedDevice: {
-      dId: string
-    }
-    variableFullName: string
-    variable: string
-    maxValue: number
-    minValue: number
-  }
+  config: WidgetElement
 }
 
 const props = defineProps<Props>()
@@ -21,12 +14,12 @@ const { user } = useAuth()
 const value = ref<number>()
 
 const topic = ref(
-  `${user.value.userData.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`,
+  `${user.value.userData.plantId}/${props.config.selectedDevice?.dId}/${props.config.variable}/sdata`,
 )
 watch(
   () => props.config,
   () => {
-    topic.value = `${user.value.userData.plantId}/${props.config.selectedDevice.dId}/${props.config.variable}/sdata`
+    topic.value = `${user.value.userData.plantId}/${props.config.selectedDevice?.dId}/${props.config.variable}/sdata`
   },
 )
 

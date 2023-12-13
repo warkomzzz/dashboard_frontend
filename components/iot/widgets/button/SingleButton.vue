@@ -1,21 +1,10 @@
 <script setup lang="ts">
 import ButtonWidget from './ButtonWidget.vue'
 import IconComponent from '@/components/iot/IconComponent.vue'
+import type { WidgetElement } from '@/interfaces/device'
 
 interface Props {
-  config: {
-    SelectedDevice: {
-      name: string
-      dId: string
-      plantId: string
-    }
-    variableFullName: string
-    variable: string
-    widget: string
-    textButton: string
-    fontColor: string
-    icon: string
-  }
+  config: WidgetElement
 }
 
 const props = defineProps<Props>()

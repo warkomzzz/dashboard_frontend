@@ -7,36 +7,25 @@ import {
   TooltipComponent,
 } from 'echarts/components'
 import VChart from 'vue-echarts'
+import type { WidgetElement } from '~/interfaces/device'
+import type { DataChart } from '@/interfaces/data'
 
 const props = defineProps<Props>()
 
 use([CanvasRenderer, TitleComponent, TooltipComponent, LegendComponent])
-
-interface Data {
-  x: string
-  y: number
-}
 
 interface Chart {
   ncconfig: {
     variable: string
     variableFullName: string
     fontColor: string
-    yAxismin: string
-    yAxismax: string
     unit: string
   }
-  datas: Data[]
+  datas: DataChart[]
 }
 
 interface Props {
-  config: {
-    variable: string
-    fontColor: string
-    yAxismin: string
-    yAxismax: string
-    unit: string
-  }
+  config: WidgetElement
   charts: Chart[]
 }
 
@@ -137,7 +126,8 @@ const option = ref<echarts.EChartsOption>({
 watch(
   props,
   () => {
-    option.value.xAxis.data = props.charts[0].datas.map((data: any) => data.x)
+    if (option.value.xAxis)
+      option.value.xAxis.data = props.charts[0].datas.map((data: any) => data.x)
     props.charts.forEach((chart: any, index: number) => {
       option.value.series[index].data = chart.datas.map((data: any) => data.y)
     })

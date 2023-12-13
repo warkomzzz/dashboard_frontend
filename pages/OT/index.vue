@@ -67,38 +67,44 @@ watch(
 
 <template>
   <div class="min-h-[calc(100vh-140px)] h-auto pb-4">
-    <div class="flex gap-2 justify-end">
-      <BaseButton
-        class="mr-4 my-4 py-1 px-3 flex items-center"
-        @click="$router.push('/OT/registrar')"
-      >
-        <template #name>
-          <IconPlus class="w-6 h-6" />
-          <span class="ml-2">Nueva Orden</span>
-        </template>
-      </BaseButton>
+    <div v-if="isLoading" class="flex justify-center items-center w-full h-[300px]">
+      <SharedLoaderComponent />
     </div>
-    <CardContainer class="m-2" title="Lista de Ordenes">
-      <template #main>
-        <TableComponent
-          :columns="headers"
-          :data="workOrderArray ?? []"
-          :keys="keys"
+    <div v-else>
+      <div class="flex gap-2 justify-end">
+        <BaseButton
+          class="mr-4 my-4 py-1 px-3 flex items-center"
+          @click="$router.push('/OT/registrar')"
         >
-          <template #th>
-            <th>Acción</th>
+          <template #name>
+            <IconPlus class="w-6 h-6" />
+            <span class="ml-2">Nueva Orden</span>
           </template>
-          <template #td="{ data }">
-            <td>
-              <BaseButton @click="router.push(`/OT/${data._id}`)">
-                <template #name>
-                  Editar
-                </template>
-              </BaseButton>
-            </td>
-          </template>
-        </TableComponent>
-      </template>
-    </CardContainer>
+        </BaseButton>
+      </div>
+      <CardContainer class="m-2" title="Lista de Ordenes">
+        <template #main>
+          <TableComponent
+            :columns="headers"
+            :data="workOrderArray ?? []"
+            :keys="keys"
+            :pagination="true"
+          >
+            <template #th>
+              <th>Acción</th>
+            </template>
+            <template #td="{ data }">
+              <td>
+                <BaseButton @click="router.push(`/OT/${data._id}`)">
+                  <template #name>
+                    Editar
+                  </template>
+                </BaseButton>
+              </td>
+            </template>
+          </TableComponent>
+        </template>
+      </CardContainer>
+    </div>
   </div>
 </template>

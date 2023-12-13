@@ -104,13 +104,12 @@ async function login() {
       <template #main>
         <a class="w-full px-4 py-12" href="https://ingelsa-chile.cl">
           <img
-            src="https://res.cloudinary.com/dwnzoup02/image/upload/f_auto,q_auto/v1/assets_project/logo_ingelsa.webp"
+            src="@/static/img/logo_ingelsa.svg"
             loading="eager"
             class="w-full h-full object-contain"
             alt="Plataforma Digital | Ingelsa Chile"
             title="Plataforma Digital | Ingelsa Chile"
           >
-          <AssetsImgIngelsaLogoLogin class="max-w-[300px] max-h-[300px]" />
         </a>
         <form @submit="login()" @submit.prevent>
           <div

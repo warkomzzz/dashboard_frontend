@@ -20,7 +20,7 @@ useHead({
 })
 
 const { user } = useAuth()
-const menuHome = ref(MENUS)
+const menuHome = shallowRef(MENUS)
 
 function ValidateDemo(item: string) {
   if (user.value.userData._id === '64905f6e4886ea889deeab15') {

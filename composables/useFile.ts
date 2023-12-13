@@ -97,23 +97,23 @@ export function useFile() {
   const store = useFileStore()
   const { manuals, documents, certifications, plans, respaldos } = storeToRefs(store)
 
-  const { data: manualFetched } = useQuery(['manuals'], () => getManual(), {
+  const { data: manualFetched, isLoading: manualLoading } = useQuery(['manuals'], () => getManual(), {
     staleTime: 1000 * 60 * 5,
   })
 
-  const { data: documentFetched } = useQuery(['documents'], () => getDocument(), {
+  const { data: documentFetched, isLoading: documentLoading } = useQuery(['documents'], () => getDocument(), {
     staleTime: 1000 * 60 * 5,
   })
 
-  const { data: planFetched } = useQuery(['plans'], () => getPlan(), {
+  const { data: planFetched, isLoading: planLoading } = useQuery(['plans'], () => getPlan(), {
     staleTime: 1000 * 60 * 5,
   })
 
-  const { data: certificationFetched } = useQuery(['certifications'], () => getCertification(), {
+  const { data: certificationFetched, isLoading: certificationLoading } = useQuery(['certifications'], () => getCertification(), {
     staleTime: 1000 * 60 * 5,
   })
 
-  const { data: respaldoFetched } = useQuery(['respaldos'], () => getRespaldo(), {
+  const { data: respaldoFetched, isLoading: respaldoLoading } = useQuery(['respaldos'], () => getRespaldo(), {
     staleTime: 1000 * 60 * 5,
   })
 
@@ -164,9 +164,14 @@ export function useFile() {
     fileDownloadMutation,
     fileDownloadSupervisorMutation,
     manuals,
+    manualLoading,
     documents,
+    documentLoading,
     certifications,
+    certificationLoading,
     plans,
+    planLoading,
     respaldos,
+    respaldoLoading,
   }
 }

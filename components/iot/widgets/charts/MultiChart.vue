@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { ArrayElement, WidgetElement } from '@/interfaces/device'
+import type { DataChart } from '@/interfaces/data'
 import CardContainer from '@/components/shared/CardContainer.vue'
 import eventBus from '@/utils/eventBus'
 import MultiLineChart from '@/components/iot/Chart/MultiLineChart.vue'
@@ -17,33 +19,14 @@ interface Charts {
     variable: string
     variableFullName: string
     fontColor: string
-    yAxismin: string
-    yAxismax: string
     unit: string
   }
   datas: Data[]
 }
-interface Config {
-  selectedDevice: {
-    dId: string
-    name: string
-    plantId: string
-  }
-  variable: string
-  variableFullName: string
-  icon: string
-  font: string
-  fontColor: string
-  unit: string
-  decimalPlaces: number
-  yAxismin: string
-  yAxismax: string
-  demo: boolean
-}
 
 interface Props {
-  config: Config
-  widgets: Config[]
+  config: WidgetElement
+  widgets: ArrayElement[] | undefined
 }
 
 const props = defineProps<Props>()
@@ -54,12 +37,12 @@ const isMounted = ref(true)
 const nowTime = ref(Date.now())
 const time = ref(Date.now())
 const topic = ref(
-  `${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/multi/sdata`,
+  `${props.config.selectedDevice?.plantId}/${props.config.selectedDevice?.dId}/multi/sdata`,
 )
 watch(
   () => props.config,
   () => {
-    topic.value = `${props.config.selectedDevice.plantId}/${props.config.selectedDevice.dId}/multi/sdata`
+    topic.value = `${props.config.selectedDevice?.plantId}/${props.config.selectedDevice?.dId}/multi/sdata`
   },
 )
 const charts = ref<Charts[]>([])
@@ -67,14 +50,14 @@ const Totalizator = ref()
 
 onMounted(async () => {
   eventBus.on(topic.value, procesAdminReceivedData)
-  props.widgets.forEach(async (_w, i) => {
+  props.widgets?.forEach(async (_w, i) => {
     await getUserData(
-      props.config.selectedDevice.dId,
-      props.widgets[i].variable,
+      props.config.selectedDevice?.dId ?? '',
+      props.widgets?.[i].variable ?? '',
       hour.value,
     )
   })
-  await getUserData(props.config.selectedDevice.dId, 'multi', hour.value)
+  await getUserData(props.config.selectedDevice?.dId ?? '', 'multi', hour.value)
   getNow()
 })
 onUnmounted(() => {
@@ -82,25 +65,23 @@ onUnmounted(() => {
 })
 
 watch(hour, () => {
-  props.widgets.forEach(async (w, i) => {
+  props.widgets?.forEach(async (w, i) => {
     await getUserData(
-      props.config.selectedDevice.dId,
-      props.widgets[i].variable,
+      props.config.selectedDevice?.dId ?? '',
+      props.widgets?.[i].variable ?? '',
       hour.value,
     )
   })
   DATA_LENGTH.value = hour.value * 2
-  getUserData(props.config.selectedDevice.dId, 'multi', hour.value)
+  getUserData(props.config.selectedDevice?.dId ?? '', 'multi', hour.value)
 })
 
-props.widgets.forEach((w) => {
+props.widgets?.forEach((w) => {
   charts.value.push({
     ncconfig: {
       variable: w.variable,
       variableFullName: w.variableFullName,
       fontColor: w.fontColor,
-      yAxismin: w.yAxismin,
-      yAxismax: w.yAxismax,
       unit: w.unit,
     },
     datas: [],
@@ -111,10 +92,8 @@ charts.value.push({
   ncconfig: {
     variable: 'multi',
     variableFullName: props.config.variableFullName,
-    fontColor: props.config.fontColor,
-    yAxismin: props.config.yAxismin,
-    yAxismax: props.config.yAxismax,
-    unit: props.config.unit,
+    fontColor: props.config.fontColor ?? '',
+    unit: props.config.unit ?? '',
   },
   datas: [],
 })
@@ -153,19 +132,17 @@ async function getUserData(dId: string, variable: string, chartTimeAgo: number) 
         chart.datas = aux
     })
   }
-  catch (error) {
-    console.log('reconectando')
-  }
+  catch (error) {}
 }
 
-function procesAdminReceivedData(data: any[]) {
+function procesAdminReceivedData(data: any) {
   if (data.length === 0)
     return
   time.value = Date.now()
   setTimeout(() => {
     if (data) {
-      data.forEach((d) => {
-        const aux = []
+      data.forEach((d: { time: string | number | Date, value: number, variable: string, totalizator: any }) => {
+        const aux: DataChart[] = []
         aux.push({
           x: new Intl.DateTimeFormat('es-CL', {
             timeStyle: 'short',
@@ -213,9 +190,9 @@ function getNow() {
       <div class="flex w-full justify-between px-2 py-2 items-center">
         <div class="flex items-center">
           <IconComponent
-            :icon="props.config.icon"
+            :icon="props.config.icon ?? ''"
             size="32"
-            :color="props.config.fontColor"
+            :color="props.config.fontColor ?? ''"
           />
           <span
             class="text-primary dark:text-slate-300 text-sm"

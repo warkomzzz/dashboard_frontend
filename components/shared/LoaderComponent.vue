@@ -1,0 +1,50 @@
+<script setup lang="ts">
+interface Props {
+  color?: string
+}
+
+const props = defineProps<Props>()
+const loader = ref<HTMLElement>()
+
+onMounted(() => {
+  loader.value?.style.setProperty('--uib-color', props.color || '#016787')
+})
+</script>
+
+<template>
+  <div ref="loader" class="loader" />
+</template>
+
+<style scoped>
+.loader {
+    --uib-size: 40px;
+    --uib-color: #016787;
+    --uib-speed: .9s;
+    --uib-stroke: 5px;
+    --mask-size: calc(var(--uib-size) / 2 - var(--uib-stroke));
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    height: var(--uib-size);
+    width: var(--uib-size);
+    -webkit-mask: radial-gradient(
+      circle var(--mask-size),
+      transparent 99%,
+      #000 100%
+    );
+    mask: radial-gradient(circle var(--mask-size), transparent 99%, #000 100%);
+    background-image: conic-gradient(transparent 25%, var(--uib-color));
+    animation: spin calc(var(--uib-speed)) linear infinite;
+    border-radius: 50%;
+  }
+
+  @keyframes spin {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+</style>
