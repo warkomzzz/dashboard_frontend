@@ -19,6 +19,13 @@ const DEMOS = [
     img: '/f_auto,q_auto/v1/assets_project/e9onnnwo3ugv8miiysdh',
     description: 'Prototipo de control de variables de proceso en un barco',
   },
+  {
+    name: 'Demo ERP',
+    plantId: 'e2cdc665-3255-4e13-8f69-56d188458a8d',
+    img: '/f_auto,q_auto/v1/assets_project/img_home_ingelsa/poylnlm4r5fexbucjkij',
+    description: 'Prototipo de ERP para la gestión de activos',
+    route: '/gestion-activos',
+  },
 ]
 
 const { user } = useAuth()
@@ -56,12 +63,12 @@ async function switchPlant(plantId: string) {
       </BaseButton>
     </div>
     <section
-      class="grid md:grid-cols-2 grid-rows-2 px-4 md:grid-rows-none gap-6 max-w-sm md:max-w-4xl mx-auto py-4"
+      class="grid md:grid-cols-2 lg:grid-cols-3 grid-rows-2 px-4 md:grid-rows-none gap-6 max-w-sm md:max-w-6xl mx-auto py-4"
     >
       <div v-for="(demo, index) in DEMOS" :key="demo.plantId" class="group flex">
         <div
           class="p-0 gap-2 transition group-hover:scale-95 cursor-pointer max-h-[500px] bg-white dark:bg-darkCard rounded-xl shadow-xl flex flex-col"
-          @click="switchPlant(demo.plantId)"
+          @click="demo.name === 'Demo ERP' ? $router.push(demo.route!) : switchPlant(demo.plantId)"
         >
           <img
             :src="`https://res.cloudinary.com/dwnzoup02/image/upload/${demo.img}`"
@@ -71,7 +78,7 @@ async function switchPlant(plantId: string) {
             height="366"
             width="488"
           >
-          <article class="p-4">
+          <article class="p-4 min-h-[100px]">
             <span class="font-bold text-lg text-primary dark:text-whiteContent">{{
               demo.name
             }}</span>

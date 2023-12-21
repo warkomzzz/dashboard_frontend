@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { IconClipboardText, IconHome, IconLayoutKanban, IconPlus, IconSubtask } from '@tabler/icons-vue'
+import { IconClipboardText, IconHome, IconLayoutKanban, IconPlus, IconReportAnalytics, IconSubtask } from '@tabler/icons-vue'
 import DashboardProvider from '~/components/iot/provider/Provider.vue'
 import NavbarComponent from '~~/components/management/NavbarComponent.vue'
 import SideNavigation from '~/components/iot/Sidebar/SideBar.vue'
@@ -7,8 +7,13 @@ import SideNavigation from '~/components/iot/Sidebar/SideBar.vue'
 const ROUTES = [
   {
     title: 'Inicio',
-    to: '/',
+    to: '/demos',
     icon: IconHome,
+  },
+  {
+    title: 'Activos',
+    to: '/gestion-activos',
+    icon: IconReportAnalytics,
   },
   {
     title: 'Ordenes de Trabajo',

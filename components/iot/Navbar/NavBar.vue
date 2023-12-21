@@ -95,7 +95,7 @@ const toggle = inject<any>('toggle')
       <h1
         class="font-extrabold text-center hidden lg:inline-block flex-1 text-darkCard dark:text-whiteContent text-lg"
       >
-        {{ deviceSelected?.client?.plants[0].name.toUpperCase() }}
+        {{ deviceSelected?.name.toUpperCase() }}
       </h1>
       <nav
         class="absolute top-0 left-0 right-0 z-40 min-h-screen py-24 hidden flex-col items-center peer-checked:flex peer-checked:overflow-y-hidden lg:flex lg:flex-row gap-2 lg:static lg:bg-inherit lg:py-0 lg:min-h-0 bg-slate-800/50 backdrop-blur-lg lg:backdrop-blur-0"
@@ -103,7 +103,7 @@ const toggle = inject<any>('toggle')
         <h1
           class="font-bold text-center lg:hidden inline-block text-whiteContent/70 text-lg"
         >
-          {{ deviceSelected?.client?.plants[0].name.toUpperCase() }}
+          {{ deviceSelected?.name.toUpperCase() }}
         </h1>
         <SelectComponent
           v-if=" screens && screens.length > 1 && $route.fullPath === '/iot'"

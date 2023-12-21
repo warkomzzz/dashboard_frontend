@@ -1,6 +1,5 @@
 <script lang="ts" setup>
 import {
-  IconArrowBack,
   IconMinus,
   IconPlus,
   IconTrash,
@@ -15,6 +14,7 @@ import { useClient } from '@/composables/useClient'
 import { useAssets } from '@/composables/useAssets'
 
 definePageMeta({
+  layout: 'layout-manage',
   middleware: ['authentication', 'erp'],
 })
 
@@ -90,27 +90,15 @@ function deleteAsset() {
         </BaseButton>
       </template>
     </DialogComponent>
-    <div class="flex gap-2">
+    <div class="flex gap-2 justify-end mt-10">
       <BaseButton
-        class="ml-4 my-4 py-1 px-3 flex items-center"
-        @click="$router.back()"
+        class="py-1 px-3 mr-4"
+        @click="$router.push('/gestion-activos/registrar')"
       >
         <template #name>
-          <IconArrowBack class="w-6 h-6" />
-          <span class="ml-2">Volver</span>
+          <span>Agregar activo</span>
         </template>
       </BaseButton>
-
-      <div class="flex items-center gap-2 ml-auto mr-4">
-        <BaseButton
-          class="py-1 px-3"
-          @click="$router.push('/gestion-activos/registrar')"
-        >
-          <template #name>
-            <span>Agregar activo</span>
-          </template>
-        </BaseButton>
-      </div>
     </div>
     <CardContainer class="py-3 px-4 m-4" title="Activos">
       <template #main>
