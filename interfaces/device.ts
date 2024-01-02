@@ -86,6 +86,8 @@ export interface ArrayElement {
   variableSendFreq: string
   yAxismin: number | string
   yAxismax: number | string
+  x: number
+  y: number
   width: string
   multi: boolean
 }
@@ -131,6 +133,8 @@ export interface WidgetElement {
   textControlOne?: string
   fontColorEnable?: FontColor
   fontColorDisable?: FontColor
+  x?: number
+  y?: number
 }
 
 export interface Screen {
