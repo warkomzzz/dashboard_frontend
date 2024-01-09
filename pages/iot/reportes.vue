@@ -16,13 +16,13 @@ definePageMeta({
 
 const { deviceSelected } = useDevice()
 const pending = ref(false)
-const date = ref<string[]>(['', ''])
+const dateRangeReport = ref<string[]>(['', ''])
 const variable = ref<string>()
 
 function disabledDate(time: Date) {
   return time.getTime() < new Date().getTime() - 3600 * 1000 * 24 * 31
 }
-const array = ref<WidgetElement[]>()
+const cloneTemplateDevice = ref<WidgetElement[]>()
 watch(
   () => deviceSelected.value,
   () => {
@@ -34,7 +34,7 @@ watch(
       }
     })
 
-    array.value = screens?.flatMap((screen: Screen) => {
+    cloneTemplateDevice.value = screens?.flatMap((screen: Screen) => {
       return screen.widgets.filter(
         (w: WidgetElement) =>
           w.widget !== 'indicator' && w.variableType !== 'output',
@@ -47,12 +47,12 @@ watch(
 const { fetchHistory, data } = useData()
 async function fetchHistoryData() {
   try {
-    if (!variable.value || !date.value[0] || !date.value[1])
+    if (!variable.value || !dateRangeReport.value[0] || !dateRangeReport.value[1])
       return
     pending.value = true
     await fetchHistory.mutateAsync({
-      startTime: new Date(date.value[0]),
-      endTime: new Date(date.value[1]),
+      startTime: new Date(dateRangeReport.value[0]),
+      endTime: new Date(dateRangeReport.value[1]),
       dId: deviceSelected.value!.dId,
       variable: variable.value,
     })
@@ -63,7 +63,7 @@ async function fetchHistoryData() {
   }
 }
 
-const configs = computed(() => {
+const configChart = computed(() => {
   return {
     unit: data.value?.tableData[0]?.unit,
     variableFullName: data.value?.tableData[0]?.variableFullName,
@@ -72,9 +72,19 @@ const configs = computed(() => {
   }
 })
 
-const COLUMNS = ['ID', 'Nombre de variable', 'Valor', 'Unidad', 'Fecha']
+const COLUMNS = ref<string[]>([])
+const KEYS = ref<string[]>([])
 
-const KEYS = ['dId', 'variableFullName', 'value', 'unit', 'time']
+watch(() => configChart.value, () => {
+  if (configChart.value.variableFullName?.includes('CAUDAL')) {
+    COLUMNS.value = ['ID', 'Nombre de variable', 'Valor', 'Unidad', 'Totalizador', 'Fecha']
+    KEYS.value = ['dId', 'variableFullName', 'value', 'unit', 'totalizator', 'time']
+  }
+  else {
+    COLUMNS.value = ['ID', 'Nombre de variable', 'Valor', 'Unidad', 'Fecha']
+    KEYS.value = ['dId', 'variableFullName', 'value', 'unit', 'time']
+  }
+})
 </script>
 
 <template>
@@ -89,7 +99,7 @@ const KEYS = ['dId', 'variableFullName', 'value', 'unit', 'time']
       <div class="flex flex-wrap justify-between items-center gap-2">
         <SelectComponent
           v-model="variable"
-          :options="array ?? []"
+          :options="cloneTemplateDevice ?? []"
           prop="variable"
           name="variableFullName"
           placeholder="Variable"
@@ -99,7 +109,7 @@ const KEYS = ['dId', 'variableFullName', 'value', 'unit', 'time']
         />
         <div class="flex flex-col w-full md:w-auto md:flex-row gap-2">
           <flat-pickr
-            v-model="date[0]"
+            v-model="dateRangeReport[0]"
             class="text-primary dark:text-white text-sm bg-white dark:bg-gray-700 shadow-md border-none rounded-md p-2 h-auto w-full md:w-[200px] text-center"
             :config="{
               disable: [disabledDate],
@@ -114,7 +124,7 @@ const KEYS = ['dId', 'variableFullName', 'value', 'unit', 'time']
             @on-change="fetchHistoryData()"
           />
           <flat-pickr
-            v-model="date[1]"
+            v-model="dateRangeReport[1]"
             class="text-primary dark:text-white text-sm bg-white dark:bg-gray-700 shadow-md border-none rounded-md p-2 h-auto w-full md:w-[200px] text-center"
             :config="{
               disable: [disabledDate],
@@ -142,7 +152,7 @@ const KEYS = ['dId', 'variableFullName', 'value', 'unit', 'time']
       </div>
       <CardContainer class="mt-4 h-[500px]" title="Datos historicos">
         <template #main>
-          <LineChart :config="configs" :datas=" data ? data.datas : []" class="h-[450px]" />
+          <LineChart :config="configChart" :datas=" data ? data.datas : []" class="h-[450px]" />
         </template>
       </CardContainer>
       <TableComponent

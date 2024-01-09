@@ -50,26 +50,28 @@ function downloadFile(data: TableData[], average: Average[]) {
       throw new Error('No hay datos para descargar')
 
     const newTableData = data.map((obj: TableData) => {
-      const { _id, dId, variableFullName, value, unit, time, ...rest } = obj
+      const { _id, dId, variableFullName, value, unit, time, totalizator, ...rest } = obj
       return {
         Id: _id,
         Id_de_Dispositivo: dId,
         Variable: variableFullName,
         Valor: value,
         Unidad: unit,
+        Totalizador: totalizator,
         Fecha: time,
         ...rest,
       }
     })
 
     const newTableAverage = average.map((obj: Average) => {
-      const { _id, dId, variableFullName, value, unit, time, ...rest } = obj
+      const { _id, dId, variableFullName, value, unit, time, totalizator, ...rest } = obj
       return {
         Id: _id,
         Id_de_Dispositivo: dId,
         Variable: variableFullName,
         Valor: value,
         Unidad: unit,
+        Totalizator: totalizator,
         Fecha: time,
         ...rest,
       }
