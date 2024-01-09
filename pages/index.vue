@@ -60,7 +60,6 @@ onMounted(() => {
           </div>
         </template>
       </CardContainer>
-      <IotWidgetsScadaComponent />
     </section>
     <div />
   </main>

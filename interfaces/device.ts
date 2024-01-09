@@ -46,32 +46,11 @@ export enum Unit {
   UnitLS = 'l/s',
 }
 
-export enum VariableType {
-  Input = 'input',
-  Output = 'output',
-}
+export type VariableType = 'input' | 'output'
 
-export enum WidgetEnum {
-  Button = 'button',
-  Gauge = 'gauge',
-  Indicator = 'indicator',
-  Level = 'level',
-  Multinumberchart = 'multinumberchart',
-  Numberchart = 'numberchart',
-  Switch = 'switch',
-  Value = 'value',
-  Video = 'video',
-  SingleButton = 'singleButton',
-  Slider = 'slider',
-  ValueIndicator = 'valueIndicator',
-  ControlPanel = 'ControlPanel',
-  Scada = 'scada',
-}
+export type WidgetEnum = 'button' | 'gauge' | 'indicator' | 'level' | 'multinumberchart' | 'numberchart' | 'switch' | 'value' | 'video' | 'singleButton' | 'slider' | 'valueIndicator' | 'ControlPanel' | 'scada' | 'heatmap'
 
-export enum ScreenType {
-  Column = 'column',
-  Default = 'default',
-}
+export type ScreenType = 'column' | 'default'
 
 export interface ArrayElement {
   variableFullName: string
@@ -86,16 +65,8 @@ export interface ArrayElement {
   variableSendFreq: string
   yAxismin: number | string
   yAxismax: number | string
-  x: number
-  y: number
   width: string
   multi: boolean
-}
-
-export interface SelectedDevice {
-  name: string
-  dId: string
-  plantId: string
 }
 
 export interface WidgetElement {
@@ -103,9 +74,10 @@ export interface WidgetElement {
   demo?: boolean
   _id?: string
   variableFullName: string
-  variable: string
-  variableType?: VariableType
+  variable?: string
   variableSendFreq?: number
+  variableType: VariableType
+  selectedDevice?: SelectedDevice
   unit?: Unit
   widget?: WidgetEnum
   icon?: Icon
@@ -113,11 +85,7 @@ export interface WidgetElement {
   yAxismax?: number | string
   font?: Font
   fontColor?: FontColor
-  selectedDevice?: SelectedDevice
-  decimalPlaces?: number
   type?: ArrayType
-  chartTimeAgo?: number
-  width?: string
   array?: ArrayElement[]
   messageOne?: string
   messageTwo?: string
@@ -133,10 +101,12 @@ export interface WidgetElement {
   textControlOne?: string
   fontColorEnable?: FontColor
   fontColorDisable?: FontColor
-  x?: number
-  y?: number
 }
 
+export interface SelectedDevice {
+  plantId: string
+  dId: string
+}
 export interface Screen {
   _id?: string
   name: string

@@ -8,6 +8,7 @@ export interface Average {
   variableFullName: string
   value: number
   unit: string
+  totalizator?: number
   time: string
 }
 
@@ -25,6 +26,7 @@ export interface TableData {
   value: number
   unit: string
   variable: string
+  totalizator?: number
   time: string
 }
 
