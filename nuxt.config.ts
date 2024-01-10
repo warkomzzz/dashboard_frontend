@@ -64,7 +64,7 @@ export default defineNuxtConfig({
     '@element-plus/nuxt',
     '@nuxt/image',
     '@pinia/nuxt',
-    '@nuxtjs/tailwindcss',
+    '@nuxt/ui',
   ],
 
   image: {
