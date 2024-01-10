@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import type { Auth } from '@/interfaces/auth'
 
 export const useAuthStore = defineStore('Auth', () => {
-  const authDefault: any = {
+  const authDefault: Auth = {
     token: '',
     userData: {
       role: '',
