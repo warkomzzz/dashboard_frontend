@@ -85,7 +85,7 @@ function submitForm() {
       title="Editar Información"
     >
       <template #main>
-        <el-form
+        <form
           label-width="120px"
           label-position="top"
           class="grid grid-cols-none grid-flow-row lg:grid-cols-2 gap-4"
@@ -129,16 +129,17 @@ function submitForm() {
             :required="false"
             form-type="input"
           />
-        </el-form>
+          </elform>
 
-        <BaseButton
-          class="max-w-md mx-auto mt-6"
-          @click="submitForm()"
-        >
-          <template #name>
-            Editar Usuario
-          </template>
-        </BaseButton>
+          <BaseButton
+            class="max-w-md mx-auto mt-6"
+            @click="submitForm()"
+          >
+            <template #name>
+              Editar Usuario
+            </template>
+          </BaseButton>
+        </form>
       </template>
     </CardContainer>
     <div />

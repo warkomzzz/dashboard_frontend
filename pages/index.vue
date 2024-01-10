@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import 'element-plus/theme-chalk/dark/css-vars.css'
 import CardContainer from '@/components/shared/CardContainer.vue'
 import { MENUS } from '~~/utils/constant'
 import { useAuth } from '@/composables/useAuth'

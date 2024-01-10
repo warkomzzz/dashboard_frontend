@@ -1,9 +1,4 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
-import { NodeGlobalsPolyfillPlugin } from '@esbuild-plugins/node-globals-polyfill'
-
-import nodePolyfills from 'rollup-plugin-polyfill-node'
-
-// https://nuxt.com/docs/api/configuration/nuxt-config
 
 export default defineNuxtConfig({
   ssr: false,
@@ -61,7 +56,6 @@ export default defineNuxtConfig({
 
   modules: [
     '@vueuse/nuxt',
-    '@element-plus/nuxt',
     '@nuxt/image',
     '@pinia/nuxt',
     '@nuxt/ui',
@@ -78,47 +72,14 @@ export default defineNuxtConfig({
     '@/plugins/toastify.ts',
   ],
 
-  robots: {
-    UserAgent: '*',
-    Disallow: '',
-    Sitemap: 'https://i3.ingelsa-chile.cl/sitemap.xml',
-  },
-
-  vite: {
-    resolve: {
-      alias: {
-        util: 'util/',
-        url: 'url/',
-      },
-    },
-    optimizeDeps: {
-      esbuildOptions: {
-        define: {
-          global: 'globalThis',
-        },
-        plugins: [
-          NodeGlobalsPolyfillPlugin({
-            buffer: true,
-            process: true,
-          }),
-        ],
-      },
-    },
-    build: {
-      rollupOptions: {
-        plugins: [nodePolyfills()],
-      },
-    },
-  },
-
   runtimeConfig: {
     public: {
-      BASE_URL_API: process.env.BASE_URL_API,
-      BASE_URL: process.env.BASE_URL,
-      URL_STREAM: process.env.URL_STREAM,
-      MQTT_PREFIX: process.env.MQTT_PREFIX,
-      MQTT_PORT: process.env.MQTT_PORT,
-      MQTT_HOST: process.env.MQTT_HOST,
+      BASE_URL_API: '',
+      BASE_URL: '',
+      URL_STREAM: '',
+      MQTT_PREFIX: '',
+      MQTT_PORT: '',
+      MQTT_HOST: '',
     },
   },
 })
