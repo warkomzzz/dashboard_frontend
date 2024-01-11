@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import { IconLock } from '@tabler/icons-vue'
 import { useRouter } from 'vue-router'
-import { BaseButton, CardContainer, InputComponent } from '@/components/shared'
+import type { FormError } from '@nuxt/ui/dist/runtime/types'
 import config from '@/utils/config'
 import type { Auth } from '@/interfaces/auth'
 
-const { $toast } = useNuxtApp()
+const toast = useToast()
 const route = useRoute()
 const router = useRouter()
 definePageMeta({
@@ -28,21 +27,23 @@ useHead({
   ],
 })
 
-const credential = reactive({
+interface Credential {
+  username: string
+  password: string
+}
+
+const stateCredentials = reactive<Credential>({
   username: '',
   password: '',
 })
 
+const showPassword = ref(false)
+
 watch(
-  () => credential.username,
+  () => stateCredentials.username,
   (value) => {
-    credential.username = value.trim()
-  },
-)
-watch(
-  () => credential.password,
-  (value) => {
-    credential.password = value.trim()
+    if (value)
+      stateCredentials.username = value.trim()
   },
 )
 async function login() {
@@ -50,8 +51,8 @@ async function login() {
     const res = await $fetch<Auth>(`${config.BASE_URL_API}/auth/login`, {
       method: 'POST',
       body: {
-        username: credential.username.toLowerCase(),
-        password: credential.password,
+        username: stateCredentials.username.toLowerCase(),
+        password: stateCredentials.password,
       },
     })
     const authData = {
@@ -59,20 +60,12 @@ async function login() {
       userData: res.userData,
     }
     window.localStorage.setItem('auth', JSON.stringify(authData))
-    $toast({
-      text: `Autenticación exitosa | Bienvenido ${res.userData.name}`,
-      stopOnFocus: true,
-      duration: 3000,
-      gravity: 'top',
-      position: 'center',
-      close: true,
-      style: {
-        color: '#fff',
-        borderRadius: '10px',
-        background: 'linear-gradient(to right, #00b09b, #96c93d)',
-        textAlign: 'center',
-        width: '100%',
-      },
+    toast.add({
+      title: 'Inicio de sesión',
+      description: `Inicio de sesión exitoso - Bienvenido ${res.userData.name}`,
+      color: 'green',
+      timeout: 5000,
+      icon: 'heroicons-solid:check-circle',
     })
 
     if (res.userData._id === '64905f6e4886ea889deeab15')
@@ -80,28 +73,47 @@ async function login() {
     else router.push('/')
   }
   catch (error: any) {
-    $toast({
-      text: `Error al iniciar sesión | Credenciales incorrectas`,
-      duration: 3000,
-      gravity: 'top',
-      position: 'center',
-      close: true,
-      style: {
-        color: '#fff',
-        borderRadius: '10px',
-        background: 'linear-gradient(to right, #ff416c, #ff4b2b)',
-      },
+    toast.add({
+      title: 'Inicio de sesión',
+      description: 'Credenciales incorrectas',
+      color: 'red',
+      timeout: 5000,
+      icon: 'heroicons-solid:exclamation-circle',
     })
   }
+}
+
+// Only in this page is light mode
+const colorMode = useColorMode()
+colorMode.preference = 'light'
+
+function validate(state: Credential): FormError[] {
+  const errors: FormError[] = []
+  if (!state.username) {
+    errors.push({
+      path: 'username',
+      message: 'El usuario es requerido',
+    })
+  }
+  if (!state.password) {
+    errors.push({
+      path: 'password',
+      message: 'La contraseña es requerida',
+    })
+  }
+  return errors
 }
 </script>
 
 <template>
   <div class="flex justify-center items-center h-screen mt-2">
-    <CardContainer
-      class="px-6 mx-auto xl:w-1/4 lg:w-1/3 md:w-2/4 sm:w-[80%] w-[90%] max-w-[400px]"
+    <UCard
+      class="px-6 mx-auto xl:w-1/4 lg:w-1/3 md:w-2/4 sm:w-[80%] w-[90%] max-w-[400px] bg-white"
+      :ui="{
+        background: 'bg-white',
+      }"
     >
-      <template #main>
+      <template #header>
         <a class="w-full px-4 py-12" href="https://ingelsa-chile.cl">
           <img
             src="@/static/img/logo_ingelsa.svg"
@@ -111,40 +123,35 @@ async function login() {
             title="Plataforma Digital | Ingelsa Chile"
           >
         </a>
-        <form @submit="login()" @submit.prevent>
-          <div
-            class="flex flex-col justify-center items-center gap-4 px-4 py-6"
-          >
-            <InputComponent
-              id="username"
-              v-model="credential.username"
-              class="w-full"
-              placeholder="Nombre de usuario"
-              type="text"
-              form-type="input"
-              required
-            />
-            <InputComponent
-              id="password"
-              v-model="credential.password"
-              type="password"
-              class="w-full"
-              placeholder="Contraseña"
-              show-password
-              form-type="input"
-              required
-            />
-            <BaseButton class="w-full py-3" type="submit">
-              <template #name>
-                <div class="flex items-center justify-center">
-                  <IconLock class="w-5 h-5" />
-                  <span class="ml-2 text-xs text-center">Iniciar Sesión</span>
-                </div>
-              </template>
-            </BaseButton>
-          </div>
-        </form>
       </template>
-    </CardContainer>
+      <UForm :validate="validate" :state="stateCredentials" @submit="login">
+        <UFormGroup name="username" label="Nombre de usuario" class="mb-4" required>
+          <UInput
+            v-model="stateCredentials.username"
+            placeholder="Ingrese su usuario"
+            icon="i-heroicons-user-circle-20-solid"
+            type="text"
+            required
+          />
+        </UFormGroup>
+        <UFormGroup name="password" label="Contraseña" required>
+          <div class="flex">
+            <UInput
+              v-model="stateCredentials.password"
+              placeholder="Ingrese contraseña"
+              icon="i-heroicons-lock-closed-20-solid"
+              class="flex-1"
+              :type="showPassword ? 'text' : 'password'"
+              required
+            />
+            <UButton color="gray" type="button" :icon="showPassword ? 'heroicons-solid:eye-off' : 'heroicons-solid:eye'" @click="showPassword = !showPassword" />
+          </div>
+        </UFormGroup>
+
+        <UButton color="gray" icon="fontisto:unlocked" type="submit" variant="solid" size="md" :trailing="false" block class="mt-4 w-full">
+          Ingresar
+        </UButton>
+      </UForm>
+    </UCard>
   </div>
 </template>

@@ -10,7 +10,7 @@ import { IconBrandInstagram, IconBrandLinkedin } from '@tabler/icons-vue'
         class="bg-gradient-to-r from-orange-400 to-yellow-400 h-2 mt-2"
       />
       <section
-        class="border-t-2 py-4 px-14 flex flex-col items-center text-center gap-2 lg:flex-row lg:justify-between text-primary"
+        class="border-t-2 py-4 px-14 flex flex-col items-center text-center gap-2 lg:flex-row lg:justify-between text-grayColor"
       >
         <h4>Copyright © 2023 Ingelsa Chile.</h4>
         <div class="flex">

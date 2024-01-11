@@ -35,6 +35,9 @@ export default defineAppConfig({
         },
       },
     },
+    notifications: {
+      position: 'top-0 bottom-auto',
+    },
     commandPalette: {
       default: {
         icon: 'i-ph-magnifying-glass-duotone',

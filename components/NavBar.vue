@@ -41,17 +41,26 @@ watch(menu, (value) => {
     document.documentElement.style.overflow = 'auto'
   }
 })
-onMounted(() => windowMediaQuery.addEventListener('change', (event) => {
-  if (event.matches)
-    menu.value = false
-}))
+
+watch(isDark, (value) => {
+  localStorage.setItem('theme', value ? 'dark' : 'light')
+})
+
+onMounted(() => {
+  windowMediaQuery.addEventListener('change', (event) => {
+    if (event.matches)
+      menu.value = false
+  })
+  colorMode.preference = localStorage.getItem('theme') as string
+},
+)
 onUnmounted(() => windowMediaQuery.removeEventListener('change', (event) => {
   if (event.matches)
     menu.value = false
 }))
 
 function logout() {
-  localStorage.clear()
+  localStorage.removeItem('auth')
   window.location.href = '/'
 }
 </script>
