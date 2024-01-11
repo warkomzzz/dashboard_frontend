@@ -42,7 +42,7 @@ onMounted(() => {
   <main
     class="flex flex-col gap-10 justify-center items-center py-4 min-h-[calc(100vh-(58px+65px))]"
   >
-    <section class="flex flex-wrap justify-center items-center gap-4 max-w-7xl">
+    <section class="flex flex-wrap justify-center items-center gap-4 md:max-w-2xl lg:max-w-7xl">
       <UContainer
         v-for="item in menuHome"
         :key="item.title"

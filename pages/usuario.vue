@@ -82,7 +82,7 @@ function validateForm(state: UserForm): FormError[] {
       </template>
     </BaseButton>
     <UCard
-      class="w-[80%] my-4"
+      class="w-[80%] my-4 dark:bg-darkCard"
     >
       <template #header>
         <h2 class="text-md font-bold text-left text-grayColor dark:text-whiteContent">
