@@ -135,17 +135,19 @@ function validate(state: Credential): FormError[] {
           />
         </UFormGroup>
         <UFormGroup name="password" label="Contraseña" required>
-          <div class="flex">
-            <UInput
-              v-model="stateCredentials.password"
-              placeholder="Ingrese contraseña"
-              icon="i-heroicons-lock-closed-20-solid"
-              class="flex-1"
-              :type="showPassword ? 'text' : 'password'"
-              required
-            />
-            <UButton color="gray" type="button" :icon="showPassword ? 'heroicons-solid:eye-off' : 'heroicons-solid:eye'" @click="showPassword = !showPassword" />
-          </div>
+          <UInput
+            v-model="stateCredentials.password"
+            placeholder="Ingrese contraseña"
+            icon="i-heroicons-lock-closed-20-solid"
+            class="flex-1"
+            :type="showPassword ? 'text' : 'password'"
+            required
+            :ui="{ icon: { trailing: { pointer: '' } } }"
+          >
+            <template #trailing>
+              <UButton color="gray" type="button" variant="link" :icon="showPassword ? 'heroicons-solid:eye-off' : 'heroicons-solid:eye'" @click="showPassword = !showPassword" />
+            </template>
+          </UInput>
         </UFormGroup>
 
         <UButton color="gray" icon="fontisto:unlocked" type="submit" variant="solid" size="md" :trailing="false" block class="mt-4 w-full">

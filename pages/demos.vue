@@ -79,10 +79,10 @@ async function switchPlant(plantId: string) {
             width="488"
           >
           <article class="p-4 min-h-[100px]">
-            <span class="font-bold text-lg text-primary dark:text-whiteContent">{{
+            <span class="font-bold text-lg text-grayColor dark:text-whiteContent">{{
               demo.name
             }}</span>
-            <p class="text-sm text-primary dark:text-whiteContent">
+            <p class="text-sm text-grayColor dark:text-whiteContent">
               {{ demo.description }}
             </p>
           </article>
