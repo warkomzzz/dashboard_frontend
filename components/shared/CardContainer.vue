@@ -7,7 +7,7 @@ const props = defineProps<Props>()
 </script>
 
 <template>
-  <section
+  <UContainer
     class="flex flex-col break-words bg-white dark:bg-darkCard shadow-xl dark:bg-slate-850 dark:shadow-dark-xl rounded-lg bg-clip-border px-2 py-1 z-none"
   >
     <div v-if="props.title" class="mb-1">
@@ -19,5 +19,5 @@ const props = defineProps<Props>()
       </span>
     </div>
     <slot name="main" />
-  </section>
+  </UContainer>
 </template>
