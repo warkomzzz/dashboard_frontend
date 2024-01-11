@@ -1,8 +1,5 @@
-// https://nuxt.com/docs/api/configuration/nuxt-config
-
 export default defineNuxtConfig({
   ssr: false,
-  // Global page headers: https://go.nuxtjs.dev/config-head
   app: {
     head: {
       charset: 'utf-8',

@@ -156,12 +156,13 @@ async function donwloadFile(id: string, filename: string) {
 </script>
 
 <template>
-  <BaseButton class="flex items-center gap-2 self-start" @click="openModal">
-    <template #name>
-      <IconSearch :size="20" />
-      <span> Buscar </span>
-    </template>
-  </BaseButton>
+  <UButton
+    icon="heroicons:magnifying-glass-16-solid"
+    color="gray"
+    variant="ghost"
+    aria-label="Theme"
+    @click="openModal"
+  />
   <SharedModalComponent :is-open="isOpen" :close-modal="closeModal">
     <template #main>
       <CardContainer title="Busqueda de archivos" class="max-h-[500px] overflow-y-auto">
