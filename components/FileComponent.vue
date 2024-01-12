@@ -157,22 +157,20 @@ async function donwloadFile(id: string, filename: string) {
 
 <template>
   <div>
-    <div class="flex gap-2">
-      <BaseButton
-        class="my-4 py-1 px-3 flex items-center"
-        @click="$router.back()"
-      >
-        <template #name>
-          <IconArrowBack class="w-6 h-6" />
-          <span class="ml-2">Volver</span>
-        </template>
-      </BaseButton>
-    </div>
+    <UButton
+      variant="solid"
+      color="white"
+      class="flex items-center self-start mt-2 gap-2"
+      icon="heroicons-solid:arrow-left"
+      @click="$router.back()"
+    >
+      Volver
+    </UButton>
 
     <div v-if="props.loading" class="flex w-full justify-center mt-20">
       <SharedLoaderComponent />
     </div>
-    <UCard v-else class="max-w-7xl mx-auto dark:bg-darkCard">
+    <UCard v-else class="max-w-7xl mx-auto my-10 dark:bg-darkCard">
       <template #header>
         <h2
           class="text-left text-lg font-bold dark:text-whiteContent text-grayColor"

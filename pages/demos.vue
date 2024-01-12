@@ -51,17 +51,15 @@ async function switchPlant(plantId: string) {
 
 <template>
   <div class="flex flex-col justify-between min-h-[calc(100vh-81px-61px)]">
-    <div class="flex gap-2">
-      <BaseButton
-        class="my-4 py-1 px-3 flex items-center"
-        @click="$router.back()"
-      >
-        <template #name>
-          <IconArrowBack class="w-6 h-6" />
-          <span class="ml-2">Volver</span>
-        </template>
-      </BaseButton>
-    </div>
+    <UButton
+      variant="solid"
+      color="white"
+      class="flex items-center self-start mt-2 gap-2"
+      icon="heroicons-solid:arrow-left"
+      @click="$router.back()"
+    >
+      Volver
+    </UButton>
     <section
       class="grid md:grid-cols-2 lg:grid-cols-3 grid-rows-2 px-4 md:grid-rows-none gap-6 max-w-sm md:max-w-6xl mx-auto py-4"
     >

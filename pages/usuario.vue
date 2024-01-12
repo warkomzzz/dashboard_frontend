@@ -71,18 +71,17 @@ function validateForm(state: UserForm): FormError[] {
   <div
     class="h-auto min-h-[calc(100vh-140px)] flex flex-col justify-between items-center"
   >
-    <BaseButton
-      class="ml-4 py-1 px-3 flex items-center w-fit my-4 self-start"
-
+    <UButton
+      variant="solid"
+      color="white"
+      class="flex items-center self-start mt-2 gap-2"
+      icon="heroicons-solid:arrow-left"
       @click="$router.back()"
     >
-      <template #name>
-        <IconArrowBack class="w-6 h-6" />
-        <span class="ml-2">Volver</span>
-      </template>
-    </BaseButton>
+      Volver
+    </UButton>
     <UCard
-      class="w-[80%] my-4 dark:bg-darkCard"
+      class="w-[80%] dark:bg-darkCard"
     >
       <template #header>
         <h2 class="text-md font-bold text-left text-grayColor dark:text-whiteContent">
@@ -98,24 +97,28 @@ function validateForm(state: UserForm): FormError[] {
         <UFormGroup name="name" label="Nombre" required>
           <UInput
             v-model="stateUser.name"
+            placeholder="Ej: Juan Pérez"
             required
           />
         </UFormGroup>
         <UFormGroup name="username" label="Nombre de usuario" required>
           <UInput
             v-model="stateUser.username"
+            placeholder="Ej: usuario123"
             required
           />
         </UFormGroup>
         <UFormGroup name="cellphone" label="Celular">
           <UInput
             v-model="stateUser.cellphone"
+            placeholder="Ej: 56912345678"
             type="tel"
           />
         </UFormGroup>
         <UFormGroup name="password" label="Contraseña">
           <UInput
             v-model="stateUser.password"
+            placeholder="Ingrese una contraseña segura"
             :type="showPassword ? 'text' : 'password'"
             :ui="{ icon: { trailing: { pointer: '' } } }"
           >

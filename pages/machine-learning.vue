@@ -11,12 +11,15 @@ definePageMeta({
   <div
     class="my-4 h-auto min-h-[calc(100vh-186px)] flex flex-col gap-10 justify-between items-center px-4"
   >
-    <BaseButton class="flex items-center self-start" @click="$router.back()">
-      <template #name>
-        <IconArrowBack class="w-6 h-6" />
-        <span class="ml-2">Volver</span>
-      </template>
-    </BaseButton>
+    <UButton
+      variant="solid"
+      color="white"
+      class="flex items-center self-start mt-2 gap-2"
+      icon="heroicons-solid:arrow-left"
+      @click="$router.back()"
+    >
+      Volver
+    </UButton>
     <div class="flex flex-col items-center justify-center">
       <img
         class="motion-safe:animate-bounce"

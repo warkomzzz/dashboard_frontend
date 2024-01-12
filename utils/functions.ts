@@ -1,6 +1,7 @@
 import { utils, write } from 'xlsx'
 import config from './config'
 import type { Average, TableData } from '~/interfaces/data'
+import type { ContactForm } from '~/interfaces/auth'
 
 function getTimeAgo(seconds: number) {
   if (seconds < 0)
@@ -23,15 +24,7 @@ function getTimeAgo(seconds: number) {
   }
 }
 
-interface Message {
-  name: string
-  email: string
-  message: string
-  subject: string
-  topic: string
-}
-
-async function sendMessage(message: Message) {
+async function sendMessage(message: ContactForm) {
   const { user } = useAuth()
 
   await useFetch(`${config.BASE_URL_API}/auth/contact`, {

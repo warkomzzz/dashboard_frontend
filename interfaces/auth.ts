@@ -30,3 +30,10 @@ export interface UserForm {
   cellphone?: string
   password?: string
 }
+
+export interface ContactForm {
+  name: string
+  email: string
+  subject: string
+  message: string
+}
