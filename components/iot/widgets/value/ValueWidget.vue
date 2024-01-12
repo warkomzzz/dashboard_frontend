@@ -49,7 +49,7 @@ async function getUserData() {
 
 <template>
   <CardContainer
-    class="py-0 h-min flex flex-col items-center justify-center"
+    class="py-0 h-min flex flex-col items-center justify-center bg-white dark:bg-darkCard"
     :title="`${props.config.variableFullName}`"
   >
     <template #main>

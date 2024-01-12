@@ -69,7 +69,7 @@ function sendValue() {
   <CardContainer
     :title="props.config.variableFullName"
     :widget="true"
-    class="h-min items-center py-1"
+    class="h-min items-center py-1 bg-white dark:bg-darkCard"
   >
     <template #main>
       <div class="flex justify-between px-4 items-center w-full">

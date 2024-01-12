@@ -22,6 +22,11 @@ const variable = ref<string>()
 function disabledDate(time: Date) {
   return time.getTime() < new Date().getTime() - 3600 * 1000 * 24 * 31
 }
+
+const date = ref(new Date())
+
+const label = computed(() => date.value.toLocaleDateString('en-us', { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' }),
+)
 const cloneTemplateDevice = ref<WidgetElement[]>()
 watch(
   () => deviceSelected.value,
@@ -72,17 +77,49 @@ const configChart = computed(() => {
   }
 })
 
-const COLUMNS = ref<string[]>([])
-const KEYS = ref<string[]>([])
+const COLUMNS = ref<{ key: string, label: string, sortable?: boolean }[]>([])
 
 watch(() => configChart.value, () => {
   if (configChart.value.variableFullName?.includes('CAUDAL')) {
-    COLUMNS.value = ['ID', 'Nombre de variable', 'Valor', 'Unidad', 'Totalizador', 'Fecha']
-    KEYS.value = ['dId', 'variableFullName', 'value', 'unit', 'totalizator', 'time']
+    COLUMNS.value = [{
+      key: 'dId',
+      label: 'ID',
+    }, {
+      key: 'variableFullName',
+      label: 'Nombre de variable',
+    }, {
+      key: 'value',
+      label: 'Valor',
+    }, {
+      key: 'unit',
+      label: 'Unidad',
+    }, {
+      key: 'totalizator',
+      label: 'Totalizador',
+    }, {
+      key: 'time',
+      label: 'Fecha',
+      sortable: true,
+    }]
   }
   else {
-    COLUMNS.value = ['ID', 'Nombre de variable', 'Valor', 'Unidad', 'Fecha']
-    KEYS.value = ['dId', 'variableFullName', 'value', 'unit', 'time']
+    COLUMNS.value = [{
+      key: 'dId',
+      label: 'ID',
+    }, {
+      key: 'variableFullName',
+      label: 'Nombre de variable',
+    }, {
+      key: 'value',
+      label: 'Valor',
+    }, {
+      key: 'unit',
+      label: 'Unidad',
+    }, {
+      key: 'time',
+      label: 'Fecha',
+      sortable: true,
+    }]
   }
 })
 </script>
@@ -97,17 +134,23 @@ watch(() => configChart.value, () => {
     </div>
     <div v-else>
       <div class="flex flex-wrap justify-between items-center gap-2">
-        <SelectComponent
+        <USelect
           v-model="variable"
           :options="cloneTemplateDevice ?? []"
-          prop="variable"
-          name="variableFullName"
+          value-attribute="variable"
+          option-attribute="variableFullName"
           placeholder="Variable"
           class="w-full md:w-60"
-          size="sm"
           @update:model-value="fetchHistoryData()"
         />
         <div class="flex flex-col w-full md:w-auto md:flex-row gap-2">
+          <!-- <UPopover :popper="{ placement: 'bottom-start' }">
+            <UButton icon="i-heroicons-calendar-days-20-solid" :label="label" />
+
+            <template #panel="{ close }">
+              <DatePickerComponent v-model="date" @close="close" />
+            </template>
+          </UPopover> -->
           <flat-pickr
             v-model="dateRangeReport[0]"
             class="text-primary dark:text-white text-sm bg-white dark:bg-gray-700 shadow-md border-none rounded-md p-2 h-auto w-full md:w-[200px] text-center"
@@ -150,15 +193,15 @@ watch(() => configChart.value, () => {
           </template>
         </BaseButton>
       </div>
-      <CardContainer class="mt-4 h-[500px]" title="Datos historicos">
+      <CardContainer class="mt-4 mx-0 w-full h-[500px] lg:max-w-full bg-white dark:bg-darkCard" title="Datos historicos">
         <template #main>
-          <LineChart :config="configChart" :datas=" data ? data.datas : []" class="h-[450px]" />
+          <LineChart :config="configChart" :datas=" data ? data.datas : []" class="h-[450px] w-full" />
         </template>
       </CardContainer>
       <TableComponent
         :data="data ? data.tableAverage : []"
+        class="mt-4"
         :columns="COLUMNS"
-        :keys="KEYS"
         :pagination="true"
       />
     </div>

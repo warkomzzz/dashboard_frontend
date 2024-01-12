@@ -21,7 +21,7 @@ const props = defineProps<Props>()
       :title="route.title"
       :to="route.to"
     >
-      <component :is="route.icon" class="w-5 h-5" />
+      <UIcon :name="route.icon" class="w-5 h-5" />
     </sidenav-item>
   </ul>
 </template>

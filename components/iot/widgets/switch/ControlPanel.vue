@@ -33,7 +33,7 @@ watch(
     :title="`Control en ${
       control ? props.config.textControlTwo : props.config.textControlOne
     }`"
-    class="text-center"
+    class="text-center bg-white dark:bg-darkCard"
   >
     <template #main>
       <SwitchComponent

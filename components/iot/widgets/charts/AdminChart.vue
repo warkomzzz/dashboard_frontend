@@ -126,19 +126,19 @@ function getNow() {
 
 <template>
   <CardContainer
-    class="items-center text-sm"
+    class="items-center text-sm bg-white dark:bg-darkCard"
     :title="`${props.config.variableFullName}`"
   >
     <template #main>
-      <div class="flex w-full justify-between px-2 py-2 items-center">
+      <div class="flex w-full justify-between py-2 items-center">
         <div class="flex items-center">
-          <IconComponent
-            :icon="props.config.icon ?? ''"
-            size="32"
+          <UIcon
+            :name="props.config.icon ?? ''"
+            class="w-7 h-7"
             :color="props.config.fontColor ?? ''"
           />
           <span
-            class="text-primary dark:text-slate-300 text-sm"
+            class="text-grayColor dark:text-slate-300 text-sm"
             :class="props.config.font"
           >
             {{
@@ -149,21 +149,20 @@ function getNow() {
             {{ props.config.unit }}
           </span>
         </div>
-        <span class="text-[12px] text-primary dark:text-slate-300">
+        <span class="text-[12px] text-grayColor dark:text-slate-300">
           Hace {{ getTimeAgo((nowTime - time) / 1000) }}
         </span>
       </div>
       <LineChart :config="props.config" :datas="datas" />
       <div
-        class="justify-between items-center w-full text-primary dark:text-slate-300 px-4 py-2"
+        class="justify-between items-center w-full text-grayColor dark:text-slate-300 px-4 py-2"
         :class="
           props.config.variableFullName.includes('CAUDAL') ? 'flex' : 'hidden'
         "
       >
         <span>Totalizador</span>
-        <span class="text-primary dark:text-slate-300">{{ Totalizator?.toFixed(2) ?? '---' }} m<sup>3</sup></span>
+        <span class="text-grayColor dark:text-slate-300">{{ Totalizator?.toFixed(2) ?? '---' }} m<sup>3</sup></span>
       </div>
     </template>
   </CardContainer>
 </template>
-~/stores/hours

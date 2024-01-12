@@ -12,17 +12,37 @@ const { deviceSelected, screens, getSelectedScreen, screenName } = useDevice()
 
 const menu = ref(false)
 
-const width = ref(window.innerWidth)
-const height = ref(window.innerHeight)
+const colorMode = useColorMode()
+
+const isDark = computed({
+  get() {
+    return colorMode.value === 'dark'
+  },
+  set() {
+    colorMode.preference = colorMode.value === 'dark' ? 'light' : 'dark'
+  },
+})
+
 const state = inject<any>('state')
+const windowMediaQuery = window.matchMedia('(min-width: 1024px)')
 
-function updateDimensions() {
-  width.value = window.innerWidth
-  height.value = window.innerHeight
-}
+watch(isDark, (value) => {
+  localStorage.setItem('theme', value ? 'dark' : 'light')
+})
 
-onMounted(() => window.addEventListener('resize', updateDimensions))
-onUnmounted(() => window.removeEventListener('resize', updateDimensions))
+onMounted(() => {
+  windowMediaQuery.addEventListener('change', (event) => {
+    if (event.matches)
+      menu.value = false
+  })
+  colorMode.preference = localStorage.getItem('theme') as string
+},
+)
+
+onUnmounted(() => windowMediaQuery.removeEventListener('change', (event) => {
+  if (event.matches)
+    menu.value = false
+}))
 
 watch(menu, (value) => {
   if (value) {
@@ -39,7 +59,7 @@ const hourValue = ref<number>(60)
 const isLogout = ref<boolean>(false)
 
 function logout() {
-  localStorage.clear()
+  localStorage.removeItem('auth')
   window.location.href = '/'
 }
 
@@ -48,37 +68,43 @@ const toggle = inject<any>('toggle')
 
 <template>
   <header class="h-12 flex justify-end relative w-full z-[9999]">
-    <DialogComponent
-      title="Cierre de sesión"
-      message="¿Estás seguro de cerrar sesión?"
-      :is-open="isLogout"
-      @update:is-open="isLogout = false"
-    >
-      <template #button>
-        <BaseButton color="blue" @click="logout">
-          <template #name>
-            Cerrar sesión
-          </template>
-        </BaseButton>
-        <BaseButton class="text-primary" @click="isLogout = false">
-          <template #name>
-            Cancelar
-          </template>
-        </BaseButton>
-      </template>
-    </DialogComponent>
+    <UModal v-model="isLogout">
+      <UCard class="dark:bg-darkCard">
+        <div class="items-center">
+          <div class="flex mb-2 gap-2 items-center">
+            <UIcon name="fluent:chat-warning-16-filled" class="text-orange-500 w-8 h-8" />
+            <h4 class="text-xl font-bold dark:text-whiteContent text-grayColor">
+              Cierre de sesión
+            </h4>
+          </div>
+          <p class="text-left">
+            ¿Estás seguro de cerrar sesión?
+          </p>
+        </div>
+
+        <template #footer>
+          <div class="flex items-center justify-end gap-2">
+            <UButton color="blue" variant="solid" @click="logout">
+              Cerrar sesión
+            </UButton>
+            <UButton color="white" variant="solid" @click="isLogout = false">
+              Cancelar
+            </UButton>
+          </div>
+        </template>
+      </UCard>
+    </UModal>
     <div
       class="flex items-center justify-between xl:justify-end pl-1 relative w-full sm:ml-0 sm:pr-2 pt-2 xl:w-[calc(100%-238px)]"
     >
-      <button
-        class="middle none center flex justify-center rounded-lg p-1 ml-2 font-sans text-xs font-bold uppercase dark:text-whiteContent text-darkCard transition-all hover:bg-slate-500/10 active:bg-slate-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none xl:hidden"
-        :class="state.open ? 'translate-x-60' : 'translate-x-0'"
-        data-ripple-dark="true"
-        data-popover-target="notifications-menu"
+      <UButton
+        variant="ghost"
+        color="white"
+        class="bg-darkCard text-white hover:bg-darkContent none transition-all disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none xl:hidden"
+        :icon="state.open ? 'heroicons:bars-3-16-solid:' : 'heroicons:bars-3-center-left-16-solid'"
+        :class="state.open ? 'translate-x-60' : 'translate-x-3 bg-transparent dark:text-whiteContent text-darkContent hover:text-whiteContent'"
         @click="toggle"
-      >
-        <IconMenu2 />
-      </button>
+      />
       <input
         id="menu"
         v-model="menu"
@@ -105,49 +131,50 @@ const toggle = inject<any>('toggle')
         >
           {{ deviceSelected?.name.toUpperCase() }}
         </h1>
-        <SelectComponent
+        <USelect
           v-if=" screens && screens.length > 1 && $route.fullPath === '/iot'"
           v-model="screenName"
           :options="screens ?? []"
-          name="name"
-          prop="name"
-          size="sm"
+          option-attribute="name"
+          value-attribute="name"
           placeholder="Seleccione Pantalla"
           class="xl:w-[400px]"
           @update:model-value="getSelectedScreen(screenName!)"
         />
-        <SelectComponent
+        <USelect
           v-if="$route.fullPath === '/iot'"
           v-model="hourValue"
-          name="label"
+          option-attribute="label"
           :options="HOURS"
           placeholder="Seleccione Horas"
-          prop="value"
           class="w-[150px]"
-          size="sm"
           @update:model-value="useHoursStore().setHour(hourValue)"
         />
-        <NotificationList
+        <!-- <NotificationList
           color-icon="dark:text-whiteContent text-darkContent"
           :width="width"
-        />
+        /> -->
         <span
           class="font-sans text-xs font-bold uppercase rounded-lg static lg:hidden text-whiteContent/70 p-2 text-center cursor-pointer transition-all hover:bg-slate-500/10 active:bg-slate-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
           @click="isLogout = true"
         >Cerrar Sesión</span>
-        <BaseButton
-          class="p-1 py-[11px] lg:flex items-center justify-center hidden mr-4"
+        <UTooltip :text="`Cambiar a modo ${isDark ? 'claro' : 'oscuro'}`" class="hidden lg:block">
+          <UButton
+            :icon="isDark ? 'i-heroicons-moon-20-solid' : 'i-heroicons-sun-20-solid'"
+            color="gray"
+            variant="ghost"
+            aria-label="Theme"
+            @click="isDark = !isDark"
+          />
+        </UTooltip>
+        <UButton
+          class="lg:flex items-center justify-center hidden mr-4"
+          variant="solid"
+          color="white"
+          icon="heroicons-solid:logout"
           @click="isLogout = true"
-        >
-          <template #name>
-            <IconLogout :size="15" />
-            <p class="text-xs truncate ml-2">
-              Cerrar sesión
-            </p>
-          </template>
-        </BaseButton>
+        />
       </nav>
     </div>
   </header>
 </template>
-~/stores/hours

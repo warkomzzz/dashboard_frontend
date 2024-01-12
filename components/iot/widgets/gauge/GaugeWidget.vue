@@ -103,7 +103,7 @@ async function getUserData() {
 
 <template>
   <CardContainer
-    class="items-center relative"
+    class="items-center relative bg-white dark:bg-darkCard"
     :title="`${props.config.variableFullName}`"
   >
     <template #main>

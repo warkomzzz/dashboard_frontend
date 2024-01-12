@@ -183,7 +183,7 @@ function getNow() {
 
 <template>
   <CardContainer
-    class="items-center text-sm"
+    class="items-center text-sm bg-white dark:bg-darkCard"
     :title="`${props.config.variableFullName}`"
   >
     <template #main>

@@ -112,7 +112,7 @@ function sendDataTwo() {
 
 <template>
   <CardContainer
-    class="text-center"
+    class="text-center bg-white dark:bg-darkCard"
     :title="props.config.variableFullName"
     :widget="true"
   >

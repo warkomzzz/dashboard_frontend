@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { IconBrandTelegram, IconDashboard, IconDatabase, IconHome } from '@tabler/icons-vue'
 import DashboardProvider from '~/components/iot/provider/Provider.vue'
 import TopNavigation from '~/components/iot/Navbar/NavBar.vue'
 import SideNavigation from '~/components/iot/Sidebar/SideBar.vue'
@@ -8,22 +7,22 @@ const ROUTES = [
   {
     title: 'Inicio',
     to: '/',
-    icon: IconHome,
+    icon: 'heroicons-outline:home',
   },
   {
     title: 'Dashboard',
     to: '/iot',
-    icon: IconDashboard,
+    icon: 'clarity:dashboard-solid',
   },
   {
     title: 'Reportes',
     to: '/iot/reportes',
-    icon: IconDatabase,
+    icon: 'heroicons-outline:document-report',
   },
   {
     title: 'Contacto',
     to: '/contacto',
-    icon: IconBrandTelegram,
+    icon: 'heroicons-outline:mail',
   },
 ]
 </script>
