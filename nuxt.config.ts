@@ -51,12 +51,7 @@ export default defineNuxtConfig({
   // Global CSS: https://go.nuxtjs.dev/config-css
   css: ['@/assets/css/main.css'],
 
-  modules: [
-    '@vueuse/nuxt',
-    '@nuxt/image',
-    '@pinia/nuxt',
-    '@nuxt/ui',
-  ],
+  modules: ['@vueuse/nuxt', '@nuxt/image', '@pinia/nuxt', '@nuxt/ui', '@samk-dev/nuxt-vcalendar'],
 
   image: {
     dir: 'static/img',

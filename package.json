@@ -34,6 +34,7 @@
     "@antfu/eslint-config": "2.4.3",
     "@esbuild-plugins/node-globals-polyfill": "0.2.3",
     "@pinia/nuxt": "0.5.1",
+    "@samk-dev/nuxt-vcalendar": "^1.0.2",
     "@types/d3": "^7.4.3",
     "@types/google.maps": "3.54.3",
     "@types/toastify-js": "1.12.3",
