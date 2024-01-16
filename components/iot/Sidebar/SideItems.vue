@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import type { SVGProps } from '@tabler/icons-vue'
 import sidenavItem from '~/components/iot/Sidebar/SideItem.vue'
 
 interface Props {
   routes: {
     title: string
     to: string
-    icon: SVGProps
+    icon: string
   }[]
 }
 
