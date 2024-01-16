@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { IconBellFilled, IconTrash } from '@tabler/icons-vue'
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/vue'
 import { useNotification } from '@/composables/useNotification'
 import BaseButton from '@/components/shared/BaseButton.vue'

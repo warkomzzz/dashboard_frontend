@@ -1,8 +1,6 @@
 <script setup lang="ts">
-import { IconArrowBack, IconChevronDown, IconFile, IconFolderFilled } from '@tabler/icons-vue'
 import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/vue'
 import type { File } from '@/interfaces/files'
-import { BaseButton, CardContainer } from '@/components/shared'
 import { useFile } from '~~/composables/useFile'
 
 interface Props {
@@ -12,7 +10,7 @@ interface Props {
 }
 
 const props = defineProps<Props>()
-const { $toast } = useNuxtApp()
+const toast = useToast()
 const { fileDownloadMutation } = useFile()
 
 const categories = computed(() => {
@@ -41,51 +39,15 @@ const loading = ref(false)
 
 watch(() => loading.value, (value) => {
   if (value) {
-    $toast({
-      duration: 5000,
-      gravity: 'top',
-      position: 'center',
-      node: (() => {
-        const node = document.createElement('div')
-        node.classList.add(
-          'flex',
-          'items-center',
-          'gap-2',
-        )
-        node.innerHTML = `
-          <svg
-            class="animate-spin -ml-1 mr-3 h-5 w-5 text-primary dark:text-whiteContent"
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24">
-              <circle
-                class="opacity-25"
-                cx="12"
-                cy="12"
-                r="10"
-                stroke="currentColor"
-                stroke-width="4">
-              </circle>
-              <path
-                class="opacity-75"
-                fill="currentColor"
-                d="M4 12a8 8 0 018-8V0C5.373 0 0
-                5.373 0 12h4zm2 5.291A7.962 7.962
-                0 014 12H0c0 3.042 1.135 5.824
-                3 7.938l3-2.647z">
-              </path>
-          </svg>
-          <div class="flex flex-col">
-            <span class="text-sm font-bold">Descargando...</span>
-            <span class="text-xs">Por favor espere</span>
-          </div>
-        `
-        return node
-      })(),
-      stopOnFocus: true,
-      style: {
-        borderRadius: '10px',
+    toast.add({
+      title: 'Descargando archivo',
+      description: 'Por favor espere...',
+      icon: 'heroicons-solid:download',
+      timeout: 5000,
+      ui: {
+        position: 'top-center',
       },
+      color: 'indigo',
     })
   }
 })
@@ -104,52 +66,15 @@ async function donwloadFile(id: string, filename: string) {
   }
   catch (error) {
     loading.value = false
-
-    $toast({
-      duration: 5000,
-      gravity: 'top',
-      position: 'center',
-      node: (() => {
-        const node = document.createElement('div')
-        node.classList.add(
-          'flex',
-          'items-center',
-          'gap-2',
-        )
-        node.innerHTML = `
-          <svg
-            class="animate-spin -ml-1 mr-3 h-5 w-5 text-primary dark:text-whiteContent"
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24">
-              <circle
-                class="opacity-25"
-                cx="12"
-                cy="12"
-                r="10"
-                stroke="currentColor"
-                stroke-width="4">
-              </circle>
-              <path
-                class="opacity-75"
-                fill="currentColor"
-                d="M4 12a8 8 0 018-8V0C5.373 0 0
-                5.373 0 12h4zm2 5.291A7.962 7.962
-                0 014 12H0c0 3.042 1.135 5.824
-                3 7.938l3-2.647z">
-              </path>
-          </svg>
-          <div class="flex flex-col">
-            <span class="text-sm font-bold">Error en la descarga</span>
-            <span class="text-xs">Hubo un error en la descarga, por favor intente mas tarde</span>
-          </div>
-        `
-        return node
-      })(),
-      stopOnFocus: true,
-      style: {
-        borderRadius: '10px',
+    toast.add({
+      title: 'Error al descargar el archivo',
+      description: 'Por favor intente de nuevo',
+      icon: 'heroicons-solid:exclamation',
+      timeout: 5000,
+      ui: {
+        position: 'top-center',
       },
+      color: 'red',
     })
   }
 }
@@ -195,10 +120,9 @@ async function donwloadFile(id: string, filename: string) {
               <UIcon name="heroicons-solid:folder" class="w-7 h-7" />
               <span>{{ category }}</span>
             </div>
-            <IconChevronDown
-              :size="20"
-              class="text-grayColor dark:text-whiteContent"
-              :class="open ? 'rotate-180 transform' : ''"
+            <UIcon
+              :name="open ? 'heroicons:minus-small-20-solid' : 'heroicons:plus-small-20-solid'"
+              class="w-7 h-7"
             />
           </DisclosureButton>
           <DisclosurePanel
@@ -213,12 +137,12 @@ async function donwloadFile(id: string, filename: string) {
                 class="flex w-full dark:bg-darkContent/80 bg-whiteContent/80 justify-between rounded-lg mt-2 px-4 py-2 text-left text-sm font-medium text-[#9ca3af] dark:hover:bg-[#1f2937] hover:bg-gray-200 focus:outline-none focus-visible:ring focus-visible:ring-opacity-75"
               >
                 <div class="inline-flex items-center ml-4">
-                  <IconFolderFilled class="mr-2" />
+                  <UIcon name="heroicons-solid:folder" class="w-7 h-7 mr-2" />
                   <span>{{ item }}</span>
                 </div>
-                <IconChevronDown
-                  :size="20"
-                  :class="open ? 'rotate-180 transform' : ''"
+                <UIcon
+                  :name="open ? 'heroicons:minus-small-20-solid' : 'heroicons:plus-small-20-solid'"
+                  class="w-7 h-7"
                 />
               </DisclosureButton>
               <DisclosurePanel as="ul" class="px-4 pb-2 pt-4 text-sm">
@@ -232,7 +156,10 @@ async function donwloadFile(id: string, filename: string) {
                     :disabled="loading"
                     @click="donwloadFile(file._id, file.filename)"
                   >
-                    <IconFile class="ml-2 min-w-4" />
+                    <UIcon
+                      name="mingcute:file-fill"
+                      class="w-5 h-5 mr-2"
+                    />
                     <span
                       class="hover:underline text-grayColor active:text-whiteContent dark:text-whiteContent/80 text-sm truncate"
                       :class="loading ? 'hover:no-underline cursor-wait' : ''"

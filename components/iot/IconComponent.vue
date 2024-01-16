@@ -1,22 +1,4 @@
 <script setup lang="ts">
-import {
-  IconBolt,
-  IconBulb,
-  IconCircleFilled,
-  IconCircuitAmmeter,
-  IconCircuitMotor,
-  IconCircuitVoltmeter,
-  IconClockPlay,
-  IconCloudRain,
-  IconDropletFilled,
-  IconRipple,
-  IconRulerMeasure,
-  IconSunHigh,
-  IconTemperature,
-  IconWind,
-  IconWindmillFilled,
-} from '@tabler/icons-vue'
-
 interface Props {
   icon: string
   size: string

@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { IconBrandInstagram, IconBrandLinkedin } from '@tabler/icons-vue'
 </script>
 
 <template>

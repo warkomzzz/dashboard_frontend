@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { IconLogout, IconMenu2 } from '@tabler/icons-vue'
 import { useDevice } from '@/composables/useDevice'
 import { useHoursStore } from '@/stores/hours'
 import { BaseButton, SelectComponent } from '@/components/shared'

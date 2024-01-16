@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { IconDatabaseOff } from '@tabler/icons-vue'
 import PaginationComponent from './PaginationComponent.vue'
 
 interface Props {

@@ -1,6 +1,5 @@
 <script lang="ts" setup>
 import { useRouter } from 'vue-router'
-import { IconPlus } from '@tabler/icons-vue'
 import { useWorkOrders } from '@/composables/useWorkOrders'
 import { BaseButton, CardContainer, TableComponent } from '@/components/shared'
 

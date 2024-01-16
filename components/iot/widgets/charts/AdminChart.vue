@@ -5,7 +5,6 @@ import LineChart from '@/components/iot/Chart/LineChart.vue'
 import { fetchData } from '@/utils/dataProvider'
 import { getTimeAgo } from '@/utils/functions'
 import { useHoursStore } from '@/stores/hours'
-import IconComponent from '@/components/iot/IconComponent.vue'
 import type { WidgetElement } from '@/interfaces/device'
 import type { DataChart } from '~/interfaces/data'
 

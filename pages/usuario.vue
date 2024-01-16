@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { IconArrowBack } from '@tabler/icons-vue'
 import type { FormError } from '@nuxt/ui/dist/runtime/types'
 import type { UserForm } from '../interfaces/auth'
 import { useAuth } from '@/composables/useAuth'

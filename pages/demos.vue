@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { IconArrowBack } from '@tabler/icons-vue'
 import { BaseButton } from '~~/components/shared'
 
 definePageMeta({
@@ -19,13 +18,13 @@ const DEMOS = [
     img: '/f_auto,q_auto/v1/assets_project/e9onnnwo3ugv8miiysdh',
     description: 'Prototipo de control de variables de proceso en un barco',
   },
-  {
+/*   {
     name: 'Demo ERP',
     plantId: 'e2cdc665-3255-4e13-8f69-56d188458a8d',
     img: '/f_auto,q_auto/v1/assets_project/img_home_ingelsa/poylnlm4r5fexbucjkij',
     description: 'Prototipo de ERP para la gestión de activos',
     route: '/gestion-activos',
-  },
+  }, */
 ]
 
 const { user } = useAuth()
@@ -61,7 +60,7 @@ async function switchPlant(plantId: string) {
       Volver
     </UButton>
     <section
-      class="grid md:grid-cols-2 lg:grid-cols-3 grid-rows-2 px-4 md:grid-rows-none gap-6 max-w-sm md:max-w-6xl mx-auto py-4"
+      class="grid md:grid-cols-2 lg:grid-cols-2 grid-rows-2 px-4 md:grid-rows-none gap-6 max-w-sm md:max-w-6xl mx-auto py-4"
     >
       <div v-for="(demo, index) in DEMOS" :key="demo.plantId" class="group flex">
         <div

@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-import { IconArrowBack } from '@tabler/icons-vue'
 import BaseButton from '@/components/shared/BaseButton.vue'
 
 definePageMeta({

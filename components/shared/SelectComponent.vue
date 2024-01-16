@@ -5,7 +5,6 @@ import {
   ListboxOption,
   ListboxOptions,
 } from '@headlessui/vue'
-import { IconCheck, IconSelector } from '@tabler/icons-vue'
 
 interface Props {
   options: any[]

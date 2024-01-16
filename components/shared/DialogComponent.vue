@@ -6,7 +6,6 @@ import {
   TransitionChild,
   TransitionRoot,
 } from '@headlessui/vue'
-import { IconAlertCircleFilled } from '@tabler/icons-vue'
 
 interface Props {
   title: string

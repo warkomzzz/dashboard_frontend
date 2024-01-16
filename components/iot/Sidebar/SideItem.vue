@@ -1,6 +1,4 @@
 <script setup>
-import { IconPointFilled } from '@tabler/icons-vue'
-
 const props = defineProps({
   title: {
     type: String,

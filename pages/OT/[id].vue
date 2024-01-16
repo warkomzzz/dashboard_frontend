@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { IconSchemaOff, IconTrash } from '@tabler/icons-vue'
 import { useRouter } from 'vue-router'
 import type { TaskForm } from '../../interfaces/task'
 import type { WorkOrder } from '../../interfaces/workorder'
