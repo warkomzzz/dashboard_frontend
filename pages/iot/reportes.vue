@@ -138,7 +138,7 @@ watch(() => configChart.value, () => {
           @update:model-value="fetchHistoryData()"
         />
         <div class="flex flex-col w-full md:w-auto md:flex-row gap-2">
-          <UPopover :popper="{ placement: 'bottom-start' }">
+          <UPopover :popper="{ placement: 'bottom' }">
             <UButton icon="i-heroicons-calendar-days-20-solid" color="white" :label="label" />
 
             <template #panel>
