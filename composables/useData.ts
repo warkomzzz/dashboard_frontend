@@ -95,7 +95,6 @@ function formatDataFetched(res: {
     }
   }
   catch (error) {
-    console.log(error)
     toast.add({
       title: 'Error al obtener los datos',
       description: 'Hubo un error al obtener los datos',
