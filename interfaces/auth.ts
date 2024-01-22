@@ -18,7 +18,7 @@ export interface UserData {
   name: string
   email?: string
   username: string
-  cellphone: number
+  cellphone: string
   client: Client
   plantId: string
   _id: string

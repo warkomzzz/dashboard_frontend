@@ -2,7 +2,6 @@
 import type { FormError } from '@nuxt/ui/dist/runtime/types'
 import type { UserForm } from '../interfaces/auth'
 import { useAuth } from '@/composables/useAuth'
-import BaseButton from '@/components/shared/BaseButton.vue'
 
 definePageMeta({
   middleware: ['authentication'],

@@ -60,10 +60,6 @@ export default defineNuxtConfig({
     },
   },
 
-  plugins: [
-    '@/plugins/toastify.ts',
-  ],
-
   runtimeConfig: {
     public: {
       BASE_URL_API: '',

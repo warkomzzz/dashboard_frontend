@@ -28,7 +28,7 @@ onUnmounted(() => {
   socket.disconnect()
 })
 
-watch(permission, (value) => {
+watch(() => permission.value, (value) => {
   isOpen.value = !value
 })
 </script>

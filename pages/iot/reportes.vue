@@ -153,7 +153,7 @@ watch(() => configChart.value, () => {
             </template>
           </UPopover>
         </div>
-        <UButton color="white" @click="downloadFile(data ? data.tableData : [], data ? data.tableAverage : [])">
+        <UButton color="white" class="w-full justify-center sm:w-auto" @click="downloadFile(data ? data.tableData : [], data ? data.tableAverage : [])">
           Descargar Excel
         </UButton>
       </div>

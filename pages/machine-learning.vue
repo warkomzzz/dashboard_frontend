@@ -1,6 +1,4 @@
 <script lang="ts" setup>
-import BaseButton from '@/components/shared/BaseButton.vue'
-
 definePageMeta({
   middleware: ['authentication', 'has-iot'],
 })

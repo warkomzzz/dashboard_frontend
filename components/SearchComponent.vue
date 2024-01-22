@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { CardContainer, InputComponent } from '@/components/shared'
 import type { File } from '@/interfaces/files'
 
 const toast = useToast()
@@ -108,7 +107,7 @@ async function donwloadFile(id: string, filename: string) {
         <template #header>
           <h2>Busqueda de archivos</h2>
         </template>
-        <UInput v-model="search" placeholder="Escirba el nombre del archivo" leading-icon="heroicons-solid:search" @input="searchFiles" />
+        <UInput v-model="search" placeholder="Escriba el nombre del archivo" leading-icon="heroicons-solid:search" @input="searchFiles" />
         <div v-if="fileSearched && fileSearched.length > 0" class="mt-4">
           <ul class="grid grid-cols-1 gap-4">
             <li

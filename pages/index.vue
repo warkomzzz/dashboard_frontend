@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import CardContainer from '@/components/shared/CardContainer.vue'
 import { MENUS } from '~~/utils/constant'
 import { useAuth } from '@/composables/useAuth'
 
@@ -19,7 +18,6 @@ useHead({
 })
 
 const { user } = useAuth()
-const router = useRouter()
 const menuHome = shallowRef(MENUS)
 
 function ValidateDemo(item: string) {
@@ -34,12 +32,6 @@ function ValidateDemo(item: string) {
   }
 }
 
-function pushLocation(item: any) {
-  if (item.route === '/iot')
-    window.location.href = `http://localhost:3000${item.route}`
-  else
-    router.push(item.route)
-}
 onMounted(() => {
   ValidateDemo('Demos')
 })
@@ -54,7 +46,7 @@ onMounted(() => {
         v-for="item in menuHome"
         :key="item.title"
         class="bg-white dark:bg-darkCard shadow-md rounded-md transition hover:scale-105 px-4 cursor-pointer w-[300px] h-[110px] flex flex-col justify-center gap-2 py-5"
-        @click="pushLocation(item)"
+        @click="$router.push(item.route)"
       >
         <div class="flex flex-col gap-2 items-center">
           <component :is="item.icon" class="w-10" />
