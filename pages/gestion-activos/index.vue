@@ -2,7 +2,6 @@
 import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/vue'
 import {
   BaseButton,
-  CardContainer,
   DialogComponent,
 } from '@/components/shared/'
 import { useClient } from '@/composables/useClient'
@@ -16,7 +15,6 @@ definePageMeta({
 const { client } = useClient()
 const { assets, deleteAssetMutation } = useAssets()
 
-const { $toast } = useNuxtApp()
 function filterAssets(id: string) {
   return assets.value?.filter(
     asset => asset.location === id && asset.category === 'asset',
@@ -38,19 +36,10 @@ const assetId = ref<string>()
 function deleteAsset() {
   deleteAssetMutation(assetId.value!)
     .then(() => {
-      $toast({
-        text: 'Activo eliminado exitosamente',
-        duration: 3000,
-        gravity: 'top',
-        position: 'right',
-        style: {
-          background: 'linear-gradient(to right, #00b09b, #96c93d)',
-        },
-        stopOnFocus: true,
-      })
+      console.log('eliminado')
     })
     .catch(() => {
-      $toast({
+      /* $toast({
         text: 'Error al eliminar el activo',
         duration: 3000,
         gravity: 'top',
@@ -59,7 +48,7 @@ function deleteAsset() {
           background: 'linear-gradient(to right, #ff5f6d, #ffc371',
         },
         stopOnFocus: true,
-      })
+      }) */
     })
 }
 </script>

@@ -5,7 +5,7 @@ definePageMeta({
   middleware: ['authentication', 'demo'],
 })
 
-const DEMOS = [
+const DEMOS: { name: string, plantId: string, img: string, description: string, route?: string }[] = [
   {
     name: 'Demo Telemetría',
     plantId: 'ef17024a-9ec0-4451-96cb-11331a2eadd2',

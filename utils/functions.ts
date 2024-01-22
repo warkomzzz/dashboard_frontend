@@ -37,7 +37,7 @@ async function sendMessage(message: ContactForm) {
 }
 
 function downloadFile(data: TableData[], average: Average[]) {
-  const { $toast } = useNuxtApp()
+  const toast = useToast()
   try {
     if (!data || !average || data.length === 0 || average.length === 0)
       throw new Error('No hay datos para descargar')
@@ -90,17 +90,12 @@ function downloadFile(data: TableData[], average: Average[]) {
     link.click()
   }
   catch (error: any) {
-    $toast({
-      text: error.message,
-      duration: 3000,
-      gravity: 'top',
-      position: 'center',
-      close: true,
-      style: {
-        borderRadius: '10px',
-        background: 'linear-gradient(to right, #ff5f6d, #ffc371',
-      },
-      stopOnFocus: true,
+    toast.add({
+      title: 'Error',
+      description: 'No se pudo descargar el archivo',
+      icon: 'heroicon-o-x-circle',
+      color: 'red',
+      timeout: 5000,
     })
   }
 }

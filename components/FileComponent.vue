@@ -122,7 +122,7 @@ async function donwloadFile(id: string, filename: string) {
             </div>
             <UIcon
               :name="open ? 'heroicons:minus-small-20-solid' : 'heroicons:plus-small-20-solid'"
-              class="w-7 h-7"
+              class="w-7 h-7 text-grayColor dark:text-whiteContent"
             />
           </DisclosureButton>
           <DisclosurePanel

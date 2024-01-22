@@ -1,11 +1,9 @@
 <script setup lang="ts">
 import { useDevice } from '@/composables/useDevice'
 import { useHoursStore } from '@/stores/hours'
-import { BaseButton, SelectComponent } from '@/components/shared'
 import NotificationList from '@/components/shared/notification/NotificationList.vue'
 import { HOURS } from '@/utils/constant'
 import MenuIcon from '@/components/assets/icons/MenuIcon.vue'
-import DialogComponent from '@/components/shared/DialogComponent.vue'
 
 const { deviceSelected, screens, getSelectedScreen, screenName } = useDevice()
 
@@ -153,10 +151,10 @@ const toggle = inject<any>('toggle')
           color-icon="dark:text-whiteContent text-darkContent"
           :width="width"
         /> -->
-        <span
-          class="font-sans text-xs font-bold uppercase rounded-lg static lg:hidden text-whiteContent/70 p-2 text-center cursor-pointer transition-all hover:bg-slate-500/10 active:bg-slate-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
-          @click="isLogout = true"
-        >Cerrar Sesión</span>
+        <UButton class="static lg:hidden" icon="heroicons-solid:logout" color="white" @click="isLogout = true">
+          Cerrar Sesión
+        </UButton>
+
         <UTooltip :text="`Cambiar a modo ${isDark ? 'claro' : 'oscuro'}`" class="hidden lg:block">
           <UButton
             :icon="isDark ? 'i-heroicons-moon-20-solid' : 'i-heroicons-sun-20-solid'"

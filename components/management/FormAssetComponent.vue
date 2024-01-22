@@ -1,8 +1,5 @@
 <script setup lang="ts">
 import type { FormError } from '@nuxt/ui/dist/runtime/types'
-import {
-  SwitchComponent,
-} from '@/components/shared'
 import type { IForm } from '~~/interfaces/asset'
 
 interface Props {
@@ -173,12 +170,9 @@ function validate(state: IForm): FormError[] {
       <span class="text-xs">Fuera de servicio: {{ stateAsset.enabled ? 'No' : 'Si' }}</span>
       <div class="flex items-center justify-center gap-4">
         <span class="text-center block">Habilitado</span>
-        <SwitchComponent
+        <UToggle
           v-model="stateAsset.enabled"
-          :dark-mode="false"
-          size="sm"
-          color-on="bg-green-500"
-          color-off="bg-red-500"
+          color="green"
         />
       </div>
     </section>

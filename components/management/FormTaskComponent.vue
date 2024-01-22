@@ -19,7 +19,6 @@ interface Emits {
 
 const props = defineProps<Props>()
 const emit = defineEmits<Emits>()
-const { $toast } = useNuxtApp()
 
 const form = ref<TaskForm>(props.task)
 
@@ -84,18 +83,7 @@ async function createTask() {
     }
   }
   catch (error: any) {
-    $toast({
-      text: error.message,
-      duration: 3000,
-      gravity: 'top',
-      position: 'center',
-      close: true,
-      style: {
-        borderRadius: '10px',
-        background: 'linear-gradient(to right, #ff5f6d, #ffc371',
-      },
-      stopOnFocus: true,
-    })
+    console.log(error)
   }
 }
 
@@ -123,18 +111,7 @@ async function updateTask() {
     emit('task', false)
   }
   catch (error: any) {
-    $toast({
-      text: error.message,
-      duration: 3000,
-      gravity: 'top',
-      position: 'center',
-      close: true,
-      style: {
-        borderRadius: '10px',
-        background: 'linear-gradient(to right, #ff5f6d, #ffc371',
-      },
-      stopOnFocus: true,
-    })
+    console.log(error)
   }
 }
 </script>

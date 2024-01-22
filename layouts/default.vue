@@ -4,10 +4,9 @@ import { usePermissionStore } from '../stores/permission'
 import { useGlobal } from '@/composables/useGlobal'
 import { useSocket } from '@/composables/useSocket'
 import NavBar from '@/components/NavBar.vue'
-import DialogComponent from '@/components/shared/DialogComponent.vue'
 
 const { socket } = useSocket()
-
+const isOpen = ref(false)
 useHead({
   titleTemplate: (productCategory) => {
     return productCategory
@@ -28,18 +27,31 @@ onMounted(() => {
 onUnmounted(() => {
   socket.disconnect()
 })
+
+watch(permission, (value) => {
+  isOpen.value = !value
+})
 </script>
 
 <template>
   <div
     class="h-auto flex flex-col justify-between bg-whiteContent dark:bg-darkContent"
   >
-    <DialogComponent
-      title="No tienes permisos para acceder a esta página."
-      message="Contáctanos para obtener acceso"
-      :is-open="!permission"
-      @update:is-open="store.setPermission(true)"
-    />
+    <UModal v-model="isOpen" @update:model-value="store.setPermission(true)">
+      <UCard class="dark:bg-darkCard">
+        <div class="items-center">
+          <div class="flex mb-2 gap-2 items-center">
+            <UIcon name="fluent:chat-warning-16-filled" class="text-orange-500 w-8 h-8" />
+            <h4 class="text-xl font-bold dark:text-whiteContent text-grayColor">
+              No tienes permisos para acceder a esta página
+            </h4>
+          </div>
+          <p class="text-left">
+            Contacta con el administrador para que te asigne los permisos necesarios.
+          </p>
+        </div>
+      </UCard>
+    </UModal>
     <NavBar />
     <div class="min-h-[calc(100vh-(65px+57px))] h-auto px-4">
       <slot />

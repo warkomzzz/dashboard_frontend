@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { Handler } from 'mitt'
 import eventBus from '~~/utils/eventBus'
-import IconComponent from '@/components/iot/IconComponent.vue'
 import type { WidgetElement } from '@/interfaces/device'
 
 interface Props {
@@ -18,7 +17,7 @@ const handleEvent: Handler = (data: any) => {
 
 onMounted(async () => {
   eventBus.on(topic, handleEvent)
-  await getState(props.config.selectedDevice?.dId ?? '', props.config.variable)
+  await getState(props.config.selectedDevice?.dId ?? '', props.config.variable as string)
 })
 onUnmounted(() => {
   eventBus.off(topic)
@@ -41,9 +40,9 @@ async function getState(dId: string, variable: string) {
     <span class="text-sm text-gray-700 dark:text-gray-300 uppercase">
       {{ props.config.variableFullName }}
     </span>
-    <IconComponent
-      :icon="props.config.icon ?? ''"
-      size="25"
+    <UIcon
+      name="material-symbols:circle"
+      class="w-6 h-6"
       :color="value && props.config.fontColor ? props.config.fontColor : '#67748E'"
     />
   </div>

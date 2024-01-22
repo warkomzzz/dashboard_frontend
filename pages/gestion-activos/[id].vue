@@ -9,7 +9,6 @@ definePageMeta({
 const route = useRoute()
 const router = useRouter()
 const { asset, updateAssetMutation } = useAsset(route.params.id as string)
-const { $toast } = useNuxtApp()
 
 const form = ref<IForm>({
   _id: '',
@@ -81,35 +80,11 @@ async function updateAsset(asset: IForm) {
       throw new Error('Debe ingresar una observacion')
 
     await updateAssetMutation(asset)
-    $toast({
-      text: '✔️ Activo actualizado correctamente',
-      duration: 3000,
-      gravity: 'top',
-      position: 'center',
-      close: true,
-      style: {
-        color: '#fff',
-        borderRadius: '10px',
-        background: 'linear-gradient(to right, #00b09b, #96c93d)',
-      },
-      stopOnFocus: true,
-    })
+    console.log(asset)
     router.push('/gestion-activos')
   }
   catch (error: any) {
-    $toast({
-      text: `⚠️ ${error.message}`,
-      duration: 3000,
-      gravity: 'top',
-      position: 'center',
-      close: true,
-      style: {
-        color: '#fff',
-        borderRadius: '10px',
-        background: 'linear-gradient(to right, #ff5f6d, #ffc371',
-      },
-      stopOnFocus: true,
-    })
+    console.log(error)
   }
 }
 </script>

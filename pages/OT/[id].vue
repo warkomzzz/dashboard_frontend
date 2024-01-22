@@ -40,7 +40,6 @@ interface Task {
 
 const route = useRouter()
 const isActive = ref<boolean>(false)
-const { $toast } = useNuxtApp()
 
 const { workOrder, updateWorkOrderMutation } = useWorkOrder(route.currentRoute.value.params.id as string)
 const { tasksByOrder, deleteTaskMutate } = useTask(route.currentRoute.value.params.id as string)
@@ -151,7 +150,7 @@ async function updateWorkOrder(workOrder: WorkOrder) {
     if (!form.value.status)
       throw new Error('Debe seleccionar un estado')
     await updateWorkOrderMutation(workOrder)
-    $toast({
+    /* $toast({
       text: 'Orden de trabajo actualizada correctamente',
       duration: 3000,
       gravity: 'top',
@@ -161,11 +160,11 @@ async function updateWorkOrder(workOrder: WorkOrder) {
         background: 'linear-gradient(to right, #00b09b, #96c93d)',
         borderRadius: '8px',
       },
-    })
+    }) */
     route.push('/OT')
   }
   catch (error: any) {
-    $toast({
+    /* ({
       text: error.message,
       duration: 3000,
       gravity: 'top',
@@ -175,13 +174,9 @@ async function updateWorkOrder(workOrder: WorkOrder) {
         borderRadius: '10px',
         background: 'linear-gradient(to right, #ff5f6d, #ffc371',
       },
-      stopOnFocus: true,
-    })
+      st$toastopOnFocus: true,
+    }) */
   }
-}
-
-function deleteTask(id: string) {
-
 }
 </script>
 

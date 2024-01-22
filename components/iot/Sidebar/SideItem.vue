@@ -16,15 +16,16 @@ const { title, to } = toRefs(props)
   <li class="flex">
     <nuxt-link :to="to">
       <span
-        class="mt-2 mx-5 mb-0 rounded-3xl flex items-center w-48 py-3 px-4 text-sm font-normal hover:opacity-75 transition duration-150"
+        class="relative mt-2 mx-5 mb-0 rounded-3xl flex items-center w-48 py-3 px-4 text-sm font-normal hover:opacity-75 transition duration-150"
         :class="
           $route.path === to ? 'font-medium text-white' : 'text-slate-200'
         "
       >
         <span>
-          <IconPointFilled
+          <UIcon
             v-if="$route.path === to"
-            class="absolute left-3 w-4"
+            name="material-symbols:circle"
+            class="absolute left-0 top-4 w-2"
           />
           <slot />
         </span>

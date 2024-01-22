@@ -1,9 +1,7 @@
 <script setup lang="ts">
-import type { Handler } from 'mitt'
 import ButtonWidget from './ButtonWidget.vue'
 import eventBus from '~~/utils/eventBus'
 import CardContainer from '@/components/shared/CardContainer.vue'
-import IconComponent from '@/components/iot/IconComponent.vue'
 import type { WidgetElement } from '@/interfaces/device'
 
 interface Props {
@@ -121,9 +119,9 @@ function sendDataTwo() {
         class="flex items-center h-full"
         :class="!user.userData.control ? 'justify-center' : 'justify-between'"
       >
-        <IconComponent
-          :icon="props.config.icon ?? ''"
-          size="40"
+        <UIcon
+          :name="props.config.icon ?? ''"
+          class="w-7 h-7"
           :color="send && props.config.fontColorOne ? props.config.fontColorOne : '#67748E'"
         />
         <div v-if="user.userData.control" class="flex flex-col gap-2">
