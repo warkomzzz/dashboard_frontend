@@ -133,6 +133,7 @@ function logout() {
             class="absolute top-0 left-0 w-screen h-screen bg-black/50 z-40 flex flex-col pt-10 items-center gap-2"
             :class="menu ? 'block' : 'hidden'"
           >
+            <SearchComponent />
             <UButton color="white" :leading-icon="isDark ? 'heroicons-solid:sun' : 'heroicons-solid:moon'" @click="isDark = !isDark">
               {{ `Modo ${isDark ? 'claro' : 'oscuro'}` }}
             </UButton>

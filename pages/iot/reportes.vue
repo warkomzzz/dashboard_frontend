@@ -19,7 +19,7 @@ const variable = ref<string>()
 const disableDate = new Date(new Date().getTime() - 30 * 24 * 60 * 60 * 1000)
 const date = ref(new Date())
 
-const label = computed(() => date.value.toLocaleDateString('en-us', { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' }),
+const label = computed(() => date.value.toLocaleDateString('es-CL', { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' }),
 )
 const cloneTemplateDevice = ref<WidgetElement[]>()
 watch(

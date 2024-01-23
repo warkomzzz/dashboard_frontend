@@ -151,7 +151,7 @@ const toggle = inject<any>('toggle')
           color-icon="dark:text-whiteContent text-darkContent"
           :width="width"
         /> -->
-        <UButton color="white" :leading-icon="isDark ? 'heroicons-solid:sun' : 'heroicons-solid:moon'" @click="isDark = !isDark">
+        <UButton color="white" :leading-icon="isDark ? 'heroicons-solid:sun' : 'heroicons-solid:moon'" class="block lg:hidden" @click="isDark = !isDark">
           {{ `Modo ${isDark ? 'claro' : 'oscuro'}` }}
         </UButton>
         <UButton class="static lg:hidden" icon="heroicons-solid:logout" color="white" @click="isLogout = true">

@@ -92,11 +92,19 @@ async function donwloadFile(id: string, filename: string) {
 <template>
   <UButton
     icon="heroicons:magnifying-glass-16-solid"
-    color="gray"
+    class="hidden lg:block"
+    color="white"
     variant="ghost"
-    aria-label="Theme"
     @click="openModal"
   />
+  <UButton
+    leading-icon="heroicons:magnifying-glass-16-solid"
+    class="lg:hidden"
+    color="white"
+    @click="openModal"
+  >
+    Busqueda de documentos
+  </UButton>
   <SharedModalComponent :is-open="isOpen" :close-modal="closeModal">
     <template #main>
       <UCard
