@@ -53,17 +53,13 @@ async function getUserData() {
   try {
     const { data } = await fetchData(params)
     Totalizator.value = data[data.length - 1].totalizator
-    const aux = data.slice(-5)
-    const sum = aux.reduce((a: number, b: { value: number }) => a + b.value, 0)
-    const promedio = sum / aux.length
-    value.value = +promedio.toFixed(2)
+    value.value = data[data.length - 1]?.value
     if (
       props.config.selectedDevice?.dId === 'SALMONESAYSEN_ROLLIZO'
       && props.config.variable === 'NfH9f8fRSh'
     )
-      value.value = aux[aux.length - 1]?.value
 
-    datas.value = []
+      datas.value = []
     data.forEach((element) => {
       const aux = []
 
@@ -96,13 +92,7 @@ function procesAdminReceivedData(data: any) {
       if (datas.value.length > DATA_LENGTH.value)
         datas.value.shift()
 
-      const auxAverage = datas.value.slice(-5)
-      const sum = auxAverage.reduce(
-        (a: number, b: { y: number }) => a + b.y,
-        0,
-      )
-      const promedio = sum / auxAverage.length
-      value.value = +promedio.toFixed(2)
+      value.value = +data.value.toFixed(2)
       if (
         props.config.selectedDevice?.dId === 'SALMONESAYSEN_ROLLIZO'
         && props.config.variable === 'NfH9f8fRSh'
