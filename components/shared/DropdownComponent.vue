@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/vue'
-import { IconChevronDown } from '@tabler/icons-vue'
 
 interface Props {
   options: {

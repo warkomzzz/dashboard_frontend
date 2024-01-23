@@ -21,8 +21,6 @@ const emits = defineEmits<Emits>()
 
 const form = ref(props.workOrder)
 
-const { $toast } = useNuxtApp()
-
 const STATUS = [
   { label: 'Abierto', value: 'Abierto' },
   { label: 'En Progreso', value: 'En progreso' },
@@ -61,18 +59,7 @@ async function saveWorkOrder() {
     await getLastOrderNumber()
   }
   catch (error: any) {
-    $toast({
-      text: error.message,
-      duration: 3000,
-      gravity: 'top',
-      position: 'center',
-      close: true,
-      style: {
-        borderRadius: '10px',
-        background: 'linear-gradient(to right, #ff5f6d, #ffc371',
-      },
-      stopOnFocus: true,
-    })
+    console.log(error)
   }
 }
 

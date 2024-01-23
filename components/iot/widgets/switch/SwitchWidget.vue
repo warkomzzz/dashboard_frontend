@@ -1,8 +1,5 @@
 <script setup lang="ts">
-import type { Handler } from 'mitt'
 import CardContainer from '@/components/shared/CardContainer.vue'
-import IconComponent from '@/components/iot/IconComponent.vue'
-import { SwitchComponent } from '~~/components/shared'
 import type { WidgetElement } from '@/interfaces/device'
 
 interface Props {
@@ -28,7 +25,7 @@ watch(
 
 onMounted(async () => {
   eventBus.on(topic.value, procesAdminReceivedData)
-  await getState(props.config.selectedDevice?.dId ?? '', props.config.variable)
+  await getState(props.config.selectedDevice?.dId ?? '', props.config.variable as string)
 })
 onUnmounted(() => {
   eventBus.off(topic.value)
@@ -69,20 +66,20 @@ function sendValue() {
   <CardContainer
     :title="props.config.variableFullName"
     :widget="true"
-    class="h-min items-center py-1"
+    class="h-min items-center py-1 bg-white dark:bg-darkCard"
   >
     <template #main>
       <div class="flex justify-between px-4 items-center w-full">
-        <IconComponent
-          :icon="props.config.icon ?? ''"
-          size="25"
+        <UIcon
+          name="material-symbols:circle"
+          class="w-6 h-6"
           :color="
             send && props.config.fontColorEnable && props.config.fontColorDisable
               ? props.config.fontColorEnable || '#08f0c1'
               : props.config.fontColorDisable || '#67748E'
           "
         />
-        <SwitchComponent v-model="power" :loading="loading" :dark-mode="false" color-on="bg-green-500" color-off="bg-red-500" size="sm" @update:model-value="sendValue()" />
+        <UToggle v-model="power" :disabled="loading" :class="loading ? 'cursor-wait' : ''" color="green" @update:model-value="sendValue()" />
       </div>
     </template>
   </CardContainer>

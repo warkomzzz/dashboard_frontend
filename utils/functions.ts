@@ -1,6 +1,7 @@
 import { utils, write } from 'xlsx'
 import config from './config'
 import type { Average, TableData } from '~/interfaces/data'
+import type { ContactForm } from '~/interfaces/auth'
 
 function getTimeAgo(seconds: number) {
   if (seconds < 0)
@@ -23,15 +24,7 @@ function getTimeAgo(seconds: number) {
   }
 }
 
-interface Message {
-  name: string
-  email: string
-  message: string
-  subject: string
-  topic: string
-}
-
-async function sendMessage(message: Message) {
+async function sendMessage(message: ContactForm) {
   const { user } = useAuth()
 
   await useFetch(`${config.BASE_URL_API}/auth/contact`, {
@@ -44,7 +37,7 @@ async function sendMessage(message: Message) {
 }
 
 function downloadFile(data: TableData[], average: Average[]) {
-  const { $toast } = useNuxtApp()
+  const toast = useToast()
   try {
     if (!data || !average || data.length === 0 || average.length === 0)
       throw new Error('No hay datos para descargar')
@@ -97,17 +90,12 @@ function downloadFile(data: TableData[], average: Average[]) {
     link.click()
   }
   catch (error: any) {
-    $toast({
-      text: error.message,
-      duration: 3000,
-      gravity: 'top',
-      position: 'center',
-      close: true,
-      style: {
-        borderRadius: '10px',
-        background: 'linear-gradient(to right, #ff5f6d, #ffc371',
-      },
-      stopOnFocus: true,
+    toast.add({
+      title: 'Error',
+      description: error.message,
+      icon: 'heroicons-solid:exclamation',
+      color: 'red',
+      timeout: 5000,
     })
   }
 }

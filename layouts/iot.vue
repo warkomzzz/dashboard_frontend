@@ -1,8 +1,6 @@
 <script setup lang="ts">
-import es from 'element-plus/dist/locale/es.mjs'
-import 'element-plus/theme-chalk/dark/css-vars.css'
 import type { MqttClient } from 'mqtt'
-import { connect } from 'mqtt'
+import * as mqtt from 'mqtt/dist/mqtt'
 import DashboardLayout from '@/components/iot/Layout.vue'
 import { useAuth } from '@/composables/useAuth'
 
@@ -77,7 +75,7 @@ function startMqttClient() {
       username: user.value.userData.client.plants[0].username,
       password: user.value.userData.client.plants[0].password,
     }
-    client.value = connect(connectUrl, connection.value)
+    client.value = mqtt.connect(connectUrl, connection.value)
 
     if (client.value.on) {
       connecting.value = false
@@ -159,9 +157,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <el-config-provider :locale="es">
-    <DashboardLayout>
-      <slot />
-    </DashboardLayout>
-  </el-config-provider>
+  <DashboardLayout>
+    <slot />
+  </DashboardLayout>
 </template>

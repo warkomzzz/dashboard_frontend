@@ -7,7 +7,6 @@ import MultiLineChart from '@/components/iot/Chart/MultiLineChart.vue'
 import { fetchData } from '@/utils/dataProvider'
 import { getTimeAgo } from '@/utils/functions'
 import { useHoursStore } from '@/stores/hours'
-import IconComponent from '@/components/iot/IconComponent.vue'
 
 interface Data {
   x: string
@@ -183,15 +182,15 @@ function getNow() {
 
 <template>
   <CardContainer
-    class="items-center text-sm"
+    class="items-center text-sm bg-white dark:bg-darkCard"
     :title="`${props.config.variableFullName}`"
   >
     <template #main>
       <div class="flex w-full justify-between px-2 py-2 items-center">
         <div class="flex items-center">
-          <IconComponent
-            :icon="props.config.icon ?? ''"
-            size="32"
+          <UIcon
+            :name="props.config.icon ?? ''"
+            class="w-7 h-7"
             :color="props.config.fontColor ?? ''"
           />
           <span
@@ -231,4 +230,3 @@ function getNow() {
     </template>
   </CardContainer>
 </template>
-~/stores/hours

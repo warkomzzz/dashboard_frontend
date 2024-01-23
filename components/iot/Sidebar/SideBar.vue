@@ -1,16 +1,13 @@
 <script setup lang="ts">
-import { IconMoonFilled, IconSunFilled } from '@tabler/icons-vue'
-import type { SVGProps } from '@tabler/icons-vue'
 import sidenavItems from '~/components/iot/Sidebar/SideItems.vue'
 import { useDevice } from '@/composables/useDevice'
-import SwitchComponent from '@/components/shared/SwitchComponent.vue'
 
 interface Props {
   mobilePosition: string
   routes: {
     title: string
     to: string
-    icon: SVGProps
+    icon: string
   }[]
 }
 
@@ -22,7 +19,6 @@ const style = {
   left: 'left-0',
   right: 'right-0',
 }
-const theme = useDark()
 </script>
 
 <template>
@@ -48,9 +44,6 @@ const theme = useDark()
       <ul class="mt-5 block list-none">
         <sidenav-items :routes="props.routes" />
       </ul>
-      <div class="self-center absolute bottom-9">
-        <SwitchComponent v-model="theme" :dark-mode="true" :icon-on="IconMoonFilled" :icon-off="IconSunFilled" @update:model-value="!theme" />
-      </div>
       <span
         class="absolute bottom-0 right-11 mb-3 text-xs text-whiteContent/70"
       >

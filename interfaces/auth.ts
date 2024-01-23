@@ -15,12 +15,25 @@ export interface UserData {
   control?: boolean
   erp?: boolean
   demo?: boolean
-  erp?: boolean
   name: string
   email?: string
   username: string
-  cellphone: number
+  cellphone: string
   client: Client
   plantId: string
   _id: string
+}
+
+export interface UserForm {
+  name: string
+  username: string
+  cellphone?: string
+  password?: string
+}
+
+export interface ContactForm {
+  name: string
+  email: string
+  subject: string
+  message: string
 }

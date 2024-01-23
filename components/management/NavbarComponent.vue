@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { IconLogout, IconMenu2 } from '@tabler/icons-vue'
 import BaseButton from '@/components/shared/BaseButton.vue'
 import NotificationList from '@/components/shared/notification/NotificationList.vue'
 import MenuIcon from '@/components/assets/icons/MenuIcon.vue'

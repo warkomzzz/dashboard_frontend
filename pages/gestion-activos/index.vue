@@ -1,13 +1,7 @@
 <script lang="ts" setup>
-import {
-  IconMinus,
-  IconPlus,
-  IconTrash,
-} from '@tabler/icons-vue'
 import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/vue'
 import {
   BaseButton,
-  CardContainer,
   DialogComponent,
 } from '@/components/shared/'
 import { useClient } from '@/composables/useClient'
@@ -21,7 +15,6 @@ definePageMeta({
 const { client } = useClient()
 const { assets, deleteAssetMutation } = useAssets()
 
-const { $toast } = useNuxtApp()
 function filterAssets(id: string) {
   return assets.value?.filter(
     asset => asset.location === id && asset.category === 'asset',
@@ -43,19 +36,10 @@ const assetId = ref<string>()
 function deleteAsset() {
   deleteAssetMutation(assetId.value!)
     .then(() => {
-      $toast({
-        text: 'Activo eliminado exitosamente',
-        duration: 3000,
-        gravity: 'top',
-        position: 'right',
-        style: {
-          background: 'linear-gradient(to right, #00b09b, #96c93d)',
-        },
-        stopOnFocus: true,
-      })
+      console.log('eliminado')
     })
     .catch(() => {
-      $toast({
+      /* $toast({
         text: 'Error al eliminar el activo',
         duration: 3000,
         gravity: 'top',
@@ -64,7 +48,7 @@ function deleteAsset() {
           background: 'linear-gradient(to right, #ff5f6d, #ffc371',
         },
         stopOnFocus: true,
-      })
+      }) */
     })
 }
 </script>
@@ -91,53 +75,105 @@ function deleteAsset() {
       </template>
     </DialogComponent>
     <div class="flex gap-2 justify-end mt-10">
-      <BaseButton
-        class="py-1 px-3 mr-4"
+      <UButton
+        class="mr-4"
+        color="white"
         @click="$router.push('/gestion-activos/registrar')"
       >
-        <template #name>
-          <span>Agregar activo</span>
-        </template>
-      </BaseButton>
+        Agregar activo
+      </UButton>
     </div>
-    <CardContainer class="py-3 px-4 m-4" title="Activos">
-      <template #main>
-        <div class="flex flex-col">
-          <Disclosure
-            v-for="plant in client?.plants"
-            :key="plant.id"
-            v-slot="{ open }"
-            as="div"
-            class="mb-2"
+    <UCard
+      class="py-3 px-4 m-4" :ui="{
+        background: 'dark:bg-darkCard',
+      }"
+    >
+      <template #header>
+        Activos
+      </template>
+
+      <div class="flex flex-col">
+        <Disclosure
+          v-for="plant in client?.plants"
+          :key="plant.id"
+          v-slot="{ open }"
+          as="div"
+          class="mb-2"
+        >
+          <div
+            class="flex w-full items-center rounded-lg bg-whiteContent dark:bg-darkContent px-4 py-2 text-left text-sm font-medium text-primary dark:text-whiteContent hover:bg-whiteContent/70 focus:outline-none focus-visible:ring focus-visible:ring-purple-500/75"
           >
-            <div
-              class="flex w-full items-center rounded-lg bg-whiteContent dark:bg-darkContent px-4 py-2 text-left text-sm font-medium text-primary dark:text-whiteContent hover:bg-whiteContent/70 focus:outline-none focus-visible:ring focus-visible:ring-purple-500/75"
+            <DisclosureButton
+              class="mr-3 rounded-full border-none bg-blue-400 p-2"
             >
-              <DisclosureButton
-                class="mr-3 rounded-full border-none bg-blue-400 p-2"
+              <UIcon :name="open ? 'heroicons:minus-small-20-solid' : 'heroicons:plus-small-20-solid'" class="w-6 h-6" />
+            </DisclosureButton>
+            <span class="font-bold">{{ plant.name }}</span>
+          </div>
+          <DisclosurePanel v-if="filterAssets(plant.id)?.length > 0">
+            <Disclosure
+              v-for="asset in filterAssets(plant.id)"
+              :key="asset._id"
+              v-slot="{ open }"
+            >
+              <div
+                class="flex w-full dark:bg-darkContent/80 bg-whiteContent/80 justify-between rounded-lg mt-2 pr-4 pl-8 py-2 text-left text-sm font-medium text-[#9ca3af] dark:hover:bg-[#1f2937] hover:bg-gray-200 focus:outline-none focus-visible:ring focus-visible:ring-opacity-75 overflow-auto"
               >
-                <IconPlus v-if="!open" :size="20" class="text-white" />
-                <IconMinus v-else :size="20" class="text-white" />
-              </DisclosureButton>
-              <span class="font-bold">{{ plant.name }}</span>
-            </div>
-            <DisclosurePanel v-if="filterAssets(plant.id)?.length > 0">
-              <Disclosure
-                v-for="asset in filterAssets(plant.id)"
-                :key="asset._id"
-                v-slot="{ open }"
+                <DisclosureButton
+                  class="mr-3 rounded-full border-none bg-blue-400 p-2"
+                >
+                  <UIcon :name="open ? 'heroicons:minus-small-20-solid' : 'heroicons:plus-small-20-solid'" />
+                </DisclosureButton>
+                <div class="w-full flex justify-between items-center">
+                  <span class="font-bold">{{ asset.name }}</span>
+                  <span>{{
+                    asset.enabled ? 'Habilitado' : 'Desabilitado'
+                  }}</span>
+                  <span>{{
+                    asset.status === 'maintenence'
+                      ? 'En mantenimiento'
+                      : asset.status === 'active'
+                        ? 'Activo'
+                        : 'Inactivo'
+                  }}</span>
+                  <div class="flex gap-2">
+                    <BaseButton
+                      class="py-1 px-3"
+                      @click="
+                        isOpen = true;
+                        assetId = asset._id
+                      "
+                    >
+                      <template #name>
+                        <IconTrash class="w-4 h-4" />
+                      </template>
+                    </BaseButton>
+                    <BaseButton
+                      class="py-1 px-3"
+                      @click="
+                        $router.push(
+                          `/gestion-activos/${asset._id}`,
+                        )
+                      "
+                    >
+                      <template #name>
+                        <span>Ver</span>
+                      </template>
+                    </BaseButton>
+                  </div>
+                </div>
+              </div>
+              <DisclosurePanel
+                v-if="filterComponents(plant.id, asset._id)?.length > 0"
               >
                 <div
-                  class="flex w-full dark:bg-darkContent/80 bg-whiteContent/80 justify-between rounded-lg mt-2 pr-4 pl-8 py-2 text-left text-sm font-medium text-[#9ca3af] dark:hover:bg-[#1f2937] hover:bg-gray-200 focus:outline-none focus-visible:ring focus-visible:ring-opacity-75 overflow-auto"
+                  v-for="component in filterComponents(plant.id, asset._id)"
+                  :key="component._id"
                 >
-                  <DisclosureButton
-                    class="mr-3 rounded-full border-none bg-blue-400 p-2"
+                  <div
+                    class="flex items-center w-full dark:bg-darkContent/80 bg-whiteContent/80 justify-between rounded-lg mt-2 pr-4 pl-20 py-2 text-left text-sm font-medium text-[#9ca3af] dark:hover:bg-[#1f2937] hover:bg-gray-200 focus:outline-none focus-visible:ring focus-visible:ring-opacity-75 overflow-auto"
                   >
-                    <IconPlus v-if="!open" :size="20" class="text-white" />
-                    <IconMinus v-else :size="20" class="text-white" />
-                  </DisclosureButton>
-                  <div class="w-full flex justify-between items-center">
-                    <span class="font-bold">{{ asset.name }}</span>
+                    <span class="font-bold">{{ component.name }}</span>
                     <span>{{
                       asset.enabled ? 'Habilitado' : 'Desabilitado'
                     }}</span>
@@ -153,7 +189,7 @@ function deleteAsset() {
                         class="py-1 px-3"
                         @click="
                           isOpen = true;
-                          assetId = asset._id
+                          assetId = component._id
                         "
                       >
                         <template #name>
@@ -164,7 +200,7 @@ function deleteAsset() {
                         class="py-1 px-3"
                         @click="
                           $router.push(
-                            `/gestion-activos/${asset._id}`,
+                            `/trazabilidad-y-gestion-activos/${component._id}`,
                           )
                         "
                       >
@@ -175,60 +211,11 @@ function deleteAsset() {
                     </div>
                   </div>
                 </div>
-                <DisclosurePanel
-                  v-if="filterComponents(plant.id, asset._id)?.length > 0"
-                >
-                  <div
-                    v-for="component in filterComponents(plant.id, asset._id)"
-                    :key="component._id"
-                  >
-                    <div
-                      class="flex items-center w-full dark:bg-darkContent/80 bg-whiteContent/80 justify-between rounded-lg mt-2 pr-4 pl-20 py-2 text-left text-sm font-medium text-[#9ca3af] dark:hover:bg-[#1f2937] hover:bg-gray-200 focus:outline-none focus-visible:ring focus-visible:ring-opacity-75 overflow-auto"
-                    >
-                      <span class="font-bold">{{ component.name }}</span>
-                      <span>{{
-                        asset.enabled ? 'Habilitado' : 'Desabilitado'
-                      }}</span>
-                      <span>{{
-                        asset.status === 'maintenence'
-                          ? 'En mantenimiento'
-                          : asset.status === 'active'
-                            ? 'Activo'
-                            : 'Inactivo'
-                      }}</span>
-                      <div class="flex gap-2">
-                        <BaseButton
-                          class="py-1 px-3"
-                          @click="
-                            isOpen = true;
-                            assetId = component._id
-                          "
-                        >
-                          <template #name>
-                            <IconTrash class="w-4 h-4" />
-                          </template>
-                        </BaseButton>
-                        <BaseButton
-                          class="py-1 px-3"
-                          @click="
-                            $router.push(
-                              `/trazabilidad-y-gestion-activos/${component._id}`,
-                            )
-                          "
-                        >
-                          <template #name>
-                            <span>Ver</span>
-                          </template>
-                        </BaseButton>
-                      </div>
-                    </div>
-                  </div>
-                </DisclosurePanel>
-              </Disclosure>
-            </DisclosurePanel>
-          </Disclosure>
-        </div>
-      </template>
-    </CardContainer>
+              </DisclosurePanel>
+            </Disclosure>
+          </DisclosurePanel>
+        </Disclosure>
+      </div>
+    </UCard>
   </div>
 </template>

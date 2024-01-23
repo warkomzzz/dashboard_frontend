@@ -1,12 +1,9 @@
 <script setup lang="ts">
-import { IconArrowBack } from '@tabler/icons-vue'
-import { BaseButton } from '~~/components/shared'
-
 definePageMeta({
   middleware: ['authentication', 'demo'],
 })
 
-const DEMOS = [
+const DEMOS: { name: string, plantId: string, img: string, description: string, route?: string }[] = [
   {
     name: 'Demo Telemetría',
     plantId: 'ef17024a-9ec0-4451-96cb-11331a2eadd2',
@@ -19,13 +16,13 @@ const DEMOS = [
     img: '/f_auto,q_auto/v1/assets_project/e9onnnwo3ugv8miiysdh',
     description: 'Prototipo de control de variables de proceso en un barco',
   },
-  {
+/*   {
     name: 'Demo ERP',
     plantId: 'e2cdc665-3255-4e13-8f69-56d188458a8d',
     img: '/f_auto,q_auto/v1/assets_project/img_home_ingelsa/poylnlm4r5fexbucjkij',
     description: 'Prototipo de ERP para la gestión de activos',
     route: '/gestion-activos',
-  },
+  }, */
 ]
 
 const { user } = useAuth()
@@ -51,19 +48,17 @@ async function switchPlant(plantId: string) {
 
 <template>
   <div class="flex flex-col justify-between min-h-[calc(100vh-81px-61px)]">
-    <div class="flex gap-2">
-      <BaseButton
-        class="my-4 py-1 px-3 flex items-center"
-        @click="$router.back()"
-      >
-        <template #name>
-          <IconArrowBack class="w-6 h-6" />
-          <span class="ml-2">Volver</span>
-        </template>
-      </BaseButton>
-    </div>
+    <UButton
+      variant="solid"
+      color="white"
+      class="flex items-center self-start mt-2 gap-2"
+      icon="heroicons-solid:arrow-left"
+      @click="$router.back()"
+    >
+      Volver
+    </UButton>
     <section
-      class="grid md:grid-cols-2 lg:grid-cols-3 grid-rows-2 px-4 md:grid-rows-none gap-6 max-w-sm md:max-w-6xl mx-auto py-4"
+      class="grid md:grid-cols-2 lg:grid-cols-2 grid-rows-2 px-4 md:grid-rows-none gap-6 max-w-sm md:max-w-6xl mx-auto py-4"
     >
       <div v-for="(demo, index) in DEMOS" :key="demo.plantId" class="group flex">
         <div
@@ -79,10 +74,10 @@ async function switchPlant(plantId: string) {
             width="488"
           >
           <article class="p-4 min-h-[100px]">
-            <span class="font-bold text-lg text-primary dark:text-whiteContent">{{
+            <span class="font-bold text-lg text-grayColor dark:text-whiteContent">{{
               demo.name
             }}</span>
-            <p class="text-sm text-primary dark:text-whiteContent">
+            <p class="text-sm text-grayColor dark:text-whiteContent">
               {{ demo.description }}
             </p>
           </article>

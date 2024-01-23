@@ -10,7 +10,7 @@ const props = defineProps<Props>()
 </script>
 
 <template>
-  <CardContainer class="gap-1">
+  <CardContainer class="gap-1 bg-white dark:bg-darkCard">
     <template #main>
       <div v-for="item in props.indicators" :key="item.variable">
         <IotWidgetsIndicatorWidget

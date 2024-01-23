@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import type { SVGProps } from '@tabler/icons-vue'
 import sidenavItem from '~/components/iot/Sidebar/SideItem.vue'
 
 interface Props {
   routes: {
     title: string
     to: string
-    icon: SVGProps
+    icon: string
   }[]
 }
 
@@ -21,7 +20,7 @@ const props = defineProps<Props>()
       :title="route.title"
       :to="route.to"
     >
-      <component :is="route.icon" class="w-5 h-5" />
+      <UIcon :name="route.icon" class="w-5 h-5" />
     </sidenav-item>
   </ul>
 </template>

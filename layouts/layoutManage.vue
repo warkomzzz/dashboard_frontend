@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { IconClipboardText, IconHome, IconLayoutKanban, IconPlus, IconReportAnalytics, IconSubtask } from '@tabler/icons-vue'
 import DashboardProvider from '~/components/iot/provider/Provider.vue'
 import NavbarComponent from '~~/components/management/NavbarComponent.vue'
 import SideNavigation from '~/components/iot/Sidebar/SideBar.vue'
@@ -8,32 +7,32 @@ const ROUTES = [
   {
     title: 'Inicio',
     to: '/demos',
-    icon: IconHome,
+    icon: 'heroicons-solid:home',
   },
   {
     title: 'Activos',
     to: '/gestion-activos',
-    icon: IconReportAnalytics,
+    icon: 'heroicons-solid:cube',
   },
   {
     title: 'Ordenes de Trabajo',
     to: '/OT',
-    icon: IconClipboardText,
+    icon: 'heroicons-solid:clipboard-list',
   },
   {
     title: 'Registrar Orden de Trabajo',
     to: '/OT/registrar',
-    icon: IconPlus,
+    icon: 'heroicons:document-plus-solid',
   },
   {
     title: 'Agregar Tareas',
     to: '/OT/agregar-tareas',
-    icon: IconSubtask,
+    icon: 'fluent:task-list-square-add-20-filled',
   },
   {
     title: 'Tablero',
     to: '/OT/tableros',
-    icon: IconLayoutKanban,
+    icon: 'bi:kanban-fill',
   },
 ]
 

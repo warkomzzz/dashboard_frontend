@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import 'element-plus/theme-chalk/dark/css-vars.css'
-import CardContainer from '@/components/shared/CardContainer.vue'
 import { MENUS } from '~~/utils/constant'
 import { useAuth } from '@/composables/useAuth'
 
@@ -41,26 +39,22 @@ onMounted(() => {
 
 <template>
   <main
-    class="flex flex-col gap-10 justify-between items-center py-4 min-h-[calc(100vh-(81px+65px))]"
+    class="flex flex-col gap-10 justify-center items-center py-4 min-h-[calc(100vh-(58px+65px))]"
   >
-    <SearchComponent />
-    <section class="flex flex-wrap justify-center items-center gap-4 max-w-7xl">
-      <CardContainer
+    <section class="flex flex-wrap justify-center items-center gap-4 md:max-w-2xl lg:max-w-7xl">
+      <UContainer
         v-for="item in menuHome"
         :key="item.title"
-        class="transition hover:scale-105 px-4 cursor-pointer w-[300px] h-[110px] flex flex-col justify-center gap-2 py-5"
+        class="bg-white dark:bg-darkCard shadow-md rounded-md transition hover:scale-105 px-4 cursor-pointer w-[300px] h-[110px] flex flex-col justify-center gap-2 py-5"
         @click="$router.push(item.route)"
       >
-        <template #main>
-          <div class="flex flex-col gap-2 items-center">
-            <component :is="item.icon" class="w-10" />
-            <h2 class="text-slate-600 dark:text-white font-extrabold">
-              {{ item.title }}
-            </h2>
-          </div>
-        </template>
-      </CardContainer>
+        <div class="flex flex-col gap-2 items-center">
+          <component :is="item.icon" class="w-10" />
+          <h2 class="text-slate-600 dark:text-white font-extrabold">
+            {{ item.title }}
+          </h2>
+        </div>
+      </UContainer>
     </section>
-    <div />
   </main>
 </template>

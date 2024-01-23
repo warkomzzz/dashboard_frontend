@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Tab, TabGroup, TabList } from '@headlessui/vue'
-import { CardContainer, SwitchComponent } from '@/components/shared'
+import { CardContainer } from '@/components/shared'
 import { useAuth } from '@/composables/useAuth'
 import type { WidgetElement } from '@/interfaces/device'
 
@@ -33,19 +33,17 @@ watch(
     :title="`Control en ${
       control ? props.config.textControlTwo : props.config.textControlOne
     }`"
-    class="text-center"
+    class="text-center bg-white dark:bg-darkCard"
   >
     <template #main>
-      <SwitchComponent
-        v-model="control"
-        class="justify-center text-center"
-        color-on="bg-green-500"
-        color-off="bg-red-500"
-        active-text="Puente"
-        inactive-text="Sala de Maquinas"
-        size="sm"
-        :dark-mode="false"
-      />
+      <div class="flex justify-center text-center items-center gap-2">
+        <span class="w-min">Puente</span>
+        <UToggle
+          v-model="control"
+          color="green"
+        />
+        <span class="w-min">Sala de Maquinas</span>
+      </div>
       <TabGroup class="mt-4" :selected-index="selectedTab" @change="changeTab">
         <TabList class="flex space-x-1 rounded-xl p-1">
           <Tab

@@ -1,28 +1,11 @@
 import { storeToRefs } from 'pinia'
-import type { Auth, UserData } from '@/interfaces/auth'
+import type { Auth, UserData, UserForm } from '@/interfaces/auth'
 import { useAuthStore } from '~/stores/auth'
-
-interface credential {
-  name: string
-  username: string
-  password?: string
-  cellphone?: number
-}
 
 export function useAuth() {
   const store = useAuthStore()
 
   const { user, authDefault } = storeToRefs(store)
-  const editUser = async (userEdited: credential) => {
-    const res = await $fetch<UserData>(`${config.BASE_URL_API}/auth/users`, {
-      method: 'PATCH',
-      headers: {
-        Authorization: `Bearer ${user.value.token}`,
-      },
-      body: userEdited,
-    })
-    return res
-  }
 
   const readToken = () => {
     let auth = null
@@ -56,6 +39,21 @@ export function useAuth() {
     catch (error) {
       logout()
     }
+  }
+
+  const editUser = async (userEdited: UserForm) => {
+    const res = await $fetch<UserData>(`${config.BASE_URL_API}/auth/users`, {
+      method: 'PATCH',
+      headers: {
+        Authorization: `Bearer ${user.value.token}`,
+      },
+      body: userEdited,
+    })
+
+    if (res)
+      await validateJWT()
+
+    return res
   }
 
   return {

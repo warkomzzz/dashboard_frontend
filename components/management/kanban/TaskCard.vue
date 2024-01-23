@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { IconEdit } from '@tabler/icons-vue'
 import Badge from './BadgeComponent.vue'
 import ModalComponent from '~~/components/shared/ModalComponent.vue'
 import FormTaskComponent from '~~/components/management/FormTaskComponent.vue'

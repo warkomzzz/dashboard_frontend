@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { IconEye, IconEyeOff } from '@tabler/icons-vue'
-
 interface Props {
   type: string
   id: string

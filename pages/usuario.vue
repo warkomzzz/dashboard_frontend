@@ -1,30 +1,31 @@
 <script setup lang="ts">
-import { IconArrowBack } from '@tabler/icons-vue'
-import CardContainer from '@/components/shared/CardContainer.vue'
+import type { FormError } from '@nuxt/ui/dist/runtime/types'
+import type { UserForm } from '../interfaces/auth'
 import { useAuth } from '@/composables/useAuth'
-import BaseButton from '@/components/shared/BaseButton.vue'
-import InputComponent from '@/components/shared/InputComponent.vue'
 
 definePageMeta({
   middleware: ['authentication'],
 })
 
 const { user, editUser } = useAuth()
-const { $toast } = useNuxtApp()
+const router = useRouter()
+const toast = useToast()
 
-const form = ref({
+const stateUser = reactive<UserForm>({
   name: '',
   username: '',
-  cellphone: 0,
-  password: '',
+  cellphone: undefined,
+  password: undefined,
 })
+
+const showPassword = ref(false)
 
 watch(
   () => user.value,
   () => {
-    form.value.name = user.value.userData.name
-    form.value.username = user.value?.userData.username
-    form.value.cellphone = user.value?.userData.cellphone
+    stateUser.name = user.value.userData.name
+    stateUser.username = user.value?.userData.username
+    stateUser.cellphone = user.value?.userData.cellphone
   },
   {
     immediate: true,
@@ -32,37 +33,35 @@ watch(
 )
 
 function submitForm() {
-  editUser({
-    name: form.value.name,
-    username: form.value.username,
-    cellphone: form.value.cellphone,
-    password: form.value.password.length === 0 ? undefined : form.value.password,
-  })
+  editUser(stateUser)
     .then(() => {
-      $toast({
-        text: 'Datos actualizados exitosamente',
-        duration: 3000,
-        gravity: 'top',
-        position: 'right',
-        style: {
-          background: 'linear-gradient(to right, #00b09b, #96c93d)',
-        },
-        stopOnFocus: true,
+      toast.add({
+        title: 'Éxito',
+        description: 'Los datos se actualizaron correctamente',
+        timeout: 5000,
+        color: 'green',
+        icon: 'heroicons-solid:check',
       })
-      window.location.href = '/'
+      router.push('/')
     })
     .catch(() => {
-      $toast({
-        text: 'Error al actualizar los datos',
-        duration: 3000,
-        gravity: 'top',
-        position: 'right',
-        style: {
-          background: 'linear-gradient(to right, #ff5f6d, #ffc371)',
-        },
-        stopOnFocus: true,
+      toast.add({
+        title: 'Error',
+        description: 'Ocurrió un error al actualizar los datos',
+        timeout: 5000,
+        color: 'red',
+        icon: 'heroicons-solid:exclamation',
       })
     })
+}
+
+function validateForm(state: UserForm): FormError[] {
+  const errors: FormError[] = []
+  if (!state.name)
+    errors.push({ path: 'name', message: 'El nombre es requerido' })
+  if (!state.username)
+    errors.push({ path: 'username', message: 'El nombre de usuario es requerido' })
+  return errors
 }
 </script>
 
@@ -70,77 +69,72 @@ function submitForm() {
   <div
     class="h-auto min-h-[calc(100vh-140px)] flex flex-col justify-between items-center"
   >
-    <BaseButton
-      class="ml-4 py-1 px-3 flex items-center w-fit my-4 self-start"
-
+    <UButton
+      variant="solid"
+      color="white"
+      class="flex items-center self-start mt-2 gap-2"
+      icon="heroicons-solid:arrow-left"
       @click="$router.back()"
     >
-      <template #name>
-        <IconArrowBack class="w-6 h-6" />
-        <span class="ml-2">Volver</span>
-      </template>
-    </BaseButton>
-    <CardContainer
-      class="w-[80%] my-4"
-      title="Editar Información"
+      Volver
+    </UButton>
+    <UCard
+      class="w-[80%] dark:bg-darkCard"
     >
-      <template #main>
-        <el-form
-          label-width="120px"
-          label-position="top"
-          class="grid grid-cols-none grid-flow-row lg:grid-cols-2 gap-4"
-          status-icon
-        >
-          <InputComponent
-            id="name"
-            v-model="form.name"
-            label="Nombre"
-            placeholder="Ingrese el nombre de usuario"
-            :required="true"
-            form-type="input"
-            type="text"
-          />
-          <InputComponent
-            id="username"
-            v-model="form.username"
-            input-type="username"
-            label="Nombre de Usuario"
-            placeholder="Ingrese su nombre de usuario"
-            :required="true"
-            form-type="input"
-            type="text"
-          />
-
-          <InputComponent
-            id="cellphone"
-            v-model="form.cellphone"
-            type="number"
-            label="Telefono"
-            placeholder="Ingrese un numero de telefono"
-            :required="false"
-            form-type="input"
-          />
-          <InputComponent
-            id="password"
-            v-model="form.password"
-            type="password"
-            label="Contraseña"
-            placeholder="Ingrese una contraseña"
-            :required="false"
-            form-type="input"
-          />
-        </el-form>
-
-        <BaseButton
-          class="max-w-md mx-auto mt-6"
-          @click="submitForm()"
-        >
-          <template #name>
-            Editar Usuario
-          </template>
-        </BaseButton>
+      <template #header>
+        <h2 class="text-md font-bold text-left text-grayColor dark:text-whiteContent">
+          Editar Usuario
+        </h2>
       </template>
-    </CardContainer>
+      <UForm
+        :state="stateUser"
+        class="grid grid-cols-1 grid-flow-row lg:grid-cols-2 gap-4"
+        :validate="validateForm"
+        @submit="submitForm"
+      >
+        <UFormGroup name="name" label="Nombre" required>
+          <UInput
+            v-model="stateUser.name"
+            placeholder="Ej: Juan Pérez"
+            required
+          />
+        </UFormGroup>
+        <UFormGroup name="username" label="Nombre de usuario" required>
+          <UInput
+            v-model="stateUser.username"
+            placeholder="Ej: usuario123"
+            required
+          />
+        </UFormGroup>
+        <UFormGroup name="cellphone" label="Celular">
+          <UInput
+            v-model="stateUser.cellphone"
+            placeholder="Ej: 56912345678"
+            type="tel"
+          />
+        </UFormGroup>
+        <UFormGroup name="password" label="Contraseña">
+          <UInput
+            v-model="stateUser.password"
+            placeholder="Ingrese una contraseña segura"
+            :type="showPassword ? 'text' : 'password'"
+            :ui="{ icon: { trailing: { pointer: '' } } }"
+          >
+            <template #trailing>
+              <UButton
+                :icon="showPassword ? 'heroicons-solid:eye-off' : 'heroicons-solid:eye'"
+                color="white"
+                variant="link"
+                @click="showPassword = !showPassword"
+              />
+            </template>
+          </UInput>
+        </UFormGroup>
+        <UButton type="submit" variant="solid" class="col-span-1 lg:col-span-2 justify-center">
+          Guardar
+        </UButton>
+      </UForm>
+    </UCard>
     <div />
   </div>
 </template>

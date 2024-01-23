@@ -31,7 +31,7 @@ function handleSlider(value: number) {
 <template>
   <CardContainer
     :title="props.config.variableFullName"
-    class="text-center px-8 py-4 "
+    class="text-center px-8 py-4 bg-white dark:bg-darkCard"
   >
     <template #main>
       <div class="relative">

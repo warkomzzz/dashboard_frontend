@@ -17,49 +17,49 @@ module.exports = {
       },
       backgroundColor: theme => ({
         ...theme('colors'),
-        primary: '#67748E',
+        grayColor: '#67748E',
         whiteContent: '#f5f6fa',
         darkContent: '#252E42',
         darkCard: '#2F3A52',
       }),
       fill: theme => ({
         ...theme('colors'),
-        primary: '#67748E',
+        grayColor: '#67748E',
         whiteContent: '#f5f6fa',
         darkContent: '#252E42',
         darkCard: '#2F3A52',
       }),
       textColor: theme => ({
         ...theme('colors'),
-        primary: '#67748E',
+        grayColor: '#67748E',
         whiteContent: '#f5f6fa',
         darkContent: '#252E42',
         darkCard: '#2F3A52',
       }),
       stroke: theme => ({
         ...theme('colors'),
-        primary: '#67748E',
+        grayColor: '#67748E',
         whiteContent: '#f5f6fa',
         darkContent: '#252E42',
         darkCard: '#2F3A52',
       }),
       borderColor: theme => ({
         ...theme('colors'),
-        primary: '#67748E',
+        grayColor: '#67748E',
         whiteContent: '#f5f6fa',
         darkContent: '#252E42',
         darkCard: '#2F3A52',
       }),
       ringColor: theme => ({
         ...theme('colors'),
-        primary: '#67748E',
+        grayColor: '#67748E',
         whiteContent: '#f5f6fa',
         darkContent: '#252E42',
         darkCard: '#2F3A52',
       }),
       ringOffsetColor: theme => ({
         ...theme('colors'),
-        primary: '#67748E',
+        grayColor: '#67748E',
         whiteContent: '#f5f6fa',
         darkContent: '#252E42',
         darkCard: '#2F3A52',
@@ -70,6 +70,5 @@ module.exports = {
     // Or with a custom prefix:
     // eslint-disable-next-line @typescript-eslint/no-var-requires
     require('@headlessui/tailwindcss')({ prefix: 'ui' }),
-    require('flowbite/plugin'),
   ],
 }
