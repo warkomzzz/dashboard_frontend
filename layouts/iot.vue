@@ -65,15 +65,15 @@ function handleOnReConnect() {
   }
 }
 
-const connectUrl = `${connection.value.prefix}://${connection.value.host}:${connection.value.port}${connection.value.endpoint}`
+const connectUrl = `${connection.value.prefix}${connection.value.host}`
 
 function startMqttClient() {
   try {
     connecting.value = true
     connection.value = {
       ...connection.value,
-      username: 'user',
-      password: 'user',
+      username: user.value.userData.client.plants[0].username,
+      password: user.value.userData.client.plants[0].password,
     }
     client.value = mqtt.connect(connectUrl, connection.value)
 
