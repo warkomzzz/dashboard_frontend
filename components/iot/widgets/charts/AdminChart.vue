@@ -54,12 +54,8 @@ async function getUserData() {
     const { data } = await fetchData(params)
     Totalizator.value = data[data.length - 1].totalizator
     value.value = data[data.length - 1]?.value
-    if (
-      props.config.selectedDevice?.dId === 'SALMONESAYSEN_ROLLIZO'
-      && props.config.variable === 'NfH9f8fRSh'
-    )
 
-      datas.value = []
+    datas.value = []
     data.forEach((element) => {
       const aux = []
 
@@ -93,11 +89,6 @@ function procesAdminReceivedData(data: any) {
         datas.value.shift()
 
       value.value = +data.value.toFixed(2)
-      if (
-        props.config.selectedDevice?.dId === 'SALMONESAYSEN_ROLLIZO'
-        && props.config.variable === 'NfH9f8fRSh'
-      )
-        value.value = data.value
 
       if (props.config.variableFullName.includes('CAUDAL'))
         Totalizator.value = data.totalizator
