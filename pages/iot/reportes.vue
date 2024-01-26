@@ -16,7 +16,6 @@ const pending = ref(false)
 const dateRangeReport = ref<{ start: Date, end: Date }>()
 const variable = ref<string>()
 
-const disableDate = new Date(new Date().getTime() - 30 * 24 * 60 * 60 * 1000)
 const date = ref(new Date())
 
 const label = computed(() => date.value.toLocaleDateString('es-CL', { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' }),
@@ -71,11 +70,11 @@ const configChart = computed(() => {
   }
 })
 
-const COLUMNS = ref<{ key: string, label: string, sortable?: boolean }[]>([])
+let COLUMNS: { key: string, label: string, sortable?: boolean }[]
 
 watch(() => configChart.value, () => {
   if (configChart.value.variableFullName?.includes('CAUDAL')) {
-    COLUMNS.value = [{
+    COLUMNS = [{
       key: 'dId',
       label: 'ID',
     }, {
@@ -97,7 +96,7 @@ watch(() => configChart.value, () => {
     }]
   }
   else {
-    COLUMNS.value = [{
+    COLUMNS = [{
       key: 'dId',
       label: 'ID',
     }, {
@@ -115,7 +114,7 @@ watch(() => configChart.value, () => {
       sortable: true,
     }]
   }
-})
+}, { immediate: true })
 </script>
 
 <template>
@@ -144,9 +143,9 @@ watch(() => configChart.value, () => {
             <template #panel>
               <VDatePicker
                 v-model.range="dateRangeReport"
-                :min-date="disableDate"
                 trim-weeks
                 :first-day-of-week="2"
+
                 :range="true"
                 @update:model-value="fetchHistoryData()"
               />
@@ -157,17 +156,27 @@ watch(() => configChart.value, () => {
           Descargar Excel
         </UButton>
       </div>
-      <CardContainer class="mt-4 mx-0 w-full h-[500px] lg:max-w-full bg-white dark:bg-darkCard" title="Datos historicos">
-        <template #main>
-          <LineChart :config="configChart" :datas=" data ? data.datas : []" class="h-[450px] w-full" />
+      <UCard class="mt-4 lg:max-w-full bg-white dark:bg-darkCard">
+        <template #header>
+          <h2 class="text-md font-bold text-left text-grayColor dark:text-whiteContent">
+            VALORES HISTORICOS
+          </h2>
         </template>
-      </CardContainer>
-      <TableComponent
-        :data="data ? data.tableAverage : []"
-        class="mt-4"
-        :columns="COLUMNS"
-        :pagination="true"
-      />
+        <LineChart :config="configChart" :datas=" data ? data.datas : []" class="h-[450px] w-full" />
+      </UCard>
+      <UCard class="bg-white dark:bg-darkCard mt-2">
+        <template #header>
+          <h2 class="text-md font-bold text-left text-grayColor dark:text-whiteContent">
+            VALORES PROMEDIOS
+          </h2>
+        </template>
+        <TableComponent
+          :data="data ? data.tableAverage : []"
+          class="mt-4"
+          :columns="COLUMNS ?? []"
+          :pagination="true"
+        />
+      </UCard>
     </div>
   </div>
 </template>

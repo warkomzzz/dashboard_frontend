@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import PaginationComponent from './PaginationComponent.vue'
-
 interface Props {
   columns: { [key: string]: any, key: string, sortable?: boolean, sort?: (a: any, b: any, direction: 'asc' | 'desc') => number, direction?: 'asc' | 'desc', class?: string }[]
   data: { [key: string]: any }[]
