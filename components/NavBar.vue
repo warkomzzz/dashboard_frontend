@@ -107,6 +107,7 @@ function logout() {
           <UDropdown :items="itemsDropDown" :popper="{ placement: 'bottom-end' }" class="hidden lg:block">
             <UButton color="white" variant="ghost" :label="user.userData.name" trailing-icon="i-heroicons-chevron-down-20-solid" />
           </UDropdown>
+
           <UTooltip text="Buscar documento" class="hidden lg:block">
             <SearchComponent />
           </UTooltip>
@@ -119,7 +120,8 @@ function logout() {
               @click="isDark = !isDark"
             />
           </UTooltip>
-          <!-- <NotificationList color-icon="dark:text-whiteContent text-darkContent " :width="width" /> -->
+          <NotificationList />
+
           <UButton
             color="white"
             :icon="menu ? 'heroicons-solid:x' : 'heroicons-solid:menu'"

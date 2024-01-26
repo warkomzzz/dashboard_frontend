@@ -48,7 +48,7 @@ export function useSocket() {
         description: `El dispositivo ${data.alarm.dId} ha detectado una anomalia.`,
         icon: 'heroicons-solid:exclamation',
         color: 'orange',
-        timeout: 5000,
+        timeout: 10000,
       })
     },
   )
