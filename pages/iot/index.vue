@@ -178,7 +178,8 @@ function fixWidget(widget: WidgetElement): WidgetElement {
         :key="widget.variable"
         class="relative"
         :class="
-          widget.widget === 'numberchart'
+          array!.length < 3 ? 'col-span-4 sm:col-span-6'
+          : widget.widget === 'numberchart'
             || widget.widget === 'multinumberchart'
             ? 'col-span-4 sm:col-span-6 xl:col-span-4 row-span-3'
             : widget.widget === 'gauge' || widget.widget === 'level'
