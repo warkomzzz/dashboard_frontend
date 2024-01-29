@@ -105,7 +105,7 @@ async function donwloadFile(id: string, filename: string) {
   >
     Busqueda de documentos
   </UButton>
-  <SharedModalComponent :is-open="isOpen" :close-modal="closeModal">
+  <SharedModalComponent :is-open="isOpen" :close-modal="closeModal" class="z-[9999]">
     <template #main>
       <UCard
         class="max-h-[500px] overflow-y-auto" :ui="{
