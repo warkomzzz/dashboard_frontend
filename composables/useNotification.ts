@@ -6,14 +6,27 @@ import { useNotificationStore } from '~/stores/notifications'
 
 async function getNotifications(): Promise<Notification[]> {
   const { user } = useAuth()
-  const res = await $fetch<Notification[]>(
+  let res: Notification[] = []
+  if (user.value.userData.role.includes('user')) {
+    res = await $fetch<Notification[]>(
     `${config.BASE_URL_API}/notifications`,
     {
       headers: {
         Authorization: `Bearer ${user.value.token}`,
       },
     },
-  )
+    )
+  }
+  if (user.value.userData.role.includes('supervisor')) {
+    res = await $fetch<Notification[]>(
+      `${config.BASE_URL_API}/notifications/supervisor/unreaded`,
+      {
+        headers: {
+          Authorization: `Bearer ${user.value.token}`,
+        },
+      },
+    )
+  }
   return res
 }
 

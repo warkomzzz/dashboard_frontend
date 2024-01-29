@@ -40,7 +40,8 @@ export function useSocket() {
     console.log('socket disconnected')
   })
   const { refetch } = useNotification()
-  socket.on(
+  if (user.value.userData.role.includes('user')) {
+    socket.on(
     `${user.value.userData.plantId}/notification`,
     (data: { alarm: any, value: number }) => {
       toast.add({
@@ -53,7 +54,25 @@ export function useSocket() {
 
       refetch()
     },
-  )
+    )
+  }
+
+  if (user.value.userData.role.includes('supervisor')) {
+    socket.on(
+      `${user.value.userData.client._id}/notification`,
+      (data: { alarm: any, value: number }) => {
+        toast.add({
+          title: 'Anomalia Detectada',
+          description: `El dispositivo ${data.alarm.dId} ha detectado una anomalia.`,
+          icon: 'heroicons-solid:exclamation',
+          color: 'orange',
+          timeout: 10000,
+        })
+
+        refetch()
+      },
+    )
+  }
 
   return { socket }
 }
