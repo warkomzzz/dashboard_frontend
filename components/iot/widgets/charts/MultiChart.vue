@@ -194,7 +194,7 @@ function getNow() {
             :color="props.config.fontColor ?? ''"
           />
           <span
-            class="text-primary dark:text-slate-300 text-sm"
+            class="text-grayColor dark:text-slate-300 text-sm"
             :class="props.config.font"
           >
             {{
@@ -205,7 +205,7 @@ function getNow() {
             {{ props.config.unit }}
           </span>
         </div>
-        <span class="text-[12px] text-primary dark:text-slate-300">
+        <span class="text-[12px] text-grayColor dark:text-slate-300">
           Hace {{ getTimeAgo((nowTime - time) / 1000) }}
         </span>
       </div>
@@ -215,7 +215,7 @@ function getNow() {
         :charts="charts"
       />
       <div
-        class="justify-between items-center w-full text-primary dark:text-slate-300 px-4 py-2"
+        class="justify-between items-center w-full text-grayColor dark:text-slate-300 px-4 py-2"
         :class="
           props.config.variableFullName.includes('NIVEL')
             || props.config.variableFullName.includes('TEMPERATURA')
@@ -225,7 +225,7 @@ function getNow() {
         "
       >
         <span>Totalizador</span>
-        <span class="text-primary dark:text-slate-300">{{ Totalizator?.toFixed(2) ?? '---' }} m<sup>3</sup></span>
+        <span class="text-grayColor dark:text-slate-300">{{ Totalizator?.toFixed(2) ?? '---' }} m<sup>3</sup></span>
       </div>
     </template>
   </CardContainer>
