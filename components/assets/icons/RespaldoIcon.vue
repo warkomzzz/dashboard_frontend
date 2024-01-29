@@ -5,6 +5,8 @@
     xmlns="http://www.w3.org/2000/svg"
     xmlns:xlink="http://www.w3.org/1999/xlink"
     viewBox="0 0 491.52 491.52"
+    width="3em"
+    height="3em"
     xml:space="preserve"
     fill="#000000"
   >

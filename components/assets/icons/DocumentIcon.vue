@@ -6,6 +6,8 @@
     xmlns:xlink="http://www.w3.org/1999/xlink"
     viewBox="0 0 491.52 491.52"
     xml:space="preserve"
+    width="3em"
+    height="3em"
     class="fill-darkCard"
   >
     <g id="SVGRepo_bgCarrier" stroke-width="0" />
