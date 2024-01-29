@@ -8,7 +8,7 @@ import MenuIcon from '@/components/assets/icons/MenuIcon.vue'
 const { deviceSelected, screens, getSelectedScreen, screenName } = useDevice()
 
 const menu = ref(false)
-
+const { width } = useWindowSize()
 const colorMode = useColorMode()
 
 const isDark = computed({
@@ -147,13 +147,10 @@ const toggle = inject<any>('toggle')
           class="w-[150px]"
           @update:model-value="useHoursStore().setHour(hourValue)"
         />
-        <!-- <NotificationList
-          color-icon="dark:text-whiteContent text-darkContent"
-          :width="width"
-        /> -->
         <UButton color="white" :leading-icon="isDark ? 'heroicons-solid:sun' : 'heroicons-solid:moon'" class="block lg:hidden" @click="isDark = !isDark">
           {{ `Modo ${isDark ? 'claro' : 'oscuro'}` }}
         </UButton>
+        <NotificationList v-if="width < 1024" />
         <UButton class="static lg:hidden" icon="heroicons-solid:logout" color="white" @click="isLogout = true">
           Cerrar Sesión
         </UButton>
@@ -167,6 +164,7 @@ const toggle = inject<any>('toggle')
             @click="isDark = !isDark"
           />
         </UTooltip>
+        <NotificationList v-if="width > 1024" />
         <UButton
           class="lg:flex items-center justify-center hidden mr-4"
           variant="solid"

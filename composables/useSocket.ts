@@ -39,7 +39,7 @@ export function useSocket() {
   socket.on('disconnect', () => {
     console.log('socket disconnected')
   })
-
+  const { refetch } = useNotification()
   socket.on(
     `${user.value.userData.plantId}/notification`,
     (data: { alarm: any, value: number }) => {
@@ -50,6 +50,8 @@ export function useSocket() {
         color: 'orange',
         timeout: 10000,
       })
+
+      refetch()
     },
   )
 

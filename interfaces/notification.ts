@@ -4,7 +4,7 @@ export interface Notification {
   _id: string
   plantId: string
   dId: string
-  deviceName: string
+  dName: string
   payload: Payload
   emqxRuleId: string
   topic: string

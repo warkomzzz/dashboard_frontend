@@ -5,6 +5,7 @@ import LogoIngelsaSVG from '~~/static/img/LogoIngelsaSVG.vue'
 const { user } = useAuth()
 const menu = ref(false)
 const router = useRouter()
+const { width } = useWindowSize()
 const colorMode = useColorMode()
 
 const isDark = computed({
@@ -120,8 +121,7 @@ function logout() {
               @click="isDark = !isDark"
             />
           </UTooltip>
-          <NotificationList />
-
+          <NotificationList v-if="width > 1024" />
           <UButton
             color="white"
             :icon="menu ? 'heroicons-solid:x' : 'heroicons-solid:menu'"
@@ -135,6 +135,7 @@ function logout() {
             class="absolute top-0 left-0 w-screen h-screen bg-black/50 z-40 flex flex-col pt-10 items-center gap-2"
             :class="menu ? 'block' : 'hidden'"
           >
+            <NotificationList />
             <SearchComponent />
             <UButton color="white" :leading-icon="isDark ? 'heroicons-solid:sun' : 'heroicons-solid:moon'" @click="isDark = !isDark">
               {{ `Modo ${isDark ? 'claro' : 'oscuro'}` }}

@@ -35,7 +35,7 @@ async function readNotification(id: string): Promise<Notification> {
 export function useNotification() {
   const store = useNotificationStore()
   const { notifications } = storeToRefs(store)
-  const { isLoading, data } = useQuery(['notifications'], () =>
+  const { isLoading, data, refetch } = useQuery(['notifications'], () =>
     getNotifications())
   const queryClient = useQueryClient()
   const notificationMutation = useMutation(readNotification, {
@@ -70,6 +70,7 @@ export function useNotification() {
 
   return {
     notifications,
+    refetch,
     isLoading,
     notificationMutation,
     readNotification: notificationMutation,
