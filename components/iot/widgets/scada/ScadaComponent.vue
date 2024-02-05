@@ -1,90 +1,91 @@
-<!-- src/components/ScadaDiagramD3.vue -->
-<script>
-import * as d3 from 'd3'
-import Tank from './TankComponent.vue'
-import Valve from './PumpComponent.vue'
-import Pipe from './ConnectionComponent.vue'
+<script setup lang="ts">
+import { AmbientLight, BoxGeometry, DoubleSide, Mesh, MeshBasicMaterial, MeshLambertMaterial, PerspectiveCamera, PlaneGeometry, Scene, SphereGeometry, WebGLRenderer } from 'three'
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls'
 
-export default {
-  components: {
-    Tank,
-    Valve,
-    Pipe,
-  },
-  data() {
-    return {
-      width: 800,
-      height: 600,
-      tank: { x: 100, y: 100, width: 100, height: 200 },
-      valve: { cx: 300, cy: 200, r: 50 },
-      isActive: false,
-    }
-  },
-  computed: {
-    pipeData() {
-      const startX = this.tank.x + this.tank.width
-      const startY = this.tank.y + this.tank.height / 2
+const experience = ref<HTMLCanvasElement | null>(null)
+const { width, height } = useWindowSize()
+let rederer: WebGLRenderer
+let control: OrbitControls
+const aspectRatio = computed(() => width.value / height.value)
+const camera = new PerspectiveCamera(75, aspectRatio.value, 0.1, 1000)
+const scene = new Scene()
 
-      const endX = this.valve.cx - this.valve.r
-      const endY = this.valve.cy
+camera.position.set(0, 10, 10)
 
-      const midX = (startX + endX) / 2
-      const midY = endY
+const geometryFrontWall = new BoxGeometry(20, 4, 0.1)
+const materialFrontWall = new MeshLambertMaterial({ color: 0x808080 }) // metal 0x808080
+const frontWall = new Mesh(geometryFrontWall, materialFrontWall)
+frontWall.position.set(0, 2, -2)
+scene.add(frontWall)
 
-      return `
-        M ${startX} ${startY}
-        L ${midX} ${startY}
-        L ${midX} ${midY}
-        L ${endX} ${endY}
-      `
-    },
-  },
-  methods: {
-    toggleValve() {
-      this.isActive = !this.isActive
-      if (this.isActive)
-        this.animatePipe()
-      else
-        d3.select(this.$refs.canvas).selectAll('path').interrupt()
-    },
-    animatePipe() {
-      const pipe = d3.select(this.$refs.canvas).select('path')
-      pipe
-        .transition()
-        .duration(1000)
-        .ease(d3.easeLinear)
-        .attr('stroke-dasharray', '10')
-        .attr('stroke-dashoffset', '10')
-        .transition()
-        .duration(1000)
-        .ease(d3.easeLinear)
-        .attr('stroke-dasharray', '0')
-        .attr('stroke-dashoffset', '0')
-        .on('end', () => {
-          if (this.isActive)
-            this.animatePipe()
-        })
-    },
-  },
+const geometryBackWall = new BoxGeometry(20, 4, 0.1)
+const materialBackWall = new MeshLambertMaterial({ color: 0x808080 }) // metal 0x808080
+const backWall = new Mesh(geometryBackWall, materialBackWall)
+backWall.position.set(0, 2, -10)
+scene.add(backWall)
+
+const geometryLeftWall = new BoxGeometry(0.1, 4, 20)
+const materialLeftWall = new MeshLambertMaterial({ color: 0x808080 }) // metal 0x808080
+const leftWall = new Mesh(geometryLeftWall, materialLeftWall)
+leftWall.position.set(-10, 2, 0)
+scene.add(leftWall)
+
+const geometryRightWall = new BoxGeometry(0.1, 4, 20)
+const materialRightWall = new MeshLambertMaterial({ color: 0x808080 }) // metal 0x808080
+const rightWall = new Mesh(geometryRightWall, materialRightWall)
+rightWall.position.set(10, 2, 0)
+scene.add(rightWall)
+
+const geometryOpenWallLeft = new BoxGeometry(8, 4, 0.1)
+const materialOpenWallLeft = new MeshLambertMaterial({ color: 0x808080 }) // metal 0x808080
+const openWallLeft = new Mesh(geometryOpenWallLeft, materialOpenWallLeft)
+openWallLeft.position.set(-6, 2, 10)
+scene.add(openWallLeft)
+
+const floorGeometry = new PlaneGeometry(20, 20)
+const floorMaterial = new MeshLambertMaterial({ color: 0xFDFDDF, side: DoubleSide })
+const floor = new Mesh(floorGeometry, floorMaterial)
+floor.rotation.x = Math.PI / 2
+scene.add(floor)
+
+const ambientLight = new AmbientLight(0xFFFFFF) // soft white light
+scene.add(camera)
+scene.add(ambientLight)
+
+function loop() {
+  rederer.render(scene, camera)
+  requestAnimationFrame(loop)
+}
+watch(aspectRatio, () => {
+  updateCamera()
+  updateRenderer()
+})
+
+onMounted(() => {
+  rederer = new WebGLRenderer({
+    canvas: experience.value as HTMLCanvasElement,
+    antialias: true,
+  })
+  control = new OrbitControls(camera, rederer.domElement)
+  control.enableDamping = true
+  updateRenderer()
+  updateCamera()
+  loop()
+})
+
+function updateRenderer() {
+  rederer.setSize(width.value, height.value)
+  rederer.setPixelRatio(window.devicePixelRatio)
+}
+
+function updateCamera() {
+  camera.aspect = aspectRatio.value
+  camera.updateProjectionMatrix()
 }
 </script>
 
 <template>
-  <div ref="canvas">
-    <p>Hola</p>
-    <svg :width="width" :height="height">
-      <Pipe :path-data="pipeData" :stroke-width="15" color="#999" />
-      <Tank :position="tank" color="blue" @drag-start="updateTankPosition" />
-      <Valve
-        :position="valve"
-        color="red"
-        @drag-start="updateValvePosition"
-        @toggle="toggleValve"
-      />
-    </svg>
+  <div class="z-[9999]">
+    <canvas ref="experience" />
   </div>
 </template>
-
-<style scoped>
-/* Si necesitas estilos, los puedes agregar aquí */
-</style>

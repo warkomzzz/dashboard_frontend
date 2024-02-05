@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { MENUS } from '~~/utils/constant'
 import { useAuth } from '@/composables/useAuth'
+import ScadaComponent from '~/components/iot/widgets/scada/ScadaComponent.vue'
 
 definePageMeta({
   middleware: ['authentication'],
@@ -56,5 +57,7 @@ onMounted(() => {
         </div>
       </UContainer>
     </section>
+
+    <ScadaComponent />
   </main>
 </template>
