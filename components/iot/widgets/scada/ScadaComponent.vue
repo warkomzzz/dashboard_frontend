@@ -1,41 +1,44 @@
 <script setup lang="ts">
-import { AmbientLight, ArrowHelper, BoxGeometry, Color, DoubleSide, Mesh, MeshBasicMaterial, MeshLambertMaterial, MeshPhysicalMaterial, PerspectiveCamera, PlaneGeometry, PointLight, Scene, Sprite, SpriteMaterial, TextureLoader, Vector3, WebGLRenderer } from 'three'
+import { AmbientLight, BoxGeometry, Color, DoubleSide, Mesh, MeshBasicMaterial, MeshLambertMaterial, MeshStandardMaterial, PerspectiveCamera, PlaneGeometry, PointLight, Scene, Sprite, SpriteMaterial, TextureLoader, Vector3, WebGLRenderer } from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls'
+import eventBus from '@/utils/eventBus'
 
 const experience = ref<HTMLCanvasElement | null>(null)
 const { width, height } = useWindowSize()
 
 const widthContainer = computed(() => width.value > 1280 ? width.value - 300 : width.value)
-
 let rederer: WebGLRenderer
 let control: OrbitControls
 const aspectRatio = computed(() => widthContainer.value / height.value)
 const camera = new PerspectiveCamera(80, aspectRatio.value, 0.1, 1000)
 const scene = new Scene()
-/* const raycaster = new Raycaster()
-const mouse = new Vector2() */
+const spriteLabels = {}
 
 camera.position.set(0, 10, 20)
 
 const WALLS = [
   {
-    position: { x: 0, y: 2, z: -2 },
+    position: { x: 0, y: 2, z: 4 },
     size: { x: 20, y: 4, z: 0.1 },
   },
   {
-    position: { x: 5, y: 2, z: -6 },
+    position: { x: 6, y: 2, z: 0 },
     size: { x: 0.1, y: 4, z: 8 },
   },
   {
-    position: { x: 0, y: 2, z: -6 },
+    position: { x: 2, y: 2, z: 0 },
     size: { x: 0.1, y: 4, z: 8 },
   },
   {
-    position: { x: -5, y: 2, z: -6 },
+    position: { x: -2, y: 2, z: 0 },
     size: { x: 0.1, y: 4, z: 8 },
   },
   {
-    position: { x: 0, y: 2, z: -10 },
+    position: { x: -6, y: 2, z: 0 },
+    size: { x: 0.1, y: 4, z: 8 },
+  },
+  {
+    position: { x: 0, y: 2, z: -4 },
     size: { x: 20, y: 4, z: 0.1 },
   },
   {
@@ -54,18 +57,42 @@ const WALLS = [
     position: { x: 6, y: 2, z: 10 },
     size: { x: 8, y: 4, z: 0.1 },
   },
+  {
+    position: { x: -6, y: 2, z: -10 },
+    size: { x: 8, y: 4, z: 0.1 },
+  },
+  {
+    position: { x: 6, y: 2, z: -10 },
+    size: { x: 8, y: 4, z: 0.1 },
+  },
 ]
 
 WALLS.forEach((wall) => {
   const geometry = new BoxGeometry(wall.size.x, wall.size.y, wall.size.z)
-  // Color Metalizado
 
-  const material = new MeshPhysicalMaterial({ color: 0xFDFDFD, metalness: 0.8, roughness: 0.3 })
+  const material = new MeshStandardMaterial({ color: 0x555555 })
 
   const mesh = new Mesh(geometry, material)
   mesh.position.set(wall.position.x, wall.position.y, wall.position.z)
   scene.add(mesh)
 })
+
+function removeTemperatureLabel(idSensor: string) {
+  const sprite = spriteLabels[idSensor]
+  if (sprite) {
+    scene.remove(sprite)
+    sprite.material.dispose()
+    sprite.geometry.dispose()
+    delete spriteLabels[idSensor]
+  }
+}
+
+function removeLighting(position: Vector3) {
+  const lights = scene.children.filter(child => child instanceof PointLight) as PointLight[]
+  const light = lights.find(light => light.position.equals(position))
+  if (light)
+    scene.remove(light)
+}
 
 const floorGeometry = new PlaneGeometry(20, 20)
 const floorMaterial = new MeshLambertMaterial({ color: 0xFDFDDF, side: DoubleSide })
@@ -76,107 +103,182 @@ scene.add(floor)
 
 const INDICATORS = [
   {
-    position: { x: -9, y: 1, z: -9 },
-    length: 6,
+    position: { x: -8, y: 1, z: -3 },
+    variable: 'm4M9PKXeoVU6JTetxJkc8M',
   },
   {
-    position: { x: -6, y: 1, z: -3 },
-    length: 4,
+    position: { x: -8, y: 1, z: 3 },
+    variable: '2G536ShZ7TPfch3J4Hc3nz',
   },
   {
-    position: { x: -4, y: 1, z: -9 },
-    length: 6,
+    position: { x: -4, y: 1, z: -3 },
+    variable: '2xvERttGfGfUNu9QJsSJpw',
   },
   {
-    position: { x: -1, y: 1, z: -3 },
-    length: 4,
+    position: { x: -4, y: 1, z: 3 },
+    variable: '3G536ShZ7TPfch3J4Hc3nz',
   },
   {
-    position: { x: 1, y: 1, z: -9 },
-    length: 6,
+    position: { x: 0, y: 1, z: -3 },
+    variable: '3xvERttGfGfUNu9QJsSJpw',
+  },
+  {
+    position: { x: 0, y: 1, z: 3 },
+    variable: '4G536ShZ7TPfch3J4Hc3nz',
   },
   {
     position: { x: 4, y: 1, z: -3 },
-    length: 4,
+    variable: '4xvERttGfGfUNu9QJsSJpw',
   },
   {
-    position: { x: 6, y: 1, z: -9 },
-    length: 6,
+    position: { x: 4, y: 1, z: 3 },
+    variable: '5G536ShZ7TPfch3J4Hc3nz',
   },
   {
-    position: { x: 9, y: 1, z: -3 },
-    length: 4,
+    position: { x: 8, y: 1, z: -3 },
+    variable: '5xvERttGfGfUNu9QJsSJpw',
+  },
+  {
+    position: { x: 8, y: 1, z: 3 },
+    variable: '6G536ShZ7TPfch3J4Hc3nz',
+  },
+  {
+    position: { x: 9, y: 1, z: -9 },
+    variable: '5xvERttGfGfUNu9QJsSJpw',
+  },
+  {
+    position: { x: -9, y: 1, z: -9 },
+    variable: '6G536ShZ7TPfch3J4Hc3nz',
   },
   {
     position: { x: 9, y: 1, z: 9 },
-    length: 6,
+    variable: '5xvERttGfGfUNu9QJsSJpw',
   },
   {
     position: { x: -9, y: 1, z: 9 },
-    length: 6,
+    variable: '6G536ShZ7TPfch3J4Hc3nz',
   },
 ]
 
-function addTemperatureLabel(position: Vector3, temperature: number) {
+const roomName = [
+  {
+    position: { x: 0, y: -2, z: 7 },
+    name: 'Pretunel',
+  },
+  {
+    position: { x: -8, y: -2, z: 0 },
+    name: 'Tunel 1',
+  },
+  {
+    position: { x: -4, y: -2, z: 0 },
+    name: 'Tunel 2',
+  },
+  {
+    position: { x: 0, y: -2, z: 0 },
+    name: 'Tunel 3',
+  },
+  {
+    position: { x: 4, y: -2, z: 0 },
+    name: 'Tunel 4',
+  },
+  {
+    position: { x: 8, y: -2, z: 0 },
+    name: 'Tunel 5',
+  },
+  {
+    position: { x: 0, y: -2, z: -7 },
+    name: 'Posttunel',
+  },
+
+]
+
+roomName.forEach((room) => {
+  addRoomName(new Vector3(room.position.x, room.position.y, room.position.z), room.name)
+})
+
+function addRoomName(position: Vector3, name: string) {
   const canvas = document.createElement('canvas')
   const context = canvas.getContext('2d')
   if (!context)
     return
+  const fontSize = 112
+  canvas.width = 600
+  canvas.height = 300
+  context.fillStyle = '#252E42' // Color del texto
+  // Bold
+  context.font = `bold ${fontSize}px Arial`
+  context.fillText(name, 50, 75)
 
-  const fontSize = 64 // Tamaño de la fuente para el texto
-  canvas.width = 200
-  canvas.height = 100
+  const texture = new TextureLoader().load(canvas.toDataURL())
+  const material = new MeshBasicMaterial({ map: texture, transparent: true })
+  const spriteGeometry = new PlaneGeometry(1, 1)
+  const spriteMesh = new Mesh(spriteGeometry, material)
+  spriteMesh.scale.set(2, 1, 1)
+  spriteMesh.position.copy(position).add(new Vector3(0, 2, 0))
+  spriteMesh.position.y += 0.2
+  spriteMesh.rotation.x = -Math.PI / 2
+
+  scene.add(spriteMesh)
+}
+
+function addTemperatureLabel(position: Vector3, temperature: number, idSensor: string) {
+  const canvas = document.createElement('canvas')
+  const context = canvas.getContext('2d')
+  if (!context)
+    return
+  const fontSize = 85
+  canvas.width = 400
+  canvas.height = 200
   context.fillStyle = '#036888' // Color del texto
+
   context.font = `${fontSize}px Arial`
-  context.fillText(`${temperature} °C`, 50, 75)
+  context.fillText(`-${temperature} °C`, 50, 75)
 
   const texture = new TextureLoader().load(canvas.toDataURL())
   const material = new SpriteMaterial({ map: texture, transparent: true })
   const sprite = new Sprite(material)
+  spriteLabels[idSensor] = sprite
   sprite.scale.set(2, 1, 1)
-  sprite.position.copy(position).add(new Vector3(0, 2, 0)) // Ajusta la posición según necesites
+  sprite.position.copy(position).add(new Vector3(0, 2, 0))
 
   scene.add(sprite)
 }
 
 function adjustLightingBasedOnTemperature(position: Vector3, temperature: number) {
   let color: Color
-  const intensity = 5 // Ajusta esto según las necesidades de tu escena
-
-  // Define los rangos de temperatura y asigna colores
+  const intensity = 10
   if (temperature < 10)
-    color = new Color(0x0000FF) // Azul para bajas temperaturas
+    color = new Color(0x0000FF)
   else if (temperature >= 10 && temperature < 20)
-    color = new Color(0x00FF00) // Verde para temperaturas moderadas
+    color = new Color(0x00FF00)
   else if (temperature >= 20 && temperature < 30)
-    color = new Color(0xFFFF00) // Amarillo para temperaturas cálidas
+    color = new Color(0xFFFF00)
   else
-    color = new Color(0xFF0000) // Rojo para temperaturas altas
+    color = new Color(0xFF0000)
 
-  // Crea o ajusta la luz basada en la temperatura
-  const light = new PointLight(color, intensity, 50)
+  const light = new PointLight(color, intensity, 80)
   light.position.set(position.x, position.y, position.z)
   scene.add(light)
 }
 
-INDICATORS.forEach((indicator) => {
-  const temperature = Math.floor(Math.random() * 40) + 1
-  const direction = new Vector3(0, 1, 0)
-  const origen = new Vector3().copy(indicator.position)
-  const lenght = indicator.length
-  const color = 0x555555
-  const arrow = new ArrowHelper(direction, origen, lenght, color, 1)
-  scene.add(arrow)
-  addTemperatureLabel(new Vector3(indicator.position.x, indicator.position.y + indicator.length - 1, indicator.position.z), temperature)
+function onProcessedData(data: any) {
+  const temperature = data.value.toFixed(2)
+  const variable = data.variable
+  const indicator = INDICATORS.find(indicator => indicator.variable === variable)
+  if (!indicator)
+    return
+  removeLighting(new Vector3(indicator.position.x, indicator.position.y, indicator.position.z))
+  removeTemperatureLabel(variable)
   adjustLightingBasedOnTemperature(new Vector3(indicator.position.x, indicator.position.y, indicator.position.z), +temperature)
-})
+  addTemperatureLabel(new Vector3(indicator.position.x, indicator.position.y, indicator.position.z), temperature, variable)
+}
 
 const loader = new TextureLoader()
 // metal
 const texture = loader.load('https://res.cloudinary.com/dwnzoup02/image/upload/v1706813405/Aqua-Chile_m6ityi.png')
 const spriteList = [
   {
-    position: { x: 0, y: 2, z: -2 },
+    position: { x: 0, y: 2, z: 4 },
     rotation: { x: 0, y: 0, z: 0 },
   },
   {
@@ -184,7 +286,7 @@ const spriteList = [
     rotation: { x: 0, y: Math.PI / 2, z: 0 },
   },
   {
-    position: { x: 0, y: 2, z: -10.2 },
+    position: { x: 0, y: 2, z: -4.2 },
     rotation: { x: 0, y: Math.PI, z: 0 },
   },
   {
@@ -228,6 +330,18 @@ onMounted(() => {
   updateRenderer()
   updateCamera()
   loop()
+
+  INDICATORS.forEach((indicator) => {
+    const topic = `b7a3b581-003e-40f5-a7c7-21dbe9e0372e/SALMONESAYSEN_LOS_CANELOS/${indicator.variable}/sdata`
+    eventBus.on(topic, onProcessedData)
+  })
+})
+
+onUnmounted(() => {
+  INDICATORS.forEach((indicator) => {
+    const topic = `b7a3b581-003e-40f5-a7c7-21dbe9e0372e/SALMONESAYSEN_LOS_CANELOS/${indicator.variable}/sdata`
+    eventBus.off(topic)
+  })
 })
 
 function updateRenderer() {
