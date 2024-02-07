@@ -30,6 +30,9 @@ function ValidateDemo(item: string) {
         ? menuHome.value.filter(menu => menu.title !== item)
         : MENUS.filter(menu => menu.title !== item)
   }
+
+  if (!user.value.userData.role.includes('supervisor'))
+    menuHome.value = menuHome.value.filter(menu => menu.supervisor !== true)
 }
 
 onMounted(() => {

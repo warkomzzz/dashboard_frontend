@@ -1,6 +1,8 @@
 <template>
   <svg
     viewBox="0 0 18 18"
+    width="3em"
+    height="3em"
     xmlns="http://www.w3.org/2000/svg"
     mirror-in-rtl="true"
     fill="#000000"

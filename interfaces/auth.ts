@@ -8,7 +8,7 @@ export interface Auth {
 }
 
 export interface UserData {
-  role: string
+  role: string[]
   hasIOT: boolean
   barco: boolean
   stream?: boolean

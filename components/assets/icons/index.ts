@@ -11,6 +11,7 @@ import TrazabilidadIcon from './TrazabilidadIcon.vue'
 import OrdenTrabajoIcon from './OrdenTrabajoIcon.vue'
 import DemoIcon from './DemoIcon.vue'
 import IngelsaIcon from './IngelsaIcon.vue'
+import PlantIcon from './PlantIcon.vue'
 
 export {
   CertificationIcon,
@@ -26,4 +27,5 @@ export {
   OrdenTrabajoIcon,
   DemoIcon,
   IngelsaIcon,
+  PlantIcon,
 }
