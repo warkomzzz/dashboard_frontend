@@ -34,7 +34,7 @@ function updateChart(data: any) {
 async function getUserData() {
   const params = {
     dId: props.config.selectedDevice?.dId ?? '',
-    variable: props.config.variable,
+    variable: props.config.variable as string,
     chartTimeAgo: 60,
   }
   try {
