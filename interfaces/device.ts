@@ -101,6 +101,11 @@ export interface WidgetElement {
   textControlOne?: string
   fontColorEnable?: FontColor
   fontColorDisable?: FontColor
+  position: {
+    x: number
+    y: number
+    z: number
+  }
 }
 
 export interface SelectedDevice {

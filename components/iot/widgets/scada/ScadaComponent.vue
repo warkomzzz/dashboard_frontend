@@ -2,6 +2,12 @@
 import { AmbientLight, BoxGeometry, Color, DoubleSide, Mesh, MeshBasicMaterial, MeshLambertMaterial, MeshStandardMaterial, PerspectiveCamera, PlaneGeometry, PointLight, Scene, Sprite, SpriteMaterial, TextureLoader, Vector3, WebGLRenderer } from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls'
 import eventBus from '@/utils/eventBus'
+import type { WidgetElement } from '@/interfaces/device'
+
+interface Props {
+  config: WidgetElement[]
+}
+const props = defineProps<Props>()
 
 const experience = ref<HTMLCanvasElement | null>(null)
 const { width, height } = useWindowSize()
@@ -101,65 +107,6 @@ floor.rotation.x = Math.PI / 2
 floor.position.y += 0.1
 scene.add(floor)
 
-const INDICATORS = [
-  {
-    position: { x: -8, y: 1, z: -3 },
-    variable: 'm4M9PKXeoVU6JTetxJkc8M',
-  },
-  {
-    position: { x: -8, y: 1, z: 3 },
-    variable: '2G536ShZ7TPfch3J4Hc3nz',
-  },
-  {
-    position: { x: -4, y: 1, z: -3 },
-    variable: '2xvERttGfGfUNu9QJsSJpw',
-  },
-  {
-    position: { x: -4, y: 1, z: 3 },
-    variable: '3G536ShZ7TPfch3J4Hc3nz',
-  },
-  {
-    position: { x: 0, y: 1, z: -3 },
-    variable: '3xvERttGfGfUNu9QJsSJpw',
-  },
-  {
-    position: { x: 0, y: 1, z: 3 },
-    variable: '4G536ShZ7TPfch3J4Hc3nz',
-  },
-  {
-    position: { x: 4, y: 1, z: -3 },
-    variable: '4xvERttGfGfUNu9QJsSJpw',
-  },
-  {
-    position: { x: 4, y: 1, z: 3 },
-    variable: '5G536ShZ7TPfch3J4Hc3nz',
-  },
-  {
-    position: { x: 8, y: 1, z: -3 },
-    variable: '5xvERttGfGfUNu9QJsSJpw',
-  },
-  {
-    position: { x: 8, y: 1, z: 3 },
-    variable: '6G536ShZ7TPfch3J4Hc3nz',
-  },
-  {
-    position: { x: 9, y: 1, z: -9 },
-    variable: '5xvERttGfGfUNu9QJsSJpw',
-  },
-  {
-    position: { x: -9, y: 1, z: -9 },
-    variable: '6G536ShZ7TPfch3J4Hc3nz',
-  },
-  {
-    position: { x: 9, y: 1, z: 9 },
-    variable: '5xvERttGfGfUNu9QJsSJpw',
-  },
-  {
-    position: { x: -9, y: 1, z: 9 },
-    variable: '6G536ShZ7TPfch3J4Hc3nz',
-  },
-]
-
 const roomName = [
   {
     position: { x: 0, y: -2, z: 7 },
@@ -232,7 +179,7 @@ function addTemperatureLabel(position: Vector3, temperature: number, idSensor: s
   context.fillStyle = '#036888' // Color del texto
 
   context.font = `${fontSize}px Arial`
-  context.fillText(`-${temperature} °C`, 50, 75)
+  context.fillText(`${temperature} °C`, 50, 75)
 
   const texture = new TextureLoader().load(canvas.toDataURL())
   const material = new SpriteMaterial({ map: texture, transparent: true })
@@ -247,14 +194,12 @@ function addTemperatureLabel(position: Vector3, temperature: number, idSensor: s
 function adjustLightingBasedOnTemperature(position: Vector3, temperature: number) {
   let color: Color
   const intensity = 10
-  if (temperature < 10)
-    color = new Color(0x0000FF)
-  else if (temperature >= 10 && temperature < 20)
-    color = new Color(0x00FF00)
-  else if (temperature >= 20 && temperature < 30)
+  if (temperature <= 10 && temperature > 0)
+    color = new Color(0xFF0000)
+  else if (temperature <= 0 && temperature > -15)
     color = new Color(0xFFFF00)
   else
-    color = new Color(0xFF0000)
+    color = new Color(0x00FF00)
 
   const light = new PointLight(color, intensity, 80)
   light.position.set(position.x, position.y, position.z)
@@ -262,15 +207,14 @@ function adjustLightingBasedOnTemperature(position: Vector3, temperature: number
 }
 
 function onProcessedData(data: any) {
-  const temperature = data.value.toFixed(2)
   const variable = data.variable
-  const indicator = INDICATORS.find(indicator => indicator.variable === variable)
+  const indicator = props.config.find(indicator => indicator.variable === variable)
   if (!indicator)
     return
   removeLighting(new Vector3(indicator.position.x, indicator.position.y, indicator.position.z))
   removeTemperatureLabel(variable)
-  adjustLightingBasedOnTemperature(new Vector3(indicator.position.x, indicator.position.y, indicator.position.z), +temperature)
-  addTemperatureLabel(new Vector3(indicator.position.x, indicator.position.y, indicator.position.z), temperature, variable)
+  adjustLightingBasedOnTemperature(new Vector3(indicator.position.x, indicator.position.y, indicator.position.z), +data.value.toFixed(2))
+  addTemperatureLabel(new Vector3(indicator.position.x, indicator.position.y, indicator.position.z), +data.value.toFixed(2), variable)
 }
 
 const loader = new TextureLoader()
@@ -331,15 +275,16 @@ onMounted(() => {
   updateCamera()
   loop()
 
-  INDICATORS.forEach((indicator) => {
-    const topic = `b7a3b581-003e-40f5-a7c7-21dbe9e0372e/SALMONESAYSEN_LOS_CANELOS/${indicator.variable}/sdata`
+  props.config.forEach(async (indicator) => {
+    const topic = `${indicator.selectedDevice?.plantId}/${indicator.selectedDevice?.dId}/${indicator.variable}/sdata`
     eventBus.on(topic, onProcessedData)
+    await getUserData(indicator.selectedDevice?.dId ?? '', indicator.variable ?? '')
   })
 })
 
 onUnmounted(() => {
-  INDICATORS.forEach((indicator) => {
-    const topic = `b7a3b581-003e-40f5-a7c7-21dbe9e0372e/SALMONESAYSEN_LOS_CANELOS/${indicator.variable}/sdata`
+  props.config.forEach((indicator) => {
+    const topic = `${indicator.selectedDevice?.plantId}/${indicator.selectedDevice?.dId}/${indicator.variable}/sdata`
     eventBus.off(topic)
   })
 })
@@ -352,6 +297,25 @@ function updateRenderer() {
 function updateCamera() {
   camera.aspect = aspectRatio.value
   camera.updateProjectionMatrix()
+}
+
+async function getUserData(dId: string, variable: string) {
+  const params = {
+    dId,
+    variable,
+    chartTimeAgo: 60,
+  }
+  try {
+    const { data } = await fetchSingleData(params)
+    const indicator = props.config.find(indicator => indicator.variable === variable)
+    if (!indicator)
+      return
+    removeLighting(new Vector3(indicator.position.x, indicator.position.y, indicator.position.z))
+    removeTemperatureLabel(variable)
+    adjustLightingBasedOnTemperature(new Vector3(indicator.position.x, indicator.position.y, indicator.position.z), +data.value.toFixed(2))
+    addTemperatureLabel(new Vector3(indicator.position.x, indicator.position.y, indicator.position.z), +data.value.toFixed(2), variable)
+  }
+  catch (error) {}
 }
 </script>
 

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { select } from 'd3'
 import type { WidgetElement } from '@/interfaces/device'
 import { useDevice } from '@/composables/useDevice'
 import { AdminChart, ButtonWidgetComponent, ControlPanel, GaugeWidget, IndicatorPanel, IndicatorWidget, LevelChart, MultiChart, SliderWidget, SwitchWidget, ValueWidget, VideoWidget } from '@/components/iot/widgets'
@@ -29,7 +30,6 @@ watchEffect(() => {
 const devices = computed(() => {
   return Array.from(new Set(array.value?.map((item: WidgetElement) => item.device)))
 })
-
 function deviceFilter(index: number) {
   let device = array.value?.filter(
     (item: WidgetElement) => item.device === devices.value[index],
@@ -88,6 +88,12 @@ function fixWidget(widget: WidgetElement): WidgetElement {
     widgetCopy.demo = false
 
   return widgetCopy
+}
+
+function fixListWidget(widgets: WidgetElement[]): WidgetElement[] {
+  return widgets.map((widget) => {
+    return fixWidget(widget)
+  })
 }
 </script>
 
@@ -234,7 +240,7 @@ function fixWidget(widget: WidgetElement): WidgetElement {
           v-if="widget.widget === 'video'"
           :config="fixWidget(widget)"
         />
-        <IotWidgetsScadaComponent v-if="widget.widget === 'scada'" />
+        <IotWidgetsScadaComponent v-if="widget.widget === 'scada'" :config="fixListWidget(array as WidgetElement[]) ?? []" />
       </div>
     </div>
   </div>
