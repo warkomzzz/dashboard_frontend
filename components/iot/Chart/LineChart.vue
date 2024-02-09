@@ -96,19 +96,6 @@ const option = ref<echarts.EChartsOption>({
       itemStyle: {
         color: props.config.fontColor,
       },
-      areaStyle: {
-
-        color: new graphic.LinearGradient(0, 0, 0, 1, [
-          {
-            offset: 0,
-            color: '#fff',
-          },
-          {
-            offset: 1,
-            color: props.config.fontColor ?? '#F56565',
-          },
-        ]),
-      },
       data: props.datas?.map((data: any) => data.y),
     },
   ],
