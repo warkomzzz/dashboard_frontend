@@ -39,7 +39,7 @@ async function sendMessage(message: ContactForm) {
 function downloadFile(data: TableData[], average: Average[]) {
   const toast = useToast()
   try {
-    if (!data || !average || data.length === 0 || average.length === 0)
+    if (!data && !average)
       throw new Error('No hay datos para descargar')
 
     const newTableData = data.map((obj: TableData) => {
