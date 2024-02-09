@@ -29,6 +29,7 @@ interface Props {
     decimalPlaces?: number
     demo?: boolean
     fontColor?: string
+    inverse?: boolean
   }
   datas: DataChart[]
 }
@@ -72,6 +73,7 @@ const option = ref<echarts.EChartsOption>({
   },
   yAxis: {
     type: 'value',
+    inverse: props.config.inverse ?? false,
     boundaryGap: [0, '100%'],
   },
   dataZoom: [
