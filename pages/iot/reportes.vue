@@ -67,6 +67,7 @@ const configChart = computed(() => {
     variableFullName: data.value?.tableData[0]?.variableFullName,
     variable: data.value?.tableData[0]?.variable,
     fontColor: '#f08a08',
+    inverse: !!data.value?.tableData[0].variableFullName?.includes('INMERSIÓN'),
   }
 })
 
