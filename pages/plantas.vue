@@ -11,7 +11,7 @@ const plantId = ref<string>()
 
 async function switchPlant() {
   const response = await $fetch(
-    `${config.BASE_URL_API}/auth/supervisor/switch-plant`,
+    `${config.BASE_URL_API}/users/supervisor/switch-plant`,
     {
       method: 'PATCH',
       headers: {

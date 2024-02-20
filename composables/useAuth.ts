@@ -7,12 +7,46 @@ export function useAuth() {
 
   const { user, authDefault } = storeToRefs(store)
 
+  async function login(credentials: { username: string, password: string }) {
+    const toast = useToast()
+    try {
+      const res = await $fetch<Auth>(`${config.BASE_URL_API}/auth/login`, {
+        method: 'POST',
+        body: {
+          username: credentials.username.toLowerCase(),
+          password: credentials.password,
+        },
+      })
+      const authData = {
+        token: res.token,
+        userData: res.userData,
+      }
+      window.localStorage.setItem('auth', JSON.stringify(authData))
+      toast.add({
+        title: 'Inicio de sesión',
+        description: `Inicio de sesión exitoso - Bienvenido ${res.userData.name}`,
+        color: 'green',
+        timeout: 5000,
+        icon: 'heroicons-solid:check-circle',
+      })
+    }
+    catch (error: any) {
+      toast.add({
+        title: 'Inicio de sesión',
+        description: 'Credenciales incorrectas',
+        color: 'red',
+        timeout: 5000,
+        icon: 'heroicons-solid:exclamation-circle',
+      })
+    }
+  }
+
   const readToken = () => {
     let auth = null
     if (typeof window !== 'undefined')
       auth = JSON.parse(window.localStorage.getItem('auth') as string)
 
-    user.value = auth
+    store.setUser(auth)
   }
 
   const logout = () => {
@@ -58,6 +92,7 @@ export function useAuth() {
 
   return {
     readToken,
+    login,
     validateJWT,
     logout,
     editUser,

@@ -21,7 +21,7 @@ const { user } = useAuth()
 const menuHome = shallowRef(MENUS)
 
 function ValidateDemo(item: string) {
-  if (user.value.userData._id === '64905f6e4886ea889deeab15') {
+  if (user.value.userData.id === '64905f6e4886ea889deeab15') {
     menuHome.value = MENUS
   }
   else {

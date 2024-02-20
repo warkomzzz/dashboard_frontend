@@ -8,20 +8,20 @@ export interface Auth {
 }
 
 export interface UserData {
+  id: string
   role: string[]
-  hasIOT: boolean
-  barco: boolean
-  stream?: boolean
-  control?: boolean
-  erp?: boolean
-  demo?: boolean
   name: string
-  email?: string
-  username: string
-  cellphone: string
-  client: Client
   plantId: string
-  _id: string
+  cellphone?: number
+  hasIOT: boolean
+  client: ClientEntity
+  username: string
+  hasStream?: boolean
+  hasControl?: boolean
+  isActive?: boolean
+  hasERP?: boolean
+  isShip?: boolean
+  isDemo?: boolean
 }
 
 export interface UserForm {

@@ -106,6 +106,7 @@ export interface WidgetElement {
     y: number
     z: number
   }
+  inverse?: boolean
 }
 
 export interface SelectedDevice {

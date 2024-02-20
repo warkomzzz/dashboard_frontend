@@ -1,10 +1,22 @@
 <script setup lang="ts">
 import { use } from 'echarts/core'
-import { CanvasRenderer } from 'echarts/renderers'
+import { LineChart } from 'echarts/charts'
 import {
-  LegendComponent,
+  DataZoomComponent,
+  GridComponent,
   TitleComponent,
+  ToolboxComponent,
   TooltipComponent,
+} from 'echarts/components'
+import { SVGRenderer } from 'echarts/renderers'
+import type { ComposeOption } from 'echarts/core'
+import type { LineSeriesOption } from 'echarts/charts'
+import type {
+  DataZoomComponentOption,
+  GridComponentOption,
+  TitleComponentOption,
+  ToolboxComponentOption,
+  TooltipComponentOption,
 } from 'echarts/components'
 import VChart from 'vue-echarts'
 import type { WidgetElement } from '~/interfaces/device'
@@ -12,7 +24,24 @@ import type { DataChart } from '@/interfaces/data'
 
 const props = defineProps<Props>()
 
-use([CanvasRenderer, TitleComponent, TooltipComponent, LegendComponent])
+use([
+  TooltipComponent,
+  TitleComponent,
+  ToolboxComponent,
+  GridComponent,
+  DataZoomComponent,
+  LineChart,
+  SVGRenderer,
+])
+
+type EChartsOption = ComposeOption<
+  | TooltipComponentOption
+  | TitleComponentOption
+  | ToolboxComponentOption
+  | GridComponentOption
+  | DataZoomComponentOption
+  | LineSeriesOption
+>
 
 interface Chart {
   ncconfig: {
@@ -28,112 +57,103 @@ interface Props {
   config: WidgetElement
   charts: Chart[]
 }
+const option = ref<EChartsOption>()
 
-const option = ref<echarts.EChartsOption>({
-  tooltip: {
-    trigger: 'axis',
-    displayMode: 'single',
-    align: 'center',
-    axisPointer: {
-      type: 'cross',
-      snap: true,
-    },
-  },
-  grid: {
-    left: 40,
-    right: 40,
-  },
-  title: {
-    show: false,
-  },
-  toolbox: {
-    feature: {
-      dataZoom: {
-        yAxisIndex: 'none',
-      },
-      restore: {
-        show: false,
-      },
-      saveAsImage: {
-        title: 'Guardar imagen',
+watchEffect(() => {
+  option.value = {
+    tooltip: {
+      trigger: 'axis',
+      displayMode: 'single',
+      align: 'center',
+      axisPointer: {
+        type: 'cross',
+        snap: true,
       },
     },
-  },
-  xAxis: {
-    type: 'category',
-    boundaryGap: false,
-    data: props.charts[0].datas.map((data: any) => data.x),
-  },
-  yAxis: {
-    type: 'value',
-    boundaryGap: [0, '100%'],
-  },
-  dataZoom: [
-    {
-      type: 'inside',
-      start: 100,
-      end: 0,
+    grid: {
+      left: 40,
+      right: 40,
     },
-    {
-      start: 10,
-      end: 0,
+    title: {
+      show: false,
     },
-  ],
-  series: [
-    {
-      name: props.charts[0].ncconfig.variableFullName,
-      type: 'line',
-      symbol: 'none',
-      sampling: 'lttb',
-      itemStyle: {
-        color: props.charts[0].ncconfig.fontColor,
+    toolbox: {
+      feature: {
+        dataZoom: {
+          yAxisIndex: 'none',
+        },
+        restore: {
+          show: false,
+        },
+        saveAsImage: {
+          title: 'Guardar imagen',
+        },
       },
-      data: [],
     },
-    {
-      name: props.charts[1].ncconfig.variableFullName,
-      type: 'line',
-      symbol: 'none',
-      sampling: 'lttb',
-      itemStyle: {
-        color: props.charts[1].ncconfig.fontColor,
+    xAxis: {
+      type: 'category',
+      boundaryGap: false,
+      data: props.charts[0].datas.map((data: any) => data.x),
+    },
+    yAxis: {
+      type: 'value',
+      boundaryGap: [0, '100%'],
+    },
+    dataZoom: [
+      {
+        type: 'inside',
+        start: 100,
+        end: 0,
       },
-      data: [],
-    },
-    {
-      name: props.charts[2].ncconfig.variableFullName,
-      type: 'line',
-      symbol: 'none',
-      sampling: 'lttb',
-      itemStyle: {
-        color: props.charts[2].ncconfig.fontColor,
+      {
+        start: 10,
+        end: 0,
       },
-      data: [],
-    },
-    {
-      name: props.charts[3].ncconfig.variableFullName,
-      type: 'line',
-      symbol: 'none',
-      sampling: 'lttb',
-      itemStyle: {
-        color: props.charts[3].ncconfig.fontColor,
+    ],
+    series: [
+      {
+        name: props.charts[0].ncconfig.variableFullName,
+        type: 'line',
+        symbol: 'none',
+        sampling: 'lttb',
+        itemStyle: {
+          color: props.charts[0].ncconfig.fontColor,
+        },
+        data: [],
       },
-      data: [],
-    },
-  ],
+      {
+        name: props.charts[1].ncconfig.variableFullName,
+        type: 'line',
+        symbol: 'none',
+        sampling: 'lttb',
+        itemStyle: {
+          color: props.charts[1].ncconfig.fontColor,
+        },
+        data: [],
+      },
+      {
+        name: props.charts[2].ncconfig.variableFullName,
+        type: 'line',
+        symbol: 'none',
+        sampling: 'lttb',
+        itemStyle: {
+          color: props.charts[2].ncconfig.fontColor,
+        },
+        data: [],
+      },
+      {
+        name: props.charts[3].ncconfig.variableFullName,
+        type: 'line',
+        symbol: 'none',
+        sampling: 'lttb',
+        itemStyle: {
+          color: props.charts[3].ncconfig.fontColor,
+        },
+        data: [],
+      },
+    ],
+  }
 })
-
-watch(
-  props,
-  () => {
-    if (option.value.xAxis)
-      option.value.xAxis.data = props.charts[0].datas.map((data: any) => data.x)
-    props.charts.forEach((chart: any, index: number) => {
-      option.value.series[index].data = chart.datas.map((data: any) => data.y)
-    })
-  },
-  { immediate: true },
-)
 </script>
 
 <template>

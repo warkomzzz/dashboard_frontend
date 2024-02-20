@@ -27,6 +27,12 @@ watch(
         Notificaciones.
       </h2>
       <div class="p-4 overflow-y-auto max-h-[50vh]">
+        <div class="text-center min-w-56">
+          <UIcon name="tabler:notification-off" class="w-8 h-8" />
+          <p v-if="notifications.length === 0" class="text-center text-gray-400">
+            No hay notificaciones.
+          </p>
+        </div>
         <article v-for="(notification, index) in notifications" :key="index" class="flex flex-col">
           <header class="flex gap-4 items-center">
             <UIcon name="heroicons-solid:exclamation" class="w-6 h-6 text-primary" />
@@ -37,9 +43,9 @@ watch(
           <div class="flex items-center justify-between w-[400px] pl-10">
             <p class="text-sm pr-4">
               Anomalía en {{ notification.variableFullName }} del
-              {{ notification.dName }}.
+              {{ notification.deviceName }}.
             </p>
-            <UButton color="red" icon="heroicons-solid:trash" @click="readNotification.mutate(notification._id)" />
+            <UButton color="red" icon="heroicons-solid:trash" @click="readNotification.mutate(notification.id)" />
           </div>
           <span class="text-xs text-gray-400 ml-10 mt-4">
             {{ new Intl.DateTimeFormat('es-CL', {

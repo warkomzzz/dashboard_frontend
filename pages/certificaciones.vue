@@ -5,13 +5,13 @@ definePageMeta({
   middleware: ['authentication'],
 })
 
-const { certifications, certificationLoading } = useFile()
+const { certifications, isLoading } = useFile('certification')
 </script>
 
 <template>
   <FileComponent
     :files="certifications"
     title="Certificaciones"
-    :loading="certificationLoading"
+    :loading="isLoading"
   />
 </template>

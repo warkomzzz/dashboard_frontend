@@ -122,7 +122,7 @@ async function getUserData(dId: string, variable: string, chartTimeAgo: number) 
         y: element.value.toFixed(2),
         x: new Intl.DateTimeFormat('es-CL', {
           timeStyle: 'medium',
-        }).format(new Date(element.time)),
+        }).format(new Date(element.createdAt)),
       })
     })
 

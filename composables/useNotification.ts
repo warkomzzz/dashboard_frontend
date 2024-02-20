@@ -63,7 +63,7 @@ export function useNotification() {
       })
 
       queryClient.setQueryData(
-        ['notifications', notification._id],
+        ['notifications', notification.id],
         notification,
       )
     },

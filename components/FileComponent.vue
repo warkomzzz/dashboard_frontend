@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/vue'
 import type { File } from '@/interfaces/files'
-import { useFile } from '~~/composables/useFile'
 
 interface Props {
   files: File[] | [] | undefined
@@ -11,27 +10,27 @@ interface Props {
 
 const props = defineProps<Props>()
 const toast = useToast()
-const { fileDownloadMutation } = useFile()
+const { fileDownloadMutation } = useFile('download')
 
 const categories = computed(() => {
-  return Array.from(new Set(props.files?.map((item: any) => item.category)))
+  return Array.from(new Set(props.files?.map((item: File) => item.category)))
 })
 
 function categoriesFilter(index: number) {
   return props.files?.filter(
-    (item: any) => item.category === categories.value[index],
+    (item: File) => item.category === categories.value[index],
   )
 }
 
 function subcategories(index: number) {
   return Array.from(
-    new Set(categoriesFilter(index)?.map((item: any) => item.subName)),
+    new Set(categoriesFilter(index)?.map((item: File) => item.subCategory)),
   )
 }
 
 function subCategoryFilter(indexCat: number, indexSub: number) {
   return props.files?.filter(
-    (item: File) => item.subName === subcategories(indexCat)[indexSub],
+    (item: File) => item.subCategory === subcategories(indexCat)[indexSub],
   )
 }
 
@@ -148,13 +147,13 @@ async function donwloadFile(id: string, filename: string) {
               <DisclosurePanel as="ul" class="px-4 pb-2 pt-4 text-sm">
                 <li
                   v-for="file in subCategoryFilter(idx, index)"
-                  :key="file._id"
+                  :key="file.id"
                   class="pl-8 text-ellipsis overflow-clip mb-1"
                 >
                   <button
                     class="flex text-start items-center"
                     :disabled="loading"
-                    @click="donwloadFile(file._id, file.filename)"
+                    @click="donwloadFile(file.id, file.filename)"
                   >
                     <UIcon
                       name="mingcute:file-fill"

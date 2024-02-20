@@ -1,12 +1,7 @@
 <script setup lang="ts">
-import { useRouter } from 'vue-router'
 import type { FormError } from '@nuxt/ui/dist/runtime/types'
-import config from '@/utils/config'
-import type { Auth } from '@/interfaces/auth'
 
-const toast = useToast()
 const route = useRoute()
-const router = useRouter()
 definePageMeta({
   layout: 'auth',
   middleware: ['not-authentication'],
@@ -46,41 +41,14 @@ watch(
       stateCredentials.username = value.trim()
   },
 )
-async function login() {
-  try {
-    const res = await $fetch<Auth>(`${config.BASE_URL_API}/auth/login`, {
-      method: 'POST',
-      body: {
-        username: stateCredentials.username.toLowerCase(),
-        password: stateCredentials.password,
-      },
-    })
-    const authData = {
-      token: res.token,
-      userData: res.userData,
-    }
-    window.localStorage.setItem('auth', JSON.stringify(authData))
-    toast.add({
-      title: 'Inicio de sesión',
-      description: `Inicio de sesión exitoso - Bienvenido ${res.userData.name}`,
-      color: 'green',
-      timeout: 5000,
-      icon: 'heroicons-solid:check-circle',
-    })
 
-    if (res.userData._id === '64905f6e4886ea889deeab15')
-      router.push('/demos')
-    else router.push('/')
-  }
-  catch (error: any) {
-    toast.add({
-      title: 'Inicio de sesión',
-      description: 'Credenciales incorrectas',
-      color: 'red',
-      timeout: 5000,
-      icon: 'heroicons-solid:exclamation-circle',
-    })
-  }
+const { login, user, readToken } = useAuth()
+async function authentication() {
+  await login(stateCredentials)
+  readToken()
+  if (user.value.userData.id === '64905f6e4886ea889deeab15')
+    window.location.href = '/demos'
+  else window.location.href = '/'
 }
 
 // Only in this page is light mode
@@ -124,7 +92,7 @@ function validate(state: Credential): FormError[] {
           >
         </a>
       </template>
-      <UForm :validate="validate" :state="stateCredentials" @submit="login">
+      <UForm :validate="validate" :state="stateCredentials" @submit="authentication">
         <UFormGroup name="username" label="Nombre de usuario" class="mb-4" required>
           <UInput
             v-model="stateCredentials.username"
