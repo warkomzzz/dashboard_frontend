@@ -30,7 +30,7 @@ export interface TableData {
   unit?: string
   value: number
   totalizator?: number
-  createdAt: Date
+  createdAt: string
 }
 
 export interface Data {

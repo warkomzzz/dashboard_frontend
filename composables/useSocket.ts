@@ -59,7 +59,7 @@ export function useSocket() {
 
   if (user.value.userData.role.includes('supervisor')) {
     socket.on(
-      `${user.value.userData.client._id}/notification`,
+      `${user.value.userData.client.id}/notification`,
       (data: { alarm: any, value: number }) => {
         toast.add({
           title: 'Anomalia Detectada',

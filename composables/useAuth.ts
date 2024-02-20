@@ -22,6 +22,7 @@ export function useAuth() {
         userData: res.userData,
       }
       window.localStorage.setItem('auth', JSON.stringify(authData))
+      store.setUser(authData)
       toast.add({
         title: 'Inicio de sesión',
         description: `Inicio de sesión exitoso - Bienvenido ${res.userData.name}`,

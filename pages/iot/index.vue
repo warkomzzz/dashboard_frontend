@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { select } from 'd3'
 import type { WidgetElement } from '@/interfaces/device'
 import { useDevice } from '@/composables/useDevice'
 import { AdminChart, ButtonWidgetComponent, ControlPanel, GaugeWidget, IndicatorPanel, IndicatorWidget, LevelChart, MultiChart, SliderWidget, SwitchWidget, ValueWidget, VideoWidget } from '@/components/iot/widgets'
@@ -18,7 +17,7 @@ const array = ref<WidgetElement[]>()
 const indicators = ref<WidgetElement[]>()
 watchEffect(() => {
   array.value = screenSelected.value?.widgets
-  array.value = array.value?.filter(w => !w.multi)
+  array.value = array.value?.filter(w => !w.isMulti)
   indicators.value = array.value?.filter(
     widget =>
       widget.widget === 'indicator'

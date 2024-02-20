@@ -120,7 +120,7 @@ async function donwloadFile(id: string, filename: string) {
           <ul class="grid grid-cols-1 gap-4">
             <li
               v-for="item in fileSearched"
-              :key="item._id"
+              :key="item.id"
               class="col-span-1 flex shadow-sm rounded-md"
             >
               <div
@@ -141,7 +141,7 @@ async function donwloadFile(id: string, filename: string) {
                     icon="heroicons-solid:download"
                     color="indigo"
                     variant="ghost"
-                    @click="donwloadFile(item._id, item.filename)"
+                    @click="donwloadFile(item.id, item.filename)"
                   />
                 </div>
               </div>

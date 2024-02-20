@@ -24,10 +24,10 @@ function onProcessedData(data: any) {
   const indicator = props.config.find(indicator => indicator.variable === variable)
   if (!indicator)
     return
-  removeLighting(new Vector3(indicator.position.x, indicator.position.y, indicator.position.z))
+  removeLighting(new Vector3(indicator.position?.x, indicator.position?.y, indicator.position?.z))
   removeTemperatureLabel(variable)
-  adjustLightingBasedOnTemperature(new Vector3(indicator.position.x, indicator.position.y, indicator.position.z), +data.value.toFixed(2))
-  addTemperatureLabel(new Vector3(indicator.position.x, indicator.position.y, indicator.position.z), +data.value.toFixed(2), variable)
+  adjustLightingBasedOnTemperature(new Vector3(indicator.position?.x, indicator.position?.y, indicator.position?.z), +data.value.toFixed(2))
+  addTemperatureLabel(new Vector3(indicator.position?.x, indicator.position?.y, indicator.position?.z), +data.value.toFixed(2), variable)
 }
 
 scene.add(camera)
@@ -69,10 +69,10 @@ async function getUserData(dId: string, variable: string) {
     const indicator = props.config.find(indicator => indicator.variable === variable)
     if (!indicator)
       return
-    removeLighting(new Vector3(indicator.position.x, indicator.position.y, indicator.position.z))
+    removeLighting(new Vector3(indicator.position?.x, indicator.position?.y, indicator.position?.z))
     removeTemperatureLabel(variable)
-    adjustLightingBasedOnTemperature(new Vector3(indicator.position.x, indicator.position.y, indicator.position.z), +data.value.toFixed(2))
-    addTemperatureLabel(new Vector3(indicator.position.x, indicator.position.y, indicator.position.z), +data.value.toFixed(2), variable)
+    adjustLightingBasedOnTemperature(new Vector3(indicator.position?.x, indicator.position?.y, indicator.position?.z), +data.value.toFixed(2))
+    addTemperatureLabel(new Vector3(indicator.position?.x, indicator.position?.y, indicator.position?.z), +data.value.toFixed(2), variable)
   }
   catch (error) {}
 }

@@ -42,13 +42,13 @@ watch(
   },
 )
 
-const { login, user, readToken } = useAuth()
+const { login, user } = useAuth()
 async function authentication() {
   await login(stateCredentials)
-  readToken()
-  if (user.value.userData.id === '64905f6e4886ea889deeab15')
-    window.location.href = '/demos'
-  else window.location.href = '/'
+  if (user.value.userData.isDemo)
+    return window.location.href = '/demos'
+
+  return window.location.href = '/'
 }
 
 // Only in this page is light mode

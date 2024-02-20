@@ -64,20 +64,21 @@ async function fetchHistoryData() {
   }
 }
 
-const configChart = computed(() => {
-  return {
-    unit: data.value?.tableData[0]?.unit ?? '',
+const configChart = ref<WidgetElement>()
+watchEffect(() => {
+  configChart.value = {
+    unit: data.value?.tableData[0]?.unit,
     variableFullName: data.value?.tableData[0]?.variableFullName ?? '',
     variable: data.value?.tableData[0]?.variable ?? '',
     fontColor: '#f08a08',
-    inverse: !!data.value?.tableData[0].variableFullName?.includes('INMERSIÓN'),
+    isInverted: !!data.value?.tableData[0].variableFullName?.includes('INMERSIÓN'),
   }
 })
 
 let COLUMNS: { key: string, label: string, sortable?: boolean }[]
 
 watch(() => configChart.value, () => {
-  if (configChart.value.variableFullName?.includes('CAUDAL')) {
+  if (configChart.value && configChart.value.variableFullName?.includes('CAUDAL')) {
     COLUMNS = [{
       key: 'dId',
       label: 'ID',
@@ -170,7 +171,7 @@ watchEffect(async () => {
           </h2>
         </template>
         <div class="min-w-[400px] min-h-[300px]">
-          <LineChart :config="configChart" :datas="data?.datas ?? []" class="h-[450px] w-full" />
+          <LineChart :config="configChart!" :datas="data?.datas ?? []" class="h-[450px] w-full" />
         </div>
       </UCard>
       <UCard class="bg-white dark:bg-darkCard mt-2">
