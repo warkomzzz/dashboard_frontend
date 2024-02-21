@@ -9,6 +9,7 @@ export function useAuth() {
 
   async function login(credentials: { username: string, password: string }) {
     const toast = useToast()
+    const router = useRouter()
     try {
       const res = await $fetch<Auth>(`${config.BASE_URL_API}/auth/login`, {
         method: 'POST',
@@ -17,12 +18,14 @@ export function useAuth() {
           password: credentials.password,
         },
       })
+      if (!res.token || !res.userData)
+        throw new Error('Credenciales incorrectas')
+
       const authData = {
         token: res.token,
         userData: res.userData,
       }
       window.localStorage.setItem('auth', JSON.stringify(authData))
-      store.setUser(authData)
       toast.add({
         title: 'Inicio de sesión',
         description: `Inicio de sesión exitoso - Bienvenido ${res.userData.name}`,
@@ -30,6 +33,9 @@ export function useAuth() {
         timeout: 5000,
         icon: 'heroicons-solid:check-circle',
       })
+
+      store.setUser(authData)
+      router.push('/')
     }
     catch (error: any) {
       toast.add({

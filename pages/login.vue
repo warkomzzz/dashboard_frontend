@@ -2,6 +2,7 @@
 import type { FormError } from '@nuxt/ui/dist/runtime/types'
 
 const route = useRoute()
+const router = useRouter()
 definePageMeta({
   layout: 'auth',
   middleware: ['not-authentication'],
@@ -43,13 +44,17 @@ watch(
 )
 
 const { login, user } = useAuth()
-async function authentication() {
-  await login(stateCredentials)
-  if (user.value.userData.isDemo)
-    return window.location.href = '/demos'
-
-  return window.location.href = '/'
-}
+/* async function authentication() {
+  login(stateCredentials).then(() => {
+    if (user.value && user.value.userData && user.value.userData.isDemo)
+      return router.push('/demos')
+    return router.push('/')
+  }).catch((error) => {
+    console.error('Error:', error)
+  }).finally(() => {
+    stateCredentials.password = ''
+  })
+} */
 
 // Only in this page is light mode
 const colorMode = useColorMode()
@@ -92,7 +97,7 @@ function validate(state: Credential): FormError[] {
           >
         </a>
       </template>
-      <UForm :validate="validate" :state="stateCredentials" @submit="authentication">
+      <UForm :validate="validate" :state="stateCredentials" @submit="login(stateCredentials)">
         <UFormGroup name="username" label="Nombre de usuario" class="mb-4" required>
           <UInput
             v-model="stateCredentials.username"

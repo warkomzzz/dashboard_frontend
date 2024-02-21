@@ -4,6 +4,7 @@ import { useAuth } from '@/composables/useAuth'
 
 definePageMeta({
   middleware: ['authentication'],
+  layout: 'default',
 })
 
 useHead({
