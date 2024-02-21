@@ -8,7 +8,7 @@ import { TableComponent } from '@/components/shared'
 
 definePageMeta({
   layout: 'iot',
-  middleware: ['authentication'],
+  middleware: ['auth'],
 })
 
 const { deviceSelected } = useDevice()

@@ -2,7 +2,7 @@
 import { useFile } from '@/composables/useFile'
 
 definePageMeta({
-  middleware: ['authentication'],
+  middleware: ['auth'],
 })
 
 const { manuals, isLoading } = useFile('manual')

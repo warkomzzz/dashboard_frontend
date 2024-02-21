@@ -5,7 +5,7 @@ const route = useRoute()
 const router = useRouter()
 definePageMeta({
   layout: 'auth',
-  middleware: ['not-authentication'],
+  middleware: ['auth'],
 })
 
 useHead({
@@ -43,18 +43,18 @@ watch(
   },
 )
 
-const { login, user } = useAuth()
-/* async function authentication() {
-  login(stateCredentials).then(() => {
+const { login, authenticated, user } = useAuth()
+async function authentication() {
+  await login(stateCredentials)
+  console.log('authenticated', authenticated.value)
+  if (authenticated.value) {
+    console.log('authenticated')
     if (user.value && user.value.userData && user.value.userData.isDemo)
       return router.push('/demos')
     return router.push('/')
-  }).catch((error) => {
-    console.error('Error:', error)
-  }).finally(() => {
-    stateCredentials.password = ''
-  })
-} */
+  }
+  console.log('not authenticated')
+}
 
 // Only in this page is light mode
 const colorMode = useColorMode()
@@ -97,7 +97,7 @@ function validate(state: Credential): FormError[] {
           >
         </a>
       </template>
-      <UForm :validate="validate" :state="stateCredentials" @submit="login(stateCredentials)">
+      <UForm :validate="validate" :state="stateCredentials" @submit="authentication">
         <UFormGroup name="username" label="Nombre de usuario" class="mb-4" required>
           <UInput
             v-model="stateCredentials.username"

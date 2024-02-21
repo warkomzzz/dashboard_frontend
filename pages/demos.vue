@@ -1,6 +1,6 @@
 <script setup lang="ts">
 definePageMeta({
-  middleware: ['authentication', 'demo'],
+  middleware: ['auth', 'demo'],
 })
 
 const DEMOS: { name: string, plantId: string, img: string, description: string, route?: string }[] = [

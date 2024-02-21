@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
 import { usePermissionStore } from '../stores/permission'
-import { useGlobal } from '@/composables/useGlobal'
 import { useSocket } from '@/composables/useSocket'
 import NavBar from '@/components/NavBar.vue'
 
@@ -14,8 +13,6 @@ useHead({
       : 'Ingelsa Chile'
   },
 })
-
-useGlobal()
 
 const store = usePermissionStore()
 const { permission } = storeToRefs(store)

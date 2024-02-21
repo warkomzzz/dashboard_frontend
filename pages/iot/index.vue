@@ -5,7 +5,7 @@ import { AdminChart, ButtonWidgetComponent, ControlPanel, GaugeWidget, Indicator
 
 definePageMeta({
   layout: 'iot',
-  middleware: ['authentication', 'has-iot'],
+  middleware: ['auth', 'has-iot'],
 })
 
 useHead({

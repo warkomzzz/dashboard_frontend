@@ -6,7 +6,9 @@ import { HOURS } from '@/utils/constant'
 import MenuIcon from '@/components/assets/icons/MenuIcon.vue'
 
 const { deviceSelected, screens, getSelectedScreen, screenName } = useDevice()
+const { logout } = useAuth()
 
+const router = useRouter()
 const menu = ref(false)
 const { width } = useWindowSize()
 const colorMode = useColorMode()
@@ -55,9 +57,9 @@ const hourValue = ref<number>(60)
 
 const isLogout = ref<boolean>(false)
 
-function logout() {
-  localStorage.removeItem('auth')
-  window.location.href = '/'
+function logoutAccount() {
+  logout()
+  router.push('/login')
 }
 
 const toggle = inject<any>('toggle')
@@ -81,7 +83,7 @@ const toggle = inject<any>('toggle')
 
         <template #footer>
           <div class="flex items-center justify-end gap-2">
-            <UButton color="blue" variant="solid" @click="logout">
+            <UButton color="blue" variant="solid" @click="logoutAccount">
               Cerrar sesión
             </UButton>
             <UButton color="white" variant="solid" @click="isLogout = false">

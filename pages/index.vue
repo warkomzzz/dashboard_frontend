@@ -3,7 +3,7 @@ import { MENUS } from '~~/utils/constant'
 import { useAuth } from '@/composables/useAuth'
 
 definePageMeta({
-  middleware: ['authentication'],
+  middleware: ['auth'],
   layout: 'default',
 })
 

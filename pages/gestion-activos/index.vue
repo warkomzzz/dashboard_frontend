@@ -9,7 +9,7 @@ import { useAssets } from '@/composables/useAssets'
 
 definePageMeta({
   layout: 'layout-manage',
-  middleware: ['authentication', 'erp'],
+  middleware: ['auth', 'erp'],
 })
 
 const { client } = useClient()

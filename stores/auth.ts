@@ -28,13 +28,18 @@ export const useAuthStore = defineStore('Auth', () => {
     },
   }
   const user = ref<Auth>(authDefault)
+  const authenticated = ref(false)
 
   return {
     user,
+    authenticated,
     authDefault,
 
     setUser(auth: Auth) {
       user.value = auth
+    },
+    setAuthenticated(value: boolean) {
+      authenticated.value = value
     },
   }
 })

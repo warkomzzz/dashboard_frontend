@@ -4,7 +4,7 @@ import type { UserForm } from '../interfaces/auth'
 import { useAuth } from '@/composables/useAuth'
 
 definePageMeta({
-  middleware: ['authentication'],
+  middleware: ['auth'],
 })
 
 const { user, editUser } = useAuth()

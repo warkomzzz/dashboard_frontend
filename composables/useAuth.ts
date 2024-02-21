@@ -5,11 +5,10 @@ import { useAuthStore } from '~/stores/auth'
 export function useAuth() {
   const store = useAuthStore()
 
-  const { user, authDefault } = storeToRefs(store)
+  const { user, authenticated } = storeToRefs(store)
 
   async function login(credentials: { username: string, password: string }) {
     const toast = useToast()
-    const router = useRouter()
     try {
       const res = await $fetch<Auth>(`${config.BASE_URL_API}/auth/login`, {
         method: 'POST',
@@ -25,7 +24,11 @@ export function useAuth() {
         token: res.token,
         userData: res.userData,
       }
-      window.localStorage.setItem('auth', JSON.stringify(authData))
+      const token = useCookie('token')
+      token.value = res.token
+
+      store.setAuthenticated(true)
+      store.setUser(authData)
       toast.add({
         title: 'Inicio de sesión',
         description: `Inicio de sesión exitoso - Bienvenido ${res.userData.name}`,
@@ -33,9 +36,6 @@ export function useAuth() {
         timeout: 5000,
         icon: 'heroicons-solid:check-circle',
       })
-
-      store.setUser(authData)
-      router.push('/')
     }
     catch (error: any) {
       toast.add({
@@ -48,33 +48,23 @@ export function useAuth() {
     }
   }
 
-  const readToken = () => {
-    let auth = null
-    if (typeof window !== 'undefined')
-      auth = JSON.parse(window.localStorage.getItem('auth') as string)
-
-    store.setUser(auth)
-  }
-
   const logout = () => {
-    if (typeof window !== 'undefined') {
-      window.localStorage.clear()
-      window.location.reload()
-    }
-    user.value = authDefault.value
+    const token = useCookie('token')
+    store.setAuthenticated(false)
+    token.value = null
   }
 
   const validateJWT = async () => {
     try {
+      const token = useCookie('token')
       const res = await $fetch<Auth>(`${config.BASE_URL_API}/auth/token`, {
         headers: {
-          Authorization: `Bearer ${user.value.token}`,
+          Authorization: `Bearer ${token.value}`,
         },
       })
       if (res) {
-        const { token, userData } = res
-        localStorage.setItem('auth', JSON.stringify({ token, userData }))
-        store.setUser({ token, userData })
+        token.value = res.token
+        store.setUser({ token: res.token, userData: res.userData })
       }
     }
     catch (error) {
@@ -83,10 +73,11 @@ export function useAuth() {
   }
 
   const editUser = async (userEdited: UserForm) => {
-    const res = await $fetch<UserData>(`${config.BASE_URL_API}/auth/users`, {
+    const token = useCookie('token')
+    const res = await $fetch<UserData>(`${config.BASE_URL_API}/users`, {
       method: 'PATCH',
       headers: {
-        Authorization: `Bearer ${user.value.token}`,
+        Authorization: `Bearer ${token.value}`,
       },
       body: userEdited,
     })
@@ -97,9 +88,14 @@ export function useAuth() {
     return res
   }
 
+  function setAuthenticated(value: boolean) {
+    store.setAuthenticated(value)
+  }
+
   return {
-    readToken,
     login,
+    authenticated,
+    setAuthenticated,
     validateJWT,
     logout,
     editUser,

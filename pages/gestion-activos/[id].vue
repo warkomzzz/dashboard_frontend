@@ -3,7 +3,7 @@ import type { IForm } from '~~/interfaces/asset'
 import FormAssetComponent from '@/components/management/FormAssetComponent.vue'
 
 definePageMeta({
-  middleware: ['authentication', 'erp'],
+  middleware: ['auth', 'erp'],
 })
 
 const route = useRoute()

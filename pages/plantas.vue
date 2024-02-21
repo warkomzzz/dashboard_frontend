@@ -2,7 +2,7 @@
 import { useAuth } from '../composables/useAuth'
 
 definePageMeta({
-  middleware: ['authentication', 'supervisor'],
+  middleware: ['auth', 'supervisor'],
 })
 
 const { user } = useAuth()

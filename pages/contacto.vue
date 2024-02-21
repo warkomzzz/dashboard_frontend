@@ -3,7 +3,7 @@ import type { FormError } from '@nuxt/ui/dist/runtime/types'
 import type { ContactForm } from '@/interfaces/auth'
 
 definePageMeta({
-  middleware: ['authentication'],
+  middleware: ['auth'],
 })
 
 const stateContactForm = reactive<ContactForm>({

@@ -9,7 +9,7 @@ import FormTaskComponent from '~~/components/management/FormTaskComponent.vue'
 import DialogComponent from '~~/components/shared/DialogComponent.vue'
 
 definePageMeta({
-  middleware: ['authentication', 'erp'],
+  middleware: ['auth', 'erp'],
   layout: 'layout-manage',
 })
 

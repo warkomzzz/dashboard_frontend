@@ -2,7 +2,7 @@
 import NotificationList from '@/components/shared/notification/NotificationList.vue'
 import LogoIngelsaSVG from '~~/static/img/LogoIngelsaSVG.vue'
 
-const { user } = useAuth()
+const { user, logout } = useAuth()
 const menu = ref(false)
 const router = useRouter()
 const { width } = useWindowSize()
@@ -60,9 +60,9 @@ onUnmounted(() => windowMediaQuery.removeEventListener('change', (event) => {
     menu.value = false
 }))
 
-function logout() {
-  localStorage.removeItem('auth')
-  window.location.href = '/'
+function logoutAccount() {
+  logout()
+  router.push('/login')
 }
 </script>
 
@@ -94,7 +94,7 @@ function logout() {
 
             <template #footer>
               <div class="flex items-center justify-end gap-2">
-                <UButton color="blue" variant="solid" @click="logout">
+                <UButton color="blue" variant="solid" @click="logoutAccount">
                   Cerrar sesión
                 </UButton>
                 <UButton color="white" variant="solid" @click="isLogout = false">
