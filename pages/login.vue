@@ -46,14 +46,11 @@ watch(
 const { login, authenticated, user } = useAuth()
 async function authentication() {
   await login(stateCredentials)
-  console.log('authenticated', authenticated.value)
   if (authenticated.value) {
-    console.log('authenticated')
     if (user.value && user.value.userData && user.value.userData.isDemo)
       return router.push('/demos')
     return router.push('/')
   }
-  console.log('not authenticated')
 }
 
 // Only in this page is light mode
