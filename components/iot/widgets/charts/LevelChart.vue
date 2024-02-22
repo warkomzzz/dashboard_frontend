@@ -1,32 +1,21 @@
 <script setup lang="ts">
 import { use } from 'echarts/core'
-import { CanvasRenderer } from 'echarts/renderers'
 import { BarChart } from 'echarts/charts'
+import { GridComponent } from 'echarts/components'
+import { SVGRenderer } from 'echarts/renderers'
+import type { ComposeOption } from 'echarts/core'
+import type { BarSeriesOption } from 'echarts/charts'
+import type { GridComponentOption } from 'echarts/components'
 import * as echarts from 'echarts'
-
-import type { EChartsOption } from 'echarts'
-import {
-  GridComponent,
-  LegendComponent,
-  MarkLineComponent,
-  TitleComponent,
-  TooltipComponent,
-} from 'echarts/components'
 import VChart from 'vue-echarts'
 import CardContainer from '@/components/shared/CardContainer.vue'
 import type { WidgetElement } from '@/interfaces/device'
 
 const props = defineProps<Props>()
 
-use([
-  CanvasRenderer,
-  TitleComponent,
-  TooltipComponent,
-  LegendComponent,
-  MarkLineComponent,
-  GridComponent,
-  BarChart,
-])
+use([GridComponent, BarChart, SVGRenderer])
+
+type EChartsOption = ComposeOption<GridComponentOption | BarSeriesOption>
 
 interface Props {
   config: WidgetElement
@@ -42,6 +31,8 @@ watch(
   },
 )
 
+const valueLevel = ref<number>(0)
+
 onMounted(async () => {
   eventBus.on(topic.value, updateChart)
   await getUserData()
@@ -51,48 +42,52 @@ onUnmounted(() => {
   eventBus.off(topic.value)
 })
 
-const option = ref<EChartsOption>({
-  xAxis: {
-    type: 'category',
-    show: false,
-  },
-  yAxis: {
-    type: 'value',
-    max: props.config.yAxismax,
-    show: true,
-  },
-  grid: {
-    top: 20,
-    bottom: 20,
-    left: 30,
-    right: 0,
-  },
-  series: [
-    {
-      data: [0],
-      type: 'bar',
-      label: {
-        show: true,
-        position: 'top',
-        color: props.config.fontColor,
-        formatter: (params: any) => {
-          return `${params.value} ${props.config.unit}`
+const options = ref<EChartsOption>()
+
+watchEffect(() => {
+  options.value = {
+    xAxis: {
+      type: 'category',
+      show: false,
+    },
+    yAxis: {
+      type: 'value',
+      max: props.config.yAxismax,
+      show: true,
+    },
+    grid: {
+      top: 20,
+      bottom: 20,
+      left: 30,
+      right: 0,
+    },
+    series: [
+      {
+        data: [valueLevel.value?.toFixed(2)],
+        type: 'bar',
+        label: {
+          show: true,
+          position: 'top',
+          color: props.config.fontColor,
+          formatter: (params: any) => {
+            return `${params.value} ${props.config.unit}`
+          },
+        },
+        showBackground: true,
+        itemStyle: {
+
+          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+            { offset: 0, color: '#ffe' },
+            { offset: 1, color: props.config.fontColor ?? '' },
+          ]),
         },
       },
-      showBackground: true,
-      itemStyle: {
-
-        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-          { offset: 0, color: '#ffe' },
-          { offset: 1, color: props.config.fontColor ?? '' },
-        ]),
-      },
-    },
-  ],
+    ],
+  }
 })
 
-function updateChart(value: any) {
-  option.value.series[0].data[0] = value.value?.toFixed(2)
+async function updateChart(data: any) {
+  valueLevel.value = data.value ? +data?.value.toFixed(2) : 0
 }
 
 async function getUserData() {
@@ -103,7 +98,7 @@ async function getUserData() {
   }
   try {
     const { data } = await fetchSingleData(params)
-    option.value.series[0].data[0] = data.value?.toFixed(2)
+    valueLevel.value = +data.value?.toFixed(2)
   }
   catch (error) {}
 }
@@ -115,7 +110,7 @@ async function getUserData() {
     :title="`${props.config.variableFullName}`"
   >
     <template #main>
-      <VChart class="h-52 w-48" :option="option" autoresize />
+      <VChart class="h-52 w-48" :option="options" autoresize />
     </template>
   </CardContainer>
 </template>

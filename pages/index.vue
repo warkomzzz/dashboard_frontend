@@ -3,7 +3,8 @@ import { MENUS } from '~~/utils/constant'
 import { useAuth } from '@/composables/useAuth'
 
 definePageMeta({
-  middleware: ['authentication'],
+  middleware: ['auth'],
+  layout: 'default',
 })
 
 useHead({
@@ -21,7 +22,7 @@ const { user } = useAuth()
 const menuHome = shallowRef(MENUS)
 
 function ValidateDemo(item: string) {
-  if (user.value.userData._id === '64905f6e4886ea889deeab15') {
+  if (user.value.userData.id === '64905f6e4886ea889deeab15') {
     menuHome.value = MENUS
   }
   else {
@@ -30,6 +31,9 @@ function ValidateDemo(item: string) {
         ? menuHome.value.filter(menu => menu.title !== item)
         : MENUS.filter(menu => menu.title !== item)
   }
+
+  if (!user.value.userData.role.includes('supervisor'))
+    menuHome.value = menuHome.value.filter(menu => menu.supervisor !== true)
 }
 
 onMounted(() => {

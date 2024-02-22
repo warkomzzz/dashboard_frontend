@@ -42,8 +42,8 @@ function formatDataFetched(res: {
     const tableAverage: Average[] = res.average ?? []
     const tableData = res?.data
     tableAverage.forEach((element, index) => {
-      tableAverage[index].time = `${new Date(
-        new Date(element.time).getTime()
+      tableAverage[index].createdAt = `${new Date(
+        new Date(element.createdAt).getTime()
           + new Date().getTimezoneOffset() * 60 * 1000 * 1,
       ).toLocaleDateString('es-ES', {
         year: 'numeric',
@@ -51,7 +51,7 @@ function formatDataFetched(res: {
         day: '2-digit',
       })} 23:59:59`
       tableAverage[index].value = Number(element.value.toFixed(2))
-      tableAverage[index]._id = index
+      tableAverage[index].id = index
     })
 
     if (!res.data || res.data.length === 0) {
@@ -70,13 +70,13 @@ function formatDataFetched(res: {
         x: new Intl.DateTimeFormat('es-CL', {
           timeStyle: 'short',
           dateStyle: 'short',
-        }).format(new Date(element.time)),
+        }).format(new Date(element.createdAt)),
       }
     })
 
     res.data.forEach((element, index) => {
-      tableData[index].time = new Date(
-        new Date(element.time).getTime(),
+      tableData[index].createdAt = new Date(
+        new Date(element.createdAt).getTime(),
       ).toLocaleDateString('es-ES', {
         year: 'numeric',
         month: '2-digit',
@@ -86,7 +86,7 @@ function formatDataFetched(res: {
         second: '2-digit',
       })
       tableData[index].value = Number(element.value.toFixed(2))
-      tableData[index]._id = index
+      tableData[index].id = index
     })
     return {
       datas,
@@ -117,7 +117,8 @@ export function useData() {
       dId: string
       variable: string
     }) => fetchHistory(data.startTime, data.endTime, data.dId, data.variable),
-    onSuccess: (data) => {
+    onSuccess: async (data) => {
+      await nextTick()
       store.setData(formatDataFetched(data))
       queryClient.invalidateQueries({
         queryKey: ['data'],
@@ -145,6 +146,10 @@ export function useData() {
     })
     return res
   }
+
+  watch(data, (newData) => {
+    store.setData(newData)
+  }, { immediate: true })
 
   return {
     fetchData,

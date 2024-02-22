@@ -36,9 +36,8 @@ export function useDevice() {
           name: device.template.screens[0].name,
           type: device.template.screens[0].type,
           widgets: device.template.screens[0].widgets.filter(
-            widget => !widget.multi,
+            widget => !widget.isMulti,
           ),
-          value: device.template.screens[0].name,
         }
       }
     },

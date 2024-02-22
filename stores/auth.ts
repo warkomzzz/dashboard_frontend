@@ -6,34 +6,40 @@ export const useAuthStore = defineStore('Auth', () => {
   const authDefault: Auth = {
     token: '',
     userData: {
-      role: '',
+      role: [],
       name: '',
       username: '',
       cellphone: 0,
       client: {
         plants: [],
-        _id: '',
+        id: '',
         name: '',
         logoImageUrl: '',
         address: '',
-        cellphone: 0,
       },
       plantId: '',
       hasIOT: false,
-      barco: false,
-      control: false,
-      stream: false,
-      _id: '',
+      isShip: false,
+      hasControl: false,
+      hasStream: false,
+      id: '',
+      isDemo: false,
+      isActive: false,
     },
   }
   const user = ref<Auth>(authDefault)
+  const authenticated = ref(false)
 
   return {
     user,
+    authenticated,
     authDefault,
 
     setUser(auth: Auth) {
       user.value = auth
+    },
+    setAuthenticated(value: boolean) {
+      authenticated.value = value
     },
   }
 })

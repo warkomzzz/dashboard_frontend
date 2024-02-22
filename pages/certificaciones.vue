@@ -2,16 +2,16 @@
 import { useFile } from '@/composables/useFile'
 
 definePageMeta({
-  middleware: ['authentication'],
+  middleware: ['auth'],
 })
 
-const { certifications, certificationLoading } = useFile()
+const { certifications, isLoading } = useFile('certification')
 </script>
 
 <template>
   <FileComponent
     :files="certifications"
     title="Certificaciones"
-    :loading="certificationLoading"
+    :loading="isLoading"
   />
 </template>

@@ -7,6 +7,7 @@ import {
   MachineLearningIcon,
   ManualIcon,
   PlansIcon,
+  PlantIcon,
   RespaldoIcon,
 } from '~~/components/assets/icons'
 
@@ -20,6 +21,7 @@ interface Menu {
   icon: any
   route: string
   description?: string
+  supervisor?: boolean
 }
 
 export const MENUS: Menu[] = [
@@ -28,13 +30,13 @@ export const MENUS: Menu[] = [
     icon: ManualIcon,
     route: '/manuales',
     description: 'Manuales de usuario y de instalación',
-
   },
   {
     title: 'Documentos',
     icon: DocumentIcon,
     route: '/documentos',
     description: 'Documentos de uso y de instalación',
+
   },
   {
     title: 'Planos',
@@ -59,6 +61,13 @@ export const MENUS: Menu[] = [
     icon: CertificationIcon,
     route: '/certificaciones',
     description: 'Certificaciones de los equipos',
+  },
+  {
+    title: 'Plantas',
+    icon: PlantIcon,
+    route: '/plantas',
+    description: 'Plantas',
+    supervisor: true,
   },
   {
     title: 'Demos',

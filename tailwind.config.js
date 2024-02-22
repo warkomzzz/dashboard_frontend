@@ -67,8 +67,6 @@ module.exports = {
     },
   },
   plugins: [
-    // Or with a custom prefix:
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
     require('@headlessui/tailwindcss')({ prefix: 'ui' }),
   ],
 }

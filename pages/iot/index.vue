@@ -5,7 +5,7 @@ import { AdminChart, ButtonWidgetComponent, ControlPanel, GaugeWidget, Indicator
 
 definePageMeta({
   layout: 'iot',
-  middleware: ['authentication', 'has-iot'],
+  middleware: ['auth', 'has-iot'],
 })
 
 useHead({
@@ -17,7 +17,7 @@ const array = ref<WidgetElement[]>()
 const indicators = ref<WidgetElement[]>()
 watchEffect(() => {
   array.value = screenSelected.value?.widgets
-  array.value = array.value?.filter(w => !w.multi)
+  array.value = array.value?.filter(w => !w.isMulti)
   indicators.value = array.value?.filter(
     widget =>
       widget.widget === 'indicator'
@@ -29,7 +29,6 @@ watchEffect(() => {
 const devices = computed(() => {
   return Array.from(new Set(array.value?.map((item: WidgetElement) => item.device)))
 })
-
 function deviceFilter(index: number) {
   let device = array.value?.filter(
     (item: WidgetElement) => item.device === devices.value[index],
@@ -88,6 +87,12 @@ function fixWidget(widget: WidgetElement): WidgetElement {
     widgetCopy.demo = false
 
   return widgetCopy
+}
+
+function fixListWidget(widgets: WidgetElement[]): WidgetElement[] {
+  return widgets.map((widget) => {
+    return fixWidget(widget)
+  })
 }
 </script>
 
@@ -234,7 +239,7 @@ function fixWidget(widget: WidgetElement): WidgetElement {
           v-if="widget.widget === 'video'"
           :config="fixWidget(widget)"
         />
-        <IotWidgetsScadaComponent v-if="widget.widget === 'scada'" />
+        <IotWidgetsScadaComponent v-if="widget.widget === 'scada'" :config="fixListWidget(array as WidgetElement[]) ?? []" />
       </div>
     </div>
   </div>

@@ -4,11 +4,11 @@ import { useDevice } from '@/composables/useDevice'
 import { useData } from '@/composables/useData'
 import LineChart from '@/components/iot/Chart/LineChart.vue'
 import { downloadFile } from '@/utils/functions'
-import { CardContainer, TableComponent } from '@/components/shared'
+import { TableComponent } from '@/components/shared'
 
 definePageMeta({
   layout: 'iot',
-  middleware: ['authentication'],
+  middleware: ['auth'],
 })
 
 const { deviceSelected } = useDevice()
@@ -21,6 +21,7 @@ const date = ref(new Date())
 const label = computed(() => date.value.toLocaleDateString('es-CL', { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' }),
 )
 const cloneTemplateDevice = ref<WidgetElement[]>()
+
 watch(
   () => deviceSelected.value,
   () => {
@@ -54,27 +55,30 @@ async function fetchHistoryData() {
       dId: deviceSelected.value!.dId,
       variable: variable.value,
     })
+    await nextTick()
     pending.value = false
   }
   catch (error) {
     pending.value = false
+    console.error(error)
   }
 }
 
-const configChart = computed(() => {
-  return {
+const configChart = ref<WidgetElement>()
+watchEffect(() => {
+  configChart.value = {
     unit: data.value?.tableData[0]?.unit,
-    variableFullName: data.value?.tableData[0]?.variableFullName,
-    variable: data.value?.tableData[0]?.variable,
+    variableFullName: data.value?.tableData[0]?.variableFullName ?? '',
+    variable: data.value?.tableData[0]?.variable ?? '',
     fontColor: '#f08a08',
-    inverse: !!data.value?.tableData[0].variableFullName?.includes('INMERSIÓN'),
+    isInverted: !!data.value?.tableData[0].variableFullName?.includes('INMERSIÓN'),
   }
 })
 
 let COLUMNS: { key: string, label: string, sortable?: boolean }[]
 
 watch(() => configChart.value, () => {
-  if (configChart.value.variableFullName?.includes('CAUDAL')) {
+  if (configChart.value && configChart.value.variableFullName?.includes('CAUDAL')) {
     COLUMNS = [{
       key: 'dId',
       label: 'ID',
@@ -116,6 +120,11 @@ watch(() => configChart.value, () => {
     }]
   }
 }, { immediate: true })
+
+watchEffect(async () => {
+  if (variable.value && dateRangeReport.value?.start && dateRangeReport.value.end)
+    await fetchHistoryData()
+})
 </script>
 
 <template>
@@ -135,7 +144,6 @@ watch(() => configChart.value, () => {
           option-attribute="variableFullName"
           placeholder="Variable"
           class="w-full md:w-60"
-          @update:model-value="fetchHistoryData()"
         />
         <div class="flex flex-col w-full md:w-auto md:flex-row gap-2">
           <UPopover :popper="{ placement: 'bottom' }">
@@ -148,7 +156,6 @@ watch(() => configChart.value, () => {
                 :first-day-of-week="2"
 
                 :range="true"
-                @update:model-value="fetchHistoryData()"
               />
             </template>
           </UPopover>
@@ -163,7 +170,9 @@ watch(() => configChart.value, () => {
             VALORES HISTORICOS
           </h2>
         </template>
-        <LineChart :config="configChart" :datas=" data ? data.datas : []" class="h-[450px] w-full" />
+        <div class="min-w-[400px] min-h-[300px]">
+          <LineChart :config="configChart!" :datas="data?.datas ?? []" class="h-[450px] w-full" />
+        </div>
       </UCard>
       <UCard class="bg-white dark:bg-darkCard mt-2">
         <template #header>

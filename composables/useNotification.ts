@@ -6,14 +6,27 @@ import { useNotificationStore } from '~/stores/notifications'
 
 async function getNotifications(): Promise<Notification[]> {
   const { user } = useAuth()
-  const res = await $fetch<Notification[]>(
+  let res: Notification[] = []
+  if (user.value.userData.role.includes('user')) {
+    res = await $fetch<Notification[]>(
     `${config.BASE_URL_API}/notifications`,
     {
       headers: {
         Authorization: `Bearer ${user.value.token}`,
       },
     },
-  )
+    )
+  }
+  if (user.value.userData.role.includes('supervisor')) {
+    res = await $fetch<Notification[]>(
+      `${config.BASE_URL_API}/notifications/supervisor/unreaded`,
+      {
+        headers: {
+          Authorization: `Bearer ${user.value.token}`,
+        },
+      },
+    )
+  }
   return res
 }
 
@@ -35,7 +48,7 @@ async function readNotification(id: string): Promise<Notification> {
 export function useNotification() {
   const store = useNotificationStore()
   const { notifications } = storeToRefs(store)
-  const { isLoading, data } = useQuery(['notifications'], () =>
+  const { isLoading, data, refetch } = useQuery(['notifications'], () =>
     getNotifications())
   const queryClient = useQueryClient()
   const notificationMutation = useMutation(readNotification, {
@@ -50,7 +63,7 @@ export function useNotification() {
       })
 
       queryClient.setQueryData(
-        ['notifications', notification._id],
+        ['notifications', notification.id],
         notification,
       )
     },
@@ -70,6 +83,7 @@ export function useNotification() {
 
   return {
     notifications,
+    refetch,
     isLoading,
     notificationMutation,
     readNotification: notificationMutation,

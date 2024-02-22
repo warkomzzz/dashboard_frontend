@@ -2,12 +2,12 @@
 import { useFile } from '@/composables/useFile'
 
 definePageMeta({
-  middleware: ['authentication'],
+  middleware: ['auth'],
 })
 
-const { documents, documentLoading } = useFile()
+const { documents, isLoading } = useFile('document')
 </script>
 
 <template>
-  <FileComponent :files="documents" title="Documentos" :loading="documentLoading" />
+  <FileComponent :files="documents" title="Documentos" :loading="isLoading" />
 </template>

@@ -5,7 +5,7 @@ import { useSocket } from '~~/composables/useSocket'
 
 definePageMeta({
   layout: 'auth',
-  middleware: ['authentication', 'stream'],
+  middleware: ['auth', 'stream'],
 })
 
 const video = ref<HTMLMediaElement>()

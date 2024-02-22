@@ -6,6 +6,8 @@
     xmlns="http://www.w3.org/2000/svg"
     xmlns:xlink="http://www.w3.org/1999/xlink"
     viewBox="0 0 56 56"
+    width="3em"
+    height="3em"
     xml:space="preserve"
     class="fill-darkCard dark:fill-white"
   >

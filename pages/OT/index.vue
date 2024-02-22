@@ -4,7 +4,7 @@ import { useWorkOrders } from '@/composables/useWorkOrders'
 import { BaseButton, CardContainer, TableComponent } from '@/components/shared'
 
 definePageMeta({
-  middleware: ['authentication', 'erp'],
+  middleware: ['auth', 'erp'],
   layout: 'layout-manage',
 })
 

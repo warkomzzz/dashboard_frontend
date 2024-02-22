@@ -3,31 +3,34 @@ export interface HistoryData {
   average: Average[]
 }
 export interface Average {
-  _id: any
+  id?: string | number
   dId: string
-  variableFullName: string
-  value: number
-  unit: string
+  plantId: string
+  createdAt: string
+  variable: string
   totalizator?: number
-  time: string
+  unit: string
+  value: number
+  variableFullName: string
 }
 
 export interface Datum {
   value: number
   variable: string
-  time: string
+  createdAt: string
   totalizator: number
 }
 
 export interface TableData {
-  _id: string | number
+  id?: string | number
+  plantId?: string
   dId: string
+  variable?: string
   variableFullName: string
+  unit?: string
   value: number
-  unit: string
-  variable: string
   totalizator?: number
-  time: string
+  createdAt: string
 }
 
 export interface Data {

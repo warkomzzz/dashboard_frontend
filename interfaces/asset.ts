@@ -28,7 +28,7 @@ export interface Asset {
 }
 
 export interface IForm {
-  [key: string]: string | number | boolean | Date | Object | null
+  [key: string]: string | number | boolean | Date | object | null
   _id: string
   name: string
   serialNumber: string

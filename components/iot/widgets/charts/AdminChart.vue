@@ -14,7 +14,7 @@ interface Props {
 
 const props = defineProps<Props>()
 const value = ref(0)
-const hour = computed(() => useHoursStore().hours)
+const hour = ref<number>()
 const nowTime = ref(Date.now())
 const time = ref(Date.now())
 const topic = ref(
@@ -39,7 +39,8 @@ onUnmounted(() => {
   eventBus.off(topic.value)
 })
 
-watch(hour, async () => {
+watchEffect(async () => {
+  hour.value = useHoursStore().hours
   DATA_LENGTH.value = hour.value * 2
   await getUserData()
 })
@@ -47,14 +48,13 @@ watch(hour, async () => {
 async function getUserData() {
   const params = {
     dId: props.config.selectedDevice?.dId ?? '',
-    variable: props.config.variable,
-    chartTimeAgo: hour.value,
+    variable: props.config.variable ?? '',
+    chartTimeAgo: hour.value ?? 60,
   }
   try {
     const { data } = await fetchData(params)
     Totalizator.value = data[data.length - 1].totalizator
     value.value = data[data.length - 1]?.value
-
     datas.value = []
     data.forEach((element) => {
       const aux = []
@@ -62,7 +62,7 @@ async function getUserData() {
       aux.push({
         x: new Intl.DateTimeFormat('es-CL', {
           timeStyle: 'medium',
-        }).format(new Date(element.time)),
+        }).format(new Date(element.createdAt)),
         y: +element.value.toFixed(2),
       })
 

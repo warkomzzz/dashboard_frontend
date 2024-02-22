@@ -1,6 +1,6 @@
 <script setup lang="ts">
 definePageMeta({
-  middleware: ['authentication', 'demo'],
+  middleware: ['auth', 'demo'],
 })
 
 const DEMOS: { name: string, plantId: string, img: string, description: string, route?: string }[] = [
@@ -29,7 +29,7 @@ const { user } = useAuth()
 
 async function switchPlant(plantId: string) {
   const response = await $fetch(
-    `${config.BASE_URL_API}/auth/supervisor/switch-plant`,
+    `${config.BASE_URL_API}/users/supervisor/switch-plant`,
     {
       method: 'PATCH',
       headers: {

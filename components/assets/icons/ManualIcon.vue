@@ -4,6 +4,8 @@
     xmlns="http://www.w3.org/2000/svg"
     xmlns:xlink="http://www.w3.org/1999/xlink"
     aria-hidden="true"
+    width="3em"
+    height="3em"
     role="img"
     class="fill-darkCard dark:fill-white stroke-darkCard dark:stroke-white"
     preserveAspectRatio="xMidYMid meet"

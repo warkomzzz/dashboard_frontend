@@ -27,7 +27,7 @@ function getTimeAgo(seconds: number) {
 async function sendMessage(message: ContactForm) {
   const { user } = useAuth()
 
-  await useFetch(`${config.BASE_URL_API}/auth/contact`, {
+  await useFetch(`${config.BASE_URL_API}/email/contact`, {
     method: 'POST',
     headers: {
       token: user.value.token,
@@ -43,30 +43,28 @@ function downloadFile(data: TableData[], average: Average[]) {
       throw new Error('No hay datos para descargar')
 
     const newTableData = data.map((obj: TableData) => {
-      const { _id, dId, variableFullName, value, unit, time, totalizator, ...rest } = obj
+      const { id, dId, variableFullName, value, unit, createdAt, totalizator } = obj
       return {
-        Id: _id,
+        Id: id,
         Id_de_Dispositivo: dId,
         Variable: variableFullName,
         Valor: value,
         Unidad: unit,
         Totalizador: totalizator,
-        Fecha: time,
-        ...rest,
+        Fecha: createdAt,
       }
     })
 
     const newTableAverage = average.map((obj: Average) => {
-      const { _id, dId, variableFullName, value, unit, time, totalizator, ...rest } = obj
+      const { id, dId, variableFullName, value, unit, createdAt, totalizator } = obj
       return {
-        Id: _id,
+        Id: id,
         Id_de_Dispositivo: dId,
         Variable: variableFullName,
         Valor: value,
         Unidad: unit,
         Totalizator: totalizator,
-        Fecha: time,
-        ...rest,
+        Fecha: createdAt,
       }
     })
 
@@ -92,7 +90,7 @@ function downloadFile(data: TableData[], average: Average[]) {
   catch (error: any) {
     toast.add({
       title: 'Error',
-      description: error.message,
+      description: 'No se pudo descargar el archivo',
       icon: 'heroicons-solid:exclamation',
       color: 'red',
       timeout: 5000,

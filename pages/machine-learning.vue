@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 definePageMeta({
-  middleware: ['authentication', 'has-iot'],
+  middleware: ['auth', 'has-iot'],
 })
 </script>
 

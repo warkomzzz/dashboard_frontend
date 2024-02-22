@@ -117,14 +117,14 @@ function sendDataTwo() {
     <template #main>
       <div
         class="flex items-center h-full"
-        :class="!user.userData.control ? 'justify-center' : 'justify-between'"
+        :class="!user.userData.hasControl ? 'justify-center' : 'justify-between'"
       >
         <UIcon
           :name="props.config.icon ?? ''"
           class="w-7 h-7"
           :color="send && props.config.fontColorOne ? props.config.fontColorOne : '#67748E'"
         />
-        <div v-if="user.userData.control" class="flex flex-col gap-2">
+        <div v-if="user.userData.hasControl" class="flex flex-col gap-2">
           <ButtonWidget
             class="px-3 py-2"
             :color="colorButtonOne"

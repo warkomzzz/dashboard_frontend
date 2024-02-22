@@ -1,90 +1,85 @@
-<!-- src/components/ScadaDiagramD3.vue -->
-<script>
-import * as d3 from 'd3'
-import Tank from './TankComponent.vue'
-import Valve from './PumpComponent.vue'
-import Pipe from './ConnectionComponent.vue'
+<script setup lang="ts">
+import { AmbientLight, Scene, Vector3 } from 'three'
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls'
+import eventBus from '@/utils/eventBus'
+import type { WidgetElement } from '@/interfaces/device'
 
-export default {
-  components: {
-    Tank,
-    Valve,
-    Pipe,
-  },
-  data() {
-    return {
-      width: 800,
-      height: 600,
-      tank: { x: 100, y: 100, width: 100, height: 200 },
-      valve: { cx: 300, cy: 200, r: 50 },
-      isActive: false,
-    }
-  },
-  computed: {
-    pipeData() {
-      const startX = this.tank.x + this.tank.width
-      const startY = this.tank.y + this.tank.height / 2
+interface Props {
+  config: WidgetElement[]
+}
+const props = defineProps<Props>()
 
-      const endX = this.valve.cx - this.valve.r
-      const endY = this.valve.cy
+const canvasRef = ref<HTMLCanvasElement | null>(null)
+const { width, height } = useWindowSize()
 
-      const midX = (startX + endX) / 2
-      const midY = endY
+const widthContainer = computed(() => width.value > 1280 ? width.value - 300 : width.value)
+const scene = new Scene()
+const { camera } = useCamera(widthContainer, height)
+const { renderer } = useRenderer(canvasRef, widthContainer, height)
+const { addTemperatureLabel, adjustLightingBasedOnTemperature, removeTemperatureLabel, removeLighting } = useObject(scene)
+let control: OrbitControls
 
-      return `
-        M ${startX} ${startY}
-        L ${midX} ${startY}
-        L ${midX} ${midY}
-        L ${endX} ${endY}
-      `
-    },
-  },
-  methods: {
-    toggleValve() {
-      this.isActive = !this.isActive
-      if (this.isActive)
-        this.animatePipe()
-      else
-        d3.select(this.$refs.canvas).selectAll('path').interrupt()
-    },
-    animatePipe() {
-      const pipe = d3.select(this.$refs.canvas).select('path')
-      pipe
-        .transition()
-        .duration(1000)
-        .ease(d3.easeLinear)
-        .attr('stroke-dasharray', '10')
-        .attr('stroke-dashoffset', '10')
-        .transition()
-        .duration(1000)
-        .ease(d3.easeLinear)
-        .attr('stroke-dasharray', '0')
-        .attr('stroke-dashoffset', '0')
-        .on('end', () => {
-          if (this.isActive)
-            this.animatePipe()
-        })
-    },
-  },
+function onProcessedData(data: any) {
+  const variable = data.variable
+  const indicator = props.config.find(indicator => indicator.variable === variable)
+  if (!indicator)
+    return
+  removeLighting(new Vector3(indicator.position?.x, indicator.position?.y, indicator.position?.z))
+  removeTemperatureLabel(variable)
+  adjustLightingBasedOnTemperature(new Vector3(indicator.position?.x, indicator.position?.y, indicator.position?.z), +data.value.toFixed(2))
+  addTemperatureLabel(new Vector3(indicator.position?.x, indicator.position?.y, indicator.position?.z), +data.value.toFixed(2), variable)
+}
+
+scene.add(camera)
+
+function loop() {
+  renderer.value?.render(scene, camera)
+  requestAnimationFrame(loop)
+}
+
+onMounted(() => {
+  const light = new AmbientLight(0xFFFFFF, 1)
+  scene.add(light)
+  control = new OrbitControls(camera, renderer.value?.domElement)
+  control.enableDamping = true
+  loop()
+
+  props.config.forEach(async (indicator) => {
+    const topic = `${indicator.selectedDevice?.plantId}/${indicator.selectedDevice?.dId}/${indicator.variable}/sdata`
+    eventBus.on(topic, onProcessedData)
+    await getUserData(indicator.selectedDevice?.dId ?? '', indicator.variable ?? '')
+  })
+})
+
+onUnmounted(() => {
+  props.config.forEach((indicator) => {
+    const topic = `${indicator.selectedDevice?.plantId}/${indicator.selectedDevice?.dId}/${indicator.variable}/sdata`
+    eventBus.off(topic)
+  })
+})
+
+async function getUserData(dId: string, variable: string) {
+  const params = {
+    dId,
+    variable,
+    chartTimeAgo: 60,
+  }
+  try {
+    const { data } = await fetchSingleData(params)
+    const indicator = props.config.find(indicator => indicator.variable === variable)
+    if (!indicator)
+      return
+    removeLighting(new Vector3(indicator.position?.x, indicator.position?.y, indicator.position?.z))
+    removeTemperatureLabel(variable)
+    adjustLightingBasedOnTemperature(new Vector3(indicator.position?.x, indicator.position?.y, indicator.position?.z), +data.value.toFixed(2))
+    addTemperatureLabel(new Vector3(indicator.position?.x, indicator.position?.y, indicator.position?.z), +data.value.toFixed(2), variable)
+  }
+  catch (error) {}
 }
 </script>
 
 <template>
-  <div ref="canvas">
-    <p>Hola</p>
-    <svg :width="width" :height="height">
-      <Pipe :path-data="pipeData" :stroke-width="15" color="#999" />
-      <Tank :position="tank" color="blue" @drag-start="updateTankPosition" />
-      <Valve
-        :position="valve"
-        color="red"
-        @drag-start="updateValvePosition"
-        @toggle="toggleValve"
-      />
-    </svg>
+  <div class="z-[9999]">
+    <canvas ref="canvasRef" />
   </div>
 </template>
-
-<style scoped>
-/* Si necesitas estilos, los puedes agregar aquí */
-</style>

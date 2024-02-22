@@ -6,9 +6,11 @@ import { HOURS } from '@/utils/constant'
 import MenuIcon from '@/components/assets/icons/MenuIcon.vue'
 
 const { deviceSelected, screens, getSelectedScreen, screenName } = useDevice()
+const { logout } = useAuth()
 
+const router = useRouter()
 const menu = ref(false)
-
+const { width } = useWindowSize()
 const colorMode = useColorMode()
 
 const isDark = computed({
@@ -55,9 +57,9 @@ const hourValue = ref<number>(60)
 
 const isLogout = ref<boolean>(false)
 
-function logout() {
-  localStorage.removeItem('auth')
-  window.location.href = '/'
+function logoutAccount() {
+  logout()
+  router.push('/login')
 }
 
 const toggle = inject<any>('toggle')
@@ -81,7 +83,7 @@ const toggle = inject<any>('toggle')
 
         <template #footer>
           <div class="flex items-center justify-end gap-2">
-            <UButton color="blue" variant="solid" @click="logout">
+            <UButton color="blue" variant="solid" @click="logoutAccount">
               Cerrar sesión
             </UButton>
             <UButton color="white" variant="solid" @click="isLogout = false">
@@ -147,13 +149,10 @@ const toggle = inject<any>('toggle')
           class="w-[150px]"
           @update:model-value="useHoursStore().setHour(hourValue)"
         />
-        <!-- <NotificationList
-          color-icon="dark:text-whiteContent text-darkContent"
-          :width="width"
-        /> -->
         <UButton color="white" :leading-icon="isDark ? 'heroicons-solid:sun' : 'heroicons-solid:moon'" class="block lg:hidden" @click="isDark = !isDark">
           {{ `Modo ${isDark ? 'claro' : 'oscuro'}` }}
         </UButton>
+        <NotificationList v-if="width < 1024" />
         <UButton class="static lg:hidden" icon="heroicons-solid:logout" color="white" @click="isLogout = true">
           Cerrar Sesión
         </UButton>
@@ -167,6 +166,7 @@ const toggle = inject<any>('toggle')
             @click="isDark = !isDark"
           />
         </UTooltip>
+        <NotificationList v-if="width > 1024" />
         <UButton
           class="lg:flex items-center justify-center hidden mr-4"
           variant="solid"

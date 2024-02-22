@@ -4,7 +4,7 @@ import TaskCard from '@/components/management/kanban/TaskCard.vue'
 import { useTasks } from '@/composables/useTasks'
 
 definePageMeta({
-  middleware: ['authentication', 'erp'],
+  middleware: ['auth', 'erp'],
   layout: 'layout-manage',
 })
 

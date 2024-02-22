@@ -70,37 +70,42 @@ export interface ArrayElement {
 }
 
 export interface WidgetElement {
-  multi?: boolean
-  demo?: boolean
-  _id?: string
+  device?: string
   variableFullName: string
-  variable?: string
-  variableSendFreq?: number
-  variableType: VariableType
+  variable: string
+  variableType?: string
+  widget?: string
+  font?: string
+  fontColor?: string
+  variableSendFreq?: number | string
   selectedDevice?: SelectedDevice
-  unit?: Unit
-  widget?: WidgetEnum
-  icon?: Icon
-  yAxismin?: number | string
+  unit?: string
+  yAxismin?: number
   yAxismax?: number | string
-  font?: Font
-  fontColor?: FontColor
-  type?: ArrayType
-  array?: ArrayElement[]
+  demo?: boolean
+  isMulti?: boolean
+  icon?: string
+  type?: string
+  fontColorEnable?: string
+  fontColorDisable?: string
+  fontColorOne?: string
+  fontColorTwo?: string
+  textButtonOne?: string
+  textControlOne?: string
+  textButtonTwo?: string
+  textControlTwo?: string
   messageOne?: string
   messageTwo?: string
-  fontColorOne?: FontColor
-  fontColorTwo?: FontColor
-  textButtonOne?: string
-  textButtonTwo?: string
-  textButton?: string
-  device?: string
-  minValue?: number
   maxValue?: number
-  textControlTwo?: string
-  textControlOne?: string
-  fontColorEnable?: FontColor
-  fontColorDisable?: FontColor
+  minValue?: number
+  textButton?: string
+  isInverted?: boolean
+  position?: {
+    x: number
+    y: number
+    z: number
+  }
+  array?: ArrayElement[]
 }
 
 export interface SelectedDevice {
@@ -108,32 +113,26 @@ export interface SelectedDevice {
   dId: string
 }
 export interface Screen {
-  _id?: string
   name: string
-  type: ScreenType
+  type: string
   widgets: WidgetElement[]
-  value?: string
 }
 
 export interface Template {
-  _id: string
-  screens: Screen[]
+  id: string
   name: string
   description: string
-  createdTime: number | string
-  __v: number
-  createdAt: string
+  screens: Screen[]
+  createdAt: Date
 }
 
 export interface Device {
-  _id: string
-  name: string
+  id: string
   dId: string
-  plantId: string
-  createdTime: number | string
+  name: string
   password: string
-  __v: number
-  saverRule: null
   template: Template
+  alarms: any[]
   client: Client
+  plantId: string
 }

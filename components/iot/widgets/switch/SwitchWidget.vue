@@ -74,7 +74,7 @@ function sendValue() {
           name="material-symbols:circle"
           class="w-6 h-6"
           :color="
-            send && props.config.fontColorEnable && props.config.fontColorDisable
+            send
               ? props.config.fontColorEnable || '#08f0c1'
               : props.config.fontColorDisable || '#67748E'
           "
