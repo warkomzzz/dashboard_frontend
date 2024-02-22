@@ -69,6 +69,12 @@ watchEffect(() => {
         type: 'cross',
         snap: true,
       },
+      position(pos: any, params: any, el: any, elRect: any, size: any) {
+        // locate in cursor
+        const obj: any = { top: 10 }
+        obj[['left', 'right'][+(pos[0] < size.viewSize[0] / 2)]] = 30
+        return obj
+      },
     },
     grid: {
       left: 40,

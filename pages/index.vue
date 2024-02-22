@@ -21,8 +21,12 @@ useHead({
 const { user } = useAuth()
 const menuHome = shallowRef(MENUS)
 
+watch(user.value.userData, () => {
+  ValidateDemo('Demos')
+})
+
 function ValidateDemo(item: string) {
-  if (user.value.userData.id === '64905f6e4886ea889deeab15') {
+  if (user.value.userData.isDemo) {
     menuHome.value = MENUS
   }
   else {
@@ -35,10 +39,6 @@ function ValidateDemo(item: string) {
   if (!user.value.userData.role.includes('supervisor'))
     menuHome.value = menuHome.value.filter(menu => menu.supervisor !== true)
 }
-
-onMounted(() => {
-  ValidateDemo('Demos')
-})
 </script>
 
 <template>

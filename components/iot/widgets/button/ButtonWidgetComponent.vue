@@ -12,6 +12,7 @@ const props = defineProps<Props>()
 const send = ref<boolean | number>(false)
 const colorButtonOne = ref('green')
 const colorButtonTwo = ref('red')
+const token = useCookie('token')
 const { user } = useAuth()
 switch (props.config.fontColorOne) {
   case '#e14dca':
@@ -85,7 +86,7 @@ async function getState(dId: string, variable: string) {
     `${config.BASE_URL_API}/datas/users/state?dId=${dId}&variable=${variable}`,
     {
       headers: {
-        Authorization: `Bearer ${user.value.token}`,
+        Authorization: `Bearer ${token.value}`,
       },
     },
   )

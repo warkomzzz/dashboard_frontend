@@ -1,14 +1,14 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
 import { storeToRefs } from 'pinia'
 import type { Task } from '~~/interfaces/task'
-import { useAuth } from '~/composables/useAuth'
 import { useTaskStore } from '~/stores/tasks'
 
+const token = useCookie('token')
+
 async function getTasks(workOrderId: string): Promise<Task[]> {
-  const { user } = useAuth()
   const response = await $fetch<Task[]>(`${config.BASE_URL_API}/tasks/work-order?workOrderId=${workOrderId}`, {
     headers: {
-      Authorization: `Bearer ${user.value.token}`,
+      Authorization: `Bearer ${token.value}`,
     },
   })
 
@@ -16,11 +16,10 @@ async function getTasks(workOrderId: string): Promise<Task[]> {
 }
 
 async function deleteTask(id: string) {
-  const { user } = useAuth()
   const response = await $fetch<Task>(`${config.BASE_URL_API}/tasks/${id}`, {
     method: 'DELETE',
     headers: {
-      Authorization: `Bearer ${user.value.token}`,
+      Authorization: `Bearer ${token.value}`,
     },
   })
 

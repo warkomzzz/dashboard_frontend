@@ -15,9 +15,11 @@ useHead({
 })
 
 const store = usePermissionStore()
+const { validateJWT } = useAuth()
 const { permission } = storeToRefs(store)
 
-onMounted(() => {
+onMounted(async () => {
+  await validateJWT()
   document.documentElement.style.overflow = 'auto'
 })
 

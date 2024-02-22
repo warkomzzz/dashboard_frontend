@@ -5,12 +5,12 @@ import type { Device, Screen } from '@/interfaces/device'
 import { useDevicesStore } from '~/stores/devices'
 
 async function selectDevice() {
-  const { user } = useAuth()
+  const token = useCookie('token')
   const res = await $fetch<Device>(
     `${config.BASE_URL_API}/devices/users/default`,
     {
       headers: {
-        Authorization: `Bearer ${user.value.token}`,
+        Authorization: `Bearer ${token.value}`,
       },
     },
   )

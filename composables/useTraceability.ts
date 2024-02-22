@@ -4,13 +4,14 @@ import { useAuth } from './useAuth'
 import { useFileStore } from '~/stores/files'
 import type { File } from '~~/interfaces/files'
 
+const token = useCookie('token')
+
 async function getTraceability(): Promise<File[]> {
-  const { user } = useAuth()
   const res = await $fetch<File[]>(
     `${config.BASE_URL_API}/files/users/traceability`,
     {
       headers: {
-        Authorization: `Bearer ${user.value.token}`,
+        Authorization: `Bearer ${token.value}`,
       },
     },
   )

@@ -12,6 +12,7 @@ const send = ref(false)
 const loading = ref(false)
 const power = ref(false)
 const { user } = useAuth()
+const token = useCookie('token')
 
 const topic = ref(
   `${user.value.userData.plantId}/${props.config.selectedDevice?.dId}/${props.config.variable}/sdata`,
@@ -42,7 +43,7 @@ async function getState(dId: string, variable: string) {
     `${config.BASE_URL_API}/datas/users/state?dId=${dId}&variable=${variable}`,
     {
       headers: {
-        Authorization: `Bearer ${user.value.token}`,
+        Authorization: `Bearer ${token.value}`,
       },
     },
   )

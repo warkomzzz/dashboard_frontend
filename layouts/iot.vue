@@ -4,7 +4,7 @@ import * as mqtt from 'mqtt/dist/mqtt'
 import DashboardLayout from '@/components/iot/Layout.vue'
 import { useAuth } from '@/composables/useAuth'
 
-const { user } = useAuth()
+const { user, validateJWT } = useAuth()
 
 interface Connection {
   host: string
@@ -132,6 +132,7 @@ function startMqttClient() {
 }
 
 onMounted(async () => {
+  await validateJWT()
   startMqttClient()
   document.documentElement.style.overflow = 'auto'
 })

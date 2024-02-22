@@ -7,7 +7,7 @@ const search = ref('')
 const loading = ref(false)
 let timeout: any
 const fileSearched = ref<File[]>()
-const { user } = useAuth()
+const token = useCookie('token')
 
 function searchFiles() {
   if (search.value === '')
@@ -22,7 +22,7 @@ function searchFiles() {
       `${config.BASE_URL_API}/files/users/search/query`,
       {
         headers: {
-          Authorization: `Bearer ${user.value.token}`,
+          Authorization: `Bearer ${token.value}`,
         },
         query: {
           query: search.value,
