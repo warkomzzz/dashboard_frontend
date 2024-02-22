@@ -95,7 +95,7 @@ watch(() => configChart.value, () => {
       key: 'totalizator',
       label: 'Totalizador',
     }, {
-      key: 'time',
+      key: 'createdAt',
       label: 'Fecha',
       sortable: true,
     }]
@@ -114,7 +114,7 @@ watch(() => configChart.value, () => {
       key: 'unit',
       label: 'Unidad',
     }, {
-      key: 'time',
+      key: 'createdAt',
       label: 'Fecha',
       sortable: true,
     }]

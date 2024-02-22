@@ -119,7 +119,7 @@ watchEffect(() => {
         itemStyle: {
           color: props.charts[0].ncconfig.fontColor,
         },
-        data: [],
+        data: props.charts[0].datas.map((data: any) => data.y),
       },
       {
         name: props.charts[1].ncconfig.variableFullName,
@@ -129,7 +129,7 @@ watchEffect(() => {
         itemStyle: {
           color: props.charts[1].ncconfig.fontColor,
         },
-        data: [],
+        data: props.charts[1].datas.map((data: any) => data.y),
       },
       {
         name: props.charts[2].ncconfig.variableFullName,
@@ -139,7 +139,7 @@ watchEffect(() => {
         itemStyle: {
           color: props.charts[2].ncconfig.fontColor,
         },
-        data: [],
+        data: props.charts[2].datas.map((data: any) => data.y),
       },
       {
         name: props.charts[3].ncconfig.variableFullName,
@@ -149,7 +149,7 @@ watchEffect(() => {
         itemStyle: {
           color: props.charts[3].ncconfig.fontColor,
         },
-        data: [],
+        data: props.charts[3].datas.map((data: any) => data.y),
       },
     ],
   }
