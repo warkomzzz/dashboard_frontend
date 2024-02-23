@@ -2,7 +2,7 @@
 import NotificationList from '@/components/shared/notification/NotificationList.vue'
 import LogoIngelsaSVG from '~~/static/img/LogoIngelsaSVG.vue'
 
-const { user, logout } = useAuth()
+const { data: user, signOut } = useAuth()
 const menu = ref(false)
 const router = useRouter()
 const { width } = useWindowSize()
@@ -59,11 +59,6 @@ onUnmounted(() => windowMediaQuery.removeEventListener('change', (event) => {
   if (event.matches)
     menu.value = false
 }))
-
-function logoutAccount() {
-  logout()
-  router.push('/login')
-}
 </script>
 
 <template>
@@ -94,7 +89,7 @@ function logoutAccount() {
 
             <template #footer>
               <div class="flex items-center justify-end gap-2">
-                <UButton color="blue" variant="solid" @click="logoutAccount">
+                <UButton color="blue" variant="solid" @click="signOut({ callbackUrl: '/login', external: false })">
                   Cerrar sesión
                 </UButton>
                 <UButton color="white" variant="solid" @click="isLogout = false">
@@ -106,7 +101,7 @@ function logoutAccount() {
         </UModal>
         <div class="flex items-center">
           <UDropdown :items="itemsDropDown" :popper="{ placement: 'bottom-end' }" class="hidden lg:block">
-            <UButton color="white" variant="ghost" :label="user.userData.name" trailing-icon="i-heroicons-chevron-down-20-solid" />
+            <UButton color="white" variant="ghost" :label="user?.name" trailing-icon="i-heroicons-chevron-down-20-solid" />
           </UDropdown>
 
           <UTooltip text="Buscar documento" class="hidden lg:block">

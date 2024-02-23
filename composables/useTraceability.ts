@@ -1,17 +1,15 @@
 import { storeToRefs } from 'pinia'
 import { useQuery } from '@tanstack/vue-query'
-import { useAuth } from './useAuth'
 import { useFileStore } from '~/stores/files'
 import type { File } from '~~/interfaces/files'
 
-const token = useCookie('token')
-
 async function getTraceability(): Promise<File[]> {
+  const { token } = useAuth()
   const res = await $fetch<File[]>(
     `${config.BASE_URL_API}/files/users/traceability`,
     {
       headers: {
-        Authorization: `Bearer ${token.value}`,
+        Authorization: token.value!,
       },
     },
   )

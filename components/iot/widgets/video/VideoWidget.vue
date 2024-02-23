@@ -7,15 +7,15 @@ interface Props {
 }
 
 const props = defineProps<Props>()
-const { user } = useAuth()
+const { data: user } = useAuth()
 const urlStream = ref<string>('')
 
 onMounted(() => {
-  eventBus.on(`${user.value.userData.plantId}/stream`, insertUrlVideoStream)
+  eventBus.on(`${user.value?.plantId}/stream`, insertUrlVideoStream)
 })
 
 onUnmounted(() => {
-  eventBus.off(`${user.value.userData.plantId}/stream`, insertUrlVideoStream)
+  eventBus.off(`${user.value?.plantId}/stream`, insertUrlVideoStream)
 })
 
 function insertUrlVideoStream(data: any) {

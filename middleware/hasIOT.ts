@@ -1,9 +1,9 @@
 import { usePermissionStore } from '~/stores/permission'
 
 export default defineNuxtRouteMiddleware(() => {
-  const { user } = useAuth()
+  const { data } = useAuth()
 
-  if (!user.value.userData.hasIOT) {
+  if (!data.value?.hasIOT) {
     const store = usePermissionStore()
     store.setPermission(false)
 

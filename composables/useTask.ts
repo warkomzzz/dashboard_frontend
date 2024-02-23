@@ -3,12 +3,11 @@ import { storeToRefs } from 'pinia'
 import type { Task } from '~~/interfaces/task'
 import { useTaskStore } from '~/stores/tasks'
 
-const token = useCookie('token')
-
+const { token } = useAuth()
 async function getTasks(workOrderId: string): Promise<Task[]> {
   const response = await $fetch<Task[]>(`${config.BASE_URL_API}/tasks/work-order?workOrderId=${workOrderId}`, {
     headers: {
-      Authorization: `Bearer ${token.value}`,
+      Authorization: token.value!,
     },
   })
 
@@ -19,7 +18,7 @@ async function deleteTask(id: string) {
   const response = await $fetch<Task>(`${config.BASE_URL_API}/tasks/${id}`, {
     method: 'DELETE',
     headers: {
-      Authorization: `Bearer ${token.value}`,
+      Authorization: token.value!,
     },
   })
 

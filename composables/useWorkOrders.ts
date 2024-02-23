@@ -3,12 +3,11 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
 import { useWorkOrderStore } from '~/stores/workorders'
 import type { WorkOrder, WorkerCreate } from '~~/interfaces/workorder'
 
-const token = useCookie('token')
-
+const { token } = useAuth()
 async function getWorkOrders(): Promise<WorkOrder[]> {
   const response = await $fetch<WorkOrder[]>(`${config.BASE_URL_API}/work-order`, {
     headers: {
-      Authorization: `Bearer ${token.value}`,
+      Authorization: token.value!,
     },
   })
   return response
@@ -18,7 +17,7 @@ async function addWorkOrders(workOrder: WorkerCreate): Promise<WorkOrder> {
   const response = await $fetch<WorkOrder>(`${config.BASE_URL_API}/work-order`, {
     method: 'POST',
     headers: {
-      Authorization: `Bearer ${token.value}`,
+      Authorization: token.value!,
     },
     body: workOrder,
   })

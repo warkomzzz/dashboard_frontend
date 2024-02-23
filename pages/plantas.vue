@@ -1,14 +1,11 @@
 <script setup lang="ts">
-import { useAuth } from '../composables/useAuth'
-
 definePageMeta({
   middleware: ['auth', 'supervisor'],
 })
 
-const { user } = useAuth()
+const { token, data: user } = useAuth()
 const isOpen = ref<boolean>(false)
 const plantId = ref<string>()
-const token = useCookie('token')
 
 async function switchPlant() {
   const response = await $fetch(
@@ -16,7 +13,7 @@ async function switchPlant() {
     {
       method: 'PATCH',
       headers: {
-        Authorization: `Bearer ${token.value}`,
+        Authorization: token.value!,
       },
       body: {
         plantId: plantId.value,
@@ -74,7 +71,7 @@ async function switchPlant() {
       </template>
       <section class="flex flex-col gap-2">
         <UButton
-          v-for="(plant, index) in user.userData.client.plants"
+          v-for="(plant, index) in user?.client.plants"
           :key="index" class="justify-between items-center" color="white"
           trailing-icon="heroicons:arrow-right-20-solid"
           @click="plantId = plant.id; isOpen = true"

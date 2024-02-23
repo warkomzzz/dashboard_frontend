@@ -1,14 +1,12 @@
 <script setup lang="ts">
 import { Tab, TabGroup, TabList } from '@headlessui/vue'
 import { CardContainer } from '@/components/shared'
-import { useAuth } from '@/composables/useAuth'
 import type { WidgetElement } from '@/interfaces/device'
 
 interface Props {
   config: WidgetElement
 }
 const props = defineProps<Props>()
-const { user } = useAuth()
 const control = ref<boolean>(false)
 
 const selectedTab = ref(0)
@@ -18,12 +16,12 @@ function changeTab(index: number) {
 }
 
 const topic = ref(
-  `${user.value.userData.plantId}/${props.config.selectedDevice?.dId}/${props.config.variable}/sdata`,
+  `${props.config.selectedDevice?.plantId}/${props.config.selectedDevice?.dId}/${props.config.variable}/sdata`,
 )
 watch(
   () => props.config,
   () => {
-    topic.value = `${user.value.userData.plantId}/${props.config.selectedDevice?.dId}/${props.config.variable}/sdata`
+    topic.value = `${props.config.selectedDevice?.plantId}/${props.config.selectedDevice?.dId}/${props.config.variable}/sdata`
   },
 )
 </script>

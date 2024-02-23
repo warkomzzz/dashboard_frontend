@@ -1,6 +1,6 @@
 export default defineNuxtRouteMiddleware(() => {
-  const { user } = useAuth()
+  const { data } = useAuth()
 
-  if (!user.value.userData.hasStream)
+  if (!data.value?.hasStream)
     return navigateTo('/login')
 })

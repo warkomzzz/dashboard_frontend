@@ -12,8 +12,7 @@ const props = defineProps<Props>()
 const send = ref<boolean | number>(false)
 const colorButtonOne = ref('green')
 const colorButtonTwo = ref('red')
-const token = useCookie('token')
-const { user } = useAuth()
+const { token, data: user } = useAuth()
 switch (props.config.fontColorOne) {
   case '#e14dca':
     colorButtonOne.value = 'red'
@@ -86,7 +85,7 @@ async function getState(dId: string, variable: string) {
     `${config.BASE_URL_API}/datas/users/state?dId=${dId}&variable=${variable}`,
     {
       headers: {
-        Authorization: `Bearer ${token.value}`,
+        Authorization: token.value!,
       },
     },
   )
@@ -118,14 +117,14 @@ function sendDataTwo() {
     <template #main>
       <div
         class="flex items-center h-full"
-        :class="!user.userData.hasControl ? 'justify-center' : 'justify-between'"
+        :class="!user?.hasControl ? 'justify-center' : 'justify-between'"
       >
         <UIcon
           :name="props.config.icon ?? ''"
           class="w-7 h-7"
           :color="send && props.config.fontColorOne ? props.config.fontColorOne : '#67748E'"
         />
-        <div v-if="user.userData.hasControl" class="flex flex-col gap-2">
+        <div v-if="user?.hasControl" class="flex flex-col gap-2">
           <ButtonWidget
             class="px-3 py-2"
             :color="colorButtonOne"

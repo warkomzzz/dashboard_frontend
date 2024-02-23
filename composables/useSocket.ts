@@ -1,6 +1,5 @@
 import { io } from 'socket.io-client'
 import config from '@/utils/config'
-import { useAuth } from '@/composables/useAuth'
 import eventBus from '@/utils/eventBus'
 
 interface Data {
@@ -12,8 +11,7 @@ interface Data {
 }
 
 export function useSocket() {
-  const token = useCookie('token')
-  const { user } = useAuth()
+  const { token, data: user } = useAuth()
   const socket = io(config.BASE_URL, {
     extraHeaders: {
       authorization: `${token.value}`,
@@ -22,10 +20,10 @@ export function useSocket() {
   const toast = useToast()
 
   socket.on('connect', () => {
-    console.log('Connected')
+    console.log(user.value?.name, 'connected')
   })
 
-  socket.on(`${user.value.userData.plantId}/sdata`, (data: Data | Data[]) => {
+  socket.on(`${user?.value?.plantId}/sdata`, (data: Data | Data[]) => {
     if (Array.isArray(data) && data.length > 1) { eventBus.emit(`${data[0].plantId}/${data[0].dId}/multi/sdata`, data) }
     else if (!Array.isArray(data)) {
       eventBus.emit(`${data.plantId}/${data.dId}/${data.variable}/sdata`, data)
@@ -33,17 +31,17 @@ export function useSocket() {
     }
   })
 
-  socket.on(`${user.value.userData.plantId}/stream`, (data: string) => {
-    eventBus.emit(`${user.value.userData.plantId}/stream`, data)
+  socket.on(`${user.value?.plantId}/stream`, (data: string) => {
+    eventBus.emit(`${user.value?.plantId}/stream`, data)
   })
 
   socket.on('disconnect', () => {
-    console.log('socket disconnected')
+
   })
   const { refetch } = useNotification()
-  if (user.value.userData.role.includes('user')) {
+  if (user.value?.role.includes('user')) {
     socket.on(
-    `${user.value.userData.plantId}/notification`,
+    `${user.value?.plantId}/notification`,
     (data: { alarm: any, value: number }) => {
       toast.add({
         title: 'Anomalia Detectada',
@@ -58,9 +56,9 @@ export function useSocket() {
     )
   }
 
-  if (user.value.userData.role.includes('supervisor')) {
+  if (user.value?.role.includes('supervisor')) {
     socket.on(
-      `${user.value.userData.client.id}/notification`,
+      `${user.value?.client.id}/notification`,
       (data: { alarm: any, value: number }) => {
         toast.add({
           title: 'Anomalia Detectada',

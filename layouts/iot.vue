@@ -1,35 +1,20 @@
 <script setup lang="ts">
-import type { MqttClient } from 'mqtt'
+import type { IClientOptions, MqttClient } from 'mqtt'
 import * as mqtt from 'mqtt/dist/mqtt'
 import DashboardLayout from '@/components/iot/Layout.vue'
-import { useAuth } from '@/composables/useAuth'
 
-const { user, validateJWT } = useAuth()
+const { data: user } = useAuth()
 
-interface Connection {
-  host: string
-  port: any
-  prefix: string
-  username: string
-  password: string
-  endpoint: string
-  clean: boolean
-  connectTimeout: number
-  reconnectPeriod: number
-  clientId: string
-}
-
-const connection = ref<Connection>({
+const connection = ref<IClientOptions>({
   host: config.MQTT_HOST,
-  port: config.MQTT_PORT,
-  prefix: config.MQTT_PREFIX,
+  port: +config.MQTT_PORT,
+  protocol: 'wss',
   username: '',
   password: '',
-  endpoint: '/mqtt',
   clean: true,
   connectTimeout: 4000,
   reconnectPeriod: 4000,
-  clientId: `web_${user.value.userData.name}_${Math.random()
+  clientId: `web_${user.value?.name}_${Math.random()
     .toString(16)
     .substring(2, 8)}`,
 })
@@ -65,15 +50,15 @@ function handleOnReConnect() {
   }
 }
 
-const connectUrl = `${connection.value.prefix}${connection.value.host}`
+const connectUrl = `${connection.value.protocol}://${connection.value.host}`
 
 function startMqttClient() {
   try {
     connecting.value = true
     connection.value = {
       ...connection.value,
-      username: user.value.userData.client.plants[0].mqttUser,
-      password: user.value.userData.client.plants[0].mqttPassword,
+      username: 'user' /* user.value?.client.plants[0].mqttUser ?? '' */,
+      password: 'user' /* user.value?.client.plants[0].mqttPassword ?? '' */,
     }
     client.value = mqtt.connect(connectUrl, connection.value)
 
@@ -83,7 +68,7 @@ function startMqttClient() {
         // SDATA SUBSCRIBE
         console.log('MQTT connected')
         client.value!.subscribe(
-          `${user.value.userData.plantId}/+/+/indicator`,
+          `${user.value?.plantId}/+/+/indicator`,
           {
             qos: 0,
           },
@@ -131,8 +116,7 @@ function startMqttClient() {
   }
 }
 
-onMounted(async () => {
-  await validateJWT()
+onMounted(() => {
   startMqttClient()
   document.documentElement.style.overflow = 'auto'
 })

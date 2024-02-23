@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import type { FormError } from '@nuxt/ui/dist/runtime/types'
 import type { UserForm } from '../interfaces/auth'
-import { useAuth } from '@/composables/useAuth'
 
 definePageMeta({
   middleware: ['auth'],
 })
 
-const { user, editUser } = useAuth()
+const { editUser } = useUser()
+const { data: user } = useAuth()
 const router = useRouter()
 const toast = useToast()
 
@@ -23,9 +23,9 @@ const showPassword = ref(false)
 watch(
   () => user.value,
   () => {
-    stateUser.name = user.value.userData.name
-    stateUser.username = user.value?.userData.username
-    stateUser.cellphone = user.value?.userData.cellphone
+    stateUser.name = user.value?.name || ''
+    stateUser.username = user.value?.username || ''
+    stateUser.cellphone = user.value?.cellphone
   },
   {
     immediate: true,

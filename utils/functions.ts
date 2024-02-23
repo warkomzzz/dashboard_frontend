@@ -25,12 +25,12 @@ function getTimeAgo(seconds: number) {
 }
 
 async function sendMessage(message: ContactForm) {
-  const { user } = useAuth()
+  const { token } = useAuth()
 
   await useFetch(`${config.BASE_URL_API}/email/contact`, {
     method: 'POST',
     headers: {
-      token: user.value.token,
+      Authorization: token.value!,
     },
     body: message,
   })

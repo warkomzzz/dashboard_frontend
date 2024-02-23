@@ -28,7 +28,7 @@ const STATUS = [
 ]
 
 const { client } = useClient()
-const { user } = useAuth()
+const { token } = useAuth()
 
 const { addWorkOrderMutation } = useWorkOrders()
 
@@ -59,7 +59,7 @@ async function saveWorkOrder() {
     await getLastOrderNumber()
   }
   catch (error: any) {
-    console.log(error)
+
   }
 }
 
@@ -71,7 +71,7 @@ async function getLastOrderNumber() {
     `${config.BASE_URL_API}/work-order/order/last-order-number`,
     {
       headers: {
-        Authorization: `Bearer ${user.value?.token}`,
+        Authorization: token.value!,
       },
     },
   )

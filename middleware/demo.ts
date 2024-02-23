@@ -1,5 +1,5 @@
 export default defineNuxtRouteMiddleware(() => {
-  const { user } = useAuth()
-  if (!user.value.userData.isDemo)
+  const { data } = useAuth()
+  if (!data.value?.isDemo)
     return navigateTo('/login')
 })

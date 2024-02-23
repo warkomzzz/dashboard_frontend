@@ -2,12 +2,12 @@
 import type { File } from '@/interfaces/files'
 
 const toast = useToast()
+const { token } = useAuth()
 const { fileDownloadMutation } = useFile()
 const search = ref('')
 const loading = ref(false)
 let timeout: any
 const fileSearched = ref<File[]>()
-const token = useCookie('token')
 
 function searchFiles() {
   if (search.value === '')
@@ -22,7 +22,7 @@ function searchFiles() {
       `${config.BASE_URL_API}/files/users/search/query`,
       {
         headers: {
-          Authorization: `Bearer ${token.value}`,
+          Authorization: token.value!,
         },
         query: {
           query: search.value,

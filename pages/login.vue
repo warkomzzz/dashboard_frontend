@@ -2,10 +2,12 @@
 import type { FormError } from '@nuxt/ui/dist/runtime/types'
 
 const route = useRoute()
-const router = useRouter()
+
 definePageMeta({
   layout: 'auth',
-  middleware: ['auth'],
+  auth: {
+    unauthenticatedOnly: true,
+  },
 })
 
 useHead({
@@ -43,13 +45,27 @@ watch(
   },
 )
 
-const { login, authenticated, user } = useAuth()
+const { signIn, data: user } = useAuth()
+const toast = useToast()
 async function authentication() {
-  await login(stateCredentials)
-  if (authenticated.value) {
-    if (user.value && user.value.userData && user.value.userData.isDemo)
-      return router.push('/demos')
-    return router.push('/')
+  try {
+    await signIn(stateCredentials, { callbackUrl: '/', external: false })
+    toast.add({
+      title: 'Inicio de sesión',
+      description: `Inicio de sesión exitoso - Bienvenido ${user.value?.name}`,
+      color: 'green',
+      timeout: 5000,
+      icon: 'heroicons-solid:check-circle',
+    })
+  }
+  catch (error) {
+    toast.add({
+      title: 'Inicio de sesión',
+      description: 'Credenciales incorrectas',
+      color: 'red',
+      timeout: 5000,
+      icon: 'heroicons-solid:exclamation-circle',
+    })
   }
 }
 

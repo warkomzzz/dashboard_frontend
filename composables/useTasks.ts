@@ -3,12 +3,11 @@ import { storeToRefs } from 'pinia'
 import type { Task, TaskForm } from '~~/interfaces/task'
 import { useTaskStore } from '~/stores/tasks'
 
-const token = useCookie('token')
-
+const { token } = useAuth()
 async function getTasks() {
   const response = await $fetch<Task[]>(`${config.BASE_URL_API}/tasks`, {
     headers: {
-      Authorization: `Bearer ${token.value}`,
+      Authorization: token.value!,
     },
   })
 
@@ -19,7 +18,7 @@ async function createTasks(data: TaskForm) {
   const response = await $fetch<Task>(`${config.BASE_URL_API}/tasks`, {
     method: 'POST',
     headers: {
-      Authorization: `Bearer ${token.value}`,
+      Authorization: token.value!,
     },
     body: data,
   })
@@ -31,7 +30,7 @@ async function updateTask(data: TaskForm) {
   const response = await $fetch<Task>(`${config.BASE_URL_API}/tasks/${data._id}`, {
     method: 'PATCH',
     headers: {
-      Authorization: `Bearer ${token.value}`,
+      Authorization: token.value!,
     },
     body: data,
   })
@@ -43,7 +42,7 @@ async function updateTaskStatus({ id, status }: { id: string, status: string }):
   const response = await $fetch<Task>(`${config.BASE_URL_API}/tasks/${id}`, {
     method: 'PATCH',
     headers: {
-      Authorization: `Bearer ${token.value}`,
+      Authorization: token.value!,
     },
     body: {
       status,

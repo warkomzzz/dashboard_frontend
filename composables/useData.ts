@@ -13,14 +13,14 @@ interface FetchDataParams {
 }
 
 const toast = useToast()
-const token = useCookie('token')
+const { token } = useAuth()
 
 async function fetchHistory(startTime: Date, endTime: Date, dId: string, variable: string): Promise<HistoryData> {
   const res = await $fetch<HistoryData>(
     `${config.BASE_URL_API}/datas/users/report`,
     {
       headers: {
-        Authorization: `Bearer ${token.value}`,
+        Authorization: token.value!,
       },
       params: {
         startTime: new Date(startTime).getTime(),
@@ -138,7 +138,7 @@ export function useData() {
   const fetchData = async (params: FetchDataParams) => {
     const res = await $fetch(`${config.BASE_URL_API}/data`, {
       headers: {
-        Authorization: `Bearer ${token.value}`,
+        Authorization: token.value!,
       },
       params,
     })

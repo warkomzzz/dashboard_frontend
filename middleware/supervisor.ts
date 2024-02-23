@@ -1,6 +1,6 @@
 export default defineNuxtRouteMiddleware(() => {
-  const { user } = useAuth()
+  const { data } = useAuth()
 
-  if (!user.value.userData.role.includes('supervisor'))
+  if (!data.value?.role.includes('supervisor'))
     return navigateTo('/login')
 })

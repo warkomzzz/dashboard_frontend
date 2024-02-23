@@ -1,32 +1,31 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
 import { storeToRefs } from 'pinia'
-import { useAuth } from './useAuth'
 import type { Notification } from '@/interfaces/notification'
 import { useNotificationStore } from '~/stores/notifications'
 
-const token = useCookie('token')
-
+const { token, data: user } = useAuth()
 async function getNotifications(): Promise<Notification[]> {
   let res: Notification[] = []
-  /* if (user.value.userData.role.includes('user')) { */
-  res = await $fetch<Notification[]>(
+  if (user.value?.role.includes('user')) {
+    res = await $fetch<Notification[]>(
     `${config.BASE_URL_API}/notifications`,
     {
       headers: {
-        Authorization: `Bearer ${token.value}`,
+        Authorization: token.value!,
       },
     },
-  )
-  /* if (user.value.userData.role.includes('supervisor')) {
+    )
+  }
+  if (user.value?.role.includes('supervisor')) {
     res = await $fetch<Notification[]>(
       `${config.BASE_URL_API}/notifications/supervisor/unreaded`,
       {
         headers: {
-          Authorization: `Bearer ${user.value.token}`,
+          Authorization: `Bearer ${token.value}`,
         },
       },
     )
-  } */
+  }
   return res
 }
 
@@ -36,7 +35,7 @@ async function readNotification(id: string): Promise<Notification> {
     {
       method: 'PATCH',
       headers: {
-        Authorization: `Bearer ${token.value}`,
+        Authorization: token.value!,
       },
       body: { readed: true },
     },
@@ -65,9 +64,6 @@ export function useNotification() {
         ['notifications', notification.id],
         notification,
       )
-    },
-    onSettled: () => {
-      // Cuando termina con error o successs
     },
   })
 

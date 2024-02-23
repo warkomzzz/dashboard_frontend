@@ -25,14 +25,14 @@ const DEMOS: { name: string, plantId: string, img: string, description: string, 
   }, */
 ]
 
-const token = useCookie('token')
+const { token } = useAuth()
 async function switchPlant(plantId: string) {
   const response = await $fetch(
     `${config.BASE_URL_API}/users/supervisor/switch-plant`,
     {
       method: 'PATCH',
       headers: {
-        Authorization: `Bearer ${token.value}`,
+        Authorization: token.value!,
       },
       body: {
         plantId,

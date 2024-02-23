@@ -1,16 +1,15 @@
 import { useQuery } from '@tanstack/vue-query'
 import { storeToRefs } from 'pinia'
-import { useAuth } from './useAuth'
 import type { Device, Screen } from '@/interfaces/device'
 import { useDevicesStore } from '~/stores/devices'
 
 async function selectDevice() {
-  const token = useCookie('token')
+  const { token } = useAuth()
   const res = await $fetch<Device>(
     `${config.BASE_URL_API}/devices/users/default`,
     {
       headers: {
-        Authorization: `Bearer ${token.value}`,
+        Authorization: token.value!,
       },
     },
   )

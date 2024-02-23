@@ -1,12 +1,11 @@
 import config from './config'
 import type { Data, SingleData } from '@/interfaces/data'
 
-const token = useCookie('token')
-
+const { token } = useAuth()
 async function fetchData(params: { dId: string, variable: string, chartTimeAgo: number }) {
   const res = await $fetch<Data>(`${config.BASE_URL_API}/datas/users/data`, {
     headers: {
-      Authorization: `Bearer ${token.value}`,
+      Authorization: token.value!,
     },
     params,
   })
@@ -17,7 +16,7 @@ async function fetchSingleData(params: { dId: string, variable: string, chartTim
     `${config.BASE_URL_API}/datas/users/data/single`,
     {
       headers: {
-        Authorization: `Bearer ${token.value}`,
+        Authorization: token.value!,
       },
       params,
     },

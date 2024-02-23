@@ -3,12 +3,12 @@ import { storeToRefs } from 'pinia'
 import type { Asset, IForm } from '~~/interfaces/asset'
 import { useAssetStore } from '~/stores/assets'
 
-const token = useCookie('token')
+const { token } = useAuth()
 
 async function getAssets(): Promise<Asset[]> {
   const response = await $fetch<Asset[]>(`${config.BASE_URL_API}/assets`, {
     headers: {
-      Authorization: `Bearer ${token.value}`,
+      Authorization: token.value!,
     },
   })
 
@@ -19,7 +19,7 @@ async function addAssets(asset: IForm): Promise<Asset> {
   const response = await $fetch<Asset>(`${config.BASE_URL_API}/assets`, {
     method: 'POST',
     headers: {
-      Authorization: `Bearer ${token.value}`,
+      Authorization: token.value!,
     },
     body: asset,
   })
@@ -30,7 +30,7 @@ async function deleteAsset(id: string): Promise<Asset> {
   const response = await $fetch<Asset>(`${config.BASE_URL_API}/assets/${id}`, {
     method: 'DELETE',
     headers: {
-      Authorization: `Bearer ${token.value}`,
+      Authorization: token.value!,
     },
   })
 
@@ -45,7 +45,7 @@ async function uploadImage({ file, id, assetId }: { file: any, id: string, asset
 
   const response = await $fetch<Asset>(`${config.BASE_URL_API}/assets/upload-image`, {
     headers: {
-      Authorization: `Bearer ${token.value}`,
+      Authorization: token.value!,
       contentType: 'multipart/form-data',
     },
     method: 'POST',

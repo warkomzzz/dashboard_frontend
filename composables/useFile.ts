@@ -3,13 +3,13 @@ import { storeToRefs } from 'pinia'
 import type { File } from '@/interfaces/files'
 import { useFileStore } from '~/stores/files'
 
-const token = useCookie('token')
+const { token } = useAuth()
 async function getFiles(type: string): Promise<File[]> {
   const res = await $fetch<File[]>(
     `${config.BASE_URL_API}/files/users/${type}`,
     {
       headers: {
-        Authorization: `Bearer ${token.value}`,
+        Authorization: token.value!,
       },
     },
   )
@@ -20,10 +20,11 @@ async function getFiles(type: string): Promise<File[]> {
 async function downloadFile(id: string): Promise<any> {
   const res = await $fetch<File[]>(`${config.BASE_URL_API}/files/users/download/${id}`, {
     headers: {
-      Authorization: `Bearer ${token.value}`,
+      Authorization: token.value!,
     },
     responseType: 'blob',
   })
+
   return res
 }
 

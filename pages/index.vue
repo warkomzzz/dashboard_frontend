@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { MENUS } from '~~/utils/constant'
-import { useAuth } from '@/composables/useAuth'
 
 definePageMeta({
   middleware: ['auth'],
@@ -18,15 +17,15 @@ useHead({
   ],
 })
 
-const { user } = useAuth()
+const { data: user } = useAuth()
 const menuHome = shallowRef(MENUS)
 
-watch(user.value.userData, () => {
+watch(() => user.value, () => {
   ValidateDemo('Demos')
-})
+}, { immediate: true })
 
 function ValidateDemo(item: string) {
-  if (user.value.userData.isDemo) {
+  if (user.value?.isDemo) {
     menuHome.value = MENUS
   }
   else {
@@ -36,7 +35,7 @@ function ValidateDemo(item: string) {
         : MENUS.filter(menu => menu.title !== item)
   }
 
-  if (!user.value.userData.role.includes('supervisor'))
+  if (!user.value?.role.includes('supervisor'))
     menuHome.value = menuHome.value.filter(menu => menu.supervisor !== true)
 }
 </script>

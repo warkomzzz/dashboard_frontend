@@ -8,7 +8,7 @@ interface Props {
 }
 
 const props = defineProps<Props>()
-const token = useCookie('token')
+const { token } = useAuth()
 const topic = `${props.config.selectedDevice?.plantId}/${props.config.selectedDevice?.dId}/${props.config.variable}/sdata`
 const value = ref(false)
 const handleEvent: Handler = (data: any) => {
@@ -27,7 +27,7 @@ async function getState(dId: string, variable: string) {
     `${config.BASE_URL_API}/datas/users/state?dId=${dId}&variable=${variable}`,
     {
       headers: {
-        Authorization: `Bearer ${token.value}`,
+        Authorization: token.value!,
       },
     },
   )
