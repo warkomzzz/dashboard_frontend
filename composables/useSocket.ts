@@ -12,10 +12,11 @@ interface Data {
 }
 
 export function useSocket() {
+  const token = useCookie('token')
   const { user } = useAuth()
   const socket = io(config.BASE_URL, {
     extraHeaders: {
-      authorization: `${user.value.token}`,
+      authorization: `${token.value}`,
     },
   })
   const toast = useToast()

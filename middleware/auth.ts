@@ -1,8 +1,6 @@
 export default defineNuxtRouteMiddleware(async (to) => {
-  const { setAuthenticated, validateJWT } = useAuth()
-  await validateJWT()
+  const { setAuthenticated } = useAuth()
   const token = useCookie('token')
-
   if (token.value)
     setAuthenticated(true)
 

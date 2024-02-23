@@ -4,6 +4,8 @@ import { useAuthStore } from '~/stores/auth'
 
 export function useAuth() {
   const store = useAuthStore()
+  const router = useRouter()
+  const token = useCookie('token')
 
   const { user, authenticated } = storeToRefs(store)
 
@@ -24,7 +26,7 @@ export function useAuth() {
         token: res.token,
         userData: res.userData,
       }
-      const token = useCookie('token')
+
       token.value = res.token
 
       store.setAuthenticated(true)
@@ -49,14 +51,13 @@ export function useAuth() {
   }
 
   const logout = () => {
-    const token = useCookie('token')
     store.setAuthenticated(false)
     token.value = null
+    router.push('/login')
   }
 
   const validateJWT = async () => {
     try {
-      const token = useCookie('token')
       const res = await $fetch<Auth>(`${config.BASE_URL_API}/auth/token`, {
         headers: {
           Authorization: `Bearer ${token.value}`,
@@ -73,7 +74,6 @@ export function useAuth() {
   }
 
   const editUser = async (userEdited: UserForm) => {
-    const token = useCookie('token')
     const res = await $fetch<UserData>(`${config.BASE_URL_API}/users`, {
       method: 'PATCH',
       headers: {

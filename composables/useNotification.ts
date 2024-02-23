@@ -4,20 +4,20 @@ import { useAuth } from './useAuth'
 import type { Notification } from '@/interfaces/notification'
 import { useNotificationStore } from '~/stores/notifications'
 
+const token = useCookie('token')
+
 async function getNotifications(): Promise<Notification[]> {
-  const { user } = useAuth()
   let res: Notification[] = []
-  if (user.value.userData.role.includes('user')) {
-    res = await $fetch<Notification[]>(
+  /* if (user.value.userData.role.includes('user')) { */
+  res = await $fetch<Notification[]>(
     `${config.BASE_URL_API}/notifications`,
     {
       headers: {
-        Authorization: `Bearer ${user.value.token}`,
+        Authorization: `Bearer ${token.value}`,
       },
     },
-    )
-  }
-  if (user.value.userData.role.includes('supervisor')) {
+  )
+  /* if (user.value.userData.role.includes('supervisor')) {
     res = await $fetch<Notification[]>(
       `${config.BASE_URL_API}/notifications/supervisor/unreaded`,
       {
@@ -26,18 +26,17 @@ async function getNotifications(): Promise<Notification[]> {
         },
       },
     )
-  }
+  } */
   return res
 }
 
 async function readNotification(id: string): Promise<Notification> {
-  const { user } = useAuth()
   const res = await $fetch<Notification>(
     `${config.BASE_URL_API}/notifications/${id}`,
     {
       method: 'PATCH',
       headers: {
-        Authorization: `Bearer ${user.value.token}`,
+        Authorization: `Bearer ${token.value}`,
       },
       body: { readed: true },
     },

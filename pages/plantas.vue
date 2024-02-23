@@ -8,6 +8,7 @@ definePageMeta({
 const { user } = useAuth()
 const isOpen = ref<boolean>(false)
 const plantId = ref<string>()
+const token = useCookie('token')
 
 async function switchPlant() {
   const response = await $fetch(
@@ -15,7 +16,7 @@ async function switchPlant() {
     {
       method: 'PATCH',
       headers: {
-        Authorization: `Bearer ${user.value.token}`,
+        Authorization: `Bearer ${token.value}`,
       },
       body: {
         plantId: plantId.value,

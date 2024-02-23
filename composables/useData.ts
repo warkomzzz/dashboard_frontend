@@ -3,7 +3,6 @@ import {
   useMutation,
   useQueryClient,
 } from '@tanstack/vue-query'
-import { useAuth } from './useAuth'
 import type { Average, HistoryData, TableData } from '@/interfaces/data'
 import { useDataStore } from '~/stores/datas'
 
@@ -14,14 +13,14 @@ interface FetchDataParams {
 }
 
 const toast = useToast()
+const token = useCookie('token')
 
 async function fetchHistory(startTime: Date, endTime: Date, dId: string, variable: string): Promise<HistoryData> {
-  const { user } = useAuth()
   const res = await $fetch<HistoryData>(
     `${config.BASE_URL_API}/datas/users/report`,
     {
       headers: {
-        Authorization: `Bearer ${user.value.token}`,
+        Authorization: `Bearer ${token.value}`,
       },
       params: {
         startTime: new Date(startTime).getTime(),
@@ -137,10 +136,9 @@ export function useData() {
   })
 
   const fetchData = async (params: FetchDataParams) => {
-    const { user } = useAuth()
     const res = await $fetch(`${config.BASE_URL_API}/data`, {
       headers: {
-        Authorization: `Bearer ${user.value.token}`,
+        Authorization: `Bearer ${token.value}`,
       },
       params,
     })
