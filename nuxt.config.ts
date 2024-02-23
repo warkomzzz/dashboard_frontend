@@ -51,7 +51,45 @@ export default defineNuxtConfig({
   // Global CSS: https://go.nuxtjs.dev/config-css
   css: ['@/assets/css/main.css'],
 
-  modules: ['@vueuse/nuxt', '@nuxt/image', '@pinia/nuxt', '@nuxt/ui', '@samk-dev/nuxt-vcalendar'],
+  modules: ['@vueuse/nuxt', '@nuxt/image', '@pinia/nuxt', '@nuxt/ui', '@samk-dev/nuxt-vcalendar', '@sidebase/nuxt-auth'],
+
+  auth: {
+    provider: {
+      type: 'local',
+      endpoints: {
+        signIn: { path: `/login`, method: 'post' },
+        signOut: false,
+      },
+      sessionDataType: {
+        id: 'string',
+        role: 'string[]',
+        name: 'string',
+        plantId: 'string',
+        cellphone: 'number',
+        hasIOT: 'boolean',
+        client: {
+          id: 'string',
+          name: 'string',
+          address: 'string',
+          plants: '{id: string, name: string, mqttUser: string, mqttPassword: string }[]',
+        },
+        logoImageUrl: 'string',
+        username: 'string',
+        hasStream: 'boolean',
+        hasControl: 'boolean',
+        isActive: 'boolean',
+        hasERP: 'boolean',
+        isShip: 'boolean',
+        isDemo: 'boolean',
+
+      },
+      /* token: {
+        signInResponseTokenPointer: 'token',
+      }, */
+    },
+    globalAppMiddleware: true,
+    baseURL: `${process.env.NUXT_PUBLIC_BASE_URL_API}/auth`,
+  },
 
   image: {
     dir: 'static/img',
