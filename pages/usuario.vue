@@ -6,8 +6,8 @@ definePageMeta({
   middleware: ['auth'],
 })
 
-const { editUser } = useUser()
-const { data: user } = useAuth()
+const { updateUser } = useUser()
+const { data: user, getSession } = useAuth()
 const router = useRouter()
 const toast = useToast()
 
@@ -32,27 +32,29 @@ watch(
   },
 )
 
-function submitForm() {
-  editUser(stateUser)
-    .then(() => {
-      toast.add({
-        title: 'Éxito',
-        description: 'Los datos se actualizaron correctamente',
-        timeout: 5000,
-        color: 'green',
-        icon: 'heroicons-solid:check',
-      })
-      router.push('/')
+async function submitForm() {
+  try {
+    await updateUser(stateUser)
+
+    toast.add({
+      title: 'Éxito',
+      description: 'Los datos se actualizaron correctamente',
+      timeout: 5000,
+      color: 'green',
+      icon: 'heroicons-solid:check',
     })
-    .catch(() => {
-      toast.add({
-        title: 'Error',
-        description: 'Ocurrió un error al actualizar los datos',
-        timeout: 5000,
-        color: 'red',
-        icon: 'heroicons-solid:exclamation',
-      })
+    await getSession()
+    router.push('/')
+  }
+  catch (error) {
+    toast.add({
+      title: 'Error',
+      description: 'Ocurrió un error al actualizar los datos',
+      timeout: 5000,
+      color: 'red',
+      icon: 'heroicons-solid:exclamation',
     })
+  }
 }
 
 function validateForm(state: UserForm): FormError[] {

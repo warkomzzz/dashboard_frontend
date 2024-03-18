@@ -3,30 +3,37 @@ import { storeToRefs } from 'pinia'
 import type { Notification } from '@/interfaces/notification'
 import { useNotificationStore } from '~/stores/notifications'
 
-const { token, data: user } = useAuth()
+const { token, data: user, getSession } = useAuth()
 async function getNotifications(): Promise<Notification[]> {
-  let res: Notification[] = []
-  if (user.value?.role.includes('user')) {
-    res = await $fetch<Notification[]>(
-    `${config.BASE_URL_API}/notifications`,
-    {
-      headers: {
-        Authorization: token.value!,
-      },
-    },
-    )
-  }
-  if (user.value?.role.includes('supervisor')) {
-    res = await $fetch<Notification[]>(
-      `${config.BASE_URL_API}/notifications/supervisor/unreaded`,
+  try {
+    let res: Notification[] = []
+    if (user.value?.role.includes('user')) {
+      res = await $fetch<Notification[]>(
+      `${config.BASE_URL_API}/notifications`,
       {
         headers: {
-          Authorization: `Bearer ${token.value}`,
+          Authorization: token.value!,
         },
       },
-    )
+      )
+    }
+    if (user.value?.role.includes('supervisor')) {
+      res = await $fetch<Notification[]>(
+        `${config.BASE_URL_API}/notifications/supervisor/unreaded`,
+        {
+          headers: {
+            Authorization: `Bearer ${token.value}`,
+          },
+        },
+      )
+    }
+    return res
   }
-  return res
+  catch (error: any) {
+    if (error.statusCode === 401)
+      getSession()
+    return []
+  }
 }
 
 async function readNotification(id: string): Promise<Notification> {

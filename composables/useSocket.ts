@@ -14,7 +14,7 @@ export function useSocket() {
   const { token, data: user } = useAuth()
   const socket = io(config.BASE_URL, {
     extraHeaders: {
-      authorization: `${token.value}`,
+      authorization: token.value!,
     },
   })
   const toast = useToast()
