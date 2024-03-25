@@ -10,6 +10,8 @@ interface Props {
 
 const props = defineProps<Props>()
 const toast = useToast()
+const urlPDF = ref('')
+const isOpen = ref(false)
 const { fileDownloadMutation } = useFile('download')
 
 const categories = computed(() => {
@@ -36,10 +38,43 @@ function subCategoryFilter(indexCat: number, indexSub: number) {
 
 const loading = ref(false)
 
-async function donwloadFile(id: string, filename: string) {
+async function viewFile(id: string) {
   try {
     loading.value = true
+    toast.add({
+      title: 'Visualizando archivo',
+      description: 'Por favor espere...',
+      icon: 'heroicons-solid:download',
+      timeout: 5000,
+      ui: {
+        position: 'top-center',
+      },
+      color: 'indigo',
+    })
     const res = await fileDownloadMutation.mutateAsync(id)
+    const url = window.URL.createObjectURL(new Blob([res], { type: 'application/pdf' }))
+    urlPDF.value = url
+    isOpen.value = true
+    loading.value = false
+  }
+  catch (error) {
+    loading.value = false
+    toast.add({
+      title: 'Error al descargar el archivo',
+      description: 'Por favor intente de nuevo',
+      icon: 'heroicons-solid:exclamation',
+      timeout: 5000,
+      ui: {
+        position: 'top-center',
+      },
+      color: 'red',
+    })
+  }
+}
+
+async function downloadFile(id: string, filename: string) {
+  try {
+    loading.value = true
     toast.add({
       title: 'Descargando archivo',
       description: 'Por favor espere...',
@@ -50,6 +85,7 @@ async function donwloadFile(id: string, filename: string) {
       },
       color: 'indigo',
     })
+    const res = await fileDownloadMutation.mutateAsync(id)
     const url = window.URL.createObjectURL(new Blob([res]))
     const link = document.createElement('a')
     link.href = url
@@ -143,12 +179,12 @@ async function donwloadFile(id: string, filename: string) {
                 <li
                   v-for="file in subCategoryFilter(idx, index)"
                   :key="file.id"
-                  class="pl-8 text-ellipsis overflow-clip mb-1"
+                  class="pl-8 text-ellipsis overflow-clip mb-1 flex items-center justify-between"
                 >
                   <button
                     class="flex text-start items-center"
                     :disabled="loading"
-                    @click="donwloadFile(file.id, file.filename)"
+                    @click="downloadFile(file.id, file.filename)"
                   >
                     <UIcon
                       name="mingcute:file-fill"
@@ -161,12 +197,34 @@ async function donwloadFile(id: string, filename: string) {
                       {{ file.filename }}
                     </span>
                   </button>
+                  <div>
+                    <UButton
+                      v-if="file.filename.split('.')[file.filename.split('.').length - 1] === 'pdf'"
+                      icon="heroicons-solid:eye"
+                      variant="solid"
+                      color="white"
+                      @click="viewFile(file.id)"
+                    />
+                    <UButton
+                      icon="heroicons-solid:download"
+                      variant="solid"
+                      color="white"
+                      class="ml-1"
+                      @click="downloadFile(file.id, file.filename)"
+                    />
+                  </div>
                 </li>
               </DisclosurePanel>
             </Disclosure>
           </DisclosurePanel>
         </Disclosure>
+        <UModal v-model="isOpen" class="w-full h-full">
+          <div class="p-4">
+            <iframe :src="urlPDF" frameborder="0" width="100%" height="500px" />
+          </div>
+        </UModal>
       </div>
+
       <div v-else class="max-w-3xl mx-auto">
         <div class="flex flex-col items-center gap-4 justify-center h-[50vh]">
           <svg
