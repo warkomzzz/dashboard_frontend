@@ -70,12 +70,12 @@ function sendValue() {
     <template #main>
       <div class="flex justify-between px-4 items-center w-full">
         <UIcon
-          name="material-symbols:circle"
+          name="i-mdi-circle"
           class="w-6 h-6"
-          :color="
+          :class="
             send
-              ? props.config.fontColorEnable || '#08f0c1'
-              : props.config.fontColorDisable || '#67748E'
+              ? `text-[${props.config.fontColorEnable}]` || 'text-[#08f0c1]'
+              : 'text-[#67748E]'
           "
         />
         <UToggle v-model="power" :disabled="loading" :class="loading ? 'cursor-wait' : ''" color="green" @update:model-value="sendValue()" />

@@ -91,7 +91,7 @@ function downloadFile(data: TableData[], average: Average[]) {
     toast.add({
       title: 'Error',
       description: 'No se pudo descargar el archivo',
-      icon: 'heroicons-solid:exclamation',
+      icon: 'i-heroicons-solid-exclamation',
       color: 'red',
       timeout: 5000,
     })

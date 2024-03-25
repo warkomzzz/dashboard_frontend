@@ -41,9 +41,9 @@ async function getState(dId: string, variable: string) {
       {{ props.config.variableFullName }}
     </span>
     <UIcon
-      name="material-symbols:circle"
+      name="i-mdi-circle"
       class="w-6 h-6"
-      :color="value && props.config.fontColor ? props.config.fontColor : '#67748E'"
+      :class="value && props.config.fontColor ? `text-[${props.config.fontColor}]` : 'text-[#67748E]'"
     />
   </div>
 </template>

@@ -12,7 +12,7 @@ definePageMeta({
       variant="solid"
       color="white"
       class="flex items-center self-start mt-2 gap-2"
-      icon="heroicons-solid:arrow-left"
+      icon="i-heroicons-solid-arrow-left"
       @click="$router.back()"
     >
       Volver

@@ -7,22 +7,22 @@ const ROUTES = [
   {
     title: 'Inicio',
     to: '/',
-    icon: 'heroicons-outline:home',
+    icon: 'i-heroicons-solid-home',
   },
   {
     title: 'Dashboard',
     to: '/iot',
-    icon: 'clarity:dashboard-solid',
+    icon: 'i-mdi-view-dashboard',
   },
   {
     title: 'Reportes',
     to: '/iot/reportes',
-    icon: 'heroicons-outline:document-report',
+    icon: 'i-heroicons-solid-document-report',
   },
   {
     title: 'Contacto',
     to: '/contacto',
-    icon: 'heroicons-outline:mail',
+    icon: 'i-heroicons-solid-mail',
   },
 ]
 </script>

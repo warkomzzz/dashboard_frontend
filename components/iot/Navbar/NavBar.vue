@@ -63,7 +63,7 @@ const toggle = inject<any>('toggle')
       <UCard class="dark:bg-darkCard">
         <div class="items-center">
           <div class="flex mb-2 gap-2 items-center">
-            <UIcon name="fluent:chat-warning-16-filled" class="text-orange-500 w-8 h-8" />
+            <UIcon name="i-fluent-chat-warning-16-filled" class="text-orange-500 w-8 h-8" />
             <h4 class="text-xl font-bold dark:text-whiteContent text-grayColor">
               Cierre de sesión
             </h4>
@@ -92,7 +92,7 @@ const toggle = inject<any>('toggle')
         variant="ghost"
         color="white"
         class="bg-darkCard text-white hover:bg-darkContent none transition-all disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none xl:hidden"
-        :icon="state.open ? 'heroicons:bars-3-16-solid:' : 'heroicons:bars-3-center-left-16-solid'"
+        :icon="state.open ? 'i-heroicons-bars-3-16-solid:' : 'i-heroicons-bars-3-center-left-16-solid'"
         :class="state.open ? 'translate-x-60' : 'translate-x-3 bg-transparent dark:text-whiteContent text-darkContent hover:text-whiteContent'"
         @click="toggle"
       />
@@ -141,11 +141,11 @@ const toggle = inject<any>('toggle')
           class="w-[150px]"
           @update:model-value="useHoursStore().setHour(hourValue)"
         />
-        <UButton color="white" :leading-icon="isDark ? 'heroicons-solid:sun' : 'heroicons-solid:moon'" class="block lg:hidden" @click="isDark = !isDark">
+        <UButton color="white" :leading-icon="isDark ? 'i-heroicons-solid-sun' : 'i-heroicons-solid-moon'" class="block lg:hidden" @click="isDark = !isDark">
           {{ `Modo ${isDark ? 'claro' : 'oscuro'}` }}
         </UButton>
         <NotificationList v-if="width < 1024" />
-        <UButton class="static lg:hidden" icon="heroicons-solid:logout" color="white" @click="isLogout = true">
+        <UButton class="static lg:hidden" icon="i-heroicons-solid-logout" color="white" @click="isLogout = true">
           Cerrar Sesión
         </UButton>
 
@@ -163,7 +163,7 @@ const toggle = inject<any>('toggle')
           class="lg:flex items-center justify-center hidden mr-4"
           variant="solid"
           color="white"
-          icon="heroicons-solid:logout"
+          icon="i-heroicons-solid-logout"
           @click="isLogout = true"
         />
       </nav>

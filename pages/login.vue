@@ -55,7 +55,7 @@ async function authentication() {
       description: `Inicio de sesión exitoso - Bienvenido ${user.value?.name}`,
       color: 'green',
       timeout: 5000,
-      icon: 'heroicons-solid:check-circle',
+      icon: 'i-heroicons-solid-check-circle',
     })
   }
   catch (error) {
@@ -64,7 +64,7 @@ async function authentication() {
       description: 'Credenciales incorrectas',
       color: 'red',
       timeout: 5000,
-      icon: 'heroicons-solid:exclamation-circle',
+      icon: 'i-heroicons-solid-exclamation-circle',
     })
   }
 }
@@ -131,12 +131,12 @@ function validate(state: Credential): FormError[] {
             :ui="{ icon: { trailing: { pointer: '' } } }"
           >
             <template #trailing>
-              <UButton color="gray" type="button" variant="link" :icon="showPassword ? 'heroicons-solid:eye-off' : 'heroicons-solid:eye'" @click="showPassword = !showPassword" />
+              <UButton color="gray" type="button" variant="link" :icon="showPassword ? 'i-heroicons-solid-eye-off' : 'i-heroicons-solid-eye'" @click="showPassword = !showPassword" />
             </template>
           </UInput>
         </UFormGroup>
 
-        <UButton color="gray" icon="fontisto:unlocked" type="submit" variant="solid" size="md" :trailing="false" block class="mt-4 w-full">
+        <UButton color="gray" icon="i-mdi-lock-open" type="submit" variant="solid" size="md" :trailing="false" block class="mt-4 w-full">
           Ingresar
         </UButton>
       </UForm>

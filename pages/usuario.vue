@@ -41,7 +41,7 @@ async function submitForm() {
       description: 'Los datos se actualizaron correctamente',
       timeout: 5000,
       color: 'green',
-      icon: 'heroicons-solid:check',
+      icon: 'i-heroicons-solid-check',
     })
     await getSession()
     router.push('/')
@@ -52,7 +52,7 @@ async function submitForm() {
       description: 'Ocurrió un error al actualizar los datos',
       timeout: 5000,
       color: 'red',
-      icon: 'heroicons-solid:exclamation',
+      icon: 'i-heroicons-solid-exclamation',
     })
   }
 }
@@ -75,7 +75,7 @@ function validateForm(state: UserForm): FormError[] {
       variant="solid"
       color="white"
       class="flex items-center self-start mt-2 gap-2"
-      icon="heroicons-solid:arrow-left"
+      icon="i-heroicons-solid-arrow-left"
       @click="$router.back()"
     >
       Volver
@@ -123,8 +123,8 @@ function validateForm(state: UserForm): FormError[] {
           >
             <template #trailing>
               <UButton
-                :icon="showPassword ? 'heroicons-solid:eye-off' : 'heroicons-solid:eye'"
-                color="white"
+                :icon="showPassword ? 'i-heroicons-solid-eye-off' : 'i-heroicons-solid-eye'"
+                color="gray"
                 variant="link"
                 @click="showPassword = !showPassword"
               />

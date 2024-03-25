@@ -50,7 +50,18 @@ export default defineNuxtConfig({
 
   // Global CSS: https://go.nuxtjs.dev/config-css
   css: ['@/assets/css/main.css'],
-
+  ui: {
+    icons: [
+      'heroicons-solid',
+      'mdi',
+      'fa6-solid',
+      'fa6-brands',
+      'mingcute',
+      'fluent',
+      'tabler',
+      'ph',
+    ],
+  },
   modules: ['@vueuse/nuxt', '@nuxt/image', '@pinia/nuxt', '@nuxt/ui', '@samk-dev/nuxt-vcalendar', '@sidebase/nuxt-auth'],
 
   auth: {

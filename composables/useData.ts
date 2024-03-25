@@ -62,7 +62,7 @@ function formatDataFetched(res: {
       toast.add({
         title: 'No hay datos',
         description: 'No hay datos para mostrar',
-        icon: 'heroicons-solid:exclamation',
+        icon: 'i-heroicons-solid-exclamation',
         color: 'orange',
         timeout: 5000,
       })
@@ -102,7 +102,7 @@ function formatDataFetched(res: {
     toast.add({
       title: 'Error al obtener los datos',
       description: 'Hubo un error al obtener los datos',
-      icon: 'heroicons-solid:exclamation',
+      icon: 'i-heroicons-solid-exclamation',
       color: 'red',
       timeout: 5000,
     })

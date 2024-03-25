@@ -106,7 +106,6 @@ export default defineAppConfig({
       external: 'i-ph-arrow-up-right',
       chevron: 'i-ph-caret-down',
       hash: 'i-ph-hash-duotone',
-      dynamic: true,
     },
     header: {
       wrapper: 'lg:mb-0 lg:border-0',

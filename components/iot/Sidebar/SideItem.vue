@@ -21,7 +21,7 @@ const { title, to } = toRefs(props)
           $route.path === to ? 'font-medium text-white' : 'text-slate-200'
         "
       >
-        <div :class="$route.path === to ? 'bg-white text-darkCard rounded-md p-1' : 'p-1'">
+        <div :class="$route.path === to ? 'bg-white text-darkCard rounded-md p-1 pb-0' : 'p-1 pb-0'">
           <slot />
         </div>
         <span class="font-light font-sans text-xs ml-4">

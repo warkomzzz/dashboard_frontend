@@ -17,8 +17,8 @@ watch(
 <template>
   <UPopover :popper="{ arrow: true, placement: positionPopover }">
     <UChip :text="notifications.length" size="xl" :show="notifications.length > 0" class="m-1" position="top-left">
-      <UButton v-if="width > 1024" color="white" variant="ghost" icon="heroicons-solid:bell" class="p-0" />
-      <UButton v-else color="white" icon="heroicons-solid:bell">
+      <UButton v-if="width > 1024" color="white" variant="ghost" icon="i-heroicons-solid-bell" class="p-0" />
+      <UButton v-else color="white" icon="i-heroicons-solid-bell">
         Notificaciones
       </UButton>
     </UChip>
@@ -28,7 +28,7 @@ watch(
       </h2>
       <div class="p-4 overflow-y-auto max-h-[50vh]">
         <div class="text-center min-w-56">
-          <UIcon name="tabler:notification-off" class="w-8 h-8" />
+          <UIcon name="i-tabler-notification-off" class="w-8 h-8" />
           <p v-if="notifications.length === 0" class="text-center text-gray-400">
             No hay notificaciones.
           </p>

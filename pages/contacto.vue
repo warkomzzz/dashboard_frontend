@@ -17,22 +17,22 @@ const toast = useToast()
 
 const dataContact = [
   {
-    icon: 'heroicons-solid:map-pin',
+    icon: 'i-heroicons-solid-map-pin',
     title: 'Dirección',
     content: 'Republica 249, Puerto Montt',
   },
   {
-    icon: 'heroicons-solid:mail',
+    icon: 'i-heroicons-solid-mail',
     title: 'Email',
     content: 'proyectos@ingelsa-chile.cl',
   },
   {
-    icon: 'heroicons-solid:device-mobile',
+    icon: 'i-heroicons-solid-device-mobile',
     title: 'Telefono',
     content: '+56 9 52510554',
   },
   {
-    icon: 'heroicons-solid:user-circle',
+    icon: 'i-heroicons-solid-user-circle',
     title: 'Contacto',
     content: 'Gustavo Cavieres Carrillo',
   },
@@ -90,7 +90,7 @@ function resetForm() {
       variant="solid"
       color="white"
       class="flex items-center self-start mt-2 gap-2"
-      icon="heroicons-solid:arrow-left"
+      icon="i-heroicons-solid-arrow-left"
       @click="$router.back()"
     >
       Volver
@@ -158,8 +158,8 @@ function resetForm() {
             :key="item.title"
             class="w-[23%] min-w-[212px] flex flex-col items-center justify-center p-3 lg:py-0 gap-2"
           >
-            <header class="rounded-full p-3 bg-cyan-700 w-fit">
-              <UIcon :name="item.icon" class="w-6 h-6" color="#FFF" />
+            <header class="rounded-full p-3 pb-[0.35rem] h-min bg-cyan-700">
+              <UIcon :name="item.icon" class="w-6 h-6 text-white" />
             </header>
             <main>
               <h4 class="font-bold text-center text-grayColor dark:text-whiteContent">

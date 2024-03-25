@@ -44,7 +44,7 @@ async function viewFile(id: string) {
     toast.add({
       title: 'Visualizando archivo',
       description: 'Por favor espere...',
-      icon: 'heroicons-solid:download',
+      icon: 'i-heroicons-solid-download',
       timeout: 5000,
       ui: {
         position: 'top-center',
@@ -62,7 +62,7 @@ async function viewFile(id: string) {
     toast.add({
       title: 'Error al descargar el archivo',
       description: 'Por favor intente de nuevo',
-      icon: 'heroicons-solid:exclamation',
+      icon: 'i-heroicons-solid-exclamation',
       timeout: 5000,
       ui: {
         position: 'top-center',
@@ -78,7 +78,7 @@ async function downloadFile(id: string, filename: string) {
     toast.add({
       title: 'Descargando archivo',
       description: 'Por favor espere...',
-      icon: 'heroicons-solid:download',
+      icon: 'i-heroicons-solid-download',
       timeout: 5000,
       ui: {
         position: 'top-center',
@@ -99,7 +99,7 @@ async function downloadFile(id: string, filename: string) {
     toast.add({
       title: 'Error al descargar el archivo',
       description: 'Por favor intente de nuevo',
-      icon: 'heroicons-solid:exclamation',
+      icon: 'i-heroicons-solid-exclamation',
       timeout: 5000,
       ui: {
         position: 'top-center',
@@ -116,7 +116,7 @@ async function downloadFile(id: string, filename: string) {
       variant="solid"
       color="white"
       class="flex items-center self-start mt-2 gap-2"
-      icon="heroicons-solid:arrow-left"
+      icon="i-heroicons-solid-arrow-left"
       @click="$router.back()"
     >
       Volver
@@ -147,11 +147,11 @@ async function downloadFile(id: string, filename: string) {
             class="flex w-full justify-between items-center rounded-lg bg-whiteContent dark:bg-darkContent px-4 py-2 text-left text-sm font-medium text-primary dark:text-whiteContent hover:bg-whiteContent/70 focus:outline-none focus-visible:ring focus-visible:ring-purple-500/75"
           >
             <div class="inline-flex gap-2 items-center text-grayColor dark:text-whiteContent">
-              <UIcon name="heroicons-solid:folder" class="w-7 h-7" />
+              <UIcon name="i-heroicons-solid-folder" class="w-7 h-7" />
               <span>{{ category }}</span>
             </div>
             <UIcon
-              :name="open ? 'heroicons:minus-small-20-solid' : 'heroicons:plus-small-20-solid'"
+              :name="open ? 'i-heroicons-minus-small-20-solid' : 'i-heroicons-plus-small-20-solid'"
               class="w-7 h-7 text-grayColor dark:text-whiteContent"
             />
           </DisclosureButton>
@@ -167,11 +167,11 @@ async function downloadFile(id: string, filename: string) {
                 class="flex w-full dark:bg-darkContent/80 bg-whiteContent/80 justify-between rounded-lg mt-2 px-4 py-2 text-left text-sm font-medium text-[#9ca3af] dark:hover:bg-[#1f2937] hover:bg-gray-200 focus:outline-none focus-visible:ring focus-visible:ring-opacity-75"
               >
                 <div class="inline-flex items-center ml-4">
-                  <UIcon name="heroicons-solid:folder" class="w-7 h-7 mr-2" />
+                  <UIcon name="i-heroicons-solid-folder" class="w-7 h-7 mr-2" />
                   <span>{{ item }}</span>
                 </div>
                 <UIcon
-                  :name="openSub ? 'heroicons:minus-small-20-solid' : 'heroicons:plus-small-20-solid'"
+                  :name="openSub ? 'iheroicons-minus-small-20-solid' : 'i-heroicons-plus-small-20-solid'"
                   class="w-7 h-7"
                 />
               </DisclosureButton>
@@ -187,7 +187,7 @@ async function downloadFile(id: string, filename: string) {
                     @click="downloadFile(file.id, file.filename)"
                   >
                     <UIcon
-                      name="mingcute:file-fill"
+                      name="i-mingcute-file-fill"
                       class="w-5 h-5 mr-2"
                     />
                     <span
@@ -200,13 +200,13 @@ async function downloadFile(id: string, filename: string) {
                   <div>
                     <UButton
                       v-if="file.filename.split('.')[file.filename.split('.').length - 1] === 'pdf'"
-                      icon="heroicons-solid:eye"
+                      icon="i-heroicons-solid-eye"
                       variant="solid"
                       color="white"
                       @click="viewFile(file.id)"
                     />
                     <UButton
-                      icon="heroicons-solid:download"
+                      icon="i-heroicons-solid-download"
                       variant="solid"
                       color="white"
                       class="ml-1"

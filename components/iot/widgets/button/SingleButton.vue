@@ -31,9 +31,9 @@ function handleButton() {
       </template>
     </ButtonWidget>
     <UIcon
-      name="material-symbols:circle"
-      class="w-7 h-7"
-      :color="send ? '#08f0c1' : '#67748E'"
+      name="i-mdi-circle"
+      class="w-6 h-6"
+      :class="send ? 'text-[#08f0c1]' : 'text-[#67748E]'"
     />
   </div>
 </template>

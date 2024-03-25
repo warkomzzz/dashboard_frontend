@@ -192,6 +192,7 @@ function getNow() {
             :name="props.config.icon ?? ''"
             class="w-7 h-7"
             :color="props.config.fontColor ?? ''"
+            dynamic
           />
           <span
             class="text-grayColor dark:text-slate-300 text-sm"

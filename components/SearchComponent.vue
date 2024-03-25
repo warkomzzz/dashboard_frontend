@@ -50,7 +50,7 @@ watch(
       toast.add({
         title: 'Descargando archivo',
         description: 'Por favor espere...',
-        icon: 'heroicons-solid:download',
+        icon: 'i-heroicons-solid-download',
         timeout: 5000,
         ui: {
           position: 'top-center',
@@ -78,7 +78,7 @@ async function donwloadFile(id: string, filename: string) {
     toast.add({
       title: 'Error al descargar el archivo',
       description: 'Por favor intente de nuevo',
-      icon: 'heroicons-solid:download',
+      icon: 'i-heroicons-solid-download',
       timeout: 5000,
       ui: {
         position: 'top-center',
@@ -91,16 +91,19 @@ async function donwloadFile(id: string, filename: string) {
 
 <template>
   <UButton
-    icon="heroicons:magnifying-glass-16-solid"
+    icon="i-heroicons-magnifying-glass-16-solid"
     class="hidden lg:block"
-    color="white"
+    color="gray"
     variant="ghost"
+    aria-label="Theme"
     @click="openModal"
   />
   <UButton
-    leading-icon="heroicons:magnifying-glass-16-solid"
+    leading-icon="i-heroicons-magnifying-glass-16-solid"
     class="lg:hidden"
-    color="white"
+    color="gray"
+    variant="ghost"
+    aria-label="Theme"
     @click="openModal"
   >
     Busqueda de documentos
@@ -115,7 +118,7 @@ async function donwloadFile(id: string, filename: string) {
         <template #header>
           <h2>Busqueda de archivos</h2>
         </template>
-        <UInput v-model="search" placeholder="Escriba el nombre del archivo" leading-icon="heroicons-solid:search" @input="searchFiles" />
+        <UInput v-model="search" placeholder="Escriba el nombre del archivo" leading-icon="i-heroicons-solid-search" @input="searchFiles" />
         <div v-if="fileSearched && fileSearched.length > 0" class="mt-4">
           <ul class="grid grid-cols-1 gap-4">
             <li
@@ -138,7 +141,7 @@ async function donwloadFile(id: string, filename: string) {
                 </span>
                 <div class="flex-shrink-0 pr-2">
                   <UButton
-                    icon="heroicons-solid:download"
+                    icon="i-heroicons-solid-download"
                     color="indigo"
                     variant="ghost"
                     @click="donwloadFile(item.id, item.filename)"

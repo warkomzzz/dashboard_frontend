@@ -18,14 +18,14 @@
             target="_blank"
             rel="noopener noreferrer"
           >
-            <UIcon name="fa6-brands:instagram" class="w-6 h-6" />
+            <UIcon name="i-fa6-brands-instagram" class="w-6 h-6" />
           </a>
           <a
             href="https://www.linkedin.com/company/ingelsa-chile/"
             target="_blank"
             rel="noopener noreferrer"
           >
-            <UIcon name="fa6-brands:linkedin" class="w-6 h-6" />
+            <UIcon name="i-fa6-brands-linkedin" class="w-6 h-6" />
           </a>
         </div>
       </section>

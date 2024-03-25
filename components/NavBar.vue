@@ -20,11 +20,11 @@ const isLogout = ref<boolean>(false)
 const itemsDropDown = [
   [{
     label: 'Perfil de usuario',
-    icon: 'heroicons-solid:user-circle',
+    icon: 'i-heroicons-solid-user-circle',
     click: () => router.push('/usuario'),
   }, {
     label: 'Cerrar sesión',
-    icon: 'heroicons-solid:logout',
+    icon: 'i-heroicons-solid-logout',
     click: () => {
       isLogout.value = true
     },
@@ -77,7 +77,7 @@ onUnmounted(() => windowMediaQuery.removeEventListener('change', (event) => {
           <UCard class="dark:bg-darkCard">
             <div class="items-center">
               <div class="flex mb-2 gap-2 items-center">
-                <UIcon name="fluent:chat-warning-16-filled" class="text-orange-500 w-8 h-8" />
+                <UIcon name="i-fluent-chat-warning-16-filled" class="text-orange-500 w-8 h-8" />
                 <h4 class="text-xl font-bold dark:text-whiteContent text-grayColor">
                   Cierre de sesión
                 </h4>
@@ -119,7 +119,7 @@ onUnmounted(() => windowMediaQuery.removeEventListener('change', (event) => {
           <NotificationList v-if="width > 1024" />
           <UButton
             color="white"
-            :icon="menu ? 'heroicons-solid:x' : 'heroicons-solid:menu'"
+            :icon="menu ? 'i-heroicons-solid-x' : 'i-heroicons-solid-menu'"
             class="z-50 block lg:hidden"
             :class="menu ? 'bg-gray-200 dark:bg-gray-800' : ''"
             variant="ghost"
@@ -132,10 +132,10 @@ onUnmounted(() => windowMediaQuery.removeEventListener('change', (event) => {
           >
             <NotificationList />
             <SearchComponent />
-            <UButton color="white" :leading-icon="isDark ? 'heroicons-solid:sun' : 'heroicons-solid:moon'" @click="isDark = !isDark">
+            <UButton color="white" :leading-icon="isDark ? 'i-heroicons-solid-sun' : 'i-heroicons-solid-moon'" @click="isDark = !isDark">
               {{ `Modo ${isDark ? 'claro' : 'oscuro'}` }}
             </UButton>
-            <UButton color="white" leading-icon="heroicons-solid:logout" @click="isLogout = true">
+            <UButton color="white" leading-icon="i-heroicons-solid-logout" @click="isLogout = true">
               Cerrar sesión
             </UButton>
           </div>
