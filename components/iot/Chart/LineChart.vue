@@ -91,7 +91,7 @@ watchEffect(() => {
     yAxis: {
       type: 'value',
       inverse: props.config.isInverted ?? false,
-      boundaryGap: [0, '100%'],
+      boundaryGap: [0, '10%'],
     },
     dataZoom: [
       {

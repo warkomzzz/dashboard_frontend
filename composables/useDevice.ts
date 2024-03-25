@@ -4,16 +4,21 @@ import type { Device, Screen } from '@/interfaces/device'
 import { useDevicesStore } from '~/stores/devices'
 
 async function selectDevice() {
-  const { token } = useAuth()
-  const res = await $fetch<Device>(
-    `${config.BASE_URL_API}/devices/users/default`,
-    {
-      headers: {
-        Authorization: token.value!,
+  try {
+    const { token } = useAuth()
+    const res = await $fetch<Device>(
+      `${config.BASE_URL_API}/devices/users/default`,
+      {
+        headers: {
+          Authorization: token.value!,
+        },
       },
-    },
-  )
-  return res
+    )
+    return res
+  }
+  catch (error) {
+    return {} as Device
+  }
 }
 
 export function useDevice() {

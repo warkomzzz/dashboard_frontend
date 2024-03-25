@@ -16,21 +16,26 @@ const toast = useToast()
 const { token } = useAuth()
 
 async function fetchHistory(startTime: Date, endTime: Date, dId: string, variable: string): Promise<HistoryData> {
-  const res = await $fetch<HistoryData>(
-    `${config.BASE_URL_API}/datas/users/report`,
-    {
-      headers: {
-        Authorization: token.value!,
+  try {
+    const res = await $fetch<HistoryData>(
+      `${config.BASE_URL_API}/datas/users/report`,
+      {
+        headers: {
+          Authorization: token.value!,
+        },
+        params: {
+          startTime: new Date(startTime).getTime(),
+          endTime: new Date(endTime).getTime(),
+          dId,
+          variable,
+        },
       },
-      params: {
-        startTime: new Date(startTime).getTime(),
-        endTime: new Date(endTime).getTime(),
-        dId,
-        variable,
-      },
-    },
-  )
-  return res
+    )
+    return res
+  }
+  catch (error) {
+    return {} as HistoryData
+  }
 }
 
 function formatDataFetched(res: {

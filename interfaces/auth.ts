@@ -25,7 +25,7 @@ export interface UserData {
 export interface UserForm {
   name: string
   username: string
-  cellphone?: number
+  cellphone?: string
   password?: string
 }
 

@@ -36,8 +36,10 @@ function subCategoryFilter(indexCat: number, indexSub: number) {
 
 const loading = ref(false)
 
-watch(() => loading.value, (value) => {
-  if (value) {
+async function donwloadFile(id: string, filename: string) {
+  try {
+    loading.value = true
+    const res = await fileDownloadMutation.mutateAsync(id)
     toast.add({
       title: 'Descargando archivo',
       description: 'Por favor espere...',
@@ -48,13 +50,6 @@ watch(() => loading.value, (value) => {
       },
       color: 'indigo',
     })
-  }
-})
-
-async function donwloadFile(id: string, filename: string) {
-  try {
-    loading.value = true
-    const res = await fileDownloadMutation.mutateAsync(id)
     const url = window.URL.createObjectURL(new Blob([res]))
     const link = document.createElement('a')
     link.href = url
@@ -130,7 +125,7 @@ async function donwloadFile(id: string, filename: string) {
             <Disclosure
               v-for="(item, index) in subcategories(idx)"
               :key="item"
-              v-slot="{ open }"
+              v-slot="{ open: openSub }"
             >
               <DisclosureButton
                 class="flex w-full dark:bg-darkContent/80 bg-whiteContent/80 justify-between rounded-lg mt-2 px-4 py-2 text-left text-sm font-medium text-[#9ca3af] dark:hover:bg-[#1f2937] hover:bg-gray-200 focus:outline-none focus-visible:ring focus-visible:ring-opacity-75"
@@ -140,7 +135,7 @@ async function donwloadFile(id: string, filename: string) {
                   <span>{{ item }}</span>
                 </div>
                 <UIcon
-                  :name="open ? 'heroicons:minus-small-20-solid' : 'heroicons:plus-small-20-solid'"
+                  :name="openSub ? 'heroicons:minus-small-20-solid' : 'heroicons:plus-small-20-solid'"
                   class="w-7 h-7"
                 />
               </DisclosureButton>

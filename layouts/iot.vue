@@ -50,7 +50,7 @@ function handleOnReConnect() {
   }
 }
 
-const connectUrl = `${connection.value.protocol}://${connection.value.host}`
+const connectUrl = `${connection.value.protocol}://${connection.value.host}/mqtt`
 
 function startMqttClient() {
   try {

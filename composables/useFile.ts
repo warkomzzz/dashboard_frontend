@@ -5,27 +5,36 @@ import { useFileStore } from '~/stores/files'
 
 const { token } = useAuth()
 async function getFiles(type: string): Promise<File[]> {
-  const res = await $fetch<File[]>(
-    `${config.BASE_URL_API}/files/users/${type}`,
-    {
-      headers: {
-        Authorization: token.value!,
+  try {
+    const res = await $fetch<File[]>(
+      `${config.BASE_URL_API}/files/users/${type}`,
+      {
+        headers: {
+          Authorization: token.value!,
+        },
       },
-    },
-  )
+    )
 
-  return res
+    return res
+  }
+  catch (error) {
+    return []
+  }
 }
 
 async function downloadFile(id: string): Promise<any> {
-  const res = await $fetch<File[]>(`${config.BASE_URL_API}/files/users/download/${id}`, {
-    headers: {
-      Authorization: token.value!,
-    },
-    responseType: 'blob',
-  })
-
-  return res
+  try {
+    const res = await $fetch<File[]>(`${config.BASE_URL_API}/files/users/download/${id}`, {
+      headers: {
+        Authorization: token.value!,
+      },
+      responseType: 'blob',
+    })
+    return res
+  }
+  catch (error) {
+    throw new Error('Error Downloading file')
+  }
 }
 
 export function useFile(type?: string) {

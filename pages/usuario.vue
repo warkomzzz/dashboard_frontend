@@ -25,7 +25,7 @@ watch(
   () => {
     stateUser.name = user.value?.name || ''
     stateUser.username = user.value?.username || ''
-    stateUser.cellphone = user.value?.cellphone
+    stateUser.cellphone = user.value?.cellphone.toString() || ''
   },
   {
     immediate: true,
@@ -112,7 +112,6 @@ function validateForm(state: UserForm): FormError[] {
           <UInput
             v-model="stateUser.cellphone"
             placeholder="Ej: 56912345678"
-            type="tel"
           />
         </UFormGroup>
         <UFormGroup name="password" label="Contraseña">

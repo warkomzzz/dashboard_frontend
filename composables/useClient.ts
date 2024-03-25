@@ -4,17 +4,22 @@ import type { Client } from '~~/interfaces/client'
 import { useClientStore } from '~/stores/clients'
 
 async function getClient(): Promise<Client> {
-  const { token } = useAuth()
-  const response = await $fetch<Client>(
-    `${config.BASE_URL_API}/clients/supervisor`,
-    {
-      headers: {
-        Authorization: token.value!,
+  try {
+    const { token } = useAuth()
+    const response = await $fetch<Client>(
+      `${config.BASE_URL_API}/clients/supervisor`,
+      {
+        headers: {
+          Authorization: token.value!,
+        },
       },
-    },
-  )
+    )
 
-  return response
+    return response
+  }
+  catch (error) {
+    return {} as Client
+  }
 }
 
 export function useClient() {
