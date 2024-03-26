@@ -122,6 +122,7 @@ function sendDataTwo() {
         <UIcon
           :name="props.config.icon ?? ''"
           class="w-7 h-7"
+          dynamic
           :color="send && props.config.fontColorOne ? props.config.fontColorOne : '#67748E'"
         />
         <div v-if="user?.hasControl" class="flex flex-col gap-2">

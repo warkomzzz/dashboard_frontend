@@ -57,8 +57,8 @@ function startMqttClient() {
     connecting.value = true
     connection.value = {
       ...connection.value,
-      username: 'user' /* user.value?.client.plants[0].mqttUser ?? '' */,
-      password: 'user' /* user.value?.client.plants[0].mqttPassword ?? '' */,
+      username: user.value?.client.plants[0].mqttUser ?? '',
+      password: user.value?.client.plants[0].mqttPassword ?? '',
     }
     client.value = mqtt.connect(connectUrl, connection.value)
 
