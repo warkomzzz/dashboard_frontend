@@ -92,7 +92,7 @@ const toggle = inject<any>('toggle')
         variant="ghost"
         color="white"
         class="bg-darkCard text-white hover:bg-darkContent none transition-all disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none xl:hidden"
-        :icon="state.open ? 'i-heroicons-bars-3-16-solid:' : 'i-heroicons-bars-3-center-left-16-solid'"
+        :icon="state.open ? 'i-heroicons-bars-3-16-solid' : 'i-heroicons-bars-3-center-left-16-solid'"
         :class="state.open ? 'translate-x-60' : 'translate-x-3 bg-transparent dark:text-whiteContent text-darkContent hover:text-whiteContent'"
         @click="toggle"
       />
