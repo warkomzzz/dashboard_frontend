@@ -32,7 +32,7 @@ async function switchPlant() {
       <UCard class="dark:bg-darkCard">
         <div class="items-center">
           <div class="flex mb-2 gap-2 items-center">
-            <UIcon name="fluent:chat-warning-16-filled" class="text-orange-500 w-8 h-8" />
+            <UIcon name="i-fluent-chat-warning-16-filled" class="text-orange-500 w-8 h-8" />
             <h4 class="text-xl font-bold dark:text-whiteContent text-grayColor">
               Acceder a planta
             </h4>
@@ -58,7 +58,7 @@ async function switchPlant() {
       variant="solid"
       color="white"
       class="flex items-center self-start mt-2 gap-2"
-      icon="heroicons-solid:arrow-left"
+      icon="i-heroicons-solid-arrow-left"
       @click="$router.back()"
     >
       Volver

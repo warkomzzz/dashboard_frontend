@@ -25,7 +25,9 @@ export function useDevice() {
   const store = useDevicesStore()
   const { deviceSelected, screens, screenSelected, screenName }
     = storeToRefs(store)
-  const { data: defaultDevice, refetch } = useQuery(['defaultDevice'], () => selectDevice())
+  const { data: defaultDevice, refetch } = useQuery(['defaultDevice'], () => selectDevice(), {
+    staleTime: 1000 * 60 * 5,
+  })
 
   watch(
     defaultDevice,

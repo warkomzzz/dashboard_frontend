@@ -12,7 +12,7 @@ useHead({
   title: 'IoT',
 })
 
-const { deviceSelected, screenSelected, refetch } = useDevice()
+const { deviceSelected, screenSelected } = useDevice()
 const array = ref<WidgetElement[]>()
 const indicators = ref<WidgetElement[]>()
 watchEffect(() => {
@@ -94,10 +94,6 @@ function fixListWidget(widgets: WidgetElement[]): WidgetElement[] {
     return fixWidget(widget)
   })
 }
-
-onMounted(() => {
-  refetch()
-})
 </script>
 
 <template>

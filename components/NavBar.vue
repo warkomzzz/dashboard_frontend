@@ -89,7 +89,7 @@ onUnmounted(() => windowMediaQuery.removeEventListener('change', (event) => {
 
             <template #footer>
               <div class="flex items-center justify-end gap-2">
-                <UButton color="blue" variant="solid" @click="signOut({ callbackUrl: '/login', external: false })">
+                <UButton color="blue" variant="solid" @click="signOut({ callbackUrl: '/login', external: true })">
                   Cerrar sesión
                 </UButton>
                 <UButton color="white" variant="solid" @click="isLogout = false">

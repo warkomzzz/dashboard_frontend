@@ -62,13 +62,13 @@ export const MENUS: Menu[] = [
     route: '/certificaciones',
     description: 'Certificaciones de los equipos',
   },
-  {
+  /*  {
     title: 'Plantas',
     icon: PlantIcon,
     route: '/plantas',
     description: 'Plantas',
     supervisor: true,
-  },
+  }, */
   {
     title: 'Demos',
     icon: DemoIcon,
