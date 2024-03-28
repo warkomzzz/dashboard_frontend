@@ -94,9 +94,9 @@ export default defineNuxtConfig({
         isDemo: 'boolean',
 
       },
-      /* token: {
-        signInResponseTokenPointer: 'token',
-      }, */
+      token: {
+        maxAgeInSeconds: 60 * 60 * 24 * 30,
+      },
     },
     globalAppMiddleware: true,
     baseURL: `${process.env.NUXT_PUBLIC_BASE_URL_API}/auth`,
