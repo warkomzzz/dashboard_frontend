@@ -59,6 +59,9 @@ dependencies:
   three:
     specifier: ^0.161.0
     version: 0.161.0
+  three.interactive:
+    specifier: ^1.7.0
+    version: 1.7.0(three@0.161.0)
   url:
     specifier: 0.11.1
     version: 0.11.1
@@ -9520,6 +9523,14 @@ packages:
     resolution: {integrity: sha512-RVZSIV5IG10Hk3enotrhvz0T9em6cyHBLkH/YAZuKqd8hRkKhSfCGIcP2KUY0EPxndzANBmNllzWPwak+bheSw==}
     dependencies:
       any-promise: 1.3.0
+    dev: false
+
+  /three.interactive@1.7.0(three@0.161.0):
+    resolution: {integrity: sha512-WuJijcJUT8cxiU3iP7FbqjN9EtU4xuVH/YR+jmEV4dG5ijNE8KeZcQtFRuK2dlJk4AGwCFte1GPUxAR7hYyo3g==}
+    peerDependencies:
+      three: '>= 0.122.0'
+    dependencies:
+      three: 0.161.0
     dev: false
 
   /three@0.161.0:
