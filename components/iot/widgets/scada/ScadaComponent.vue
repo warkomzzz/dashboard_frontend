@@ -16,7 +16,7 @@ const widthContainer = computed(() => width.value > 1280 ? width.value - 300 : w
 const scene = new Scene()
 const { camera } = useCamera(widthContainer, height)
 const { renderer } = useRenderer(canvasRef, widthContainer, height)
-const { addTemperatureLabel, adjustLightingBasedOnTemperature, removeTemperatureLabel, removeLighting } = useObject(scene)
+const { addTemperatureLabel, adjustLightingBasedOnTemperature, removeTemperatureLabel, removeLighting } = useObject(renderer.value, scene, camera)
 let control: OrbitControls
 
 function onProcessedData(data: any) {
@@ -27,7 +27,7 @@ function onProcessedData(data: any) {
   removeLighting(new Vector3(indicator.position?.x, indicator.position?.y, indicator.position?.z))
   removeTemperatureLabel(variable)
   adjustLightingBasedOnTemperature(new Vector3(indicator.position?.x, indicator.position?.y, indicator.position?.z), +data.value.toFixed(2))
-  addTemperatureLabel(new Vector3(indicator.position?.x, indicator.position?.y, indicator.position?.z), +data.value.toFixed(2), variable)
+  addTemperatureLabel(new Vector3(indicator.position?.x, indicator.position?.y, indicator.position?.z), +data.value.toFixed(2), variable, 'SFT')
 }
 
 scene.add(camera)
@@ -72,7 +72,7 @@ async function getUserData(dId: string, variable: string) {
     removeLighting(new Vector3(indicator.position?.x, indicator.position?.y, indicator.position?.z))
     removeTemperatureLabel(variable)
     adjustLightingBasedOnTemperature(new Vector3(indicator.position?.x, indicator.position?.y, indicator.position?.z), +data.value.toFixed(2))
-    addTemperatureLabel(new Vector3(indicator.position?.x, indicator.position?.y, indicator.position?.z), +data.value.toFixed(2), variable)
+    addTemperatureLabel(new Vector3(indicator.position?.x, indicator.position?.y, indicator.position?.z), +data.value.toFixed(2), variable, 'SFT')
   }
   catch (error) {}
 }

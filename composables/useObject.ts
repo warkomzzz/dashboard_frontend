@@ -1,10 +1,10 @@
-import type { Scene,
+import type { Camera, Scene, WebGLRenderer,
 } from 'three'
-import { BoxGeometry, Color, DoubleSide, Mesh, MeshBasicMaterial, MeshLambertMaterial, MeshStandardMaterial, PlaneGeometry, PointLight, Sprite, SpriteMaterial, TextureLoader, Vector3 } from 'three'
+import { BoxGeometry, Color, DoubleSide, Mesh, MeshBasicMaterial, MeshLambertMaterial, MeshStandardMaterial, PlaneGeometry, PointLight, Raycaster, SphereGeometry, Sprite, SpriteMaterial, TextureLoader, Vector2, Vector3 } from 'three'
+import { InteractionManager } from 'three.interactive'
 
-export default function useObject(scene: Scene) {
+export default function useObject(renderer: WebGLRenderer, scene: Scene, camera: Camera) {
   const spriteLabels = ref<{ [key: string]: Sprite }>()
-
   function createWalls() {
     const loader = new TextureLoader()
     // metal
@@ -98,6 +98,9 @@ export default function useObject(scene: Scene) {
 
     roomName.forEach((room) => {
       addRoomName(new Vector3(room.position.x, room.position.y, room.position.z), room.name)
+      // Add event click
+
+
     })
     const WALLS = [
       {
@@ -152,8 +155,7 @@ export default function useObject(scene: Scene) {
 
     WALLS.forEach((wall) => {
       const geometry = new BoxGeometry(wall.size.x, wall.size.y, wall.size.z)
-
-      const material = new MeshStandardMaterial({ color: 0x555555 })
+      const material = new MeshStandardMaterial({ color: 0xffffff, side: DoubleSide, metalness: 0.9, roughness: 0,})
 
       const mesh = new Mesh(geometry, material)
       mesh.position.set(wall.position.x, wall.position.y, wall.position.z)
@@ -162,25 +164,35 @@ export default function useObject(scene: Scene) {
   }
   function createFloor() {
     const floorGeometry = new PlaneGeometry(20, 20)
-    const floorMaterial = new MeshLambertMaterial({ color: 0xFDFDDF, side: DoubleSide })
+    const floorMaterial = new MeshLambertMaterial({ color: 0xffffff, side: DoubleSide })
     const floor = new Mesh(floorGeometry, floorMaterial)
     floor.rotation.x = Math.PI / 2
     floor.position.y += 0.1
     scene.add(floor)
   }
 
-  function addTemperatureLabel(position: Vector3, temperature: number, variable: string) {
+  function addTemperatureLabel(position: Vector3, temperature: number, variable: string, tag: string) {
     const canvas = document.createElement('canvas')
     const context = canvas.getContext('2d')
     if (!context)
       return
-    const fontSize = 85
-    canvas.width = 400
+    const fontSize = 80
+    canvas.width = 500
     canvas.height = 200
-    context.fillStyle = '#036888' // Color del texto
+    context.fillStyle = '#ffffff' // Color del texto
+    context.strokeStyle = '#ffffff' // Color del borde
 
-    context.font = `${fontSize}px Arial`
-    context.fillText(`${temperature} °C`, 50, 75)
+    context.lineWidth = 20
+    context.strokeRect(0, 0, canvas.width, canvas.height)
+    // Center text
+
+    // Bold
+    context.font = `bold ${fontSize}px Arial`
+    context.fillText(`${temperature} °C `, 80, 90)
+
+    // Add title to the label
+    context.font = `bold 50px Arial`
+    context.fillText(tag, 80, 160)
 
     const texture = new TextureLoader().load(canvas.toDataURL())
     const material = new SpriteMaterial({ map: texture, transparent: true })
@@ -188,7 +200,6 @@ export default function useObject(scene: Scene) {
     spriteLabels[variable] = sprite
     sprite.scale.set(2, 1, 1)
     sprite.position.copy(position).add(new Vector3(0, 2, 0))
-
     scene.add(sprite)
   }
 
@@ -202,9 +213,12 @@ export default function useObject(scene: Scene) {
     else
       color = new Color(0x00FF00)
 
-    const light = new PointLight(color, intensity, 80)
+    const light = new PointLight(color, intensity, 1.2)
+    const indicator = new Mesh(new SphereGeometry(0.5), new MeshBasicMaterial({ color: color }))
     light.position.set(position.x, position.y, position.z)
+    indicator.position.set(position.x, position.y, position.z)
     scene.add(light)
+    scene.add(indicator)
   }
 
   function removeTemperatureLabel(variable: string) {
