@@ -16,7 +16,7 @@ const widthContainer = computed(() => width.value > 1280 ? width.value - 300 : w
 const scene = new Scene()
 const { camera } = useCamera(widthContainer, height)
 const { renderer } = useRenderer(canvasRef, widthContainer, height)
-const { addTemperatureLabel, adjustLightingBasedOnTemperature, removeTemperatureLabel, removeLighting } = useObject(renderer.value, scene, camera)
+const { addTemperatureLabel, removeTemperatureLabel, addTag } = useObject(renderer.value, scene, camera)
 let control: OrbitControls
 
 function onProcessedData(data: any) {
@@ -24,10 +24,11 @@ function onProcessedData(data: any) {
   const indicator = props.config.find(indicator => indicator.variable === variable)
   if (!indicator)
     return
-  removeLighting(new Vector3(indicator.position?.x, indicator.position?.y, indicator.position?.z))
+  // removeLighting(new Vector3(indicator.position?.x, indicator.position?.y, indicator.position?.z))
   removeTemperatureLabel(variable)
-  adjustLightingBasedOnTemperature(new Vector3(indicator.position?.x, indicator.position?.y, indicator.position?.z), +data.value.toFixed(2))
-  addTemperatureLabel(new Vector3(indicator.position?.x, indicator.position?.y, indicator.position?.z), +data.value.toFixed(2), variable, 'SFT')
+  addTag(new Vector3(indicator.position?.x, indicator.position?.y, indicator.position?.z),'ST-CA2-T5');
+  // adjustLightingBasedOnTemperature(new Vector3(indicator.position?.x, indicator.position?.y, indicator.position?.z), +data.value.toFixed(2))
+  addTemperatureLabel(new Vector3(indicator.position?.x, indicator.position?.y, indicator.position?.z), +data.value.toFixed(2), variable)
 }
 
 scene.add(camera)
@@ -69,10 +70,11 @@ async function getUserData(dId: string, variable: string) {
     const indicator = props.config.find(indicator => indicator.variable === variable)
     if (!indicator)
       return
-    removeLighting(new Vector3(indicator.position?.x, indicator.position?.y, indicator.position?.z))
+    // removeLighting(new Vector3(indicator.position?.x, indicator.position?.y, indicator.position?.z))
     removeTemperatureLabel(variable)
-    adjustLightingBasedOnTemperature(new Vector3(indicator.position?.x, indicator.position?.y, indicator.position?.z), +data.value.toFixed(2))
-    addTemperatureLabel(new Vector3(indicator.position?.x, indicator.position?.y, indicator.position?.z), +data.value.toFixed(2), variable, 'SFT')
+    // adjustLightingBasedOnTemperature(new Vector3(indicator.position?.x, indicator.position?.y, indicator.position?.z), +data.value.toFixed(2))
+    addTag(new Vector3(indicator.position?.x, indicator.position?.y, indicator.position?.z),'ST-CA2-T5');
+    addTemperatureLabel(new Vector3(indicator.position?.x, indicator.position?.y, indicator.position?.z), +data.value.toFixed(2), variable)
   }
   catch (error) {}
 }
