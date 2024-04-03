@@ -11,11 +11,11 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
     const texture = loader.load('https://res.cloudinary.com/dwnzoup02/image/upload/v1706813405/Aqua-Chile_m6ityi.png')
     const spriteList = [
       {
-        position: { x: 10.1, y: 2, z: 0 },
+        position: { x: 15.1, y: 2, z: 0 },
         rotation: { x: 0, y: Math.PI / 2, z: 0 },
       },
       {
-        position: { x: -10.1, y: 2, z: 0 },
+        position: { x: -15.1, y: 2, z: 0 },
         rotation: { x: 0, y: -Math.PI / 2, z: 0 },
       },
     ]
