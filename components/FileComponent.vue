@@ -171,7 +171,7 @@ async function downloadFile(id: string, filename: string) {
                   <span>{{ item }}</span>
                 </div>
                 <UIcon
-                  :name="openSub ? 'iheroicons-minus-small-20-solid' : 'i-heroicons-plus-small-20-solid'"
+                  :name="openSub ? 'i-heroicons-minus-small-20-solid' : 'i-heroicons-plus-small-20-solid'"
                   class="w-7 h-7"
                 />
               </DisclosureButton>
@@ -218,9 +218,9 @@ async function downloadFile(id: string, filename: string) {
             </Disclosure>
           </DisclosurePanel>
         </Disclosure>
-        <UModal v-model="isOpen" class="w-full h-full">
+        <UModal v-model="isOpen" >
           <div class="p-4">
-            <iframe :src="urlPDF" frameborder="0" width="100%" height="500px" />
+            <iframe :src="urlPDF" frameborder="0" width="100%" height="800px" />
           </div>
         </UModal>
       </div>

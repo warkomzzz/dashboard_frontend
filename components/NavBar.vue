@@ -118,7 +118,7 @@ onUnmounted(() => windowMediaQuery.removeEventListener('change', (event) => {
           </UTooltip>
           <NotificationList v-if="width > 1024" />
           <UButton
-            color="white"
+            color="gray"
             :icon="menu ? 'i-heroicons-solid-x' : 'i-heroicons-solid-menu'"
             class="z-50 block lg:hidden"
             :class="menu ? 'bg-gray-200 dark:bg-gray-800' : ''"
@@ -132,10 +132,10 @@ onUnmounted(() => windowMediaQuery.removeEventListener('change', (event) => {
           >
             <NotificationList />
             <SearchComponent />
-            <UButton color="white" :leading-icon="isDark ? 'i-heroicons-solid-sun' : 'i-heroicons-solid-moon'" @click="isDark = !isDark">
+            <UButton color="gray" :leading-icon="isDark ? 'i-heroicons-solid-sun' : 'i-heroicons-solid-moon'" @click="isDark = !isDark">
               {{ `Modo ${isDark ? 'claro' : 'oscuro'}` }}
             </UButton>
-            <UButton color="white" leading-icon="i-heroicons-solid-logout" @click="isLogout = true">
+            <UButton color="gray" leading-icon="i-heroicons-solid-logout" @click="isLogout = true">
               Cerrar sesión
             </UButton>
           </div>

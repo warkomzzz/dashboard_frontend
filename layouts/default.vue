@@ -38,7 +38,7 @@ watch(() => permission.value, (value) => {
       <UCard class="dark:bg-darkCard">
         <div class="items-center">
           <div class="flex mb-2 gap-2 items-center">
-            <UIcon name="fluent:chat-warning-16-filled" class="text-orange-500 w-8 h-8" />
+            <UIcon name="i-fluent-chat-warning-16-filled" class="text-orange-500 w-8 h-8" />
             <h4 class="text-xl font-bold dark:text-whiteContent text-grayColor">
               No tienes permisos para acceder a esta página
             </h4>

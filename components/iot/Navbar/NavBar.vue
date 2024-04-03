@@ -141,11 +141,11 @@ const toggle = inject<any>('toggle')
           class="w-[150px]"
           @update:model-value="useHoursStore().setHour(hourValue)"
         />
-        <UButton color="white" :leading-icon="isDark ? 'i-heroicons-solid-sun' : 'i-heroicons-solid-moon'" class="block lg:hidden" @click="isDark = !isDark">
+        <UButton color="gray" :leading-icon="isDark ? 'i-heroicons-solid-sun' : 'i-heroicons-solid-moon'" class="block lg:hidden flex" @click="isDark = !isDark">
           {{ `Modo ${isDark ? 'claro' : 'oscuro'}` }}
         </UButton>
         <NotificationList v-if="width < 1024" />
-        <UButton class="static lg:hidden" icon="i-heroicons-solid-logout" color="white" @click="isLogout = true">
+        <UButton class="static lg:hidden" icon="i-heroicons-solid-logout" color="gray" @click="isLogout = true">
           Cerrar Sesión
         </UButton>
 
@@ -162,7 +162,7 @@ const toggle = inject<any>('toggle')
         <UButton
           class="lg:flex items-center justify-center hidden mr-4"
           variant="solid"
-          color="white"
+          color="gray"
           icon="i-heroicons-solid-logout"
           @click="isLogout = true"
         />
