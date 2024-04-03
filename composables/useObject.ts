@@ -21,19 +21,19 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
     ]
     const spriteFanList = [
       {
-        position: { x: -6.1, y: 2, z: 0 },
+        position: { x: -9.1, y: 2, z: 0 },
       },
       {
-        position: { x: -2.1, y: 2, z: 0 },
+        position: { x: -3.1, y: 2, z: 0 },
       },
       {
-        position: { x: 1.9, y: 2, z: 0 },
+        position: { x: 2.9, y: 2, z: 0 },
       },
       {
-        position: { x: 5.9, y: 2, z: 0 },
+        position: { x: 8.9, y: 2, z: 0 },
       },
       {
-        position: { x: 9.9, y: 2, z: 0 },
+        position: { x: 14.9, y: 2, z: 0 },
       }
     ]
 
@@ -66,44 +66,44 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
     const spriteDoorList = [
       {
         position: {
-          x: -8,
+          x: -12,
           y: 2,
-          z: 4
+          z: 6
         }
       },
       {
         position: {
-          x: -4,
+          x: -6,
           y: 2,
-          z: 4
+          z: 6
         },
       },
       {
         position: {
           x: 0,
           y: 2,
-          z: 4
+          z: 6
         },
       },
       {
         position: {
-          x: 4,
+          x: 6,
           y: 2,
-          z: 4
+          z: 6
         },
       },
       {
         position: {
-          x: 8,
+          x: 12,
           y: 2,
-          z: 4
+          z: 6
         },
       },
       {
         position: {
-          x: -8,
+          x: -12,
           y: 2,
-          z: 3.8
+          z: 5.8
         },
         rotation: {
           x: 0,
@@ -114,9 +114,9 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
       },
       {
         position: {
-          x: -4,
+          x: -6,
           y: 2,
-          z: 3.8
+          z: 5.8
         },
         rotation: {
           x: 0,
@@ -128,7 +128,7 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
         position: {
           x: 0,
           y: 2,
-          z: 3.8
+          z: 5.8
         },
         rotation: {
           x: 0,
@@ -138,9 +138,9 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
       },
       {
         position: {
-          x: 4,
+          x: 6,
           y: 2,
-          z: 3.8
+          z: 5.8
         },
         rotation: {
           x: 0,
@@ -150,9 +150,9 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
       },
       {
         position: {
-          x: 8,
+          x: 12,
           y: 2,
-          z: 3.8
+          z: 5.8
         },
         rotation: {
           x: 0,
@@ -162,44 +162,44 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
       },
       {
         position: {
-          x: -8,
+          x: -12,
           y: 2,
-          z: -4
+          z: -6
         },
       },
       {
         position: {
-          x: -4,
+          x: -6,
           y: 2,
-          z: -4
+          z: -6
         },
       },
       {
         position: {
           x: 0,
           y: 2,
-          z: -4
+          z: -6
         },
       },
       {
         position: {
-          x: 4,
+          x: 6,
           y: 2,
-          z: -4
+          z: -6
         },
       },
       {
         position: {
-          x: 8,
+          x: 12,
           y: 2,
-          z: -4
+          z: -6
         },
       },
       {
         position: {
-          x: -8,
+          x: -12,
           y: 2,
-          z: -4.2
+          z: -6.2
         },
         rotation: {
           x: 0,
@@ -209,9 +209,9 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
       },
       {
         position: {
-          x: -4,
+          x: -6,
           y: 2,
-          z: -4.2
+          z: -6.2
         },
         rotation: {
           x: 0,
@@ -223,7 +223,7 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
         position: {
           x: 0,
           y: 2,
-          z: -4.2
+          z: -6.2
         },
         rotation: {
           x: 0,
@@ -233,9 +233,9 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
       },
       {
         position: {
-          x: 4,
+          x: 6,
           y: 2,
-          z: -4.2
+          z: -6.2
         },
         rotation: {
           x: 0,
@@ -245,9 +245,9 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
       },
       {
         position: {
-          x: 8,
+          x: 12,
           y: 2,
-          z: -4.2
+          z: -6.2
         },
         rotation: {
           x: 0,
@@ -297,90 +297,87 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
 
     const roomName = [
       {
-        position: { x: 0, y: -2, z: 7 },
-        name: 'Pretunel',
+        position: { x: 0, y: -2, z: 8 },
+        name: 'Pretúnel',
       },
       {
-        position: { x: -8, y: -2, z: 0 },
-        name: 'Tunel 1',
+        position: { x: -12, y: -2, z: 0 },
+        name: 'Túnel 1',
       },
       {
-        position: { x: -4, y: -2, z: 0 },
-        name: 'Tunel 2',
+        position: { x: -6, y: -2, z: 0 },
+        name: 'Túnel 2',
       },
       {
         position: { x: 0, y: -2, z: 0 },
-        name: 'Tunel 3',
+        name: 'Túnel 3',
       },
       {
-        position: { x: 4, y: -2, z: 0 },
-        name: 'Tunel 4',
+        position: { x: 6, y: -2, z: 0 },
+        name: 'Túnel 4',
       },
       {
-        position: { x: 8, y: -2, z: 0 },
-        name: 'Tunel 5',
+        position: { x: 12, y: -2, z: 0 },
+        name: 'Túnel 5',
       },
       {
-        position: { x: 0, y: -2, z: -7 },
-        name: 'Posttunel',
+        position: { x: 0, y: -2, z: -8 },
+        name: 'Posttúnel',
       },
 
     ]
 
     roomName.forEach((room) => {
       addRoomName(new Vector3(room.position.x, room.position.y, room.position.z), room.name)
-      // Add event click
-
-
     })
     const WALLS = [
       {
-        position: { x: 0, y: 2, z: 4 },
-        size: { x: 20, y: 4, z: 0.1 },
+        position: { x: 0, y: 2, z: 6 },
+        size: { x: 30, y: 4, z: 0.1 },
       },
       {
-        position: { x: 6, y: 2, z: 0 },
-        size: { x: 0.1, y: 4, z: 8 },
+        position: { x: 9, y: 2, z: 0 },
+        size: { x: 0.1, y: 4, z: 12 },
       },
       {
-        position: { x: 2, y: 2, z: 0 },
-        size: { x: 0.1, y: 4, z: 8 },
+        position: { x: 3, y: 2, z: 0 },
+        size: { x: 0.1, y: 4, z: 12 },
       },
       {
-        position: { x: -2, y: 2, z: 0 },
-        size: { x: 0.1, y: 4, z: 8 },
+        position: { x: -3, y: 2, z: 0 },
+        size: { x: 0.1, y: 4, z: 12 },
       },
       {
-        position: { x: -6, y: 2, z: 0 },
-        size: { x: 0.1, y: 4, z: 8 },
+        position: { x: -9, y: 2, z: 0 },
+        size: { x: 0.1, y: 4, z: 12 },
       },
       {
-        position: { x: 0, y: 2, z: -4 },
-        size: { x: 20, y: 4, z: 0.1 },
+        position: { x: 0, y: 2, z: -6 },
+        size: { x: 30, y: 4, z: 0.1 },
       },
       {
-        position: { x: -10, y: 2, z: 0 },
+        position: { x: -15, y: 2, z: 0 },
         size: { x: 0.1, y: 4, z: 20 },
       },
       {
-        position: { x: 10, y: 2, z: 0 },
+        position: { x: 15, y: 2, z: 0 },
         size: { x: 0.1, y: 4, z: 20 },
       },
       {
-        position: { x: -6, y: 2, z: 10 },
-        size: { x: 8, y: 4, z: 0.1 },
+        position: { x: -8.5, y: 2, z: 10 },
+        size: { x: 13, y: 4, z: 0.1 },
       },
       {
-        position: { x: 6, y: 2, z: 10 },
-        size: { x: 8, y: 4, z: 0.1 },
+        position: { x: 8.5, y: 2, z: 10 },
+        size: { x: 13, y: 4, z: 0.1 },
       },
       {
-        position: { x: -6, y: 2, z: -10 },
-        size: { x: 8, y: 4, z: 0.1 },
+        position: { x: -8.5, y: 2, z: -10 },
+        size: { x: 13, y: 4, z: 0.1 },
       },
       {
-        position: { x: 6, y: 2, z: -10 },
-        size: { x: 8, y: 4, z: 0.1 },
+        position: { x: 8.5, y: 2, z: -10 },
+        size: { x: 13, y: 4, z: 0.1 },
       },
     ]
 
@@ -416,7 +413,7 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
     })
   }
   function createFloor() {
-    const floorGeometry = new PlaneGeometry(20, 20)
+    const floorGeometry = new PlaneGeometry(30, 20)
     const floorMaterial = new MeshLambertMaterial({ color: 0xffffff, side: DoubleSide })
     const floor = new Mesh(floorGeometry, floorMaterial)
     floor.rotation.x = Math.PI / 2
@@ -424,31 +421,7 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
     scene.add(floor)
   }
 
-  function addTag(position: Vector3, tag: string) {
-    const canvas = document.createElement('canvas')
-    const context = canvas.getContext('2d')
-    if (!context)
-      return
-    const fontSize = 40
-    context.lineWidth = 5
-    context.fillStyle = '#000000' // Color del texto
-    context.strokeRect(0, 0, canvas.width, canvas.height)
-    // Right align text
-    context.textAlign = 'center'
-    context.textBaseline = 'middle'
-    context.font = `bold ${fontSize}px sans-serif`
-    context.fillText(tag, 140, 70)
-
-    const texture = new TextureLoader().load(canvas.toDataURL())
-    const material = new SpriteMaterial({ map: texture, transparent: true })
-    const sprite = new Sprite(material)
-    sprite.scale.set(2, 1, 1)
-    sprite.position.copy(position).add(new Vector3(0, 2, 0))
-    sprite.position.y += 1.5
-    scene.add(sprite)
-  }
-
-  function addTemperatureLabel(position: Vector3, temperature: number, variable: string) {
+  function addTemperatureLabel(position: Vector3, temperature: number, variable: string, tag: string) {
     let color: string
     if (temperature > -24)
       color = '#FF0000'
@@ -461,19 +434,29 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
     const context = canvas.getContext('2d')
     if (!context)
       return
-    const fontSize = 60
-    context.fillStyle = color // Color del texto
+    const fontSize = 55
     context.strokeStyle = color // Color del borde
     context.textAlign = 'center'
     context.textBaseline = 'middle'
 
-    context.lineWidth = 20
-    context.strokeRect(0, 0, canvas.width, canvas.height)
-    // Center text
+    // Ensanchar
 
+    context.lineWidth = 10
+    context.strokeRect(0, 0, canvas.width, canvas.height)
+
+    // padding
+
+    context.strokeRect(0, 0, canvas.width, canvas.height/2)
+    // Center text
+    context.font = `50px sans-serif`
+    context.fillStyle = '#000000'
+    context.fillText(tag, 150, 40)
+
+
+    context.fillStyle = color // Color del texto
     // Bold
-    context.font = `bold ${fontSize}px Arial`
-    context.fillText(`${temperature} °C `, 160, 70)
+    context.font = `bold ${fontSize}px sans-serif`
+    context.fillText(`${temperature} °C `, 160, 115)
 
     const texture = new TextureLoader().load(canvas.toDataURL())
     const material = new SpriteMaterial({ map: texture, transparent: true })
@@ -496,7 +479,6 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
   createFloor()
 
   return {
-    addTag,
     removeTemperatureLabel,
     addTemperatureLabel,
   }
