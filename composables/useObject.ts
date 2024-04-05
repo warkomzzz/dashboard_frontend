@@ -21,10 +21,10 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
     ]
     const spriteFanList = [
       {
-        position: { x: -9.1, y: 2, z: 0 },
+        position: { x: -9.2, y: 2, z: 0 },
       },
       {
-        position: { x: -3.1, y: 2, z: 0 },
+        position: { x: -3.2, y: 2, z: 0 },
       },
       {
         position: { x: 2.9, y: 2, z: 0 },
@@ -37,11 +37,11 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
       }
     ]
 
-    const textureFan = loader.load('https://res.cloudinary.com/dwnzoup02/image/upload/v1712086216/assets_project/svg_scada/fan_ehduv9.svg')
+    const textureFan = loader.load('https://res.cloudinary.com/dwnzoup02/image/upload/v1712261703/assets_project/svg_scada/fan_topview_ygtpox.svg')
 
     spriteFanList.forEach((sprite) => {
       const spriteFanMaterial = new MeshLambertMaterial({ map: textureFan, transparent: true })
-      const spriteFanGeometry = new PlaneGeometry(1, 1)
+      const spriteFanGeometry = new BoxGeometry(1, 1, 0.1)
       const spriteFanMesh = new Mesh(spriteFanGeometry, spriteFanMaterial)
       spriteFanMesh.scale.set(3, 3, 2)
       spriteFanMesh.position.set(sprite.position.x, sprite.position.y, sprite.position.z)
@@ -279,7 +279,6 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
       canvas.width = 600
       canvas.height = 300
       context.fillStyle = '#000000' // Color del texto
-      // Bold
       context.font = `bold ${fontSize}px Arial`
       context.fillText(name, 50, 75)
 
@@ -299,6 +298,7 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
       {
         position: { x: 0, y: -2, z: 8 },
         name: 'Pretúnel',
+        size: 'big'
       },
       {
         position: { x: -12, y: -2, z: 0 },
@@ -323,6 +323,7 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
       {
         position: { x: 0, y: -2, z: -8 },
         name: 'Posttúnel',
+        size: 'big'
       },
 
     ]
@@ -387,7 +388,7 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
       const material = new ShaderMaterial({
         uniforms: {
           color1: { value: new Color('gray') },
-          color2: { value: new Color('white') },
+          color2: { value: new Color('#f5f5f5') },
         },
         vertexShader: `
           varying vec2 vUv;
@@ -451,7 +452,6 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
     context.font = `50px sans-serif`
     context.fillStyle = '#000000'
     context.fillText(tag, 150, 40)
-
 
     context.fillStyle = color // Color del texto
     // Bold

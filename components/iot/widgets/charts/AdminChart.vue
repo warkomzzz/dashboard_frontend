@@ -134,7 +134,7 @@ function getNow() {
           Hace {{ getTimeAgo((nowTime - time) / 1000) }}
         </span>
       </div>
-      <LineChart :config="props.config" :datas="datas" />
+      <LineChart :config="props.config" :datas="datas" :class="props.config.variableFullName.includes('CAUDAL') ? '' : 'h-[325px]'" />
       <div
         class="justify-between items-center w-full text-grayColor dark:text-slate-300 px-4 py-2"
         :class="
@@ -143,7 +143,7 @@ function getNow() {
       >
         <span>Totalizador</span>
         <span class="text-grayColor dark:text-slate-300">{{ Totalizator?.toFixed(2) ?? '---' }} m<sup>3</sup></span>
-      </div>
+    </div>
     </template>
   </CardContainer>
 </template>
