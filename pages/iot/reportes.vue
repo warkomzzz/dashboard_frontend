@@ -181,7 +181,7 @@ watchEffect(async () => {
           </h2>
         </template>
         <TableComponent
-          :data="data ? data.tableAverage : []"
+          :rows="data ? data.tableAverage : []"
           class="mt-4"
           :columns="COLUMNS ?? []"
           :pagination="true"
