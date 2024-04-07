@@ -20,7 +20,7 @@ export enum TaskStatus {
 }
 
 export interface TaskForm {
-  _id?: string
+  id?: string
   name: string
   workOrderId: string
   assetId: string

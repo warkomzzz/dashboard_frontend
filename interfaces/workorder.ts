@@ -25,10 +25,11 @@ export interface WorkOrder {
   __v: number
 }
 
-export interface WorkerCreate {
+export interface WorkOrderForm {
   orderNumber: string
   description: string
   assignedTo: string
   assignedBy: string
   status: string
+  priority?: string
 }

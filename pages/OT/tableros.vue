@@ -38,7 +38,7 @@ watch(
 )
 
 async function onEnd(id: string) {
-  const task = tasks.value?.find(task => task._id === id)
+  const task = tasks.value?.find(task => task.id === id)
   const status = columns.value?.find(column => column.tasks.includes(task))
     ?.title
   await updateTaskStatusMutate({ id, status })
@@ -59,13 +59,13 @@ async function onEnd(id: string) {
           </p>
           <draggable
             :list="column.tasks"
-            item-key="_id"
+            item-key="id"
             :animation="200"
             ghost-class="ghost-card"
             group="tasks"
             as="div"
             class="p-4 mb-6 space-y-6 bg-gray-200 dark:bg-darkCard rounded-xl min-w-20"
-            @end="(event) => onEnd(event.item._underlying_vm_._id)"
+            @end="(event) => onEnd(event.item._underlying_vm_.id)"
           >
             <template #item="{ element: task }">
               <TaskCard :task="task" class="cursor-move" />

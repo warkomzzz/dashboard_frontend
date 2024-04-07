@@ -8,6 +8,7 @@ import {
   ManualIcon,
   PlansIcon,
   PlantIcon,
+  OrdenTrabajoIcon,
   RespaldoIcon,
 } from '~~/components/assets/icons'
 
@@ -69,6 +70,14 @@ export const MENUS: Menu[] = [
     description: 'Plantas',
     supervisor: true,
   }, */
+  {
+    title: 'Orden de Trabajo',
+    icon: OrdenTrabajoIcon,
+    route: '/OT',
+    description: 'Orden de Trabajo',
+    supervisor: true,
+    erp: true,
+  },
   {
     title: 'Demos',
     icon: DemoIcon,

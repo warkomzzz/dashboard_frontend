@@ -1,7 +1,8 @@
 <script lang="ts" setup>
 import { useRouter } from 'vue-router'
 import { useWorkOrders } from '@/composables/useWorkOrders'
-import { BaseButton, CardContainer, TableComponent } from '@/components/shared'
+import { TableComponent } from '@/components/shared'
+import type { WorkOrder } from '../../interfaces/workorder';
 
 definePageMeta({
   middleware: ['auth', 'erp'],
@@ -9,7 +10,7 @@ definePageMeta({
 })
 
 interface OrderWork {
-  _id: string
+  id: string
   orderNumber: string
   assignedTo: string
   assignedBy: string
@@ -18,25 +19,38 @@ interface OrderWork {
   updatedAt: string
 }
 
+const toast = useToast()
 const router = useRouter()
 const { workOrders, isLoading } = useWorkOrders()
-
-const headers = [
-  'Numero de Orden',
-  'Asignado a',
-  'Asignado por',
-  'Estado',
-  'Fecha de Creacion',
-  'Fecha de Actualizacion',
-]
-
-const keys = [
-  'orderNumber',
-  'assignedTo',
-  'assignedBy',
-  'status',
-  'createdAt',
-  'updatedAt',
+const COLUMNS = [
+  {
+    label: 'Numero de Orden',
+    key: 'orderNumber',
+  },
+  {
+    label: 'Asignado a',
+    key: 'assignedTo',
+  },
+  {
+    label: 'Asignado por',
+    key: 'assignedBy',
+  },
+  {
+    label: 'Estado',
+    key: 'status',
+  },
+  {
+    label: 'Fecha de Creacion',
+    key: 'createdAt',
+  },
+  {
+    label: 'Fecha de Actualizacion',
+    key: 'updatedAt',
+  },
+  {
+    label: 'Acciones',
+    key: 'actions',
+  }
 ]
 
 const workOrderArray = ref<OrderWork[]>()
@@ -62,6 +76,68 @@ watch(
   },
   { immediate: true },
 )
+
+function items(row: WorkOrder) {
+  return [
+    [{
+      label: 'Edit',
+      icon: 'i-heroicons-pencil-square-20-solid',
+      click: () => {
+        toast.add({
+          id: 'edit',
+          title: 'Editar cliente',
+          description: '¿Estás seguro de editar el cliente?',
+          color: 'orange',
+          timeout: 0,
+          icon: 'i-heroicons-solid-exclamation-circle',
+          actions: [
+            {
+              label: 'Editar',
+              click: async () => {
+                router.push(`/OT/${row.id}`)
+              },
+            },
+            {
+              label: 'Cancelar',
+              click: () => {
+                toast.remove('edit')
+              },
+            },
+          ],
+        })
+      },
+    }],
+    [{
+      label: 'Delete',
+      icon: 'i-heroicons-trash-20-solid',
+      click: () => {
+        toast.add({
+          id: 'delete',
+          title: 'Eliminar cliente',
+          description: '¿Estás seguro de eliminar al cliente?',
+          color: 'orange',
+          timeout: 0,
+          icon: 'i-heroicons-solid-exclamation-circle',
+          actions: [
+            {
+              label: 'Editar',
+              click: async () => {
+                await deleteWorkOrder(row.id)
+              },
+            },
+            {
+              label: 'Cancelar',
+              click: () => {
+                toast.remove('delete')
+              },
+            },
+          ],
+        })
+      },
+    }],
+  ]
+}
+
 </script>
 
 <template>
@@ -71,39 +147,24 @@ watch(
     </div>
     <div v-else>
       <div class="flex gap-2 justify-end">
-        <BaseButton
-          class="mr-4 my-4 py-1 px-3 flex items-center"
-          @click="$router.push('/OT/registrar')"
-        >
-          <template #name>
-            <IconPlus class="w-6 h-6" />
-            <span class="ml-2">Nueva Orden</span>
-          </template>
-        </BaseButton>
+        <UButton
+          class="m-2"
+          leading-icon="i-heroicons-document-plus-solid"
+          @click="router.push('/OT/registrar')"
+          color="gray"
+          variant="solid"
+        >Nueva Orden</UButton>
       </div>
-      <CardContainer class="m-2" title="Lista de Ordenes">
-        <template #main>
-          <TableComponent
-            :columns="headers"
-            :data="workOrderArray ?? []"
-            :keys="keys"
-            :pagination="true"
-          >
-            <template #th>
-              <th>Acción</th>
-            </template>
-            <template #td="{ data }">
-              <td>
-                <BaseButton @click="router.push(`/OT/${data._id}`)">
-                  <template #name>
-                    Editar
-                  </template>
-                </BaseButton>
-              </td>
-            </template>
-          </TableComponent>
+      <UCard class="m-2">
+        <template #header>
+          Lista de Ordenes
         </template>
-      </CardContainer>
+        <TableComponent
+          :rows="workOrderArray ?? []"
+          :columns="COLUMNS"
+          :actions="items"
+        />
+      </UCard>
     </div>
   </div>
 </template>

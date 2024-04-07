@@ -1,11 +1,9 @@
 <script setup lang="ts">
 import { TaskPriority, TaskStatus, TaskType } from '@/interfaces/task'
 import type { TaskForm } from '@/interfaces/task'
+import type { FormError } from '@nuxt/ui/dist/runtime/types';
 import {
   BaseButton,
-  CardContainer,
-  InputComponent,
-  SelectComponent,
 } from '~~/components/shared'
 
 interface Props {
@@ -17,10 +15,12 @@ interface Emits {
   (e: 'task', task: any): void
 }
 
+const toast = useToast()
 const props = defineProps<Props>()
 const emit = defineEmits<Emits>()
 
-const form = ref<TaskForm>(props.task)
+const form = ref('')
+const taskState = reactive<TaskForm>(props.task)
 
 const { workOrders } = useWorkOrders()
 const { assets } = useAssets()
@@ -48,66 +48,55 @@ const TYPES = [
   { label: 'Instalación', value: TaskType.Installation },
 ]
 
+function validate(state: TaskForm): FormError[] {
+  const errors: FormError[] = []
+  if (!state.name) errors.push({ path: 'name', message: 'Debe ingresar un nombre' })
+  if (!state.description) errors.push({ path: 'description', message: 'Debe ingresar una descripción' })
+  if (!state.workOrderId) errors.push({ path: 'workOrderId', message: 'Debe seleccionar una orden de trabajo' })
+  if (!state.userId) errors.push({ path: 'userId', message: 'Debe seleccionar un técnico' })
+  if (!state.assetId) errors.push({ path: 'assetId', message: 'Debe seleccionar un activo' })
+  if (!state.status) errors.push({ path: 'status', message: 'Debe seleccionar un estado' })
+  if (!state.priority) errors.push({ path: 'priority', message: 'Debe seleccionar una prioridad' })
+  if (!state.type) errors.push({ path: 'type', message: 'Debe seleccionar un tipo' })
+  if (!state.observation) errors.push({ path: 'observation', message: 'Debe ingresar una observación' })
+  return errors
+
+}
+
 async function createTask() {
   try {
-    if (!form.value.name)
-      throw new Error('Debe ingresar un nombre')
-    if (!form.value.description)
-      throw new Error('Debe ingresar una descripción')
-    if (!form.value.workOrderId)
-      throw new Error('Debe seleccionar una orden de trabajo')
-    if (!form.value.userId)
-      throw new Error('Debe seleccionar un técnico')
-    if (!form.value.assetId)
-      throw new Error('Debe seleccionar un activo')
-    if (!form.value.status)
-      throw new Error('Debe seleccionar un estado')
-    if (!form.value.priority)
-      throw new Error('Debe seleccionar una prioridad')
-    if (!form.value.type)
-      throw new Error('Debe seleccionar un tipo')
-    if (!form.value.observation)
-      throw new Error('Debe ingresar una observación')
 
-    await addTasksMutate(form.value)
-    form.value = {
-      name: '',
-      workOrderId: '',
-      assetId: '',
-      description: '',
-      userId: '',
-      status: TaskStatus.Open,
-      priority: TaskPriority.Low,
-      type: TaskType.Inspection,
-      observation: '',
-    }
+    await addTasksMutate(taskState)
+    toast.add({
+      title: 'Tarea agregada',
+      description: 'La tarea ha sido agregada correctamente',
+      icon: 'i-heroicons-information-circle',
+      color: 'green',
+    })
+    taskState.name = ''
+    taskState.description = ''
+    taskState.workOrderId = ''
+    taskState.userId = ''
+    taskState.assetId = ''
+    taskState.status = ''
+    taskState.priority = ''
+    taskState.type = ''
+    taskState.observation = ''
   }
   catch (error: any) {
+    toast.add({
+      title: 'Error',
+      description: error.message,
+      icon: 'i-heroicons-information-circle',
+      color: 'red',
+    })
     console.log(error)
   }
 }
 
 async function updateTask() {
   try {
-    if (!form.value.name)
-      throw new Error('Debe ingresar un nombre')
-    if (!form.value.description)
-      throw new Error('Debe ingresar una descripción')
-    if (!form.value.workOrderId)
-      throw new Error('Debe seleccionar una orden de trabajo')
-    if (!form.value.userId)
-      throw new Error('Debe seleccionar un técnico')
-    if (!form.value.assetId)
-      throw new Error('Debe seleccionar un activo')
-    if (!form.value.status)
-      throw new Error('Debe seleccionar un estado')
-    if (!form.value.priority)
-      throw new Error('Debe seleccionar una prioridad')
-    if (!form.value.type)
-      throw new Error('Debe seleccionar un tipo')
-    if (!form.value.observation)
-      throw new Error('Debe ingresar una observación')
-    await updateTaskMutate({ _id: props.task._id, ...form.value })
+    await updateTaskMutate({ id: props.task.id as string, data: taskState })
     emit('task', false)
   }
   catch (error: any) {
@@ -118,100 +107,98 @@ async function updateTask() {
 
 <template>
   <div>
-    <CardContainer :title="props.edit ? 'Editar tarea' : 'Agregar tarea'">
-      <template #main>
-        <div class="grid grid-cols-3 gap-2">
-          <InputComponent
-            id="name"
-            v-model="form.name"
-            placeholder="Ingrese el nombre de la tarea"
-            label="Nombre"
-            form-type="input"
-            required
-            type="text"
-          />
-          <InputComponent
-            id="description"
-            v-model="form.description"
-            placeholder="Ingrese la descripción de la tarea"
-            label="Descripción"
-            form-type="input"
-            required
-            type="text"
-            class="col-span-2"
-          />
+    <UCard >
+      <template #header>
+        <h1>{{ props.edit ? 'Editar tarea' : 'Agregar tarea' }}</h1>
+      </template>
 
-          <SelectComponent
-            id="workOrderId"
-            v-model="form.workOrderId"
-            placeholder="Orden de Trabajo"
-            label="Orden de Trabajo"
-            prop="_id"
-            name="orderNumber"
-            :options="workOrders ?? []"
-          />
+        <UForm ref="form" :validate="validate" :state="taskState" class="grid grid-cols-3 gap-2" @submit="props.edit ? updateTask() : createTask()">
+          <UFormGroup label="Nombre" name="name" required>
+            <UInput
+              v-model="taskState.name"
+              placeholder="Nombre de la tarea"
+              required
+            />
+          </UFormGroup>
+          <UFormGroup label="Descripción" name="description" required>
+            <UInput
+              v-model="taskState.description"
+              placeholder="Descripción"
+              required
+            />
+          </UFormGroup>
 
-          <SelectComponent
-            id="userId"
-            v-model="form.userId"
-            :options="client?.users ?? []"
-            prop="_id"
-            name="name"
-            placeholder="Técnico a cargo"
-            label="Técnico a cargo"
-          />
+          <UFormGroup label="Orden de Trabajo" name="orderNumber">
+            <USelect
+              v-model="taskState.workOrderId"
+              placeholder="Orden de Trabajo"
+              :options="workOrders ?? []"
+              value-attribute="id"
+              option-attribute="orderNumber"
+            />
+          </UFormGroup>
 
-          <SelectComponent
-            id="assetId"
-            v-model="form.assetId"
-            :options="assets ?? []"
-            prop="_id"
-            name="name"
-            placeholder="Seleccione el activo"
-            label="Activo"
-          />
+          <UFormGroup label="Técnico a cargo" name="userId">
+            <USelect
+              v-model="taskState.userId"
+              placeholder="Técnico a cargo"
+              :options="client?.users ?? []"
+              value-attribute="id"
+              option-attribute="name"
+            />
+          </UFormGroup>
 
-          <SelectComponent
-            id="status"
-            v-model="form.status"
-            :options="STATUS"
-            prop="value"
-            name="label"
-            placeholder="Seleccione el estado de la tarea"
-            label="Estado"
-          />
+          <UFormGroup label="Activo" name="assetId">
+            <USelect
+              v-model="taskState.assetId"
+              placeholder="Activo"
+              :options="assets ?? []"
+              value-attribute="id"
+              option-attribute="name"
+            />
+          </UFormGroup>
 
-          <SelectComponent
-            id="priority"
-            v-model="form.priority"
-            :options="PRIORITIES"
-            prop="value"
-            name="label"
-            placeholder="Seleccione la prioridad de la tarea"
-            label="Prioridad"
-          />
+          <UFormGroup label="Estado" name="status" required>
+            <USelect
+              v-model="taskState.status"
+              placeholder="Estado"
+              :options="STATUS"
+              value-attribute="value"
+              option-attribute="label"
+              required
+            />
+          </UFormGroup>
 
-          <SelectComponent
-            id="type"
-            v-model="form.type"
-            :options="TYPES"
-            prop="value"
-            name="label"
-            placeholder="Seleccione el tipo de tarea"
-            label="Tipo"
-          />
+          <UFormGroup label="Prioridad" name="priority" required>
+            <USelect
+              v-model="taskState.priority"
+              placeholder="Prioridad"
+              :options="PRIORITIES"
+              value-attribute="value"
+              option-attribute="label"
+              required
+            />
+          </UFormGroup>
 
-          <InputComponent
-            id="observation"
-            v-model="form.observation"
-            placeholder="Ingrese la observación de la tarea"
-            label="Observaciones"
-            form-type="textarea"
-            required
-            type="text"
-            class="col-span-3"
-          />
-        </div>
+          <UFormGroup label="Tipo" name="type" required>
+            <USelect
+              v-model="taskState.type"
+              placeholder="Tipo"
+              :options="TYPES"
+              value-attribute="value"
+              option-attribute="label"
+              required
+            />
+          </UFormGroup>
+
+          <UFormGroup label="Observaciones" name="observation" required class="col-span-3">
+            <UTextarea
+              v-model="taskState.observation"
+              placeholder="Observaciones"
+              required
+            />
+          </UFormGroup>
+        </UForm>
         <div class="flex justify-end m-2 mt-4">
           <BaseButton v-if="!props.edit" @click="createTask()">
             <template #name>
@@ -224,7 +211,7 @@ async function updateTask() {
             </template>
           </BaseButton>
         </div>
-      </template>
-    </CardContainer>
+
+    </UCard>
   </div>
 </template>

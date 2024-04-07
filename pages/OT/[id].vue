@@ -40,43 +40,80 @@ interface Task {
 
 const route = useRouter()
 const isActive = ref<boolean>(false)
+const toast = useToast()
+const router = useRouter()
 
 const { workOrder, updateWorkOrderMutation } = useWorkOrder(route.currentRoute.value.params.id as string)
 const { tasksByOrder, deleteTaskMutate } = useTask(route.currentRoute.value.params.id as string)
 
-const headers = [
-  'Nombre',
-  'Orden de trabajo',
-  'Activo',
-  'Técnico',
-  'Tipo de tarea',
-  'Estado',
-  'Prioridad',
-]
-
-const keys = [
-  'name',
-  'workOrderId',
-  'assetId',
-  'userId',
-  'type',
-  'status',
-  'priority',
+const COLUMNS = [
+  {
+    label: 'Nombre',
+    key: 'name',
+  },
+  {
+    label: 'Orden de trabajo',
+    key: 'workOrderId',
+  },
+  {
+    label: 'Activo',
+    key: 'assetId',
+  },
+  {
+    label: 'Técnico',
+    key: 'userId',
+  },
+  {
+    label: 'Tipo de tarea',
+    key: 'type',
+  },
+  {
+    label: 'Estado',
+    key: 'status',
+  },
+  {
+    label: 'Prioridad',
+    key: 'priority',
+  },
+  {
+    label: 'Acciones',
+    key: 'actions',
+  }
 ]
 
 const taskArray = ref<Task[]>()
 
-const isOpen = ref(false)
-const taskId = ref<string>()
-
-function closeModal() {
-  isOpen.value = false
+function items(row: WorkOrder) {
+  return [
+    [{
+      label: 'Delete',
+      icon: 'i-heroicons-trash-20-solid',
+      click: () => {
+        toast.add({
+          id: 'delete',
+          title: 'Eliminar cliente',
+          description: '¿Estás seguro de eliminar al cliente?',
+          color: 'orange',
+          icon: 'i-heroicons-solid-exclamation-circle',
+          actions: [
+            {
+              label: 'Eliminar',
+              click: async () => {
+                await deleteTaskMutate(row.id)
+              },
+            },
+            {
+              label: 'Cancelar',
+              click: () => {
+                toast.remove('delete')
+              },
+            },
+          ],
+        })
+      },
+    }],
+  ]
 }
-
-function openModal() {
-  isOpen.value = true
-}
-
 const form = ref<OTForm>({
   orderNumber: '',
   description: '',
@@ -86,6 +123,8 @@ const form = ref<OTForm>({
   priority: '',
   value: undefined,
 })
+
+
 watch(
   workOrder,
   (value) => {
@@ -93,8 +132,8 @@ watch(
       Object.keys(form.value).forEach((key) => {
         form.value[key] = (value as any)[key] || form.value[key]
       })
-      form.value.assignedBy = value.assignedBy?._id
-      form.value.assignedTo = value.assignedTo?._id
+      form.value.assignedBy = value.assignedBy?.id
+      form.value.assignedTo = value.assignedTo?.id
     }
   },
   { immediate: true },
@@ -127,55 +166,24 @@ watch(
   { immediate: true },
 )
 
-function findTask(id: string) {
-  const task = tasksByOrder.value?.find(task => task._id === id)
-  formTask.value = {
-    ...task,
-    workOrderId: task?.workOrderId?._id,
-    assetId: task?.assetId?._id,
-    userId: task?.userId?._id,
-  }
-}
-
 async function updateWorkOrder(workOrder: WorkOrder) {
   try {
-    if (!form.value.orderNumber)
-      throw new Error('Debe ingresar un numero de orden')
-    if (!form.value.description)
-      throw new Error('Debe ingresar una descripción')
-    if (!form.value.assignedTo)
-      throw new Error('Debe seleccionar un usuario')
-    if (!form.value.assignedBy)
-      throw new Error('Debe seleccionar un usuario')
-    if (!form.value.status)
-      throw new Error('Debe seleccionar un estado')
     await updateWorkOrderMutation(workOrder)
-    /* $toast({
-      text: 'Orden de trabajo actualizada correctamente',
-      duration: 3000,
-      gravity: 'top',
-      position: 'center',
-      close: true,
-      style: {
-        background: 'linear-gradient(to right, #00b09b, #96c93d)',
-        borderRadius: '8px',
-      },
-    }) */
+    toast.add({
+      title: 'Orden de trabajo actualizada',
+      description: 'La orden de trabajo ha sido actualizada correctamente',
+      icon: 'i-heroicons-information-circle',
+      color: 'green',
+    })
     route.push('/OT')
   }
   catch (error: any) {
-    /* ({
-      text: error.message,
-      duration: 3000,
-      gravity: 'top',
-      position: 'center',
-      close: true,
-      style: {
-        borderRadius: '10px',
-        background: 'linear-gradient(to right, #ff5f6d, #ffc371',
-      },
-      st$toastopOnFocus: true,
-    }) */
+    toast.add({
+      title: 'Error',
+      description: error.message,
+      icon: 'i-heroicons-information-circle',
+      color: 'red',
+    })
   }
 }
 </script>
@@ -189,64 +197,17 @@ async function updateWorkOrder(workOrder: WorkOrder) {
           No hay tareas registradas
         </p>
       </div>
-      <CardContainer v-else>
-        <template #main>
-          <TableComponent
-            :columns="headers"
-            :data="taskArray ?? []"
-            :keys="keys"
-          >
-            <template #th>
-              <th>Acción</th>
-            </template>
-            <template #td="{ data }">
-              <td class="flex items-center mt-2 gap-2">
-                <BaseButton
-                  @click="findTask(data._id);
-                          isOpen = true
-                  "
-                >
-                  <template #name>
-                    Editar
-                  </template>
-                </BaseButton>
-                <BaseButton
-                  @click="taskId = data._id;
-                          isActive = true"
-                >
-                  <template #name>
-                    <IconTrash class="w-4 h-4" />
-                  </template>
-                </BaseButton>
-              </td>
-            </template>
-          </TableComponent>
+      <UCard v-else>
+        <template #header>
+          Tareas
         </template>
-      </CardContainer>
+          <TableComponent
+            :columns="COLUMNS"
+            :rows="taskArray ?? []"
+            :actions="items"
+          />
+      </UCard>
     </FormOTComponent>
-    <ModalComponent :is-open="isOpen" :close-modal="closeModal">
-      <template #main>
-        <FormTaskComponent :task="formTask" :edit="true" />
-      </template>
-    </ModalComponent>
-    <DialogComponent
-      title="Advertencia"
-      message="¿Está seguro de eliminar esta tarea?"
-      :is-open="isActive"
-      @update:is-open="isActive = false"
-    >
-      <template #button>
-        <BaseButton color="blue" @click="deleteTaskMutate(taskId!); isActive = false">
-          <template #name>
-            Eliminar tarea
-          </template>
-        </BaseButton>
-        <BaseButton class="text-primary" @click="isActive = false">
-          <template #name>
-            Cancelar
-          </template>
-        </BaseButton>
-      </template>
-    </DialogComponent>
+
   </div>
 </template>

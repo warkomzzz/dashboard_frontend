@@ -7,7 +7,7 @@ definePageMeta({
 })
 
 const form = ref<IForm>({
-  _id: '',
+  id: '',
   name: '',
   serialNumber: '',
   manufacturer: '',
@@ -34,5 +34,16 @@ const form = ref<IForm>({
 </script>
 
 <template>
+  <div class="flex flex-col gap-10 justify-between items-center">
+    <UButton
+      variant="solid"
+      color="white"
+      class="flex items-center self-start mt-2 gap-2"
+      icon="i-heroicons-solid-arrow-left"
+      @click="$router.back()"
+    >
+      Volver
+    </UButton>
   <FormAssetComponent :asset="form" :edit="false" />
+  </div>
 </template>

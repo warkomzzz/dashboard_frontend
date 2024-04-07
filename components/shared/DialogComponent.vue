@@ -57,7 +57,10 @@ function closeModal() {
               class="w-full max-w-md transform overflow-hidden rounded-2xl bg-white dark:bg-darkCard p-6 text-left align-middle shadow-xl transition-all"
             >
               <div class="flex gap-3">
-                <IconAlertCircleFilled class="w-8 h-8 text-orange-400" />
+                <UIcon
+                  name="i-fluent-chat-warning-16-filled"
+                  class="text-orange-500 w-8 h-8"
+                />
                 <div>
                   <DialogTitle
                     as="h3"

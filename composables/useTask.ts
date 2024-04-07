@@ -5,13 +5,17 @@ import { useTaskStore } from '~/stores/tasks'
 
 const { token } = useAuth()
 async function getTasks(workOrderId: string): Promise<Task[]> {
-  const response = await $fetch<Task[]>(`${config.BASE_URL_API}/tasks/work-order?workOrderId=${workOrderId}`, {
-    headers: {
-      Authorization: token.value!,
-    },
-  })
+  try {
+    const response = await $fetch<Task[]>(`${config.BASE_URL_API}/tasks/work-order?workOrderId=${workOrderId}`, {
+      headers: {
+        Authorization: token.value!,
+      },
+    })
 
-  return response
+    return response
+  } catch (error) {
+    return [] as Task[]
+  }
 }
 
 async function deleteTask(id: string) {
@@ -37,16 +41,13 @@ export function useTask(workOrderId: string) {
         queryKey: ['tasksByOrder'],
         exact: false,
       })
-      queryClient.refetchQueries(['tasksByOrder'], {
-        exact: false,
-      })
-      queryClient.removeQueries(['tasksByOrder', task._id])
+      queryClient.removeQueries(['taskByOrder', task.id])
     },
   })
 
   watch(data, (value) => {
     store.setTasksByOrder(value!)
-  })
+  }, { immediate: true })
 
   return {
     tasksByOrder,

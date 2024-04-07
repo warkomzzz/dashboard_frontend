@@ -26,8 +26,8 @@ async function createTasks(data: TaskForm) {
   return response
 }
 
-async function updateTask(data: TaskForm) {
-  const response = await $fetch<Task>(`${config.BASE_URL_API}/tasks/${data._id}`, {
+async function updateTask({id, data}: {id: string, data: TaskForm}) {
+  const response = await $fetch<Task>(`${config.BASE_URL_API}/tasks/${id}`, {
     method: 'PATCH',
     headers: {
       Authorization: token.value!,
@@ -67,7 +67,7 @@ export function useTasks() {
       queryclient.refetchQueries(['tasks'], {
         exact: false,
       })
-      queryclient.removeQueries(['task', task._id])
+      queryclient.removeQueries(['task', task.id])
     },
   })
 
@@ -87,7 +87,7 @@ export function useTasks() {
       queryclient.refetchQueries(['tasks'], {
         exact: true,
       })
-      queryclient.removeQueries(['tasksByOrder', task._id])
+      queryclient.removeQueries(['tasksByOrder', task.id])
     },
   })
 
@@ -100,7 +100,7 @@ export function useTasks() {
       queryclient.refetchQueries(['tasks'], {
         exact: false,
       })
-      queryclient.removeQueries(['task', task._id])
+      queryclient.removeQueries(['task', task.id])
     },
   })
 
@@ -112,7 +112,7 @@ export function useTasks() {
     tasks,
     addTasksMutate: mutation.mutateAsync,
     isLoading,
-    updateTaskMutate: updateTaskMutation.mutate,
+    updateTaskMutate: updateTaskMutation.mutateAsync,
     updateTaskStatusMutate: updateTaskStatusMutation.mutateAsync,
   }
 }

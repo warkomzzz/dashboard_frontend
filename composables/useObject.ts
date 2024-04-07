@@ -1,7 +1,6 @@
 import type { Camera, Scene, WebGLRenderer,
 } from 'three'
-import { BoxGeometry, Color, DoubleSide, Mesh, MeshBasicMaterial, MeshLambertMaterial, MeshStandardMaterial, PlaneGeometry, PointLight, Raycaster, ShaderMaterial, SphereGeometry, Sprite, SpriteMaterial, TextureLoader, Vector2, Vector3 } from 'three'
-import { InteractionManager } from 'three.interactive'
+import { BoxGeometry, Color, DoubleSide, EventDispatcher, Mesh, MeshBasicMaterial, MeshLambertMaterial, MeshStandardMaterial, PlaneGeometry, PointLight, Raycaster, ShaderMaterial, SphereGeometry, Sprite, SpriteMaterial, TextureLoader, Vector2, Vector3 } from 'three'
 
 export default function useObject(renderer: WebGLRenderer, scene: Scene, camera: Camera) {
   const spriteLabels = ref<{ [key: string]: Sprite }>()
@@ -411,6 +410,19 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
       const mesh = new Mesh(geometry, material)
       mesh.position.set(wall.position.x, wall.position.y, wall.position.z)
       scene.add(mesh)
+    })
+    document.addEventListener('click', (event) => {
+      event.preventDefault()
+      const raycaster = new Raycaster()
+      const mouse = new Vector2()
+      mouse.x = (event.clientX / window.innerWidth) * 2 - 1
+      mouse.y = -(event.clientY / window.innerHeight) * 2 + 1
+      raycaster.setFromCamera(mouse, camera)
+      const intersects = raycaster.intersectObjects(scene.children.filter(type => type.type === 'Sprite'), true)
+      if (intersects.length > 0) {
+        const object = intersects[0].object
+        console.log(object)
+      }
     })
   }
   function createFloor() {

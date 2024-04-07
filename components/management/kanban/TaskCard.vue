@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import Badge from './BadgeComponent.vue'
-import ModalComponent from '~~/components/shared/ModalComponent.vue'
 import FormTaskComponent from '~~/components/management/FormTaskComponent.vue'
 
 interface Props {
@@ -13,15 +12,15 @@ interface Props {
     priority?: string
     status?: string
     assetId?: {
-      _id: string
+      id: string
       name: string
     }
     workOrderId?: {
-      _id: string
+      id: string
       orderNumber: string
     }
     userId?: {
-      _id: string
+      id: string
       name: string
     }
   }
@@ -61,13 +60,7 @@ const badgeColorType = computed(() => {
   }
 })
 
-function closeModal() {
-  isOpen.value = false
-}
 
-function openModal() {
-  isOpen.value = true
-}
 </script>
 
 <template>
@@ -78,14 +71,18 @@ function openModal() {
       <p class="text-gray-700 font-semibold font-sans tracking-wide text-sm">
         {{ props.task.name }}
       </p>
-      <IconEdit
-        class="w-6 h-6 text-gray-500 cursor-pointer"
-        @click="isOpen = true"
-      />
+        <UButton
+          variant="solid"
+          color="white"
+          class="flex items-center gap-2"
+          icon="i-heroicons-solid-pencil"
+          @click="isOpen = true"
+        />
+
     </div>
     <div class="flex mt-4 justify-between items-center">
       <div>
-        <span class="text-sm text-gray-600">{{ props.task.userId.name }}</span>
+        <span class="text-sm text-gray-600">{{ props.task.userId?.name }}</span>
         <Badge v-if="props.task.type" :color="badgeColorType">
           {{
             props.task.type
@@ -94,7 +91,7 @@ function openModal() {
       </div>
       <div>
         <span class="text-sm text-gray-600">{{
-          props.task.workOrderId.orderNumber
+          props.task.workOrderId?.orderNumber
         }}</span>
         <Badge v-if="props.task.priority" :color="badgeColorPriority">
           {{
@@ -103,19 +100,19 @@ function openModal() {
         </Badge>
       </div>
     </div>
-    <ModalComponent :is-open="isOpen" :close-modal="closeModal">
-      <template #main>
+    <UModal v-model="isOpen">
+
         <FormTaskComponent
           :task="{
             ...props.task,
-            workOrderId: props.task.workOrderId?._id,
-            userId: props.task.userId?._id,
-            assetId: props.task.assetId?._id,
+            workOrderId: props.task.workOrderId?.id as string,
+            userId: props.task.userId?.id as string,
+            assetId: props.task.assetId?.id as string,
           }"
           :edit="true"
           @task="isOpen = false"
         />
-      </template>
-    </ModalComponent>
+
+    </UModal>
   </div>
 </template>

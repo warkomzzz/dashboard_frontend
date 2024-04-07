@@ -10,8 +10,8 @@ const route = useRoute()
 const router = useRouter()
 const { asset, updateAssetMutation } = useAsset(route.params.id as string)
 
-const form = ref<IForm>({
-  _id: '',
+const form = reactive<IForm>({
+  id: '',
   name: '',
   serialNumber: '',
   manufacturer: '',
@@ -36,47 +36,60 @@ const form = ref<IForm>({
   warrantyExpiration: null,
 })
 
-watch(
-  asset,
-  (value) => {
-    if (value) {
-      Object.keys(form.value).forEach((key) => {
-        form.value[key] = value[key] || form.value[key]
-      })
-    }
-  },
-  { immediate: true },
-)
+watch(() => asset.value, (value) => {
+  form.name = value?.name || ''
+  form.serialNumber = value?.serialNumber || ''
+  form.manufacturer = value?.manufacturer || ''
+  form.model = value?.model  || ''
+  form.category = value?.category || ''
+  form.provider = value?.provider || ''
+  form.hours = value?.usedHours.toString() || ''
+  form.location = value?.location || ''
+  form.status = value?.status || ''
+  form.enabled = value?.isActive || false
+  form.year = value?.year || ''
+  form.asset = value?.asset || ''
+  form.description = value?.description || ''
+  form.notes = value?.notes || ''
+  form.image = value?.image || {
+    asset_id: '',
+    public_id: '',
+    secure_url: '',
+  }
+  form.plantName = value?.plantName as string || ''
+  form.purchaseDate = value?.purchaseDate ? new Date(value?.purchaseDate) : null
+  form.warrantyExpiration = value?.warrantyExpiration ? new Date(value?.warrantyExpiration) : null
+}, { immediate: true })
 
 async function updateAsset(asset: IForm) {
   try {
-    if (!form.value.category)
+    if (!form.category)
       throw new Error('Debe seleccionar una categoria')
-    if (!form.value.name)
+    if (!form.name)
       throw new Error('Debe ingresar un nombre')
-    if (!form.value.serialNumber)
+    if (!form.serialNumber)
       throw new Error('Debe ingresar un numero de serie')
-    if (!form.value.manufacturer)
+    if (!form.manufacturer)
       throw new Error('Debe ingresar un fabricante')
-    if (!form.value.model)
+    if (!form.model)
       throw new Error('Debe ingresar un modelo')
-    if (!form.value.provider)
+    if (!form.provider)
       throw new Error('Debe ingresar un proveedor')
-    if (!form.value.purchaseDate)
+    if (!form.purchaseDate)
       throw new Error('Debe ingresar una fecha de compra')
-    if (!form.value.warrantyExpiration)
+    if (!form.warrantyExpiration)
       throw new Error('Debe ingresar una fecha de expiracion')
-    if (!form.value.year)
+    if (!form.year)
       throw new Error('Debe ingresar un año')
-    if (!form.value.hours)
+    if (!form.hours)
       throw new Error('Debe ingresar las horas de uso promedio diario')
-    if (!form.value.location)
+    if (!form.location)
       throw new Error('Debe seleccionar una ubicacion')
-    if (!form.value.status)
+    if (!form.status)
       throw new Error('Debe seleccionar un estado')
-    if (!form.value.description)
+    if (!form.description)
       throw new Error('Debe ingresar una descripcion')
-    if (!form.value.notes)
+    if (!form.notes)
       throw new Error('Debe ingresar una observacion')
 
     await updateAssetMutation(asset)
@@ -90,10 +103,21 @@ async function updateAsset(asset: IForm) {
 </script>
 
 <template>
+  <div class="flex flex-col gap-10 justify-between items-center">
+    <UButton
+      variant="solid"
+      color="white"
+      class="flex items-center self-start mt-2 gap-2"
+      icon="i-heroicons-solid-arrow-left"
+      @click="$router.back()"
+    >
+      Volver
+    </UButton>
   <FormAssetComponent
     :id="$route.params.id as string"
     :asset="form"
     :edit="true"
     @asset="updateAsset"
   />
+  </div>
 </template>

@@ -1,13 +1,9 @@
 <script setup lang="ts">
-import {
-  BaseButton,
-  CardContainer,
-  InputComponent,
-  SelectComponent,
-} from '@/components/shared'
+import type { WorkOrderForm } from '@/interfaces/workorder';
+import type { FormError } from '@nuxt/ui/dist/runtime/types';
 
 interface Props {
-  workOrder: any
+  workOrder: WorkOrderForm
   edit: boolean
   id?: string
 }
@@ -18,8 +14,10 @@ interface Emits {
 
 const props = defineProps<Props>()
 const emits = defineEmits<Emits>()
+const toast = useToast()
 
 const form = ref(props.workOrder)
+const OTState = reactive<WorkOrderForm>(props.workOrder)
 
 const STATUS = [
   { label: 'Abierto', value: 'Abierto' },
@@ -32,40 +30,44 @@ const { token } = useAuth()
 
 const { addWorkOrderMutation } = useWorkOrders()
 
+function validate(state: WorkOrderForm): FormError[] {
+  const errors: FormError[] = []
+  if (!state.orderNumber) errors.push({ path: 'orderNumber', message: 'Debe ingresar un numero de orden' })
+  if (!state.description) errors.push({ path: 'description', message: 'Debe ingresar una descripción' })
+  if (!state.assignedTo) errors.push({ path: 'assignedTo', message: 'Debe seleccionar un usuario' })
+  if (!state.assignedBy) errors.push({ path: 'assignedBy', message: 'Debe seleccionar un usuario' })
+  if (!state.status) errors.push({ path: 'status', message: 'Debe seleccionar un estado' })
+  return errors
+}
+
 async function saveWorkOrder() {
   try {
-    if (!form.value.orderNumber)
-      throw new Error('Debe ingresar un numero de orden')
-    if (!form.value.description)
-      throw new Error('Debe ingresar una descripción')
-    if (!form.value.assignedTo)
-      throw new Error('Debe seleccionar un usuario')
-    if (!form.value.assignedBy)
-      throw new Error('Debe seleccionar un usuario')
-    if (!form.value.status)
-      throw new Error('Debe seleccionar un estado')
-    if (!form.value.priority)
-      throw new Error('Debe seleccionar una prioridad')
-    await addWorkOrderMutation(form.value)
-    form.value = {
-      orderNumber: '',
-      description: '',
-      assignedTo: '',
-      assignedBy: '',
-      status: '',
-      priority: '',
-      value: undefined,
-    }
+    await addWorkOrderMutation(OTState)
+    toast.add({
+      title: 'Orden de trabajo agregada',
+      description: 'La orden de trabajo ha sido agregada correctamente',
+      icon: 'i-heroicons-information-circle',
+      color: 'green',
+    })
     await getLastOrderNumber()
+    OTState.description = ''
+    OTState.assignedTo = ''
+    OTState.assignedBy = ''
+    OTState.status = ''
   }
   catch (error: any) {
-
+    toast.add({
+      title: 'Error',
+      description: error.message,
+      icon: 'i-heroicons-information-circle',
+      color: 'red',
+    })
   }
 }
 
 async function getLastOrderNumber() {
   const response: {
-    _id: string
+    id: string
     orderNumber: string
   } = await $fetch(
     `${config.BASE_URL_API}/work-order/order/last-order-number`,
@@ -76,9 +78,9 @@ async function getLastOrderNumber() {
     },
   )
   if (!response.orderNumber)
-    return (form.value.orderNumber = 'OT-0001')
+    return (OTState.orderNumber = 'OT-00001')
   const lastOrderNumber = +response.orderNumber.split('-')[1]
-  form.value.orderNumber = `OT-${
+  OTState.orderNumber = `OT-${
     '0'.repeat(
       lastOrderNumber < 10
         ? 4
@@ -96,7 +98,13 @@ async function getLastOrderNumber() {
 
 onMounted(async () => {
   if (props.edit)
-    return (form.value = props.workOrder)
+    return (
+      (OTState.orderNumber = props.workOrder.orderNumber),
+      (OTState.description = props.workOrder.description),
+      (OTState.assignedTo = props.workOrder.assignedTo),
+      (OTState.assignedBy = props.workOrder.assignedBy),
+      (OTState.status = props.workOrder.status)
+    )
 
   await getLastOrderNumber()
 })
@@ -104,83 +112,82 @@ onMounted(async () => {
 
 <template>
   <div class="min-h-[calc(100vh-170px)] h-auto pb-4 m-4 flex flex-col gap-4">
-    <CardContainer title="Agregar Orden de Trabajo">
-      <template #main>
-        <section class="grid grid-cols-3 gap-4 py-4">
-          <InputComponent
-            id="orderNumber"
-            v-model="form.orderNumber"
+    <UCard >
+      <template #header>
+        <h1>
+          Agregar Orden de Trabajo
+        </h1>
+      </template>
+      <UForm ref="form" :state="OTState" :validate="validate" class="grid grid-cols-3 gap-4 py-4" @submit="props.edit ? emits('workOrder', OTState) : saveWorkOrder()">
+        <UFormGroup label="Numero de Orden" name="username" required>
+          <UInput
+            v-model="OTState.orderNumber"
             placeholder="Numero de Orden"
-            label="Numero de Orden"
-            form-type="input"
-            type="text"
             disabled
-            :required="true"
+            required
           />
-          <InputComponent
-            id="description"
-            v-model="form.description"
+        </UFormGroup>
+        <UFormGroup label="Descipción" name="description" required>
+          <UInput
+            v-model="OTState.description"
             placeholder="Descripción"
-            label="Descripción"
-            form-type="input"
-            type="text"
-            :required="true"
+            required
           />
-          <SelectComponent
-            id="assignTo"
-            v-model="form.assignedTo"
+        </UFormGroup>
+        <UFormGroup label="Asignado a" name="assignedTo" required>
+          <USelect
+            v-model="OTState.assignedTo"
             placeholder="Asignado a"
-            label="Asignado a"
-            :required="true"
             :options="client?.users ?? []"
-            prop="_id"
-            name="name"
+            value-attribute="id"
+            option-attribute="name"
+            required
           />
-
-          <SelectComponent
-            id="assignBy"
-            v-model="form.assignedBy"
+        </UFormGroup>
+        <UFormGroup label="Asignado por" name="assignedBy" required>
+          <USelect
+            v-model="OTState.assignedBy"
             placeholder="Asignado por"
-            label="Asignado por"
-            :required="true"
             :options="client?.users ?? []"
-            prop="_id"
-            name="name"
+            value-attribute="id"
+            option-attribute="name"
+            required
           />
-
-          <SelectComponent
-            id="status"
-            v-model="form.status"
+        </UFormGroup>
+        <UFormGroup label="Estado" name="status" required>
+          <USelect
+            v-model="OTState.status"
             placeholder="Estado"
-            label="Estado"
             :options="STATUS"
-            prop="value"
-            name="label"
+            value-attribute="value"
+            option-attribute="label"
+            required
           />
-        </section>
-        <div class="flex gap-2 justify-end">
-          <BaseButton
+        </UFormGroup>
+        <UFormGroup class="col-span-3 mx-auto gap-2">
+          <UButton
             v-if="props.edit"
             color="blue"
-            @click="emits('workOrder', form)"
+            variants="solid"
+            type="submit"
           >
-            <template #name>
-              <span>Actualizar</span>
-            </template>
-          </BaseButton>
-          <BaseButton v-if="!props.edit" color="blue" @click="saveWorkOrder()">
-            <template #name>
-              <span>Guardar</span>
-            </template>
-          </BaseButton>
-          <BaseButton @click="$router.push('/OT')">
-            <template #name>
-              <span>Cancelar</span>
-            </template>
-          </BaseButton>
-        </div>
-      </template>
-    </CardContainer>
+            Actualizar
+          </UButton>
+          <UButton
+          v-if="!props.edit"
+            color="blue"
+            variants="solid"
+            type="submit"
+          >
+            Guardar
+          </UButton>
+          <UButton @click="$router.push('/OT')" class="ml-1" >
+            Cancelar
+          </UButton>
+        </UFormGroup>
+      </UForm>
+
+    </UCard>
     <slot />
   </div>
 </template>

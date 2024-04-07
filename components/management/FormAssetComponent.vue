@@ -15,37 +15,13 @@ interface Emits {
 const props = defineProps<Props>()
 const emits = defineEmits<Emits>()
 const toast = useToast()
-const stateAsset = reactive<IForm>({
-  _id: '',
-  name: '',
-  serialNumber: '',
-  manufacturer: '',
-  model: '',
-  category: '',
-  provider: '',
-  hours: '',
-  location: '',
-  status: '',
-  enabled: false,
-  year: '',
-  asset: '',
-  description: '',
-  notes: '',
-  image: {
-    asset_id: '',
-    public_id: '',
-    secure_url: '',
-  },
-  plantName: '',
-  purchaseDate: new Date(),
-  warrantyExpiration: new Date(),
-})
+const stateAsset = reactive<IForm>(props.asset)
 const fileInput = ref<HTMLInputElement | null>(null)
 
-const labelPurchase = computed(() => stateAsset.purchaseDate?.toLocaleDateString('es-CL', { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' }),
+const labelPurchase = computed(() => stateAsset?.purchaseDate?.toLocaleDateString('es-CL', { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' }),
 )
 
-const labelWarranty = computed(() => stateAsset.warrantyExpiration?.toLocaleDateString('es-CL', { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' }),
+const labelWarranty = computed(() => stateAsset?.warrantyExpiration?.toLocaleDateString('es-CL', { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' }),
 )
 
 const { client } = useClient()
@@ -62,6 +38,11 @@ const STATUS = [
   { label: 'Inactivo', value: 'inactive' },
 ]
 
+const ENABLED = [
+  { label: 'Habilitado', value: true },
+  { label: 'Deshabilitado', value: false },
+]
+
 const { assets, assetAddMutation, uploadImageMutation } = useAssets()
 
 const filteredAsset = computed(() => {
@@ -71,11 +52,11 @@ const filteredAsset = computed(() => {
   )
 })
 
-async function uploadImage(e: Event) {
+/* async function uploadImage(e: Event) {
   const file = (e.target as HTMLInputElement).files?.[0]
   if (file)
     await uploadImageMutation({ file, id: stateAsset._id, assetId: stateAsset.image.asset_id })
-}
+} */
 
 async function addAsset() {
   try {
@@ -87,6 +68,21 @@ async function addAsset() {
       color: 'green',
       timeout: 3000,
     })
+    stateAsset.name = ''
+    stateAsset.serialNumber = ''
+    stateAsset.manufacturer = ''
+    stateAsset.model = ''
+    stateAsset.category = ''
+    stateAsset.provider = ''
+    stateAsset.hours = ''
+    stateAsset.location = ''
+    stateAsset.status = ''
+    stateAsset.enabled = false
+    stateAsset.year = ''
+    stateAsset.asset = ''
+    stateAsset.description = ''
+    stateAsset.notes = ''
+
   }
   catch (error: any) {
     toast.add({
@@ -125,6 +121,8 @@ function validate(state: IForm): FormError[] {
     errors.push({ path: 'location', message: 'Seleccione la ubicacion del activo' })
   if (state.category !== 'plant' && !state.status)
     errors.push({ path: 'status', message: 'Seleccione el estado del activo' })
+  if (state.category !== 'plant' && !state.enabled)
+    errors.push({ path: 'enabled', message: 'Seleccione si esta habilitado' })
   if (state.category !== 'plant' && !state.description)
     errors.push({ path: 'description', message: 'Ingrese la descripción del activo' })
   if (state.category !== 'plant' && !state.notes)
@@ -139,11 +137,14 @@ function validate(state: IForm): FormError[] {
 </script>
 
 <template>
-  <div class="flex min-h-[calc(100vh-140px)]">
-    <section v-if="props.edit" class="p-4 pl-0 border-r-2 text-primary text-sm text-center">
-      <!-- Cambiar o agregar Foto de activo -->
+  <UCard >
+    <template #header>
+      <h2 class="text-xl font-semibold text-darkContent">
+        {{ props.edit ? 'Editar activo' : 'Agregar activo' }}
+      </h2>
+    </template>
+    <!-- <section v-if="props.edit" class="p-4 pl-0 border-r-2 text-primary text-sm text-center">
       <div class="relative mb-2">
-        <!-- image of no photo -->
         <NuxtImg
           provider="cloudinary"
           :src="stateAsset.image.public_id ? stateAsset.image.public_id : '/f_auto,q_auto/scvm8qdkso8snhajjhsz'"
@@ -175,7 +176,7 @@ function validate(state: IForm): FormError[] {
           color="green"
         />
       </div>
-    </section>
+    </section> -->
     <section class="flex-1">
       <div class="flex flex-col p-4 pb-0">
         <USelect
@@ -191,7 +192,7 @@ function validate(state: IForm): FormError[] {
         :state="stateAsset"
         :validate="validate"
         class="grid grid-cols-4 gap-4 p-4"
-        @submit="props.edit ? emits('asset', stateAsset) : addAsset"
+        @submit="props.edit ? emits('asset', stateAsset) : addAsset()"
       >
         <UFormGroup v-if="stateAsset.category && stateAsset.category !== 'plant'" name="name" label="Nombre" required class="col-span-2">
           <UInput
@@ -234,7 +235,7 @@ function validate(state: IForm): FormError[] {
 
             <template #panel>
               <VDatePicker
-                v-model.range="stateAsset.purchaseDate"
+                v-model="stateAsset.purchaseDate"
                 trim-weeks
                 :first-day-of-week="2"
               />
@@ -248,7 +249,7 @@ function validate(state: IForm): FormError[] {
 
             <template #panel>
               <VDatePicker
-                v-model.range="stateAsset.warrantyExpiration"
+                v-model="stateAsset.warrantyExpiration"
                 trim-weeks
                 :first-day-of-week="2"
               />
@@ -291,12 +292,22 @@ function validate(state: IForm): FormError[] {
             placeholder="Seleccione el estado del activo"
           />
         </UFormGroup>
+        <UFormGroup v-if="stateAsset.category !== 'plant'" name="enabled" label="Habilitado" required class="col-span-2">
+          <USelect
+            v-model="stateAsset.enabled"
+            :options="ENABLED"
+            option-attribute="label"
+            value-attribute="value"
+            label="Estado"
+            placeholder="Seleccione si esta habilitado"
+          />
+        </UFormGroup>
         <UFormGroup v-if="stateAsset.category !== 'plant' && stateAsset.category === 'component'" name="asset" label="Activo" required class="col-span-4">
           <USelect
             v-model="stateAsset.asset"
             :options="filteredAsset"
             option-attribute="name"
-            value-attribute="_id"
+            value-attribute="id"
             label="Activo"
             placeholder="Seleccione el activo"
           />
@@ -337,5 +348,5 @@ function validate(state: IForm): FormError[] {
         </div>
       </UForm>
     </section>
-  </div>
+  </UCard>
 </template>

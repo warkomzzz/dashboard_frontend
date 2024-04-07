@@ -4,8 +4,8 @@ import { PerspectiveCamera } from 'three'
 export default function useCamera(width: Ref<number>, height: Ref<number>) {
   const aspectRatio = computed(() => width.value / height.value)
 
-  const camera = ref(new PerspectiveCamera(80, aspectRatio.value, 0.1, 1000))
-  camera.value.position.set(0, 10, 20)
+  const camera = ref(new PerspectiveCamera(50, aspectRatio.value, 0.1, 2000))
+  camera.value.position.set(0, 30, 0)
 
   watch(aspectRatio, (newAspectRatio) => {
     if (camera.value) {

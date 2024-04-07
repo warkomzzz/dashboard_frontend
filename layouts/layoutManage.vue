@@ -6,33 +6,33 @@ import SideNavigation from '~/components/iot/Sidebar/SideBar.vue'
 const ROUTES = [
   {
     title: 'Inicio',
-    to: '/demos',
-    icon: 'heroicons-solid:home',
+    to: '/',
+    icon: 'i-heroicons-solid-home',
   },
   {
     title: 'Activos',
     to: '/gestion-activos',
-    icon: 'heroicons-solid:cube',
+    icon: 'i-heroicons-solid-cube',
   },
   {
     title: 'Ordenes de Trabajo',
     to: '/OT',
-    icon: 'heroicons-solid:clipboard-list',
+    icon: 'i-heroicons-solid-clipboard-list',
   },
   {
     title: 'Registrar Orden de Trabajo',
     to: '/OT/registrar',
-    icon: 'heroicons:document-plus-solid',
+    icon: 'i-heroicons-document-plus-solid',
   },
   {
     title: 'Agregar Tareas',
     to: '/OT/agregar-tareas',
-    icon: 'fluent:task-list-square-add-20-filled',
+    icon: 'i-fluent-task-list-square-add-20-filled',
   },
   {
     title: 'Tablero',
     to: '/OT/tableros',
-    icon: 'bi:kanban-fill',
+    icon: 'i-fluent-grid-kanban-16-filled',
   },
 ]
 

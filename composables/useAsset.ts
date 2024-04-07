@@ -46,15 +46,15 @@ export function useAsset(id: string) {
           exact: false,
         })
 
-        queryClient.setQueryData(['asset', asset._id], asset)
+        queryClient.setQueryData(['asset', asset.id], asset)
       },
     },
   )
 
-  watch(data, (value) => {
-    if (value)
-      store.setAsset(value!)
-  })
+  watch(() => data.value, () => {
+    if (data.value)
+      store.setAsset(data.value!)
+  }, { immediate: true })
 
   return {
     asset,
