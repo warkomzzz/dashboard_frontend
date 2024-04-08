@@ -13,16 +13,15 @@ enum Status {
 }
 
 export interface WorkOrder {
-  _id: string
-  orderNumber: string
-  description: string
-  status: Status
-  assignedTo: { _id: string, name: string }
-  assignedBy: { _id: string, name: string }
-  tasks?: Task[]
-  createdAt: string
-  updatedAt: string
-  __v: number
+  id: string;
+  orderNumber: string;
+  description: string;
+  clientId?: string;
+  status: string;
+  assignedTo: { id: string; name: string };
+  assignedBy: { id: string; name: string };
+  createdAt: Date;
+  updatedAt: Date;
 }
 
 export interface WorkOrderForm {

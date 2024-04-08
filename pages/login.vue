@@ -2,7 +2,7 @@
 import type { FormError } from '@nuxt/ui/dist/runtime/types'
 
 const route = useRoute()
-
+const router = useRouter()
 definePageMeta({
   layout: 'auth',
   auth: {
@@ -46,10 +46,26 @@ watch(
 )
 
 const { signIn, data: user } = useAuth()
+const isLoading = ref(false)
 const toast = useToast()
 async function authentication() {
   try {
-    await signIn(stateCredentials, { callbackUrl: '/', external: false })
+    isLoading.value = true
+    await signIn(stateCredentials, { external: false, redirect: false })
+
+    if (user.value?.isDemo) {
+      toast.add({
+        title: 'Inicio de sesión',
+        description: 'Inicio de sesión exitoso - Modo demo',
+        color: 'green',
+        timeout: 5000,
+        icon: 'i-heroicons-solid-check-circle',
+      })
+      isLoading.value = false
+      router.push('/demos')
+      return
+    }
+
     toast.add({
       title: 'Inicio de sesión',
       description: `Inicio de sesión exitoso - Bienvenido ${user.value?.name}`,
@@ -57,6 +73,9 @@ async function authentication() {
       timeout: 5000,
       icon: 'i-heroicons-solid-check-circle',
     })
+    isLoading.value = false
+
+    router.push('/')
   }
   catch (error) {
     toast.add({
@@ -66,6 +85,7 @@ async function authentication() {
       timeout: 5000,
       icon: 'i-heroicons-solid-exclamation-circle',
     })
+    isLoading.value = false
   }
 }
 
@@ -93,7 +113,14 @@ function validate(state: Credential): FormError[] {
 
 <template>
   <div class="flex justify-center items-center h-screen mt-2">
+    <UCard v-if="isLoading">
+      <div class="flex flex-col gap-5 justify-center items-center p-4">
+        <SharedLoaderComponent />
+        <p>Cargando ...</p>
+      </div>
+    </UCard>
     <UCard
+      v-else
       class="px-6 mx-auto xl:w-1/4 lg:w-1/3 md:w-2/4 sm:w-[80%] w-[90%] max-w-[400px] bg-white"
       :ui="{
         background: 'bg-white',

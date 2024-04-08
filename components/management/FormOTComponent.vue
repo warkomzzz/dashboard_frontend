@@ -114,9 +114,9 @@ onMounted(async () => {
   <div class="min-h-[calc(100vh-170px)] h-auto pb-4 m-4 flex flex-col gap-4">
     <UCard >
       <template #header>
-        <h1>
+        <h2 class="text-2xl font-bold dark:text-whiteContent text-grayColor">
           Agregar Orden de Trabajo
-        </h1>
+        </h2>
       </template>
       <UForm ref="form" :state="OTState" :validate="validate" class="grid grid-cols-3 gap-4 py-4" @submit="props.edit ? emits('workOrder', OTState) : saveWorkOrder()">
         <UFormGroup label="Numero de Orden" name="username" required>

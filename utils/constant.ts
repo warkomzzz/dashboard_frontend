@@ -23,6 +23,7 @@ interface Menu {
   route: string
   description?: string
   supervisor?: boolean
+  erp?: boolean
 }
 
 export const MENUS: Menu[] = [
@@ -63,13 +64,13 @@ export const MENUS: Menu[] = [
     route: '/certificaciones',
     description: 'Certificaciones de los equipos',
   },
-  /*  {
+   {
     title: 'Plantas',
     icon: PlantIcon,
     route: '/plantas',
     description: 'Plantas',
     supervisor: true,
-  }, */
+  },
   {
     title: 'Orden de Trabajo',
     icon: OrdenTrabajoIcon,

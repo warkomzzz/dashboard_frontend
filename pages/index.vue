@@ -38,6 +38,9 @@ function ValidateDemo(item: string) {
   if (!user.value?.role.includes('supervisor'))
     menuHome.value = menuHome.value.filter(menu => menu.supervisor !== true)
 
+  if (user.value?.isDemo)
+    menuHome.value = menuHome.value.filter(menu => menu.title !== 'Plantas')
+
     if(!user.value?.hasERP)
     menuHome.value = menuHome.value.filter(menu => menu.erp !== true)
 

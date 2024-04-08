@@ -2,6 +2,7 @@
 import draggable from 'vuedraggable'
 import TaskCard from '@/components/management/kanban/TaskCard.vue'
 import { useTasks } from '@/composables/useTasks'
+import type { Task } from '../../interfaces/task';
 
 definePageMeta({
   middleware: ['auth', 'erp'],
@@ -9,8 +10,12 @@ definePageMeta({
 })
 
 const { tasks, updateTaskStatusMutate } = useTasks()
+interface ColumnTask {
+  title: string
+  tasks: Task[] | undefined
+}
 
-const columns = ref()
+const columns = ref<ColumnTask[]>()
 
 watch(
   () => tasks.value,
@@ -39,14 +44,19 @@ watch(
 
 async function onEnd(id: string) {
   const task = tasks.value?.find(task => task.id === id)
-  const status = columns.value?.find(column => column.tasks.includes(task))
-    ?.title
+  const status = columns.value?.find(column => column.tasks?.includes(task!))
+    ?.title as string
   await updateTaskStatusMutate({ id, status })
 }
 </script>
 
 <template>
-  <div id="app">
+  <UCard id="app">
+    <template #header>
+      <h2 class="text-2xl font-bold dark:text-whiteContent text-grayColor">
+        Tablero de tareas
+      </h2>
+    </template>
     <div class="flex justify-center">
       <div class="min-h-screen flex overflow-x-scroll pt-8">
         <div
@@ -76,7 +86,7 @@ async function onEnd(id: string) {
         </div>
       </div>
     </div>
-  </div>
+  </UCard>
 </template>
 
 <style scoped>

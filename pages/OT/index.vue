@@ -80,7 +80,7 @@ watch(
 function items(row: WorkOrder) {
   return [
     [{
-      label: 'Edit',
+      label: 'Editar',
       icon: 'i-heroicons-pencil-square-20-solid',
       click: () => {
         toast.add({
@@ -107,8 +107,8 @@ function items(row: WorkOrder) {
         })
       },
     }],
-    [{
-      label: 'Delete',
+    /* [{
+      label: 'Eliminar',
       icon: 'i-heroicons-trash-20-solid',
       click: () => {
         toast.add({
@@ -120,7 +120,7 @@ function items(row: WorkOrder) {
           icon: 'i-heroicons-solid-exclamation-circle',
           actions: [
             {
-              label: 'Editar',
+              label: 'Eliminar',
               click: async () => {
                 await deleteWorkOrder(row.id)
               },
@@ -134,7 +134,7 @@ function items(row: WorkOrder) {
           ],
         })
       },
-    }],
+    }], */
   ]
 }
 

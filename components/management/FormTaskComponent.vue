@@ -109,7 +109,7 @@ async function updateTask() {
   <div>
     <UCard >
       <template #header>
-        <h1>{{ props.edit ? 'Editar tarea' : 'Agregar tarea' }}</h1>
+        <h2 class="text-2xl font-bold dark:text-whiteContent text-grayColor">{{ props.edit ? 'Editar tarea' : 'Agregar tarea' }}</h2>
       </template>
 
         <UForm ref="form" :validate="validate" :state="taskState" class="grid grid-cols-3 gap-2" @submit="props.edit ? updateTask() : createTask()">

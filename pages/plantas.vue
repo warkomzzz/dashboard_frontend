@@ -65,7 +65,7 @@ async function switchPlant() {
     </UButton>
     <UCard class="max-w-7xl mx-auto my-10 dark:bg-darkCard">
       <template #header>
-        <h2 class="text-slate-600 dark:text-white font-extrabold">
+        <h2 class="text-2xl font-bold dark:text-whiteContent text-grayColor">
           Plantas
         </h2>
       </template>
@@ -73,11 +73,11 @@ async function switchPlant() {
         <UButton
           v-for="(plant, index) in user?.client.plants"
           :key="index" class="justify-between items-center" color="white"
-          trailing-icon="heroicons:arrow-right-20-solid"
+          trailing-icon="i-heroicons-arrow-right-20-solid"
           @click="plantId = plant.id; isOpen = true"
         >
           <div class="flex items-center">
-            <UIcon name="fluent:building-factory-16-filled" />
+            <UIcon name="i-fluent-building-factory-16-filled" />
 
             <span class="ml-2">
               {{ plant.name }}

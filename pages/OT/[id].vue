@@ -86,7 +86,7 @@ const taskArray = ref<Task[]>()
 function items(row: WorkOrder) {
   return [
     [{
-      label: 'Delete',
+      label: 'Eliminar',
       icon: 'i-heroicons-trash-20-solid',
       click: () => {
         toast.add({
@@ -192,7 +192,6 @@ async function updateWorkOrder(workOrder: WorkOrder) {
   <div class="h-[calc(100vh-156px)] flex flex-col justify-center">
     <FormOTComponent :edit="true" :work-order="form" @work-order="updateWorkOrder">
       <div v-if="taskArray?.length === 0">
-        <IconSchemaOff class="w-12 h-12 mx-auto text-darkCard" />
         <p class="text-center text-gray-500">
           No hay tareas registradas
         </p>
