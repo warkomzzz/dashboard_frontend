@@ -3,7 +3,8 @@ definePageMeta({
   middleware: ['auth', 'supervisor'],
 })
 
-const { token, data: user } = useAuth()
+const { token } = useAuth()
+const { client } = useClient()
 const isOpen = ref<boolean>(false)
 const plantId = ref<string>()
 
@@ -71,7 +72,7 @@ async function switchPlant() {
       </template>
       <section class="flex flex-col gap-2">
         <UButton
-          v-for="(plant, index) in user?.client.plants"
+          v-for="(plant, index) in client?.plants"
           :key="index" class="justify-between items-center" color="white"
           trailing-icon="i-heroicons-arrow-right-20-solid"
           @click="plantId = plant.id; isOpen = true"

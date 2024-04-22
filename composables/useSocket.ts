@@ -39,14 +39,14 @@ export function useSocket() {
 
   })
   const { refetch } = useNotification()
-  if (user.value?.role.includes('user')) {
+  if (user.value?.role.includes('user') && !user.value?.role.includes('supervisor')) {
     socket.on(
     `${user.value?.plantId}/notification`,
     (data: { alarm: any, value: number }) => {
       toast.add({
         title: 'Anomalia Detectada',
         description: `El dispositivo ${data.alarm.dId} ha detectado una anomalia.`,
-        icon: 'heroicons-solid:exclamation',
+        icon: 'i-heroicons-solid-exclamation',
         color: 'orange',
         timeout: 10000,
       })
@@ -63,7 +63,7 @@ export function useSocket() {
         toast.add({
           title: 'Anomalia Detectada',
           description: `El dispositivo ${data.alarm.dId} ha detectado una anomalia.`,
-          icon: 'heroicons-solid:exclamation',
+          icon: 'i-heroicons-solid-exclamation',
           color: 'orange',
           timeout: 10000,
         })

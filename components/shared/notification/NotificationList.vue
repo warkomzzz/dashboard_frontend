@@ -27,11 +27,11 @@ watch(
         Notificaciones.
       </h2>
       <div class="p-4 overflow-y-auto max-h-[50vh]">
-        <div class="text-center min-w-56">
-          <UIcon name="i-tabler-notification-off" class="w-8 h-8" />
-          <p v-if="notifications.length === 0" class="text-center text-gray-400">
+        <div v-if="notifications.length === 0" class="text-center min-w-56">
+          <p  class="text-center text-gray-400">
             No hay notificaciones.
           </p>
+          <UIcon name="i-tabler-notification-off" class="w-8 h-8" />
         </div>
         <article v-for="(notification, index) in notifications" :key="index" class="flex flex-col">
           <header class="flex gap-4 items-center">
