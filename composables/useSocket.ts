@@ -11,7 +11,7 @@ interface Data {
   deviceName: string
 }
 
-const location = await $fetch<Geolocalization>('https://geolocation.microlink.io/')
+// const location = await $fetch<Geolocalization>('https://geolocation.microlink.io/')
 
 export function useSocket() {
   const { token, data: user } = useAuth()
@@ -21,8 +21,8 @@ export function useSocket() {
       authorization: token.value!,
     },
     query: {
-      location: location.city.name,
-      address: location.ip.address,
+      location: 'Puerto montt',
+      address: '0.0.0.0',
     }
 
   })
