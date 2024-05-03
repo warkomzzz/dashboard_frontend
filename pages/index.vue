@@ -1,49 +1,51 @@
 <script setup lang="ts">
-import { MENUS } from '~~/utils/constant'
+import { MENUS } from "~~/utils/constant";
 
 definePageMeta({
-  middleware: ['auth'],
-  layout: 'default',
-})
+  middleware: ["auth"],
+  layout: "default",
+});
 
 useHead({
-  title: 'Plataforma Digital',
+  title: "Plataforma Digital",
   meta: [
     {
-      name: 'keywords',
+      name: "keywords",
       content:
-        'control y automatización, IoT, electronica, digital, ingelsa chile',
+        "control y automatización, IoT, electronica, digital, ingelsa chile",
     },
   ],
-})
+});
 
-const { data: user } = useAuth()
-const menuHome = shallowRef(MENUS)
+const { data: user } = useAuth();
+const menuHome = shallowRef(MENUS);
 
-watch(() => user.value, () => {
-  ValidateDemo('Demos')
-}, { immediate: true })
+watch(
+  () => user.value,
+  () => {
+    ValidateDemo("Demos");
+  },
+  { immediate: true }
+);
 
 function ValidateDemo(item: string) {
   if (user.value?.isDemo) {
-    menuHome.value = MENUS
-  }
-  else {
-    menuHome.value
-      = menuHome.value.length > 0
-        ? menuHome.value.filter(menu => menu.title !== item)
-        : MENUS.filter(menu => menu.title !== item)
+    menuHome.value = MENUS;
+  } else {
+    menuHome.value =
+      menuHome.value.length > 0
+        ? menuHome.value.filter((menu) => menu.title !== item)
+        : MENUS.filter((menu) => menu.title !== item);
   }
 
-  if (!user.value?.role.includes('supervisor'))
-    menuHome.value = menuHome.value.filter(menu => menu.supervisor !== true)
+  if (!user.value?.role.includes("supervisor"))
+    menuHome.value = menuHome.value.filter((menu) => menu.supervisor !== true);
 
   if (user.value?.isDemo)
-    menuHome.value = menuHome.value.filter(menu => menu.title !== 'Plantas')
+    menuHome.value = menuHome.value.filter((menu) => menu.title !== "Plantas");
 
-    if(!user.value?.hasERP)
-    menuHome.value = menuHome.value.filter(menu => menu.erp !== true)
-
+  if (!user.value?.hasERP)
+    menuHome.value = menuHome.value.filter((menu) => menu.erp !== true);
 }
 </script>
 
@@ -51,7 +53,9 @@ function ValidateDemo(item: string) {
   <main
     class="flex flex-col gap-10 justify-center items-center py-4 min-h-[calc(100vh-(58px+65px))]"
   >
-    <section class="flex flex-wrap justify-center items-center gap-4 md:max-w-2xl lg:max-w-7xl">
+    <section
+      class="flex flex-wrap justify-center items-center gap-4 md:max-w-2xl lg:max-w-7xl"
+    >
       <UContainer
         v-for="item in menuHome"
         :key="item.title"

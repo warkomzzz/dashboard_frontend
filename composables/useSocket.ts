@@ -1,6 +1,7 @@
 import { io } from 'socket.io-client'
 import config from '@/utils/config'
 import eventBus from '@/utils/eventBus'
+import type { Geolocalization } from '~/interfaces/geolocalization'
 
 interface Data {
   plantId: string
@@ -10,12 +11,20 @@ interface Data {
   deviceName: string
 }
 
+const location = await $fetch<Geolocalization>('https://geolocation.microlink.io/')
+
 export function useSocket() {
   const { token, data: user } = useAuth()
+
   const socket = io(config.BASE_URL, {
     extraHeaders: {
       authorization: token.value!,
     },
+    query: {
+      location: location.city.name,
+      address: location.ip.address,
+    }
+
   })
   const toast = useToast()
 
@@ -72,6 +81,7 @@ export function useSocket() {
       },
     )
   }
-
   return { socket }
+
+
 }

@@ -39,6 +39,10 @@ watch(
           w.widget !== 'indicator' && w.variableType !== 'output',
       )
     })
+    cloneTemplateDevice.value = Array.from(new Set(cloneTemplateDevice.value?.map((a) => a.variable)))
+      .map((variable) => {
+        return cloneTemplateDevice.value?.find((a) => a.variable === variable)
+      })
   },
   { immediate: true },
 )

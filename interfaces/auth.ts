@@ -20,6 +20,7 @@ export interface UserData {
   hasERP?: boolean
   isShip?: boolean
   isDemo?: boolean
+  hasML?: boolean
 }
 
 export interface UserForm {

@@ -92,6 +92,7 @@ export default defineNuxtConfig({
         hasERP: 'boolean',
         isShip: 'boolean',
         isDemo: 'boolean',
+        hasML: 'boolean',
 
       },
       token: {
