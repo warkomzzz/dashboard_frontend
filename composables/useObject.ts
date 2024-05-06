@@ -443,7 +443,7 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
     else
     color = '#00FF00'
     if (temperature === 0)
-      color = '#555555'
+      color = '#000000'
 
     const canvas = document.createElement('canvas')
     const context = canvas.getContext('2d')
