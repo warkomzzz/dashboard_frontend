@@ -436,9 +436,11 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
 
   function addTemperatureLabel(position: Vector3, temperature: number, variable: string, tag: string) {
     let color: string
+    if (temperature === 0)
+      color = '#555555'
     if (temperature > -24)
       color = '#FF0000'
-    else if (temperature <= -24 && temperature > -25)
+    else if (temperature <= -24 && temperature > -26)
       color = '#FFFF00'
     else
       color = '#00FF00'
