@@ -438,10 +438,10 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
     let color: string
     if (temperature > -24)
       color = '#FF0000'
-    if (temperature === 0)
-      color = '#555555'
     else if (temperature <= -24 && temperature > -26)
-      color = '#FFFF00'
+    color = '#FFFF00'
+    else if (temperature === 0)
+      color = '#555555'
     else
       color = '#00FF00'
 
