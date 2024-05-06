@@ -439,11 +439,11 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
     if (temperature > -24)
       color = '#FF0000'
     else if (temperature <= -24 && temperature > -26)
-    color = '#FFFF00'
-    else if (temperature === 0)
-      color = '#555555'
+      color = '#FFFF00'
     else
-      color = '#00FF00'
+    color = '#00FF00'
+    if (temperature === 0)
+      color = '#555555'
 
     const canvas = document.createElement('canvas')
     const context = canvas.getContext('2d')
