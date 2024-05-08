@@ -97,7 +97,6 @@ const toggle = inject<any>('toggle')
         @click="toggle"
       />
       <input
-        id="menu"
         v-model="menu"
         hidden
         type="checkbox"
@@ -107,7 +106,7 @@ const toggle = inject<any>('toggle')
         for="menu"
         class="relative z-50 lg:hidden peer-checked:[&>div>.first]:hidden peer-checked:[&>div>.last]:block [&>div>.first]:stroke-darkCard dark:[&>div>.first]:stroke-whiteContent"
       >
-        <MenuIcon class="p-3" />
+        <MenuIcon class="p-3 hover:cursor-pointer" @click="menu = !menu" />
       </label>
       <h1
         class="font-extrabold text-center hidden lg:inline-block flex-1 text-darkCard dark:text-whiteContent text-lg"
