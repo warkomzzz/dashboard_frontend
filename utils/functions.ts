@@ -1,4 +1,4 @@
-import { utils, write } from 'xlsx'
+import { utils, write, type Sheet } from 'xlsx'
 import config from './config'
 import type { Average, TableData } from '~/interfaces/data'
 import type { ContactForm } from '~/interfaces/auth'
@@ -36,6 +36,25 @@ async function sendMessage(message: ContactForm) {
   })
 }
 
+function autoSizeColumns(sheet: Sheet) {
+  const range = utils.decode_range(sheet['!ref']!);
+  const cols = new Array(range.e.c + 1).fill({width:0});
+  const rows = new Array(range.e.r + 1).fill(null);
+  for (let R = range.s.r; R <= range.e.r; ++R) {
+    for (let C = range.s.c; C <= range.e.c; ++C) {
+      const cell = sheet[utils.encode_cell({r: R, c: C})];
+      if (!cell) continue;
+      const cellText = utils.format_cell(cell);
+      const cellWidth = Math.max(cellText.length, cols[C].width);
+      if (cellWidth > cols[C].width + 5) {
+        cols[C] = {width: cellWidth};
+      }
+    }
+  }
+  sheet['!cols'] = cols;
+  return sheet;
+}
+
 function downloadFile(data: TableData[], average: Average[]) {
   const toast = useToast()
   try {
@@ -69,8 +88,9 @@ function downloadFile(data: TableData[], average: Average[]) {
     })
 
     // Convertir datos a XLSX
-    const worksheet1 = utils.json_to_sheet(newTableData)
-    const worksheet2 = utils.json_to_sheet(newTableAverage)
+    const worksheet1 = autoSizeColumns(utils.json_to_sheet(newTableData))
+
+    const worksheet2 = autoSizeColumns(utils.json_to_sheet(newTableAverage))
     const workbook = utils.book_new()
     utils.book_append_sheet(workbook, worksheet1, 'Valor Instantaneo')
     utils.book_append_sheet(workbook, worksheet2, 'Valor Diario')
