@@ -452,7 +452,7 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
     const fontSize = 55
 
     if (tag.includes('AM')) {
-      context.strokeStyle = '#252E42'
+      context.strokeStyle = '#ffffff'
     } else {
       context.strokeStyle = color
     }
