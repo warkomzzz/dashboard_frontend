@@ -450,10 +450,13 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
     if (!context)
       return
     const fontSize = 55
-    context.strokeStyle = color // Color del borde
+
     if (tag.includes('AM')) {
       context.strokeStyle = '#252E42'
+    } else {
+      context.strokeStyle = color
     }
+
     context.textAlign = 'center'
     context.textBaseline = 'middle'
 
