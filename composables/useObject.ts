@@ -321,7 +321,7 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
       },
       {
         position: { x: 0, y: -2, z: -8 },
-        name: 'Posttúnel',
+        name: 'Postúnel',
         size: 'big'
       },
 
@@ -438,7 +438,7 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
     let color: string
     if (temperature > -24)
       color = '#FF0000'
-    else if (temperature <= -24 && temperature > -26)
+    else if (temperature <= -24 && temperature > -22)
       color = '#FFFF00'
     else
     color = '#00FF00'
