@@ -450,12 +450,8 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
     if (!context)
       return
     const fontSize = 55
+    context.strokeStyle = color
 
-    if (tag.includes('AM')) {
-      context.strokeStyle = '#ffffff'
-    } else {
-      context.strokeStyle = color
-    }
 
     context.textAlign = 'center'
     context.textBaseline = 'middle'
@@ -471,6 +467,9 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
     // Center text
     context.font = `50px sans-serif`
     context.fillStyle = '#000000'
+    if (tag.includes('AM')) {
+      context.fillStyle = '#ffffff'
+    }
     context.fillText(tag, 150, 40)
 
     context.fillStyle = color // Color del texto
