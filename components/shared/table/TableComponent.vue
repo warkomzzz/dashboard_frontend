@@ -1,21 +1,21 @@
 <script setup lang="ts">
 interface Props {
-  rows: any[];
-  columns: any[];
-  pageCount?: number;
-  actions?: (row: any, index: number) => any[];
+  rows: any[]
+  columns: any[]
+  pageCount?: number
+  actions?: (row: any, index: number) => any[]
 }
 
-const props = defineProps<Props>();
-const page = ref(1);
-const pageCount = 5;
+const props = defineProps<Props>()
+const page = ref(1)
+const pageCount = 5
 
 const rows = computed(() => {
   return props.rows?.slice(
     (page.value - 1) * pageCount,
-    page.value * pageCount
-  );
-});
+    page.value * pageCount,
+  )
+})
 </script>
 
 <template>

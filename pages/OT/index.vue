@@ -1,8 +1,8 @@
 <script lang="ts" setup>
 import { useRouter } from 'vue-router'
+import type { WorkOrder } from '../../interfaces/workorder'
 import { useWorkOrders } from '@/composables/useWorkOrders'
 import { TableComponent } from '@/components/shared'
-import type { WorkOrder } from '../../interfaces/workorder';
 
 definePageMeta({
   middleware: ['auth', 'erp'],
@@ -50,7 +50,7 @@ const COLUMNS = [
   {
     label: 'Acciones',
     key: 'actions',
-  }
+  },
 ]
 
 const workOrderArray = ref<OrderWork[]>()
@@ -137,7 +137,6 @@ function items(row: WorkOrder) {
     }], */
   ]
 }
-
 </script>
 
 <template>
@@ -150,10 +149,12 @@ function items(row: WorkOrder) {
         <UButton
           class="m-2"
           leading-icon="i-heroicons-document-plus-solid"
-          @click="router.push('/OT/registrar')"
           color="gray"
           variant="solid"
-        >Nueva Orden</UButton>
+          @click="router.push('/OT/registrar')"
+        >
+          Nueva Orden
+        </UButton>
       </div>
       <UCard class="m-2">
         <template #header>

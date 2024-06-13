@@ -2,11 +2,8 @@
 import { useRouter } from 'vue-router'
 import type { TaskForm } from '../../interfaces/task'
 import type { WorkOrder } from '../../interfaces/workorder'
-import { BaseButton, CardContainer, TableComponent } from '~~/components/shared'
+import { TableComponent } from '~~/components/shared'
 import FormOTComponent from '~~/components/management/FormOTComponent.vue'
-import ModalComponent from '~~/components/shared/ModalComponent.vue'
-import FormTaskComponent from '~~/components/management/FormTaskComponent.vue'
-import DialogComponent from '~~/components/shared/DialogComponent.vue'
 
 definePageMeta({
   middleware: ['auth', 'erp'],
@@ -78,7 +75,7 @@ const COLUMNS = [
   {
     label: 'Acciones',
     key: 'actions',
-  }
+  },
 ]
 
 const taskArray = ref<Task[]>()
@@ -123,7 +120,6 @@ const form = ref<OTForm>({
   priority: '',
   value: undefined,
 })
-
 
 watch(
   workOrder,
@@ -200,13 +196,12 @@ async function updateWorkOrder(workOrder: WorkOrder) {
         <template #header>
           Tareas
         </template>
-          <TableComponent
-            :columns="COLUMNS"
-            :rows="taskArray ?? []"
-            :actions="items"
-          />
+        <TableComponent
+          :columns="COLUMNS"
+          :rows="taskArray ?? []"
+          :actions="items"
+        />
       </UCard>
     </FormOTComponent>
-
   </div>
 </template>

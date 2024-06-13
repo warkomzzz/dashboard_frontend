@@ -1,6 +1,6 @@
 import type { Camera, Scene, WebGLRenderer,
 } from 'three'
-import { BoxGeometry, Color, DoubleSide, EventDispatcher, Mesh, MeshBasicMaterial, MeshLambertMaterial, MeshStandardMaterial, PlaneGeometry, PointLight, Raycaster, ShaderMaterial, SphereGeometry, Sprite, SpriteMaterial, TextureLoader, Vector2, Vector3 } from 'three'
+import { BoxGeometry, Color, DoubleSide, Mesh, MeshBasicMaterial, MeshLambertMaterial, PlaneGeometry, Raycaster, ShaderMaterial, Sprite, SpriteMaterial, TextureLoader, Vector2, Vector3 } from 'three'
 
 export default function useObject(renderer: WebGLRenderer, scene: Scene, camera: Camera) {
   const spriteLabels = ref<{ [key: string]: Sprite }>()
@@ -33,7 +33,7 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
       },
       {
         position: { x: 14.9, y: 2, z: 0 },
-      }
+      },
     ]
 
     const textureFan = loader.load('https://res.cloudinary.com/dwnzoup02/image/upload/v1712261703/assets_project/svg_scada/fan_topview_ygtpox.svg')
@@ -67,192 +67,192 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
         position: {
           x: -12,
           y: 2,
-          z: 6
-        }
+          z: 6,
+        },
       },
       {
         position: {
           x: -6,
           y: 2,
-          z: 6
+          z: 6,
         },
       },
       {
         position: {
           x: 0,
           y: 2,
-          z: 6
+          z: 6,
         },
       },
       {
         position: {
           x: 6,
           y: 2,
-          z: 6
+          z: 6,
         },
       },
       {
         position: {
           x: 12,
           y: 2,
-          z: 6
+          z: 6,
         },
       },
       {
         position: {
           x: -12,
           y: 2,
-          z: 5.8
+          z: 5.8,
         },
         rotation: {
           x: 0,
           y: Math.PI,
-          z: 0
-        }
+          z: 0,
+        },
 
       },
       {
         position: {
           x: -6,
           y: 2,
-          z: 5.8
+          z: 5.8,
         },
         rotation: {
           x: 0,
           y: Math.PI,
-          z: 0
-        }
+          z: 0,
+        },
       },
       {
         position: {
           x: 0,
           y: 2,
-          z: 5.8
+          z: 5.8,
         },
         rotation: {
           x: 0,
           y: Math.PI,
-          z: 0
-        }
-      },
-      {
-        position: {
-          x: 6,
-          y: 2,
-          z: 5.8
-        },
-        rotation: {
-          x: 0,
-          y: Math.PI,
-          z: 0
-        }
-      },
-      {
-        position: {
-          x: 12,
-          y: 2,
-          z: 5.8
-        },
-        rotation: {
-          x: 0,
-          y: Math.PI,
-          z: 0
-        }
-      },
-      {
-        position: {
-          x: -12,
-          y: 2,
-          z: -6
-        },
-      },
-      {
-        position: {
-          x: -6,
-          y: 2,
-          z: -6
-        },
-      },
-      {
-        position: {
-          x: 0,
-          y: 2,
-          z: -6
+          z: 0,
         },
       },
       {
         position: {
           x: 6,
           y: 2,
-          z: -6
+          z: 5.8,
+        },
+        rotation: {
+          x: 0,
+          y: Math.PI,
+          z: 0,
         },
       },
       {
         position: {
           x: 12,
           y: 2,
-          z: -6
+          z: 5.8,
+        },
+        rotation: {
+          x: 0,
+          y: Math.PI,
+          z: 0,
         },
       },
       {
         position: {
           x: -12,
           y: 2,
-          z: -6.2
+          z: -6,
         },
-        rotation: {
-          x: 0,
-          y: Math.PI,
-          z: 0
-        }
       },
       {
         position: {
           x: -6,
           y: 2,
-          z: -6.2
+          z: -6,
         },
-        rotation: {
-          x: 0,
-          y: Math.PI,
-          z: 0
-        }
       },
       {
         position: {
           x: 0,
           y: 2,
-          z: -6.2
+          z: -6,
         },
-        rotation: {
-          x: 0,
-          y: Math.PI,
-          z: 0
-        }
       },
       {
         position: {
           x: 6,
           y: 2,
-          z: -6.2
+          z: -6,
         },
-        rotation: {
-          x: 0,
-          y: Math.PI,
-          z: 0
-        }
       },
       {
         position: {
           x: 12,
           y: 2,
-          z: -6.2
+          z: -6,
+        },
+      },
+      {
+        position: {
+          x: -12,
+          y: 2,
+          z: -6.2,
         },
         rotation: {
           x: 0,
           y: Math.PI,
-          z: 0
-        }
+          z: 0,
+        },
+      },
+      {
+        position: {
+          x: -6,
+          y: 2,
+          z: -6.2,
+        },
+        rotation: {
+          x: 0,
+          y: Math.PI,
+          z: 0,
+        },
+      },
+      {
+        position: {
+          x: 0,
+          y: 2,
+          z: -6.2,
+        },
+        rotation: {
+          x: 0,
+          y: Math.PI,
+          z: 0,
+        },
+      },
+      {
+        position: {
+          x: 6,
+          y: 2,
+          z: -6.2,
+        },
+        rotation: {
+          x: 0,
+          y: Math.PI,
+          z: 0,
+        },
+      },
+      {
+        position: {
+          x: 12,
+          y: 2,
+          z: -6.2,
+        },
+        rotation: {
+          x: 0,
+          y: Math.PI,
+          z: 0,
+        },
       },
 
     ]
@@ -297,7 +297,7 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
       {
         position: { x: 0, y: -2, z: 8 },
         name: 'Pretúnel',
-        size: 'big'
+        size: 'big',
       },
       {
         position: { x: -12, y: -2, z: 0 },
@@ -322,7 +322,7 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
       {
         position: { x: 0, y: -2, z: -8 },
         name: 'Postúnel',
-        size: 'big'
+        size: 'big',
       },
 
     ]
@@ -404,7 +404,7 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
             gl_FragColor = vec4(mix(color1, color2, vUv.y), 1.0);
           }
         `,
-        wireframe: false
+        wireframe: false,
       })
 
       const mesh = new Mesh(geometry, material)
@@ -427,7 +427,7 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
   }
   function createFloor() {
     const floorGeometry = new PlaneGeometry(30, 20)
-    const floorMaterial = new MeshLambertMaterial({ color: 0xffffff, side: DoubleSide })
+    const floorMaterial = new MeshLambertMaterial({ color: 0xFFFFFF, side: DoubleSide })
     const floor = new Mesh(floorGeometry, floorMaterial)
     floor.rotation.x = Math.PI / 2
     floor.position.y += 0.1
@@ -441,7 +441,7 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
     else if (temperature >= -24 && temperature <= -22)
       color = '#FFFF00'
     else
-    color = '#00FF00'
+      color = '#00FF00'
     if (temperature === 0)
       color = '#000000'
 
@@ -451,7 +451,6 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
       return
     const fontSize = 55
     context.strokeStyle = color
-
 
     context.textAlign = 'center'
     context.textBaseline = 'middle'
@@ -463,13 +462,13 @@ export default function useObject(renderer: WebGLRenderer, scene: Scene, camera:
 
     // padding
 
-    context.strokeRect(0, 0, canvas.width, canvas.height/2)
+    context.strokeRect(0, 0, canvas.width, canvas.height / 2)
     // Center text
     context.font = `50px sans-serif`
     context.fillStyle = '#000000'
-    if (tag.includes('AM')) {
+    if (tag.includes('AM'))
       context.fillStyle = '#ffffff'
-    }
+
     context.fillText(tag, 150, 40)
 
     context.fillStyle = color // Color del texto

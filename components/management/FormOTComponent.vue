@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { WorkOrderForm } from '@/interfaces/workorder';
-import type { FormError } from '@nuxt/ui/dist/runtime/types';
+import type { FormError } from '@nuxt/ui/dist/runtime/types'
+import type { WorkOrderForm } from '@/interfaces/workorder'
 
 interface Props {
   workOrder: WorkOrderForm
@@ -32,11 +32,16 @@ const { addWorkOrderMutation } = useWorkOrders()
 
 function validate(state: WorkOrderForm): FormError[] {
   const errors: FormError[] = []
-  if (!state.orderNumber) errors.push({ path: 'orderNumber', message: 'Debe ingresar un numero de orden' })
-  if (!state.description) errors.push({ path: 'description', message: 'Debe ingresar una descripción' })
-  if (!state.assignedTo) errors.push({ path: 'assignedTo', message: 'Debe seleccionar un usuario' })
-  if (!state.assignedBy) errors.push({ path: 'assignedBy', message: 'Debe seleccionar un usuario' })
-  if (!state.status) errors.push({ path: 'status', message: 'Debe seleccionar un estado' })
+  if (!state.orderNumber)
+    errors.push({ path: 'orderNumber', message: 'Debe ingresar un numero de orden' })
+  if (!state.description)
+    errors.push({ path: 'description', message: 'Debe ingresar una descripción' })
+  if (!state.assignedTo)
+    errors.push({ path: 'assignedTo', message: 'Debe seleccionar un usuario' })
+  if (!state.assignedBy)
+    errors.push({ path: 'assignedBy', message: 'Debe seleccionar un usuario' })
+  if (!state.status)
+    errors.push({ path: 'status', message: 'Debe seleccionar un estado' })
   return errors
 }
 
@@ -97,7 +102,7 @@ async function getLastOrderNumber() {
 }
 
 onMounted(async () => {
-  if (props.edit)
+  if (props.edit) {
     return (
       (OTState.orderNumber = props.workOrder.orderNumber),
       (OTState.description = props.workOrder.description),
@@ -105,6 +110,7 @@ onMounted(async () => {
       (OTState.assignedBy = props.workOrder.assignedBy),
       (OTState.status = props.workOrder.status)
     )
+  }
 
   await getLastOrderNumber()
 })
@@ -112,7 +118,7 @@ onMounted(async () => {
 
 <template>
   <div class="min-h-[calc(100vh-170px)] h-auto pb-4 m-4 flex flex-col gap-4">
-    <UCard >
+    <UCard>
       <template #header>
         <h2 class="text-2xl font-bold dark:text-whiteContent text-grayColor">
           Agregar Orden de Trabajo
@@ -174,19 +180,18 @@ onMounted(async () => {
             Actualizar
           </UButton>
           <UButton
-          v-if="!props.edit"
+            v-if="!props.edit"
             color="blue"
             variants="solid"
             type="submit"
           >
             Guardar
           </UButton>
-          <UButton @click="$router.push('/OT')" class="ml-1" >
+          <UButton class="ml-1" @click="$router.push('/OT')">
             Cancelar
           </UButton>
         </UFormGroup>
       </UForm>
-
     </UCard>
     <slot />
   </div>

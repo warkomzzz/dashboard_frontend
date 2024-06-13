@@ -1,21 +1,18 @@
-
 const { token } = useAuth()
-const updateScreen = async (process: any) => {
+async function updateScreen(process: any) {
   const res = await $fetch(`${config.BASE_URL_API}/templates/screen/edit`, {
     method: 'PATCH',
     headers: {
-      Authorization: token.value!
+      Authorization: token.value!,
     },
-    body: process
+    body: process,
   })
 
   return res
-
 }
 
-export const useTemplate = () => {
-
+export function useTemplate() {
   return {
-    updateScreen
+    updateScreen,
   }
 }

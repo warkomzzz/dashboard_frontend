@@ -1,5 +1,5 @@
-const antfu = require('@antfu/eslint-config').default
+import antfu from '@antfu/eslint-config'
 
-module.exports = antfu({
-  typescript: true,
+export default antfu({
+  typescript: true
 })

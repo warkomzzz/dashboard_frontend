@@ -1,69 +1,69 @@
 <script lang="ts" setup>
-import { Disclosure, DisclosureButton, DisclosurePanel } from "@headlessui/vue";
-import { BaseButton, DialogComponent } from "@/components/shared/";
-import { useClient } from "@/composables/useClient";
-import { useAssets } from "@/composables/useAssets";
+import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/vue'
+import { useClient } from '@/composables/useClient'
+import { useAssets } from '@/composables/useAssets'
 
 definePageMeta({
-  layout: "layout-manage",
-  middleware: ["auth", "erp"],
-});
+  layout: 'layout-manage',
+  middleware: ['auth', 'erp'],
+})
 
-const { client } = useClient();
-const { assets, deleteAssetMutation } = useAssets();
-const toast = useToast();
+const { client } = useClient()
+const { assets, deleteAssetMutation } = useAssets()
+const toast = useToast()
 
 function filterAssets(id: string) {
   return assets.value?.filter(
-    (asset) => asset.location === id && asset.category === "asset"
-  );
+    asset => asset.location === id && asset.category === 'asset',
+  )
 }
 
 function filterComponents(plantId: string, id: string) {
   return assets.value?.filter(
-    (asset) =>
-      asset.location === plantId &&
-      asset.asset === id &&
-      asset.category === "component"
-  );
+    asset =>
+      asset.location === plantId
+      && asset.asset === id
+      && asset.category === 'component',
+  )
 }
 
 async function deleteAsset(id: string) {
   toast.add({
-    title: "Eliminando activo",
-    description: "Eliminando activo, por favor espere",
-    icon: "i-heroicons-trash-20-solid",
-    color: "blue",
+    title: 'Eliminando activo',
+    description: 'Eliminando activo, por favor espere',
+    icon: 'i-heroicons-trash-20-solid',
+    color: 'blue',
     actions: [
       {
-        label: "Eliminar",
+        label: 'Eliminar',
         click: async () => {
           try {
-            await deleteAssetMutation(id);
+            await deleteAssetMutation(id)
             toast.add({
-              title: "Activo eliminado",
-              description: "El activo ha sido eliminado correctamente",
-              icon: "i-heroicons-check-circle-20-solid",
-              color: "green",
-            });
-          } catch (error) {
+              title: 'Activo eliminado',
+              description: 'El activo ha sido eliminado correctamente',
+              icon: 'i-heroicons-check-circle-20-solid',
+              color: 'green',
+            })
+          }
+          catch (error) {
             toast.add({
-              title: "Error",
-              description: "Ha ocurrido un error al eliminar el activo",
-              icon: "i-heroicons-x-circle-20-solid",
-              color: "red",
-            });
+              title: 'Error',
+              description: 'Ha ocurrido un error al eliminar el activo',
+              icon: 'i-heroicons-x-circle-20-solid',
+              color: 'red',
+            })
           }
         },
       },
       {
-        label: "Cancelar",
+        label: 'Cancelar',
         click: () => {
-          toast.remove("delete");
+          toast.remove('delete')
         },
       },
     ],
-  });
+  })
 }
 </script>
 
@@ -84,7 +84,9 @@ async function deleteAsset(id: string) {
         background: 'dark:bg-darkCard',
       }"
     >
-      <template #header> Activos </template>
+      <template #header>
+        Activos
+      </template>
       <div class="flex flex-col">
         <Disclosure
           v-for="plant in client?.plants"
@@ -140,8 +142,8 @@ async function deleteAsset(id: string) {
                     asset.status === "maintenence"
                       ? "En mantenimiento"
                       : asset.status === "active"
-                      ? "Activo"
-                      : "Inactivo"
+                        ? "Activo"
+                        : "Inactivo"
                   }}</span>
                   <div class="flex gap-2">
                     <UButton
@@ -177,8 +179,8 @@ async function deleteAsset(id: string) {
                       component.status === "maintenence"
                         ? "En mantenimiento"
                         : component.status === "active"
-                        ? "Activo"
-                        : "Inactivo"
+                          ? "Activo"
+                          : "Inactivo"
                     }}</span>
                     <div class="flex gap-2">
                       <UButton

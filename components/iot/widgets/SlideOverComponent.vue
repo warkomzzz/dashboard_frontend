@@ -1,53 +1,53 @@
 <script setup lang="ts">
-import type { PanelProcess } from "~/interfaces/device";
+import type { PanelProcess } from '~/interfaces/device'
 
 interface Props {
-  panel: PanelProcess;
+  panel: PanelProcess
 }
-const { panel } = defineProps<Props>();
+const { panel } = defineProps<Props>()
 const emit = defineEmits<{
-  saveProcess: [panel: PanelProcess];
-  closeSlideOver: [isClosed: boolean];
-}>();
+  saveProcess: [panel: PanelProcess]
+  closeSlideOver: [isClosed: boolean]
+}>()
 
 const productOptions = [
   {
-    label: "FILETE",
-    value: "filete",
+    label: 'FILETE',
+    value: 'filete',
   },
   {
-    label: "ENTERO",
-    value: "entero",
+    label: 'ENTERO',
+    value: 'entero',
   },
   {
-    label: "FILETE Y ENTERO",
-    value: "filete y entero",
+    label: 'FILETE Y ENTERO',
+    value: 'filete y entero',
   },
   {
-    label: "SUBPRODUCTO",
-    value: "subproducto",
+    label: 'SUBPRODUCTO',
+    value: 'subproducto',
   },
-];
+]
 
-const isFreezed = ref(panel.isFreezed ?? false);
-const isWarm = ref(panel.isWarmed);
+const isFreezed = ref(panel.isFreezed ?? false)
+const isWarm = ref(panel.isWarmed)
 const processForm = reactive({
   carts: panel.carts,
   weight: panel.weight,
   product: panel.product,
-});
+})
 
 function onSaveProcess() {
-  emit("saveProcess", {
+  emit('saveProcess', {
     type: panel.type,
     isWarmed: isWarm.value,
     isFreezed: isFreezed.value,
     carts: processForm.carts,
     weight: processForm.weight,
     product: processForm.product,
-  });
+  })
 
-  emit("closeSlideOver", false);
+  emit('closeSlideOver', false)
 }
 </script>
 
@@ -79,17 +79,17 @@ function onSaveProcess() {
           <span>CICLO CONGELADO</span>
           <UToggle
             v-model="isFreezed"
-            @update:modelValue="isWarm ? (isWarm = false) : undefined"
+            @update:model-value="isWarm ? (isWarm = false) : undefined"
           />
         </div>
         <div class="flex justify-between items-center">
           <span>CICLO HIELO</span>
           <UToggle
             v-model="isWarm"
-            @update:modelValue="isFreezed ? (isFreezed = false) : undefined"
+            @update:model-value="isFreezed ? (isFreezed = false) : undefined"
           />
         </div>
-        <br />
+        <br>
         <div class="flex flex-col gap-2">
           <div class="flex justify-between items-center">
             <span>CANTIDAD CARROS</span>
@@ -100,9 +100,11 @@ function onSaveProcess() {
             <UInput v-model="processForm.weight" type="number" />
           </div>
         </div>
-        <br />
+        <br>
         <div>
-          <h4 class="text-center">PRODUCTO</h4>
+          <h4 class="text-center">
+            PRODUCTO
+          </h4>
           <div>
             <URadioGroup
               v-model="processForm.product"

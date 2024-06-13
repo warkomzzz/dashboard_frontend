@@ -143,10 +143,10 @@ export interface Device {
 }
 
 export interface PanelProcess {
-  type: string;
-  isWarmed: boolean;
-  isFreezed: boolean;
-  carts: number;
-  weight: number;
-  product: string;
+  type: string
+  isWarmed: boolean
+  isFreezed: boolean
+  carts: number
+  weight: number
+  product: string
 }

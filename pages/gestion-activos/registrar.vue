@@ -44,6 +44,6 @@ const form = ref<IForm>({
     >
       Volver
     </UButton>
-  <FormAssetComponent :asset="form" :edit="false" />
+    <FormAssetComponent :asset="form" :edit="false" />
   </div>
 </template>

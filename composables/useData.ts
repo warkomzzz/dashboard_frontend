@@ -41,18 +41,17 @@ async function downloadFile(startTime: Date, endTime: Date, dId: string, variabl
   try {
     const res = await $fetch(`${config.BASE_URL_API}/datas/users/report-excel`, {
       headers: {
-        Authorization: token.value!
+        Authorization: token.value!,
       },
       query: {
         startTime: new Date(startTime).getTime(),
-          endTime: new Date(endTime).getTime(),
-          dId,
-          variable,
+        endTime: new Date(endTime).getTime(),
+        dId,
+        variable,
       },
       responseType: 'blob',
     })
     return res
-
   }
   catch (error: any) {
     toast.add({

@@ -13,7 +13,8 @@ async function getTasks(workOrderId: string): Promise<Task[]> {
     })
 
     return response
-  } catch (error) {
+  }
+  catch (error) {
     return [] as Task[]
   }
 }

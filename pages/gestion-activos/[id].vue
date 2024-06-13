@@ -40,7 +40,7 @@ watch(() => asset.value, (value) => {
   form.name = value?.name || ''
   form.serialNumber = value?.serialNumber || ''
   form.manufacturer = value?.manufacturer || ''
-  form.model = value?.model  || ''
+  form.model = value?.model || ''
   form.category = value?.category || ''
   form.provider = value?.provider || ''
   form.hours = value?.usedHours.toString() || ''
@@ -113,11 +113,11 @@ async function updateAsset(asset: IForm) {
     >
       Volver
     </UButton>
-  <FormAssetComponent
-    :id="$route.params.id as string"
-    :asset="form"
-    :edit="true"
-    @asset="updateAsset"
-  />
+    <FormAssetComponent
+      :id="$route.params.id as string"
+      :asset="form"
+      :edit="true"
+      @asset="updateAsset"
+    />
   </div>
 </template>

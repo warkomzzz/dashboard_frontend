@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { WidgetElement } from "@/interfaces/device";
-import { useDevice } from "@/composables/useDevice";
+import type { WidgetElement } from '@/interfaces/device'
+import { useDevice } from '@/composables/useDevice'
 import {
   AdminChart,
   ButtonWidgetComponent,
@@ -14,101 +14,101 @@ import {
   SwitchWidget,
   ValueWidget,
   VideoWidget,
-} from "@/components/iot/widgets";
+} from '@/components/iot/widgets'
 
 definePageMeta({
-  layout: "iot",
-  middleware: ["auth", "has-iot"],
-});
+  layout: 'iot',
+  middleware: ['auth', 'has-iot'],
+})
 
 useHead({
-  title: "IoT",
-});
+  title: 'IoT',
+})
 
-const { deviceSelected, screenSelected } = useDevice();
-const array = ref<WidgetElement[]>();
-const indicators = ref<WidgetElement[]>();
+const { deviceSelected, screenSelected } = useDevice()
+const array = ref<WidgetElement[]>()
+const indicators = ref<WidgetElement[]>()
 watchEffect(() => {
-  array.value = screenSelected.value?.widgets;
-  array.value = array.value?.filter((w) => !w.isMulti);
+  array.value = screenSelected.value?.widgets
+  array.value = array.value?.filter(w => !w.isMulti)
   indicators.value = array.value?.filter(
-    (widget) =>
-      widget.widget === "indicator" ||
-      widget.widget === "singleButton" ||
-      widget.widget === "valueIndicator"
-  );
-});
+    widget =>
+      widget.widget === 'indicator'
+      || widget.widget === 'singleButton'
+      || widget.widget === 'valueIndicator',
+  )
+})
 
 const devices = computed(() => {
   return Array.from(
-    new Set(array.value?.map((item: WidgetElement) => item.device))
-  );
-});
+    new Set(array.value?.map((item: WidgetElement) => item.device)),
+  )
+})
 function deviceFilter(index: number) {
   let device = array.value?.filter(
-    (item: WidgetElement) => item.device === devices.value[index]
-  );
+    (item: WidgetElement) => item.device === devices.value[index],
+  )
 
   const indicatorTypes = Array.from(
     new Set(
       indicatorFilter(index)?.map((arr: WidgetElement[] | undefined) =>
-        arr?.map((item: WidgetElement) => item.type)
-      )
-    )
-  );
+        arr?.map((item: WidgetElement) => item.type),
+      ),
+    ),
+  )
   indicatorTypes.forEach((type) => {
     const indicators = indicatorFilter(index)?.filter(
-      (item: any) => item.type === type
-    );
+      (item: any) => item.type === type,
+    )
 
     indicators.forEach((arr: WidgetElement[] | undefined) => {
       arr?.forEach((indicator: WidgetElement, index: number) => {
         if (index > 0) {
           device = device?.filter(
-            (item: WidgetElement) => item.variable !== indicator.variable
-          );
+            (item: WidgetElement) => item.variable !== indicator.variable,
+          )
         }
-      });
-    });
-  });
-  return device;
+      })
+    })
+  })
+  return device
 }
 
 function indicatorFilter(index: number) {
   const indicatorsFilter = indicators.value?.filter(
-    (item: WidgetElement) => item.device === devices.value[index]
-  );
+    (item: WidgetElement) => item.device === devices.value[index],
+  )
   const indicatorTypes = Array.from(
-    new Set(indicatorsFilter?.map((item: WidgetElement) => item.type))
-  );
+    new Set(indicatorsFilter?.map((item: WidgetElement) => item.type)),
+  )
   const indicatorFixed = indicatorsFilter?.map((type) => {
-    return fixWidget(type);
-  });
+    return fixWidget(type)
+  })
   const indicatorFixedType = indicatorTypes.map((item: any) => {
-    return indicatorFixed?.filter((indicator: any) => indicator.type === item);
-  });
-  return indicatorFixedType;
+    return indicatorFixed?.filter((indicator: any) => indicator.type === item)
+  })
+  return indicatorFixedType
 }
 
 function fixWidget(widget: WidgetElement): WidgetElement {
-  const widgetCopy = JSON.parse(JSON.stringify(widget));
-  widgetCopy.selectedDevice = {};
-  widgetCopy.selectedDevice.dId = deviceSelected.value?.dId;
-  widgetCopy.selectedDevice.name = deviceSelected.value?.name;
-  widgetCopy.selectedDevice.plantId = deviceSelected.value?.plantId;
+  const widgetCopy = JSON.parse(JSON.stringify(widget))
+  widgetCopy.selectedDevice = {}
+  widgetCopy.selectedDevice.dId = deviceSelected.value?.dId
+  widgetCopy.selectedDevice.name = deviceSelected.value?.name
+  widgetCopy.selectedDevice.plantId = deviceSelected.value?.plantId
   if (
-    widgetCopy.widget === "numberchart" ||
-    widgetCopy.widget === "multinumberchart"
+    widgetCopy.widget === 'numberchart'
+    || widgetCopy.widget === 'multinumberchart'
   )
-    widgetCopy.demo = false;
+    widgetCopy.demo = false
 
-  return widgetCopy;
+  return widgetCopy
 }
 
 function fixListWidget(widgets: WidgetElement[]): WidgetElement[] {
   return widgets.map((widget) => {
-    return fixWidget(widget);
-  });
+    return fixWidget(widget)
+  })
 }
 </script>
 
@@ -126,10 +126,10 @@ function fixListWidget(widgets: WidgetElement[]): WidgetElement[] {
           devices.length === 4
             ? 'col-span-4 sm:col-span-6 md:col-span-4 lg:col-span-3'
             : devices.length === 3
-            ? 'col-span-4 sm:col-span-6 md:col-span-4'
-            : devices.length === 2
-            ? 'col-span-4 sm:col-span-6'
-            : 'col-span-12'
+              ? 'col-span-4 sm:col-span-6 md:col-span-4'
+              : devices.length === 2
+                ? 'col-span-4 sm:col-span-6'
+                : 'col-span-12'
         "
       >
         <h1

@@ -143,7 +143,7 @@ function getNow() {
       >
         <span>Totalizador</span>
         <span class="text-grayColor dark:text-slate-300">{{ Totalizator?.toFixed(2) ?? '---' }} m<sup>3</sup></span>
-    </div>
+      </div>
     </template>
   </CardContainer>
 </template>
