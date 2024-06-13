@@ -14,7 +14,7 @@ const { deviceSelected } = useDevice();
 const pending = ref(false);
 const dateRangeReport = ref<{ start: Date; end: Date }>();
 const variable = ref<string>();
-
+const toast = useToast();
 const date = ref(new Date());
 
 const label = computed(() =>
@@ -159,8 +159,15 @@ async function handleDownloadExcel() {
     !variable.value ||
     !dateRangeReport.value?.start ||
     !dateRangeReport.value.end
-  )
+  ) {
+    toast.add({
+      title: "Error",
+      description: "Debe seleccionar una variable y un rango de fechas",
+      color: "red",
+      icon: "i-heroicons-information-circle-20-solid",
+    });
     return;
+  }
   const res = await downloadFile(
     new Date(dateRangeReport.value?.start),
     new Date(dateRangeReport.value?.end),
