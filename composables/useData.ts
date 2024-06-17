@@ -97,25 +97,12 @@ function formatDataFetched(res: {
     const datas = res.data.flatMap((element) => {
       return {
         y: +element?.value.toFixed(2),
-        x: new Intl.DateTimeFormat('es-CL', {
-          timeStyle: 'short',
-          dateStyle: 'short',
-        }).format(new Date(element.createdAt)),
+        x: element.createdAt,
       }
     })
 
     res.data.forEach((element, index) => {
-      tableData[index].createdAt = new Date(
-        new Date(element.createdAt).getTime(),
-      ).toLocaleDateString('es-ES', {
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-      })
-      tableData[index].value = Number(element.value.toFixed(2))
+      tableData[index].value = +element.value.toFixed(2)
       tableData[index].id = index
     })
     return {
