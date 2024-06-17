@@ -72,15 +72,8 @@ function formatDataFetched(res: {
     const tableAverage: Average[] = res.average ?? []
     const tableData = res?.data
     tableAverage.forEach((element, index) => {
-      tableAverage[index].createdAt = `${new Date(
-        new Date(element.createdAt).getTime()
-          + new Date().getTimezoneOffset() * 60 * 1000 * 1,
-      ).toLocaleDateString('es-ES', {
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit',
-      })} 23:59:59`
-      tableAverage[index].value = Number(element.value.toFixed(2))
+
+      tableAverage[index].value = +element.value.toFixed(2)
       tableAverage[index].id = index
     })
 
