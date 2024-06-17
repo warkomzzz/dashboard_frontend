@@ -2,28 +2,28 @@
 
 export interface Asset {
   [key: string]: string | number | boolean | Date | null
-  id: string;
-  assetTag: string;
-  name: string;
-  description: string;
-  location: string;
-  status: string;
-  year: string;
-  provider: string;
-  usedHours: number;
-  isActive: boolean;
-  serialNumber: string;
-  category: string;
-  manufacturer: string;
-  model: string;
-  purchaseDate: Date;
-  asset: string;
-  warrantyExpiration: Date;
-  notes: string;
-  clientId: string;
-  createdAt: Date;
-  updatedAt: Date;
-  image?: any;
+  id: string
+  assetTag: string
+  name: string
+  description: string
+  location: string
+  status: string
+  year: string
+  provider: string
+  usedHours: number
+  isActive: boolean
+  serialNumber: string
+  category: string
+  manufacturer: string
+  model: string
+  purchaseDate: Date
+  asset: string
+  warrantyExpiration: Date
+  notes: string
+  clientId: string
+  createdAt: Date
+  updatedAt: Date
+  image?: any
 }
 
 export interface IForm {

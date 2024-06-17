@@ -1,7 +1,6 @@
 import { io } from 'socket.io-client'
 import config from '@/utils/config'
 import eventBus from '@/utils/eventBus'
-import type { Geolocalization } from '~/interfaces/geolocalization'
 
 interface Data {
   plantId: string
@@ -23,7 +22,7 @@ export function useSocket() {
     query: {
       location: 'Puerto montt',
       address: '0.0.0.0',
-    }
+    },
 
   })
   const toast = useToast()
@@ -82,6 +81,4 @@ export function useSocket() {
     )
   }
   return { socket }
-
-
 }

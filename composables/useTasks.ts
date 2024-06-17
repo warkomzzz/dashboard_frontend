@@ -26,7 +26,7 @@ async function createTasks(data: TaskForm) {
   return response
 }
 
-async function updateTask({id, data}: {id: string, data: TaskForm}) {
+async function updateTask({ id, data }: { id: string, data: TaskForm }) {
   const response = await $fetch<Task>(`${config.BASE_URL_API}/tasks/${id}`, {
     method: 'PATCH',
     headers: {

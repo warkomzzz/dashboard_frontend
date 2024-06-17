@@ -1,51 +1,52 @@
 <script setup lang="ts">
-import { MENUS } from "~~/utils/constant";
+import { MENUS } from '~~/utils/constant'
 
 definePageMeta({
-  middleware: ["auth"],
-  layout: "default",
-});
+  middleware: ['auth'],
+  layout: 'default',
+})
 
 useHead({
-  title: "Plataforma Digital",
+  title: 'Plataforma Digital',
   meta: [
     {
-      name: "keywords",
+      name: 'keywords',
       content:
-        "control y automatización, IoT, electronica, digital, ingelsa chile",
+        'control y automatización, IoT, electronica, digital, ingelsa chile',
     },
   ],
-});
+})
 
-const { data: user } = useAuth();
-const menuHome = shallowRef(MENUS);
+const { data: user } = useAuth()
+const menuHome = shallowRef(MENUS)
 
 watch(
   () => user.value,
   () => {
-    ValidateDemo("Demos");
+    ValidateDemo('Demos')
   },
-  { immediate: true }
-);
+  { immediate: true },
+)
 
 function ValidateDemo(item: string) {
   if (user.value?.isDemo) {
-    menuHome.value = MENUS;
-  } else {
-    menuHome.value =
-      menuHome.value.length > 0
-        ? menuHome.value.filter((menu) => menu.title !== item)
-        : MENUS.filter((menu) => menu.title !== item);
+    menuHome.value = MENUS
+  }
+  else {
+    menuHome.value
+      = menuHome.value.length > 0
+        ? menuHome.value.filter(menu => menu.title !== item)
+        : MENUS.filter(menu => menu.title !== item)
   }
 
-  if (!user.value?.role.includes("supervisor"))
-    menuHome.value = menuHome.value.filter((menu) => menu.supervisor !== true);
+  if (!user.value?.role.includes('supervisor'))
+    menuHome.value = menuHome.value.filter(menu => menu.supervisor !== true)
 
   if (user.value?.isDemo)
-    menuHome.value = menuHome.value.filter((menu) => menu.title !== "Plantas");
+    menuHome.value = menuHome.value.filter(menu => menu.title !== 'Plantas')
 
   if (!user.value?.hasERP)
-    menuHome.value = menuHome.value.filter((menu) => menu.erp !== true);
+    menuHome.value = menuHome.value.filter(menu => menu.erp !== true)
 }
 </script>
 

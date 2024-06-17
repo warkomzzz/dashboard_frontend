@@ -218,7 +218,7 @@ async function downloadFile(id: string, filename: string) {
             </Disclosure>
           </DisclosurePanel>
         </Disclosure>
-        <UModal v-model="isOpen" >
+        <UModal v-model="isOpen">
           <div class="p-4">
             <iframe :src="urlPDF" frameborder="0" width="100%" height="800px" />
           </div>

@@ -6,9 +6,9 @@ import {
   IotIcon,
   MachineLearningIcon,
   ManualIcon,
+  OrdenTrabajoIcon,
   PlansIcon,
   PlantIcon,
-  OrdenTrabajoIcon,
   RespaldoIcon,
 } from '~~/components/assets/icons'
 
@@ -64,7 +64,7 @@ export const MENUS: Menu[] = [
     route: '/certificaciones',
     description: 'Certificaciones de los equipos',
   },
-   {
+  {
     title: 'Plantas',
     icon: PlantIcon,
     route: '/plantas',

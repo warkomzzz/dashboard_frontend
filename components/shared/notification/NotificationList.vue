@@ -28,7 +28,7 @@ watch(
       </h2>
       <div class="p-4 overflow-y-auto max-h-[50vh]">
         <div v-if="notifications.length === 0" class="text-center min-w-56">
-          <p  class="text-center text-gray-400">
+          <p class="text-center text-gray-400">
             No hay notificaciones.
           </p>
           <UIcon name="i-tabler-notification-off" class="w-8 h-8" />

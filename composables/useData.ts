@@ -37,6 +37,32 @@ async function fetchHistory(startTime: Date, endTime: Date, dId: string, variabl
     return {} as HistoryData
   }
 }
+async function downloadFile(startTime: Date, endTime: Date, dId: string, variable: string) {
+  try {
+    const res = await $fetch(`${config.BASE_URL_API}/datas/users/report-excel`, {
+      headers: {
+        Authorization: token.value!,
+      },
+      query: {
+        startTime: new Date(startTime).getTime(),
+        endTime: new Date(endTime).getTime(),
+        dId,
+        variable,
+      },
+      responseType: 'blob',
+    })
+    return res
+  }
+  catch (error: any) {
+    toast.add({
+      title: 'Error',
+      description: 'No se pudo descargar el archivo',
+      icon: 'i-heroicons-solid-exclamation',
+      color: 'red',
+      timeout: 5000,
+    })
+  }
+}
 
 function formatDataFetched(res: {
   average: Average[]
@@ -158,5 +184,6 @@ export function useData() {
     fetchData,
     data,
     fetchHistory: historyData,
+    downloadFile,
   }
 }

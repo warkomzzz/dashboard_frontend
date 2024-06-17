@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import draggable from 'vuedraggable'
+import type { Task } from '../../interfaces/task'
 import TaskCard from '@/components/management/kanban/TaskCard.vue'
 import { useTasks } from '@/composables/useTasks'
-import type { Task } from '../../interfaces/task';
 
 definePageMeta({
   middleware: ['auth', 'erp'],

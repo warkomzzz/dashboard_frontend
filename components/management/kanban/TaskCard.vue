@@ -59,8 +59,6 @@ const badgeColorType = computed(() => {
       return 'gray'
   }
 })
-
-
 </script>
 
 <template>
@@ -71,14 +69,13 @@ const badgeColorType = computed(() => {
       <p class="text-gray-700 font-semibold font-sans tracking-wide text-sm">
         {{ props.task.name }}
       </p>
-        <UButton
-          variant="solid"
-          color="white"
-          class="flex items-center gap-2"
-          icon="i-heroicons-solid-pencil"
-          @click="isOpen = true"
-        />
-
+      <UButton
+        variant="solid"
+        color="white"
+        class="flex items-center gap-2"
+        icon="i-heroicons-solid-pencil"
+        @click="isOpen = true"
+      />
     </div>
     <div class="flex mt-4 justify-between items-center">
       <div>
@@ -101,18 +98,16 @@ const badgeColorType = computed(() => {
       </div>
     </div>
     <UModal v-model="isOpen">
-
-        <FormTaskComponent
-          :task="{
-            ...props.task,
-            workOrderId: props.task.workOrderId?.id as string,
-            userId: props.task.userId?.id as string,
-            assetId: props.task.assetId?.id as string,
-          }"
-          :edit="true"
-          @task="isOpen = false"
-        />
-
+      <FormTaskComponent
+        :task="{
+          ...props.task,
+          workOrderId: props.task.workOrderId?.id as string,
+          userId: props.task.userId?.id as string,
+          assetId: props.task.assetId?.id as string,
+        }"
+        :edit="true"
+        @task="isOpen = false"
+      />
     </UModal>
   </div>
 </template>

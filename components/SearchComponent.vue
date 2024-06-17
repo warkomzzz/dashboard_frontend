@@ -50,15 +50,15 @@ async function donwloadFile(id: string, filename: string) {
     loading.value = true
     const res = await fileDownloadMutation.mutateAsync(id)
     toast.add({
-        title: 'Descargando archivo',
-        description: 'Por favor espere...',
-        icon: 'i-heroicons-solid-download',
-        timeout: 5000,
-        ui: {
-          position: 'top-center',
-        },
-        color: 'indigo',
-      })
+      title: 'Descargando archivo',
+      description: 'Por favor espere...',
+      icon: 'i-heroicons-solid-download',
+      timeout: 5000,
+      ui: {
+        position: 'top-center',
+      },
+      color: 'indigo',
+    })
     const url = window.URL.createObjectURL(new Blob([res]))
     const link = document.createElement('a')
     link.href = url
@@ -187,11 +187,11 @@ async function viewFile(id: string) {
           </ul>
         </div>
       </UCard>
-      <UModal v-model="isOpenViewer" class="z-[9999]" >
-          <div class="p-4">
-            <iframe :src="urlPDF" frameborder="0" width="100%" height="800px" />
-          </div>
-        </UModal>
+      <UModal v-model="isOpenViewer" class="z-[9999]">
+        <div class="p-4">
+          <iframe :src="urlPDF" frameborder="0" width="100%" height="800px" />
+        </div>
+      </UModal>
     </template>
   </SharedModalComponent>
 </template>

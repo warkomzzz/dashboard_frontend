@@ -9,11 +9,11 @@ const { data: user, signOut } = useAuth()
 const { width } = useWindowSize()
 const router = useRouter()
 const state = inject<any>('state')
-  const colorMode = useColorMode()
+const colorMode = useColorMode()
 
-  const windowMediaQuery = window.matchMedia('(min-width: 1024px)')
+const windowMediaQuery = window.matchMedia('(min-width: 1024px)')
 
-  watch(menu, (value) => {
+watch(menu, (value) => {
   if (value) {
     window.scrollTo(0, 0)
     document.documentElement.style.overflow = 'hidden'
@@ -22,7 +22,6 @@ const state = inject<any>('state')
     document.documentElement.style.overflow = 'auto'
   }
 })
-
 
 const isDark = computed({
   get() {
@@ -87,31 +86,31 @@ const toggle = inject<any>('toggle')
 <template>
   <header class="h-12 flex justify-end relative w-full z-[9999]">
     <UModal v-model="isLogout">
-          <UCard class="dark:bg-darkCard">
-            <div class="items-center">
-              <div class="flex mb-2 gap-2 items-center">
-                <UIcon name="i-fluent-chat-warning-16-filled" class="text-orange-500 w-8 h-8" />
-                <h4 class="text-xl font-bold dark:text-whiteContent text-grayColor">
-                  Cierre de sesión
-                </h4>
-              </div>
-              <p class="text-left">
-                ¿Estás seguro de cerrar sesión?
-              </p>
-            </div>
+      <UCard class="dark:bg-darkCard">
+        <div class="items-center">
+          <div class="flex mb-2 gap-2 items-center">
+            <UIcon name="i-fluent-chat-warning-16-filled" class="text-orange-500 w-8 h-8" />
+            <h4 class="text-xl font-bold dark:text-whiteContent text-grayColor">
+              Cierre de sesión
+            </h4>
+          </div>
+          <p class="text-left">
+            ¿Estás seguro de cerrar sesión?
+          </p>
+        </div>
 
-            <template #footer>
-              <div class="flex items-center justify-end gap-2">
-                <UButton color="blue" variant="solid" @click="signOut({ callbackUrl: '/login', external: true })">
-                  Cerrar sesión
-                </UButton>
-                <UButton color="white" variant="solid" @click="isLogout = false">
-                  Cancelar
-                </UButton>
-              </div>
-            </template>
-          </UCard>
-        </UModal>
+        <template #footer>
+          <div class="flex items-center justify-end gap-2">
+            <UButton color="blue" variant="solid" @click="signOut({ callbackUrl: '/login', external: true })">
+              Cerrar sesión
+            </UButton>
+            <UButton color="white" variant="solid" @click="isLogout = false">
+              Cancelar
+            </UButton>
+          </div>
+        </template>
+      </UCard>
+    </UModal>
     <DialogComponent
       title="Cierre de sesión"
       message="¿Estás seguro de cerrar sesión?"
@@ -134,7 +133,7 @@ const toggle = inject<any>('toggle')
     <div
       class="flex items-center justify-between xl:justify-end pl-1 relative w-full sm:ml-0 sm:pr-2 pt-2 xl:w-[calc(100%-238px)]"
     >
-    <UButton
+      <UButton
         variant="ghost"
         color="white"
         class="bg-darkCard text-white hover:bg-darkContent none transition-all disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none xl:hidden"

@@ -82,7 +82,6 @@ async function addAsset() {
     stateAsset.asset = ''
     stateAsset.description = ''
     stateAsset.notes = ''
-
   }
   catch (error: any) {
     toast.add({
@@ -137,7 +136,7 @@ function validate(state: IForm): FormError[] {
 </script>
 
 <template>
-  <UCard >
+  <UCard>
     <template #header>
       <h2 class="text-xl font-semibold text-darkContent">
         {{ props.edit ? 'Editar activo' : 'Agregar activo' }}

@@ -1,7 +1,20 @@
 <script setup lang="ts">
 import type { WidgetElement } from '@/interfaces/device'
 import { useDevice } from '@/composables/useDevice'
-import { AdminChart, ButtonWidgetComponent, ControlPanel, GaugeWidget, IndicatorPanel, IndicatorWidget, LevelChart, MultiChart, SliderWidget, SwitchWidget, ValueWidget, VideoWidget } from '@/components/iot/widgets'
+import {
+  AdminChart,
+  ButtonWidgetComponent,
+  ControlPanel,
+  GaugeWidget,
+  IndicatorPanel,
+  IndicatorWidget,
+  LevelChart,
+  MultiChart,
+  SliderWidget,
+  SwitchWidget,
+  ValueWidget,
+  VideoWidget,
+} from '@/components/iot/widgets'
 
 definePageMeta({
   layout: 'iot',
@@ -27,7 +40,9 @@ watchEffect(() => {
 })
 
 const devices = computed(() => {
-  return Array.from(new Set(array.value?.map((item: WidgetElement) => item.device)))
+  return Array.from(
+    new Set(array.value?.map((item: WidgetElement) => item.device)),
+  )
 })
 function deviceFilter(index: number) {
   let device = array.value?.filter(
@@ -36,7 +51,8 @@ function deviceFilter(index: number) {
 
   const indicatorTypes = Array.from(
     new Set(
-      indicatorFilter(index)?.map((arr: WidgetElement[] | undefined) => arr?.map((item: WidgetElement) => item.type),
+      indicatorFilter(index)?.map((arr: WidgetElement[] | undefined) =>
+        arr?.map((item: WidgetElement) => item.type),
       ),
     ),
   )
@@ -176,10 +192,12 @@ function fixListWidget(widgets: WidgetElement[]): WidgetElement[] {
         </div>
       </div>
     </div>
-    <div v-else class="w-full grid grid-cols-4 sm:grid-cols-12 auto-rows-auto gap-2">
+    <div
+      v-else
+      class="w-full grid grid-cols-4 sm:grid-cols-12 auto-rows-auto gap-2"
+    >
       <div
         v-for="widget in array"
-
         :key="widget.variable"
         class="relative"
         :class="
@@ -196,9 +214,7 @@ function fixListWidget(widgets: WidgetElement[]): WidgetElement[] {
                 ? 'col-span-4 sm:col-span-3 xl:col-span-2 row-span-1'
                 : widget.widget === 'video'
                   ? 'col-span-4 sm:col-span-9 xl:col-start-3 xl:col-span-8'
-                  : widget.widget === 'scada'
-                    ? 'col-span-4 sm:col-span-12'
-                    : null
+                  : null
         "
       >
         <AdminChart
@@ -239,8 +255,12 @@ function fixListWidget(widgets: WidgetElement[]): WidgetElement[] {
           v-if="widget.widget === 'video'"
           :config="fixWidget(widget)"
         />
-        <IotWidgetsScadaComponent v-if="widget.widget === 'scada'" :config="fixListWidget(array as WidgetElement[]) ?? []" />
       </div>
+      <IotWidgetsScadaComponent
+        v-if="screenSelected?.widgets?.[0].widget === 'scada'"
+        class="col-span-4 sm:col-span-12"
+        :config="fixListWidget(array as WidgetElement[]) ?? []"
+      />
     </div>
   </div>
 </template>

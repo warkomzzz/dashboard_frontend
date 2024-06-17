@@ -106,6 +106,11 @@ export interface WidgetElement {
     z: number
   }
   array?: ArrayElement[]
+  product?: string
+  weight?: number
+  carts?: number
+  isFreezed?: boolean
+  isWarmed?: boolean
 }
 
 export interface SelectedDevice {
@@ -135,4 +140,13 @@ export interface Device {
   alarms: any[]
   client: Client
   plantId: string
+}
+
+export interface PanelProcess {
+  type: string
+  isWarmed: boolean
+  isFreezed: boolean
+  carts: number
+  weight: number
+  product: string
 }

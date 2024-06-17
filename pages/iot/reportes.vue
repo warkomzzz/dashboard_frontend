@@ -1,26 +1,31 @@
 <script setup lang="ts">
-import type { Screen, WidgetElement } from '@/interfaces/device'
-import { useDevice } from '@/composables/useDevice'
-import { useData } from '@/composables/useData'
-import LineChart from '@/components/iot/Chart/LineChart.vue'
-import { downloadFile } from '@/utils/functions'
-import { TableComponent } from '@/components/shared'
+import type { Screen, WidgetElement } from "@/interfaces/device";
+import { useDevice } from "@/composables/useDevice";
+import { useData } from "@/composables/useData";
+import LineChart from "@/components/iot/Chart/LineChart.vue";
+import { TableComponent } from "@/components/shared";
 
 definePageMeta({
-  layout: 'iot',
-  middleware: ['auth'],
-})
+  layout: "iot",
+  middleware: ["auth"],
+});
 
-const { deviceSelected } = useDevice()
-const pending = ref(false)
-const dateRangeReport = ref<{ start: Date, end: Date }>()
-const variable = ref<string>()
+const { deviceSelected } = useDevice();
+const pending = ref(false);
+const dateRangeReport = ref<{ start: Date; end: Date }>();
+const variable = ref<string>();
+const toast = useToast();
+const date = ref(new Date());
 
-const date = ref(new Date())
-
-const label = computed(() => date.value.toLocaleDateString('es-CL', { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' }),
-)
-const cloneTemplateDevice = ref<WidgetElement[]>()
+const label = computed(() =>
+  date.value.toLocaleDateString("es-CL", {
+    weekday: "long",
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  })
+);
+const cloneTemplateDevice = ref<WidgetElement[]>();
 
 watch(
   () => deviceSelected.value,
@@ -30,105 +35,162 @@ watch(
         name: screen.name,
         type: screen.type,
         widgets: screen.widgets,
-      }
-    })
+      };
+    });
 
     cloneTemplateDevice.value = screens?.flatMap((screen: Screen) => {
       return screen.widgets.filter(
         (w: WidgetElement) =>
-          w.widget !== 'indicator' && w.variableType !== 'output',
-      )
-    })
-    cloneTemplateDevice.value = Array.from(new Set(cloneTemplateDevice.value?.map((a) => a.variable)))
-      .map((variable) => {
-        return cloneTemplateDevice.value?.find((a) => a.variable === variable)
-      })
+          w.widget !== "indicator" && w.variableType !== "output"
+      );
+    });
+    cloneTemplateDevice.value = Array.from(
+      new Set(cloneTemplateDevice.value?.map((a) => a.variable))
+    ).map((variable) => {
+      return cloneTemplateDevice.value?.find((a) => a.variable === variable);
+    });
   },
-  { immediate: true },
-)
+  { immediate: true }
+);
 
-const { fetchHistory, data } = useData()
+const { fetchHistory, data, downloadFile } = useData();
 async function fetchHistoryData() {
   try {
-    if (!variable.value || !dateRangeReport.value?.start || !dateRangeReport.value.end)
-      return
-    pending.value = true
+    if (
+      !variable.value ||
+      !dateRangeReport.value?.start ||
+      !dateRangeReport.value.end
+    )
+      return;
+    pending.value = true;
     await fetchHistory.mutateAsync({
       startTime: new Date(dateRangeReport.value.start),
       endTime: new Date(dateRangeReport.value.end),
       dId: deviceSelected.value!.dId,
       variable: variable.value,
-    })
-    await nextTick()
-    pending.value = false
-  }
-  catch (error) {
-    pending.value = false
-    console.error(error)
+    });
+    await nextTick();
+    pending.value = false;
+  } catch (error) {
+    pending.value = false;
+    console.error(error);
   }
 }
 
-const configChart = ref<WidgetElement>()
+const configChart = ref<WidgetElement>();
 watchEffect(() => {
   configChart.value = {
-    unit: data.value?.tableData[0]?.unit,
-    variableFullName: data.value?.tableData[0]?.variableFullName ?? '',
-    variable: data.value?.tableData[0]?.variable ?? '',
-    fontColor: '#f08a08',
-    isInverted: !!data.value?.tableData[0].variableFullName?.includes('INMERSIÓN'),
-  }
-})
+    unit: data.value?.tableData[0]?.unit ?? "",
+    variableFullName: data.value?.tableData[0]?.variableFullName ?? "",
+    variable: data.value?.tableData[0]?.variable ?? "",
+    fontColor: "#f08a08",
+    isInverted:
+      !!data.value?.tableData[0].variableFullName?.includes("INMERSIÓN"),
+  };
+});
 
-let COLUMNS: { key: string, label: string, sortable?: boolean }[]
+let COLUMNS: { key: string; label: string; sortable?: boolean }[];
 
-watch(() => configChart.value, () => {
-  if (configChart.value && configChart.value.variableFullName?.includes('CAUDAL')) {
-    COLUMNS = [{
-      key: 'dId',
-      label: 'ID',
-    }, {
-      key: 'variableFullName',
-      label: 'Nombre de variable',
-    }, {
-      key: 'value',
-      label: 'Valor',
-    }, {
-      key: 'unit',
-      label: 'Unidad',
-    }, {
-      key: 'totalizator',
-      label: 'Totalizador',
-    }, {
-      key: 'createdAt',
-      label: 'Fecha',
-      sortable: true,
-    }]
+watch(
+  () => configChart.value,
+  () => {
+    if (
+      configChart.value &&
+      configChart.value.variableFullName?.includes("CAUDAL")
+    ) {
+      COLUMNS = [
+        {
+          key: "dId",
+          label: "ID",
+        },
+        {
+          key: "variableFullName",
+          label: "Nombre de variable",
+        },
+        {
+          key: "value",
+          label: "Valor",
+        },
+        {
+          key: "unit",
+          label: "Unidad",
+        },
+        {
+          key: "totalizator",
+          label: "Totalizador",
+        },
+        {
+          key: "createdAt",
+          label: "Fecha",
+          sortable: true,
+        },
+      ];
+    } else {
+      COLUMNS = [
+        {
+          key: "dId",
+          label: "ID",
+        },
+        {
+          key: "variableFullName",
+          label: "Nombre de variable",
+        },
+        {
+          key: "value",
+          label: "Valor",
+        },
+        {
+          key: "unit",
+          label: "Unidad",
+        },
+        {
+          key: "createdAt",
+          label: "Fecha",
+          sortable: true,
+        },
+      ];
+    }
+  },
+  { immediate: true }
+);
+
+async function handleDownloadExcel() {
+  if (
+    !variable.value ||
+    !dateRangeReport.value?.start ||
+    !dateRangeReport.value.end
+  ) {
+    toast.add({
+      title: "Error",
+      description: "Debe seleccionar una variable y un rango de fechas",
+      color: "red",
+      icon: "i-heroicons-information-circle-20-solid",
+    });
+    return;
   }
-  else {
-    COLUMNS = [{
-      key: 'dId',
-      label: 'ID',
-    }, {
-      key: 'variableFullName',
-      label: 'Nombre de variable',
-    }, {
-      key: 'value',
-      label: 'Valor',
-    }, {
-      key: 'unit',
-      label: 'Unidad',
-    }, {
-      key: 'createdAt',
-      label: 'Fecha',
-      sortable: true,
-    }]
-  }
-}, { immediate: true })
+  const res = await downloadFile(
+    new Date(dateRangeReport.value?.start),
+    new Date(dateRangeReport.value?.end),
+    deviceSelected.value!.dId,
+    variable.value
+  );
+  const blob = new Blob([res], {
+    type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  });
+  const link = document.createElement("a");
+  link.href = window.URL.createObjectURL(blob);
+  link.download = `HISTORICO_${configChart.value?.variableFullName}.xlsx`;
+  link.click();
+}
 
 watchEffect(async () => {
-  if (variable.value && dateRangeReport.value?.start && dateRangeReport.value.end)
-    await fetchHistoryData()
-})
+  if (
+    variable.value &&
+    dateRangeReport.value?.start &&
+    dateRangeReport.value.end
+  )
+    await fetchHistoryData();
+});
 </script>
 
 <template>
@@ -151,36 +213,51 @@ watchEffect(async () => {
         />
         <div class="flex flex-col w-full md:w-auto md:flex-row gap-2">
           <UPopover :popper="{ placement: 'bottom' }">
-            <UButton icon="i-heroicons-calendar-days-20-solid" color="white" :label="label" />
+            <UButton
+              icon="i-heroicons-calendar-days-20-solid"
+              color="white"
+              :label="label"
+            />
 
             <template #panel>
               <VDatePicker
                 v-model.range="dateRangeReport"
                 trim-weeks
                 :first-day-of-week="2"
-
                 :range="true"
               />
             </template>
           </UPopover>
         </div>
-        <UButton color="white" class="w-full justify-center sm:w-auto" @click="downloadFile(data ? data.tableData : [], data ? data.tableAverage : [])">
+        <UButton
+          color="white"
+          class="w-full justify-center sm:w-auto"
+          @click="handleDownloadExcel"
+        >
           Descargar Excel
         </UButton>
       </div>
       <UCard class="mt-4 lg:max-w-full bg-white dark:bg-darkCard">
         <template #header>
-          <h2 class="text-md font-bold text-left text-grayColor dark:text-whiteContent">
+          <h2
+            class="text-md font-bold text-left text-grayColor dark:text-whiteContent"
+          >
             VALORES HISTORICOS
           </h2>
         </template>
         <div class="min-w-[400px] min-h-[300px]">
-          <LineChart :config="configChart!" :datas="data?.datas ?? []" class="h-[450px] w-full" />
+          <LineChart
+            :config="configChart!"
+            :datas="data?.datas ?? []"
+            class="h-[450px] w-full"
+          />
         </div>
       </UCard>
       <UCard class="bg-white dark:bg-darkCard mt-2">
         <template #header>
-          <h2 class="text-md font-bold text-left text-grayColor dark:text-whiteContent">
+          <h2
+            class="text-md font-bold text-left text-grayColor dark:text-whiteContent"
+          >
             VALORES PROMEDIOS
           </h2>
         </template>
