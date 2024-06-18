@@ -1,16 +1,16 @@
 <script setup lang="ts">
-import SlideOverComponent from '../SlideOverComponent.vue'
-import CardContainer from '@/components/shared/CardContainer.vue'
-import type { PanelProcess, WidgetElement } from '@/interfaces/device'
-import { useTemplate } from '@/composables/useTemplate'
+import SlideOverComponent from "../SlideOverComponent.vue";
+import CardContainer from "@/components/shared/CardContainer.vue";
+import type { PanelProcess, WidgetElement } from "@/interfaces/device";
+import { useTemplate } from "@/composables/useTemplate";
 
 interface Props {
-  indicators: WidgetElement[]
+  indicators: WidgetElement[];
 }
-const props = defineProps<Props>()
-const isSlideOverOpen = ref(false)
+const props = defineProps<Props>();
+const isSlideOverOpen = ref(false);
 
-const { updateScreen } = useTemplate()
+const { updateScreen } = useTemplate();
 async function handleProcessPanel(panel: PanelProcess) {
   const indicatorEdited = props.indicators.map((indicator) => {
     if (indicator.type === panel.type) {
@@ -21,18 +21,21 @@ async function handleProcessPanel(panel: PanelProcess) {
         carts: panel.carts,
         weight: panel.weight,
         product: panel.product,
-      }
+      };
     }
-    return indicator
-  })
-  await updateScreen(indicatorEdited)
+    return indicator;
+  });
+  await updateScreen(indicatorEdited);
 }
 </script>
 
 <template>
   <CardContainer class="gap-1 bg-white dark:bg-darkCard">
     <template #main>
-      <div class="flex justify-between">
+      <div
+        v-if="$props.indicators[0].selectedDevice?.dId !== 'DEMO_BARCO'"
+        class="flex justify-between"
+      >
         <h3>{{ $props.indicators[0].type }}</h3>
         <UButton color="white" variant="solid" @click="isSlideOverOpen = true">
           <svg
