@@ -5,7 +5,7 @@ definePageMeta({
   middleware: ['auth'],
 })
 
-const { plans, isLoading } = useFile('plans')
+const { plans, isLoading } = useFile('plan')
 </script>
 
 <template>
