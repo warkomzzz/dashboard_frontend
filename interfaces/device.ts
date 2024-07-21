@@ -146,7 +146,10 @@ export interface PanelProcess {
   type: string
   isWarmed: boolean
   isFreezed: boolean
+  isLoadingTunnel: boolean
+  isUnloadingTunnel: boolean
   carts: number
   weight: number
   product: string
+  conservation: string
 }

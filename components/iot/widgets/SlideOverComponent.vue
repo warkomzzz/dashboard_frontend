@@ -29,12 +29,26 @@ const productOptions = [
   },
 ];
 
+const conservationOptions = [
+  {
+    label: 'FRESCO',
+    value: 'fresco',
+  },
+  {
+    label: 'CONGELADO',
+    value: 'congelado',
+  },
+]
+
 const isFreezed = ref(panel.isFreezed ?? false);
 const isWarm = ref(panel.isWarmed);
+const isLoadingTunnel = ref(panel.isLoadingTunnel ?? false)
+const isUnloadingTunnel = ref(panel.isUnloadingTunnel ?? false)
 const processForm = reactive({
   carts: panel.carts,
   weight: panel.weight,
   product: panel.product,
+  conservation: panel.conservation,
 });
 
 function onSaveProcess() {
@@ -42,9 +56,12 @@ function onSaveProcess() {
     type: panel.type,
     isWarmed: isWarm.value,
     isFreezed: isFreezed.value,
+    isLoadingTunnel: isLoadingTunnel.value,
+    isUnloadingTunnel: isUnloadingTunnel.value,
     carts: processForm.carts,
     weight: processForm.weight,
     product: processForm.product,
+    conservation: processForm.conservation,
   });
 
   emit("closeSlideOver", false);
@@ -77,17 +94,31 @@ function onSaveProcess() {
 
       <section>
         <div class="flex justify-between items-center">
-          <span>CICLO CONGELADO</span>
+          <span>CICLO OPERACIÓN</span>
           <UToggle
             v-model="isFreezed"
-            @update:model-value="isWarm ? (isWarm = false) : undefined"
+            @update:model-value="isWarm ? (isWarm = false) : isLoadingTunnel ? (isLoadingTunnel = false) : isUnloadingTunnel ? (isUnloadingTunnel = false) : undefined"
           />
         </div>
         <div class="flex justify-between items-center">
-          <span>CICLO HIELO</span>
+          <span>CICLO DESHIELO</span>
           <UToggle
             v-model="isWarm"
-            @update:model-value="isFreezed ? (isFreezed = false) : undefined"
+            @update:model-value="isFreezed ? (isFreezed = false) : isLoadingTunnel ? (isLoadingTunnel = false) : isUnloadingTunnel ? (isUnloadingTunnel = false) : undefined"
+          />
+        </div>
+        <div class="flex justify-between items-center">
+          <span>CICLO CARGA TUNEL</span>
+          <UToggle
+            v-model="isLoadingTunnel"
+            @update:model-value="isFreezed ? (isFreezed = false) : isWarm ? (isWarm = false) : isUnloadingTunnel ? (isUnloadingTunnel = false) : undefined"
+          />
+        </div>
+        <div class="flex justify-between items-center">
+          <span>CICLO DESCARGA TUNEL</span>
+          <UToggle
+            v-model="isUnloadingTunnel"
+            @update:model-value="isFreezed ? (isFreezed = false) : isWarm ? (isWarm = false) : isLoadingTunnel ? (isLoadingTunnel = false) : undefined"
           />
         </div>
         <br />
@@ -108,6 +139,15 @@ function onSaveProcess() {
             <URadioGroup
               v-model="processForm.product"
               :options="productOptions"
+            />
+          </div>
+        </div>
+        <div>
+          <h4 class="text-center">CONSERVACIÓN</h4>
+          <div>
+            <URadioGroup
+              v-model="processForm.conservation"
+              :options="conservationOptions"
             />
           </div>
         </div>

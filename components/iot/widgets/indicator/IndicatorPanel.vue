@@ -18,9 +18,12 @@ async function handleProcessPanel(panel: PanelProcess) {
         ...indicator,
         isFreezed: panel.isFreezed,
         isWarmed: panel.isWarmed,
+        isLoadingTunnel: panel.isLoadingTunnel,
+        isUnloadingTunnel: panel.isUnloadingTunnel,
         carts: panel.carts,
         weight: panel.weight,
         product: panel.product,
+        conservation: panel.conservation,
       };
     }
     return indicator;
@@ -72,10 +75,13 @@ async function handleProcessPanel(panel: PanelProcess) {
     :panel="{
       isFreezed: indicators[0].isFreezed ?? false,
       isWarmed: indicators[0].isWarmed ?? false,
+      isLoadingTunnel: indicators[0].isLoadingTunnel ?? false,
+      isUnloadingTunnel: indicators[0].isUnloadingTunnel ?? false,
       type: indicators[0].type ?? '',
       weight: indicators[0].weight ?? 0,
       product: indicators[0].product ?? '',
       carts: indicators[0].carts ?? 0,
+      conservation: indicators[0].conservation ?? '',
     }"
     @close-slide-over="
       ($event) => {
