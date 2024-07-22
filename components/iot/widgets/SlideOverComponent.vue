@@ -97,28 +97,28 @@ function onSaveProcess() {
           <span>CICLO OPERACIÓN</span>
           <UToggle
             v-model="isFreezed"
-            @update:model-value="isWarm ? (isWarm = false) : isLoadingTunnel ? (isLoadingTunnel = false) : isUnloadingTunnel ? (isUnloadingTunnel = false) : undefined"
+            @update:model-value="isWarm = false, isLoadingTunnel = false, isUnloadingTunnel = false"
           />
         </div>
         <div class="flex justify-between items-center">
           <span>CICLO DESHIELO</span>
           <UToggle
             v-model="isWarm"
-            @update:model-value="isFreezed ? (isFreezed = false) : isLoadingTunnel ? (isLoadingTunnel = false) : isUnloadingTunnel ? (isUnloadingTunnel = false) : undefined"
+            @update:model-value="isFreezed = false, isLoadingTunnel = false, isUnloadingTunnel = false"
           />
         </div>
         <div class="flex justify-between items-center">
           <span>CICLO CARGA TUNEL</span>
           <UToggle
             v-model="isLoadingTunnel"
-            @update:model-value="isFreezed ? (isFreezed = false) : isWarm ? (isWarm = false) : isUnloadingTunnel ? (isUnloadingTunnel = false) : undefined"
+            @update:model-value="isFreezed = false, isWarm = false, isUnloadingTunnel = false"
           />
         </div>
         <div class="flex justify-between items-center">
           <span>CICLO DESCARGA TUNEL</span>
           <UToggle
             v-model="isUnloadingTunnel"
-            @update:model-value="isFreezed ? (isFreezed = false) : isWarm ? (isWarm = false) : isLoadingTunnel ? (isLoadingTunnel = false) : undefined"
+            @update:model-value="isFreezed = false, isWarm = false, isLoadingTunnel = false"
           />
         </div>
         <br />
