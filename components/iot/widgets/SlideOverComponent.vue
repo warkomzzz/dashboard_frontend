@@ -32,11 +32,11 @@ const productOptions = [
 const conservationOptions = [
   {
     label: 'FRESCO',
-    value: 'fresco',
+    value: 'Fresco',
   },
   {
     label: 'CONGELADO',
-    value: 'congelado',
+    value: 'Congelado',
   },
 ]
 
