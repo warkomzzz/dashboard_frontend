@@ -107,10 +107,13 @@ export interface WidgetElement {
   }
   array?: ArrayElement[]
   product?: string
+  conservation?: string
   weight?: number
   carts?: number
   isFreezed?: boolean
   isWarmed?: boolean
+  isLoadingTunnel?: boolean
+  isUnloadingTunnel?: boolean
 }
 
 export interface SelectedDevice {
