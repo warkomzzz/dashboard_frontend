@@ -30,6 +30,24 @@ async function handleProcessPanel(panel: PanelProcess) {
   });
   await updateScreen(indicatorEdited);
 }
+
+async function getBadgeInfo(indicator: WidgetElement) {
+  let info = ''
+  info += indicator.isFreezed
+    ? 'Operación'
+    : indicator.isWarmed
+      ? 'Deshielo'
+      : indicator.isLoadingTunnel
+        ? 'Carga Túnel'
+        : indicator.isUnloadingTunnel
+          ? 'Descarga Túnel'
+          : 'Inactivo'
+  if (info === 'Inactivo')
+    return info
+  if ((indicator.product ?? '') !== '')
+    info += indicator.product
+  return info
+}
 </script>
 
 <template>
@@ -40,7 +58,7 @@ async function handleProcessPanel(panel: PanelProcess) {
         class="flex justify-between"
       >
         <h3>{{ $props.indicators[0].type }}</h3>
-        <UBadge>{{ $props.indicators[0].isFreezed ? 'Operación' : $props.indicators[0].isWarmed ? 'Deshielo' : $props.indicators[0].isLoadingTunnel ? 'Carga Túnel' : $props.indicators[0].isUnloadingTunnel ? 'Descarga Túnel' : 'Inactivo' }}{{ ($props.indicators[0].product ?? '') !== '' ? ` / ${props.indicators[0].product}` : undefined }}</UBadge>
+        <UBadge color="white">{{ getBadgeInfo($props.indicators[0]) }}</UBadge>
         <UButton color="white" variant="solid" @click="isSlideOverOpen = true">
           <svg
             xmlns="http://www.w3.org/2000/svg"
