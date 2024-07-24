@@ -45,7 +45,7 @@ async function getBadgeInfo(indicator: WidgetElement) {
   if (info === 'Inactivo')
     return info
   if ((indicator.product ?? '') !== '')
-    info += indicator.product
+    info += ` / ${indicator.product}`
   return info
 }
 </script>
