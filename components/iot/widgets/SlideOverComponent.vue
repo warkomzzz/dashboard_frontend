@@ -13,19 +13,19 @@ const emit = defineEmits<{
 const productOptions = [
   {
     label: "FILETE",
-    value: 'Filete',
+    value: "filete",
   },
   {
     label: "ENTERO",
-    value: 'Entero',
+    value: "entero",
   },
   {
     label: "FILETE Y ENTERO",
-    value: 'Filete y Entero',
+    value: "filete y entero",
   },
   {
     label: "SUBPRODUCTO",
-    value: 'Subproducto',
+    value: "subproducto",
   },
 ];
 
