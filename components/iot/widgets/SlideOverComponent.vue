@@ -108,14 +108,14 @@ function onSaveProcess() {
           />
         </div>
         <div class="flex justify-between items-center">
-          <span>CICLO CARGA TUNEL</span>
+          <span>CICLO CARGA TÚNEL</span>
           <UToggle
             v-model="isLoadingTunnel"
             @update:model-value="isFreezed = false, isWarm = false, isUnloadingTunnel = false"
           />
         </div>
         <div class="flex justify-between items-center">
-          <span>CICLO DESCARGA TUNEL</span>
+          <span>CICLO DESCARGA TÚNEL</span>
           <UToggle
             v-model="isUnloadingTunnel"
             @update:model-value="isFreezed = false, isWarm = false, isLoadingTunnel = false"

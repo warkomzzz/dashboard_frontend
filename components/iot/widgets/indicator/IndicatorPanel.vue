@@ -99,8 +99,8 @@ function getBadgeInfo(indicator: WidgetElement) {
       type: indicators[0].type ?? '',
       weight: indicators[0].weight ?? 0,
       product: indicators[0].product ?? '',
-      carts: indicators[0].carts ?? 0,
       conservation: indicators[0].conservation ?? '',
+      carts: indicators[0].carts ?? 0,
     }"
     @close-slide-over="
       ($event) => {
