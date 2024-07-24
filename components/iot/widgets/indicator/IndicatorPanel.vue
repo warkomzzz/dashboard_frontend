@@ -31,7 +31,7 @@ async function handleProcessPanel(panel: PanelProcess) {
   await updateScreen(indicatorEdited);
 }
 
-async function getBadgeInfo(indicator: WidgetElement) {
+function getBadgeInfo(indicator: WidgetElement) {
   let info = ''
   info += indicator.isFreezed
     ? 'Operación'
@@ -58,7 +58,7 @@ async function getBadgeInfo(indicator: WidgetElement) {
         class="flex justify-between"
       >
         <h3>{{ $props.indicators[0].type }}</h3>
-        <UBadge color="white">{{ async() => await getBadgeInfo($props.indicators[0]) }}</UBadge>
+        <UBadge color="white">{{ getBadgeInfo($props.indicators[0]) }}</UBadge>
         <UButton color="white" variant="solid" @click="isSlideOverOpen = true">
           <svg
             xmlns="http://www.w3.org/2000/svg"
