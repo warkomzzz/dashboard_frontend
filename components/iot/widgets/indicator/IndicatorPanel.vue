@@ -42,7 +42,7 @@ function getBadgeInfo(indicator: WidgetElement) {
         : indicator.isUnloadingTunnel
           ? 'Descarga Túnel'
           : 'Inactivo'
-  if (info === 'Inactivo')
+  if (info === 'Deshielo' || info === 'Inactivo')
     return info
   if ((indicator.product ?? '') !== '')
     info += ` / ${indicator.product}`
