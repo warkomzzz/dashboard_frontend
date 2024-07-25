@@ -107,10 +107,13 @@ export interface WidgetElement {
   }
   array?: ArrayElement[]
   product?: string
+  conservation?: string
   weight?: number
   carts?: number
   isFreezed?: boolean
   isWarmed?: boolean
+  isLoadingTunnel?: boolean
+  isUnloadingTunnel?: boolean
 }
 
 export interface SelectedDevice {
@@ -146,7 +149,10 @@ export interface PanelProcess {
   type: string
   isWarmed: boolean
   isFreezed: boolean
+  isLoadingTunnel: boolean
+  isUnloadingTunnel: boolean
   carts: number
   weight: number
   product: string
+  conservation: string
 }

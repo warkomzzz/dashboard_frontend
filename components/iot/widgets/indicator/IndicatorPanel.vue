@@ -18,14 +18,35 @@ async function handleProcessPanel(panel: PanelProcess) {
         ...indicator,
         isFreezed: panel.isFreezed,
         isWarmed: panel.isWarmed,
+        isLoadingTunnel: panel.isLoadingTunnel,
+        isUnloadingTunnel: panel.isUnloadingTunnel,
         carts: panel.carts,
         weight: panel.weight,
         product: panel.product,
+        conservation: panel.conservation,
       };
     }
     return indicator;
   });
   await updateScreen(indicatorEdited);
+}
+
+function getBadgeInfo(indicator: WidgetElement) {
+  let info = ''
+  info += indicator.isFreezed
+    ? 'Operación'
+    : indicator.isWarmed
+      ? 'Deshielo'
+      : indicator.isLoadingTunnel
+        ? 'Carga Túnel'
+        : indicator.isUnloadingTunnel
+          ? 'Descarga Túnel'
+          : 'Inactivo'
+  if (info === 'Deshielo' || info === 'Inactivo')
+    return info
+  if ((indicator.product ?? '') !== '')
+    info += ` / ${indicator.product}`
+  return info
 }
 </script>
 
@@ -37,6 +58,7 @@ async function handleProcessPanel(panel: PanelProcess) {
         class="flex justify-between"
       >
         <h3>{{ $props.indicators[0].type }}</h3>
+        <UBadge color="white">{{ getBadgeInfo($props.indicators[0]) }}</UBadge>
         <UButton color="white" variant="solid" @click="isSlideOverOpen = true">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -72,9 +94,12 @@ async function handleProcessPanel(panel: PanelProcess) {
     :panel="{
       isFreezed: indicators[0].isFreezed ?? false,
       isWarmed: indicators[0].isWarmed ?? false,
+      isLoadingTunnel: indicators[0].isLoadingTunnel ?? false,
+      isUnloadingTunnel: indicators[0].isUnloadingTunnel ?? false,
       type: indicators[0].type ?? '',
       weight: indicators[0].weight ?? 0,
       product: indicators[0].product ?? '',
+      conservation: indicators[0].conservation ?? '',
       carts: indicators[0].carts ?? 0,
     }"
     @close-slide-over="
