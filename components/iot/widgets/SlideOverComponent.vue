@@ -142,8 +142,11 @@ function onSaveProcess() {
             />
           </div>
         </div>
+        <br>
         <div>
-          <h4 class="text-center">CONSERVACIÓN</h4>
+          <h4 class="text-center">
+            CONSERVACIÓN
+          </h4>
           <div>
             <URadioGroup
               v-model="processForm.conservation"
