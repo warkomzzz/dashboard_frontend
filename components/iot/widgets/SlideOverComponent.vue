@@ -94,24 +94,17 @@ function onSaveProcess() {
 
       <section>
         <div class="flex justify-between items-center">
-          <span>CICLO OPERACIÓN</span>
-          <UToggle
-            v-model="isFreezed"
-            @update:model-value="isWarm = false, isLoadingTunnel = false, isUnloadingTunnel = false"
-          />
-        </div>
-        <div class="flex justify-between items-center">
-          <span>CICLO DESHIELO</span>
-          <UToggle
-            v-model="isWarm"
-            @update:model-value="isFreezed = false, isLoadingTunnel = false, isUnloadingTunnel = false"
-          />
-        </div>
-        <div class="flex justify-between items-center">
           <span>CICLO CARGA TÚNEL</span>
           <UToggle
             v-model="isLoadingTunnel"
             @update:model-value="isFreezed = false, isWarm = false, isUnloadingTunnel = false"
+          />
+        </div>
+        <div class="flex justify-between items-center">
+          <span>CICLO OPERACIÓN</span>
+          <UToggle
+            v-model="isFreezed"
+            @update:model-value="isWarm = false, isLoadingTunnel = false, isUnloadingTunnel = false"
           />
         </div>
         <div class="flex justify-between items-center">
@@ -121,15 +114,24 @@ function onSaveProcess() {
             @update:model-value="isFreezed = false, isWarm = false, isLoadingTunnel = false"
           />
         </div>
+        <div class="flex justify-between items-center">
+          <span>CICLO DESHIELO</span>
+          <UToggle
+            v-model="isWarm"
+            @update:model-value="isFreezed = false, isLoadingTunnel = false, isUnloadingTunnel = false"
+          />
+        </div>
         <br />
         <div class="flex flex-col gap-2">
           <div class="flex justify-between items-center">
             <span>CANTIDAD CARROS</span>
-            <UInput v-model="processForm.carts" type="number" />
+            <UInput v-if="isFreezed" v-model="processForm.carts" type="number" />
+            <UInput v-else v-model="processForm.carts" type="number" disabled />
           </div>
           <div class="flex justify-between items-center">
             <span>CANTIDAD KILOS</span>
-            <UInput v-model="processForm.weight" type="number" />
+            <UInput v-if="isFreezed" v-model="processForm.weight" type="number" />
+            <UInput v-else v-model="processForm.weight" type="number" disabled />
           </div>
         </div>
         <br />
