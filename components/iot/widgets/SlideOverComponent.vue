@@ -13,19 +13,19 @@ const emit = defineEmits<{
 const productOptions = [
   {
     label: "FILETE",
-    value: "filete",
+    value: 'Filete',
   },
   {
     label: "ENTERO",
-    value: "entero",
+    value: 'Entero',
   },
   {
     label: "FILETE Y ENTERO",
-    value: "filete y entero",
+    value: 'Filete y Entero',
   },
   {
     label: "SUBPRODUCTO",
-    value: "subproducto",
+    value: 'Subproducto',
   },
 ];
 
@@ -51,6 +51,13 @@ const processForm = reactive({
   conservation: panel.conservation,
 });
 
+let oldCarts = 0
+let oldWeight = 0
+let oldProduct = ''
+let oldConservation = ''
+let numbersOverwritten = false
+let optionsOverwritten = false
+
 function onSaveProcess() {
   emit("saveProcess", {
     type: panel.type,
@@ -65,6 +72,39 @@ function onSaveProcess() {
   });
 
   emit("closeSlideOver", false);
+}
+
+function isInactive() {
+  return !isFreezed.value && !isWarm.value && !isLoadingTunnel.value && !isUnloadingTunnel.value
+}
+
+function handleStatus() {
+  if (!isFreezed.value) {
+    if (processForm.carts !== 0)
+      oldCarts = processForm.carts
+    if (processForm.weight !== 0)
+      oldWeight = processForm.weight
+    processForm.carts = 0
+    processForm.weight = 0
+    numbersOverwritten = true
+  }
+  else if (numbersOverwritten) {
+    processForm.carts = oldCarts
+    processForm.weight = oldWeight
+    numbersOverwritten = false
+  }
+  if (isInactive()) {
+    oldProduct = processForm.product
+    oldConservation = processForm.conservation
+    processForm.product = ''
+    processForm.conservation = ''
+    optionsOverwritten = true
+  }
+  else if (optionsOverwritten) {
+    processForm.product = oldProduct
+    processForm.conservation = oldConservation
+    optionsOverwritten = false
+  }
 }
 </script>
 
@@ -97,28 +137,28 @@ function onSaveProcess() {
           <span>CICLO CARGA TÚNEL</span>
           <UToggle
             v-model="isLoadingTunnel"
-            @update:model-value="isFreezed = false, isWarm = false, isUnloadingTunnel = false"
+            @update:model-value="isFreezed = false; isWarm = false; isUnloadingTunnel = false; handleStatus()"
           />
         </div>
         <div class="flex justify-between items-center">
           <span>CICLO OPERACIÓN</span>
           <UToggle
             v-model="isFreezed"
-            @update:model-value="isWarm = false, isLoadingTunnel = false, isUnloadingTunnel = false"
+            @update:model-value="isWarm = false; isLoadingTunnel = false; isUnloadingTunnel = false; handleStatus()"
           />
         </div>
         <div class="flex justify-between items-center">
           <span>CICLO DESCARGA TÚNEL</span>
           <UToggle
             v-model="isUnloadingTunnel"
-            @update:model-value="isFreezed = false, isWarm = false, isLoadingTunnel = false"
+            @update:model-value="isFreezed = false; isWarm = false; isLoadingTunnel = false; handleStatus()"
           />
         </div>
         <div class="flex justify-between items-center">
           <span>CICLO DESHIELO</span>
           <UToggle
             v-model="isWarm"
-            @update:model-value="isFreezed = false, isLoadingTunnel = false, isUnloadingTunnel = false"
+            @update:model-value="isFreezed = false; isLoadingTunnel = false; isUnloadingTunnel = false; handleStatus()"
           />
         </div>
         <br />
@@ -139,6 +179,13 @@ function onSaveProcess() {
           <h4 class="text-center">PRODUCTO</h4>
           <div>
             <URadioGroup
+              v-if="isInactive()"
+              v-model="processForm.product"
+              :options="productOptions"
+              disabled
+            />
+            <URadioGroup
+              v-else
               v-model="processForm.product"
               :options="productOptions"
             />
@@ -151,6 +198,13 @@ function onSaveProcess() {
           </h4>
           <div>
             <URadioGroup
+              v-if="isInactive()"
+              v-model="processForm.conservation"
+              :options="conservationOptions"
+              disabled
+            />
+            <URadioGroup
+              v-else
               v-model="processForm.conservation"
               :options="conservationOptions"
             />
