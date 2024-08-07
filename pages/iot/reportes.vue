@@ -1,31 +1,31 @@
 <script setup lang="ts">
-import type { Screen, WidgetElement } from "@/interfaces/device";
-import { useDevice } from "@/composables/useDevice";
-import { useData } from "@/composables/useData";
-import LineChart from "@/components/iot/Chart/LineChart.vue";
-import { TableComponent } from "@/components/shared";
+import type { Screen, WidgetElement } from '@/interfaces/device'
+import { useDevice } from '@/composables/useDevice'
+import { useData } from '@/composables/useData'
+import LineChart from '@/components/iot/Chart/LineChart.vue'
+import { TableComponent } from '@/components/shared'
 
 definePageMeta({
-  layout: "iot",
-  middleware: ["auth"],
-});
+  layout: 'iot',
+  middleware: ['auth'],
+})
 
-const { deviceSelected } = useDevice();
-const pending = ref(false);
-const dateRangeReport = ref<{ start: Date; end: Date }>();
-const variable = ref<string>();
-const toast = useToast();
-const date = ref(new Date());
+const { deviceSelected } = useDevice()
+const pending = ref(false)
+const dateRangeReport = ref<{ start: Date, end: Date }>()
+const variable = ref<string>()
+const toast = useToast()
+const date = ref(new Date())
 
 const label = computed(() =>
-  date.value.toLocaleDateString("es-CL", {
-    weekday: "long",
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  })
-);
-const cloneTemplateDevice = ref<WidgetElement[]>();
+  date.value.toLocaleDateString('es-CL', {
+    weekday: 'long',
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  }),
+)
+const cloneTemplateDevice = ref<WidgetElement[]>()
 
 watch(
   () => deviceSelected.value,
@@ -35,162 +35,164 @@ watch(
         name: screen.name,
         type: screen.type,
         widgets: screen.widgets,
-      };
-    });
+      }
+    })
 
     cloneTemplateDevice.value = screens?.flatMap((screen: Screen) => {
       return screen.widgets.filter(
         (w: WidgetElement) =>
-          w.widget !== "indicator" && w.variableType !== "output"
-      );
-    });
+          w.widget !== 'indicator' && w.variableType !== 'output',
+      )
+    })
     cloneTemplateDevice.value = Array.from(
-      new Set(cloneTemplateDevice.value?.map((a) => a.variable))
+      new Set(cloneTemplateDevice.value?.map(a => a.variable)),
     ).map((variable) => {
-      return cloneTemplateDevice.value?.find((a) => a.variable === variable);
-    });
+      return cloneTemplateDevice.value?.find(a => a.variable === variable)
+    })
   },
-  { immediate: true }
-);
+  { immediate: true },
+)
 
-const { fetchHistory, data, downloadFile } = useData();
+const { fetchHistory, data, downloadFile } = useData()
 async function fetchHistoryData() {
   try {
     if (
-      !variable.value ||
-      !dateRangeReport.value?.start ||
-      !dateRangeReport.value.end
+      !variable.value
+      || !dateRangeReport.value?.start
+      || !dateRangeReport.value.end
     )
-      return;
-    pending.value = true;
+      return
+    pending.value = true
     await fetchHistory.mutateAsync({
       startTime: new Date(dateRangeReport.value.start),
       endTime: new Date(dateRangeReport.value.end),
       dId: deviceSelected.value!.dId,
       variable: variable.value,
-    });
-    await nextTick();
-    pending.value = false;
-  } catch (error) {
-    pending.value = false;
-    console.error(error);
+    })
+    await nextTick()
+    pending.value = false
+  }
+  catch (error) {
+    pending.value = false
+    console.error(error)
   }
 }
 
-const configChart = ref<WidgetElement>();
+const configChart = ref<WidgetElement>()
 watchEffect(() => {
   configChart.value = {
-    unit: data.value?.tableData[0]?.unit ?? "",
-    variableFullName: data.value?.tableData[0]?.variableFullName ?? "",
-    variable: data.value?.tableData[0]?.variable ?? "",
-    fontColor: "#f08a08",
+    unit: data.value?.tableData[0]?.unit ?? '',
+    variableFullName: data.value?.tableData[0]?.variableFullName ?? '',
+    variable: data.value?.tableData[0]?.variable ?? '',
+    fontColor: '#f08a08',
     isInverted:
-      !!data.value?.tableData[0].variableFullName?.includes("INMERSIÓN"),
-  };
-});
+      !!data.value?.tableData[0].variableFullName?.includes('INMERSIÓN'),
+  }
+})
 
-let COLUMNS: { key: string; label: string; sortable?: boolean }[];
+let COLUMNS: { key: string, label: string, sortable?: boolean }[]
 
 watch(
   () => configChart.value,
   () => {
     if (
-      configChart.value &&
-      configChart.value.variableFullName?.includes("CAUDAL")
+      configChart.value
+      && configChart.value.variableFullName?.includes('CAUDAL')
     ) {
       COLUMNS = [
         {
-          key: "dId",
-          label: "ID",
+          key: 'dId',
+          label: 'ID',
         },
         {
-          key: "variableFullName",
-          label: "Nombre de variable",
+          key: 'variableFullName',
+          label: 'Nombre de variable',
         },
         {
-          key: "value",
-          label: "Valor",
+          key: 'value',
+          label: 'Valor',
         },
         {
-          key: "unit",
-          label: "Unidad",
+          key: 'unit',
+          label: 'Unidad',
         },
         {
-          key: "totalizator",
-          label: "Totalizador",
+          key: 'totalizator',
+          label: 'Totalizador',
         },
         {
-          key: "createdAt",
-          label: "Fecha",
+          key: 'createdAt',
+          label: 'Fecha',
           sortable: true,
         },
-      ];
-    } else {
+      ]
+    }
+    else {
       COLUMNS = [
         {
-          key: "dId",
-          label: "ID",
+          key: 'dId',
+          label: 'ID',
         },
         {
-          key: "variableFullName",
-          label: "Nombre de variable",
+          key: 'variableFullName',
+          label: 'Nombre de variable',
         },
         {
-          key: "value",
-          label: "Valor",
+          key: 'value',
+          label: 'Valor',
         },
         {
-          key: "unit",
-          label: "Unidad",
+          key: 'unit',
+          label: 'Unidad',
         },
         {
-          key: "createdAt",
-          label: "Fecha",
+          key: 'createdAt',
+          label: 'Fecha',
           sortable: true,
         },
-      ];
+      ]
     }
   },
-  { immediate: true }
-);
+  { immediate: true },
+)
 
 async function handleDownloadExcel() {
   if (
-    !variable.value ||
-    !dateRangeReport.value?.start ||
-    !dateRangeReport.value.end
+    !variable.value
+    || !dateRangeReport.value?.start
+    || !dateRangeReport.value.end
   ) {
     toast.add({
-      title: "Error",
-      description: "Debe seleccionar una variable y un rango de fechas",
-      color: "red",
-      icon: "i-heroicons-information-circle-20-solid",
-    });
-    return;
+      title: 'Error',
+      description: 'Debe seleccionar una variable y un rango de fechas',
+      color: 'red',
+      icon: 'i-heroicons-information-circle-20-solid',
+    })
+    return
   }
   const res = await downloadFile(
     new Date(dateRangeReport.value?.start),
     new Date(dateRangeReport.value?.end),
     deviceSelected.value!.dId,
-    variable.value
-  );
+    variable.value,
+  )
   const blob = new Blob([res], {
-    type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-  });
-  const link = document.createElement("a");
-  link.href = window.URL.createObjectURL(blob);
-  link.download = `HISTORICO_${configChart.value?.variableFullName}.xlsx`;
-  link.click();
+    type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  })
+  const link = document.createElement('a')
+  link.href = window.URL.createObjectURL(blob)
+  link.download = `HISTORICO_${configChart.value?.variableFullName}.xlsx`
+  link.click()
 }
 
 watchEffect(async () => {
   if (
-    variable.value &&
-    dateRangeReport.value?.start &&
-    dateRangeReport.value.end
+    variable.value
+    && dateRangeReport.value?.start
+    && dateRangeReport.value.end
   )
-    await fetchHistoryData();
-});
+    await fetchHistoryData()
+})
 </script>
 
 <template>

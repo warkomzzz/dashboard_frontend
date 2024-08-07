@@ -1,33 +1,33 @@
 <script setup lang="ts">
-import type { PanelProcess } from "~/interfaces/device";
+import type { PanelProcess } from '~/interfaces/device'
 
 interface Props {
-  panel: PanelProcess;
+  panel: PanelProcess
 }
-const { panel } = defineProps<Props>();
+const { panel } = defineProps<Props>()
 const emit = defineEmits<{
-  saveProcess: [panel: PanelProcess];
-  closeSlideOver: [isClosed: boolean];
-}>();
+  saveProcess: [panel: PanelProcess]
+  closeSlideOver: [isClosed: boolean]
+}>()
 
 const productOptions = [
   {
-    label: "FILETE",
+    label: 'FILETE',
     value: 'Filete',
   },
   {
-    label: "ENTERO",
+    label: 'ENTERO',
     value: 'Entero',
   },
   {
-    label: "FILETE Y ENTERO",
+    label: 'FILETE Y ENTERO',
     value: 'Filete y Entero',
   },
   {
-    label: "SUBPRODUCTO",
+    label: 'SUBPRODUCTO',
     value: 'Subproducto',
   },
-];
+]
 
 const conservationOptions = [
   {
@@ -40,8 +40,8 @@ const conservationOptions = [
   },
 ]
 
-const isFreezed = ref(panel.isFreezed ?? false);
-const isWarm = ref(panel.isWarmed);
+const isFreezed = ref(panel.isFreezed ?? false)
+const isWarm = ref(panel.isWarmed)
 const isLoadingTunnel = ref(panel.isLoadingTunnel ?? false)
 const isUnloadingTunnel = ref(panel.isUnloadingTunnel ?? false)
 const processForm = reactive({
@@ -49,7 +49,7 @@ const processForm = reactive({
   weight: panel.weight,
   product: panel.product,
   conservation: panel.conservation,
-});
+})
 
 let oldCarts = 0
 let oldWeight = 0
@@ -59,7 +59,7 @@ let numbersOverwritten = false
 let optionsOverwritten = false
 
 function onSaveProcess() {
-  emit("saveProcess", {
+  emit('saveProcess', {
     type: panel.type,
     isWarmed: isWarm.value,
     isFreezed: isFreezed.value,
@@ -69,9 +69,9 @@ function onSaveProcess() {
     weight: processForm.weight,
     product: processForm.product,
     conservation: processForm.conservation,
-  });
+  })
 
-  emit("closeSlideOver", false);
+  emit('closeSlideOver', false)
 }
 
 function isInactive() {
@@ -161,7 +161,7 @@ function handleStatus() {
             @update:model-value="isFreezed = false; isLoadingTunnel = false; isUnloadingTunnel = false; handleStatus()"
           />
         </div>
-        <br />
+        <br>
         <div class="flex flex-col gap-2">
           <div class="flex justify-between items-center">
             <span>CANTIDAD CARROS</span>
@@ -174,9 +174,11 @@ function handleStatus() {
             <UInput v-else v-model="processForm.weight" type="number" disabled />
           </div>
         </div>
-        <br />
+        <br>
         <div>
-          <h4 class="text-center">PRODUCTO</h4>
+          <h4 class="text-center">
+            PRODUCTO
+          </h4>
           <div>
             <URadioGroup
               v-if="isInactive()"

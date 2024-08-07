@@ -1,16 +1,16 @@
 <script setup lang="ts">
-import SlideOverComponent from "../SlideOverComponent.vue";
-import CardContainer from "@/components/shared/CardContainer.vue";
-import type { PanelProcess, WidgetElement } from "@/interfaces/device";
-import { useTemplate } from "@/composables/useTemplate";
+import SlideOverComponent from '../SlideOverComponent.vue'
+import CardContainer from '@/components/shared/CardContainer.vue'
+import type { PanelProcess, WidgetElement } from '@/interfaces/device'
+import { useTemplate } from '@/composables/useTemplate'
 
 interface Props {
-  indicators: WidgetElement[];
+  indicators: WidgetElement[]
 }
-const props = defineProps<Props>();
-const isSlideOverOpen = ref(false);
+const props = defineProps<Props>()
+const isSlideOverOpen = ref(false)
 
-const { updateScreen } = useTemplate();
+const { updateScreen } = useTemplate()
 async function handleProcessPanel(panel: PanelProcess) {
   const indicatorEdited = props.indicators.map((indicator) => {
     if (indicator.type === panel.type) {
@@ -24,11 +24,11 @@ async function handleProcessPanel(panel: PanelProcess) {
         weight: panel.weight,
         product: panel.product,
         conservation: panel.conservation,
-      };
+      }
     }
-    return indicator;
-  });
-  await updateScreen(indicatorEdited);
+    return indicator
+  })
+  await updateScreen(indicatorEdited)
 }
 
 function getBadgeInfo(indicator: WidgetElement) {

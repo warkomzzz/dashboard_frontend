@@ -72,7 +72,6 @@ function formatDataFetched(res: {
     const tableAverage: Average[] = res.average ?? []
     const tableData = res?.data
     tableAverage.forEach((element, index) => {
-
       tableAverage[index].value = +element.value.toFixed(2)
       tableAverage[index].id = index
     })
