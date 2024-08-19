@@ -42,9 +42,7 @@ function getBadgeInfo(indicator: WidgetElement) {
         : indicator.isUnloadingTunnel
           ? 'Descarga Túnel'
           : 'Inactivo'
-  if (info === 'Deshielo' || info === 'Inactivo')
-    return info
-  if ((indicator.product ?? '') !== '')
+  if ((indicator.product ?? '') !== '' && (info !== 'Deshielo' && info !== 'Inactivo'))
     info += ` / ${indicator.product}`
   return info
 }
@@ -58,8 +56,8 @@ function getBadgeInfo(indicator: WidgetElement) {
         class="flex justify-between"
       >
         <h3>{{ $props.indicators[0].type }}</h3>
-        <UBadge color="white">
-          {{ getBadgeInfo($props.indicators[0]) }}
+        <UBadge v-if="props.indicators[0].selectedDevice?.dId === 'AQUACHILE_DEVICE'" color="white">
+          {{ getBadgeInfo(props.indicators[0]) }}
         </UBadge>
         <UButton color="white" variant="solid" @click="isSlideOverOpen = true">
           <svg
