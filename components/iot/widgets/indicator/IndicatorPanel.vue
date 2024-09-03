@@ -24,6 +24,7 @@ async function handleProcessPanel(panel: PanelProcess) {
         weight: panel.weight,
         product: panel.product,
         conservation: panel.conservation,
+        criticalPoint: panel.criticalPoint,
       }
     }
     return indicator
@@ -101,6 +102,7 @@ function getBadgeInfo(indicator: WidgetElement) {
       product: indicators[0].product ?? '',
       conservation: indicators[0].conservation ?? '',
       carts: indicators[0].carts ?? 0,
+      criticalPoint: indicators[0].criticalPoint ?? 0,
     }"
     @close-slide-over="
       ($event) => {
