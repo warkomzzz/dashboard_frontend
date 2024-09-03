@@ -114,6 +114,7 @@ export interface WidgetElement {
   isWarmed?: boolean
   isLoadingTunnel?: boolean
   isUnloadingTunnel?: boolean
+  criticalPoint?: number
 }
 
 export interface SelectedDevice {
@@ -155,4 +156,5 @@ export interface PanelProcess {
   weight: number
   product: string
   conservation: string
+  criticalPoint: number
 }

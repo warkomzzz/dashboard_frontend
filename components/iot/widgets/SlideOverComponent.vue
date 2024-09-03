@@ -50,6 +50,9 @@ const processForm = reactive({
   product: panel.product,
   conservation: panel.conservation,
 })
+const frigorificoForm = reactive({
+  criticalPoint: panel.criticalPoint,
+})
 
 let oldCarts = 0
 let oldWeight = 0
@@ -69,6 +72,7 @@ function onSaveProcess() {
     weight: processForm.weight,
     product: processForm.product,
     conservation: processForm.conservation,
+    criticalPoint: frigorificoForm.criticalPoint,
   })
 
   emit('closeSlideOver', false)
@@ -132,7 +136,7 @@ function handleStatus() {
         <h1>{{ panel.type }}</h1>
       </template>
 
-      <section>
+      <section v-if="panel.type.includes('TUNEL')">
         <div class="flex justify-between items-center">
           <span>CICLO CARGA TÚNEL</span>
           <UToggle
@@ -211,6 +215,12 @@ function handleStatus() {
               :options="conservationOptions"
             />
           </div>
+        </div>
+      </section>
+      <section v-else-if="panel.type.includes('CAMARA FRIGORIFICO')">
+        <div class="flex justify-between items-center">
+          <span>PUNTO CRÍTICO</span>
+          <UInput v-model="frigorificoForm.criticalPoint" type="number" />
         </div>
       </section>
       <template #footer>
