@@ -156,6 +156,40 @@ watch(
   { immediate: true },
 )
 
+//LÓGICA PARA DESCARGAR PDF
+async function handleDownloadPDF() {
+  if (
+    !variable.value ||
+    !dateRangeReport.value?.start ||
+    !dateRangeReport.value.end
+  ) {
+    toast.add({
+      title: 'Error',
+      description: 'Debe seleccionar una variable y un rango de fechas',
+      color: 'red',
+      icon: 'i-heroicons-information-circle-20-solid',
+    });
+    return;
+  }
+
+  const res = await downloadFile(
+    new Date(dateRangeReport.value?.start),
+    new Date(dateRangeReport.value?.end),
+    deviceSelected.value!.dId,
+    variable.value,
+  );
+
+  const blob = new Blob([res], {
+    type: 'application/pdf',
+  });
+
+  const link = document.createElement('a');
+  link.href = window.URL.createObjectURL(blob);
+  link.download = `HISTORICO_${configChart.value?.variableFullName}.pdf`;
+  link.click();
+}
+
+//LÓGICA PARA DESCARGAR EXCEL
 async function handleDownloadExcel() {
   if (
     !variable.value
@@ -231,6 +265,14 @@ watchEffect(async () => {
             </template>
           </UPopover>
         </div>
+      <div class="flex flex-col w-full md:w-auto md:flex-row gap-2">
+        <UButton
+          color="white"
+          class="w-full justify-center sm:w-auto"
+          @click="handleDownloadPDF"
+        >
+          Descargar PDF
+        </UButton>
         <UButton
           color="white"
           class="w-full justify-center sm:w-auto"
@@ -238,6 +280,7 @@ watchEffect(async () => {
         >
           Descargar Excel
         </UButton>
+      </div>  
       </div>
       <UCard class="mt-4 lg:max-w-full bg-white dark:bg-darkCard">
         <template #header>
