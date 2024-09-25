@@ -184,8 +184,11 @@ async function handleDownloadPDF() {
   });
 
   const link = document.createElement('a');
+  const date = new Date();
+  const formatDate = `${date.getDate()}-${date.getMonth() + 1}-${date.getFullYear()}`;
+
   link.href = window.URL.createObjectURL(blob);
-  link.download = `HISTORICO_${configChart.value?.variableFullName}.pdf`;
+  link.download = `Reporte Frigorífico_Cámara ${configChart.value?.variableFullName}_Fecha ${formatDate}.pdf`;
   link.click();
 }
 
