@@ -137,6 +137,7 @@ function fixListWidget(widgets: WidgetElement[]): WidgetElement[] {
         >
           {{ deviceName }}
         </h1>
+        <!-- internal graphics -->
         <div>
           <div v-for="widget in deviceFilter(index)" :key="widget.variable">
             <div class="mb-2">
