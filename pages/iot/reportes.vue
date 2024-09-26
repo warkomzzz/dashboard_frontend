@@ -156,7 +156,7 @@ watch(
   { immediate: true },
 )
 
-//LÓGICA PARA DESCARGAR PDF
+//LOGIC TO DOWNLOAD PDF
 async function handleDownloadPDF() {
   if (
     !variable.value ||
@@ -209,7 +209,7 @@ async function handleDownloadPDF() {
   link.click();
 }
 
-//LÓGICA PARA DESCARGAR EXCEL
+//LOGIC TO DOWNLOAD EXCEL
 async function handleDownloadExcel() {
   if (
     !variable.value

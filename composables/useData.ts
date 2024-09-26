@@ -40,7 +40,7 @@ async function fetchHistory(startTime: Date, endTime: Date, dId: string, variabl
 
 async function downloadFilePDF(startTime: Date, endTime: Date, dId: string, variable: string) {
   try {
-    const res = await $fetch(`${config.BASE_URL_API}/datas/users/report-excel`, {
+    const res = await $fetch(`${config.BASE_URL_API}/datas/users/report-pdf`, {
       headers: {
         Authorization: token.value!,
       },
