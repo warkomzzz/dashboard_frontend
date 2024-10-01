@@ -308,7 +308,7 @@ watchEffect(async () => {
       <div class="flex flex-col w-full md:w-auto md:flex-row gap-2">
         <UButton
           color="white"
-          class="w-full justify-center sm:w-auto"
+          class="w-full justify-center sm:w-auto disabled"
           @click="handleDownloadPDF"
         >
           Descargar PDF
