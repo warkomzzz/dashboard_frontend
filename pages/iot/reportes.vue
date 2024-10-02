@@ -233,30 +233,10 @@ async function handleDownloadExcel() {
   const blob = new Blob([res], {
     type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
   })
-  const link = document.createElement('a');
-  const date = new Date();
-  const formatDate = `${date.getDate()}-${date.getMonth() + 1}-${date.getFullYear()}`;
-
-  // With 'map' change name for sensor
-  const sensorMap: { [key: string]: string } = {
-    'ST-AM-F1-T1': 'Sensor Inicio C.1',
-    'ST-AM-F1-T2': 'Sensor Centro C.1',
-    'ST-AM-F1-T3': 'Sensor Término C.1',
-    'ST-CA-F1-T1': 'Sensor Producto C.1',
-    'ST-AM-F2-T1': 'Sensor Inicio C.2',
-    'ST-AM-F2-T2': 'Sensor Centro C.2',
-    'ST-AM-F2-T3': 'Sensor Término C.2',
-    'ST-CA-F2-T1': 'Sensor Producto C.2'
-  };
-
-  // Get sensor name or default value
-  let variableFullName: string = configChart.value?.variableFullName || "defaultValue";
-  variableFullName = sensorMap[variableFullName] || variableFullName;
-
-  // Assign and download the file
-  link.href = window.URL.createObjectURL(blob);
-  link.download = `Reporte Frigorífico_Cámara ${variableFullName}_Fecha ${formatDate}.xlsx`;
-  link.click();
+  const link = document.createElement('a')
+  link.href = window.URL.createObjectURL(blob)
+  link.download = `HISTORICO_${configChart.value?.variableFullName}.xlsx`
+  link.click()
 }
 
 watchEffect(async () => {
