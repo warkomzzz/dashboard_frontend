@@ -156,12 +156,12 @@ watch(
   { immediate: true },
 )
 
-//LOGIC TO DOWNLOAD PDF
+// LOGIC TO DOWNLOAD PDF
 async function handleDownloadPDF() {
   if (
     !variable.value ||
     !dateRangeReport.value?.start ||
-    !dateRangeReport.value.end
+    !dateRangeReport.value?.end
   ) {
     toast.add({
       title: 'Error',
@@ -187,25 +187,13 @@ async function handleDownloadPDF() {
   const date = new Date();
   const formatDate = `${date.getDate()}-${date.getMonth() + 1}-${date.getFullYear()}`;
 
-  // With 'map' change name for sensor
-  const sensorMap: { [key: string]: string } = {
-    'ST-AM-F1-T1': 'Sensor Inicio C.1',
-    'ST-AM-F1-T2': 'Sensor Centro C.1',
-    'ST-AM-F1-T3': 'Sensor Término C.1',
-    'ST-CA-F1-T1': 'Sensor Producto C.1',
-    'ST-AM-F2-T1': 'Sensor Inicio C.2',
-    'ST-AM-F2-T2': 'Sensor Centro C.2',
-    'ST-AM-F2-T3': 'Sensor Término C.2',
-    'ST-CA-F2-T1': 'Sensor Producto C.2'
-  };
+  const variableFullName: string = configChart.value?.variableFullName || "defaultValue";
+  const cameraId = variableFullName.includes('C.1') ? '1' :
+                   variableFullName.includes('C.2') ? '2' :
+                   'ERROR';
 
-  // Get sensor name or default value
-  let variableFullName: string = configChart.value?.variableFullName || "defaultValue";
-  variableFullName = sensorMap[variableFullName] || variableFullName;
-
-  // Assign and download the file
   link.href = window.URL.createObjectURL(blob);
-  link.download = `Reporte Frigorífico_Cámara ${variableFullName}_Fecha ${formatDate}.pdf`;
+  link.download = `Reporte Frigorífico_Cámara ${cameraId}_Fecha ${formatDate}.pdf`;
   link.click();
 }
 
@@ -237,25 +225,13 @@ async function handleDownloadExcel() {
   const date = new Date();
   const formatDate = `${date.getDate()}-${date.getMonth() + 1}-${date.getFullYear()}`;
 
-  // With 'map' change name for sensor
-  const sensorMap: { [key: string]: string } = {
-    'ST-AM-F1-T1': 'Sensor Inicio C.1',
-    'ST-AM-F1-T2': 'Sensor Centro C.1',
-    'ST-AM-F1-T3': 'Sensor Término C.1',
-    'ST-CA-F1-T1': 'Sensor Producto C.1',
-    'ST-AM-F2-T1': 'Sensor Inicio C.2',
-    'ST-AM-F2-T2': 'Sensor Centro C.2',
-    'ST-AM-F2-T3': 'Sensor Término C.2',
-    'ST-CA-F2-T1': 'Sensor Producto C.2'
-  };
+  const variableFullName: string = configChart.value?.variableFullName || "defaultValue";
+  const cameraId = variableFullName.includes('C.1') ? '1' :
+                   variableFullName.includes('C.2') ? '2' :
+                   'ERROR';
 
-  // Get sensor name or default value
-  let variableFullName: string = configChart.value?.variableFullName || "defaultValue";
-  variableFullName = sensorMap[variableFullName] || variableFullName;
-
-  // Assign and download the file
   link.href = window.URL.createObjectURL(blob);
-  link.download = `Reporte Frigorífico_Cámara ${variableFullName}_Fecha ${formatDate}.xlsx`;
+  link.download = `Reporte Frigorífico_Cámara ${cameraId}_Fecha ${formatDate}.xlsx`;
   link.click();
 }
 
