@@ -222,16 +222,8 @@ async function handleDownloadExcel() {
     type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
   })
   const link = document.createElement('a');
-  const date = new Date();
-  const formatDate = `${date.getDate()}-${date.getMonth() + 1}-${date.getFullYear()}`;
-
-  const variableFullName: string = configChart.value?.variableFullName || "defaultValue";
-  const cameraId = variableFullName.includes('C.1') ? '1' :
-                   variableFullName.includes('C.2') ? '2' :
-                   'ERROR';
-
   link.href = window.URL.createObjectURL(blob);
-  link.download = `Reporte Frigorífico_Cámara ${cameraId}_Fecha ${formatDate}.xlsx`;
+  link.download = `HISTORICO_${configChart.value?.variableFullName}.xlsx`;
   link.click();
 }
 
