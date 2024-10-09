@@ -53,7 +53,13 @@ watch(
   { immediate: true },
 )
 
-const { fetchHistory, data,downloadFilePDF, downloadFileExcel } = useData()
+const { fetchHistory, data, downloadFilePDF, downloadFileExcel } = useData()
+
+// Lógica para deshabilitar o habilitar el botón
+const canDownloadPDF = computed(() => {
+  return deviceSelected.value?.dId === 'FRIGORIFICO_AQUACHILE';
+})
+
 async function fetchHistoryData() {
   try {
     if (
@@ -189,8 +195,8 @@ async function handleDownloadPDF() {
 
   const variableFullName: string = configChart.value?.variableFullName || "defaultValue";
   const cameraId = variableFullName.includes('C.1') ? '1' :
-                   variableFullName.includes('C.2') ? '2' :
-                   'ERROR';
+    variableFullName.includes('C.2') ? '2' :
+      'ERROR';
 
   link.href = window.URL.createObjectURL(blob);
   link.download = `Reporte Frigorífico_Cámara ${cameraId}_Fecha ${formatDate}.pdf`;
@@ -239,87 +245,50 @@ watchEffect(async () => {
 
 <template>
   <div>
-    <div
-      v-if="pending"
-      class="w-full h-[80vh] flex justify-center items-center"
-    >
+    <div v-if="pending" class="w-full h-[80vh] flex justify-center items-center">
       <SharedLoaderComponent />
     </div>
     <div v-else>
       <div class="flex flex-wrap justify-between items-center gap-2">
-        <USelect
-          v-model="variable"
-          :options="cloneTemplateDevice ?? []"
-          value-attribute="variable"
-          option-attribute="variableFullName"
-          placeholder="Variable"
-          class="w-full md:w-60"
-        />
+        <USelect v-model="variable" :options="cloneTemplateDevice ?? []" value-attribute="variable"
+          option-attribute="variableFullName" placeholder="Variable" class="w-full md:w-60" />
         <div class="flex flex-col w-full md:w-auto md:flex-row gap-2">
           <UPopover :popper="{ placement: 'bottom' }">
-            <UButton
-              icon="i-heroicons-calendar-days-20-solid"
-              color="white"
-              :label="label"
-            />
+            <UButton icon="i-heroicons-calendar-days-20-solid" color="white" :label="label" />
 
             <template #panel>
-              <VDatePicker
-                v-model.range="dateRangeReport"
-                trim-weeks
-                :first-day-of-week="2"
-                :range="true"
-              />
+              <VDatePicker v-model.range="dateRangeReport" trim-weeks :first-day-of-week="2" :range="true" />
             </template>
           </UPopover>
         </div>
-      <div class="flex flex-col w-full md:w-auto md:flex-row gap-2">
-        <UButton
-          color="white"
-          class="w-full justify-center sm:w-auto disabled"
-          @click="handleDownloadPDF"
-        >
-          Descargar PDF
-        </UButton>
-        <UButton
-          color="white"
-          class="w-full justify-center sm:w-auto"
-          @click="handleDownloadExcel"
-        >
-          Descargar Excel
-        </UButton>
-      </div>  
+        <div class="flex flex-col w-full md:w-auto md:flex-row gap-2">
+          <UButton color="white" class="w-full justify-center sm:w-auto" :disabled="!canDownloadPDF"
+            @click="handleDownloadPDF">
+            Descargar PDF
+          </UButton>
+          <UButton color="white" class="w-full justify-center sm:w-auto" @click="handleDownloadExcel">
+            Descargar Excel
+          </UButton>
+        </div>
       </div>
       <UCard class="mt-4 lg:max-w-full bg-white dark:bg-darkCard">
         <template #header>
-          <h2
-            class="text-md font-bold text-left text-grayColor dark:text-whiteContent"
-          >
+          <h2 class="text-md font-bold text-left text-grayColor dark:text-whiteContent">
             VALORES HISTORICOS
           </h2>
         </template>
         <div class="min-w-[400px] min-h-[300px]">
-          <LineChart
-            :config="configChart!"
-            :datas="data?.datas ?? []"
-            class="h-[450px] w-full"
-          />
+          <LineChart :config="configChart!" :datas="data?.datas ?? []" class="h-[450px] w-full" />
         </div>
       </UCard>
       <UCard class="bg-white dark:bg-darkCard mt-2">
         <template #header>
-          <h2
-            class="text-md font-bold text-left text-grayColor dark:text-whiteContent"
-          >
+          <h2 class="text-md font-bold text-left text-grayColor dark:text-whiteContent">
             VALORES PROMEDIOS
           </h2>
         </template>
-        <TableComponent
-          :rows="data ? data.tableAverage : []"
-          class="mt-4"
-          :columns="COLUMNS ?? []"
-          :pagination="true"
-        />
+        <TableComponent :rows="data ? data.tableAverage : []" class="mt-4" :columns="COLUMNS ?? []"
+          :pagination="true" />
       </UCard>
     </div>
   </div>
