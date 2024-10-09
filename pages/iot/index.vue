@@ -205,7 +205,7 @@ function fixListWidget(widgets: WidgetElement[]): WidgetElement[] {
     class="relative"
     :class="{
       'col-span-1 sm:col-span-12 lg:col-span-12 xl:col-span-12 row-span-1': widget.widget === 'value',
-      'col-span-1 sm:col-span-2 lg:col-span-4 xl:col-span-1 row-span-2': widget.widget === 'numberchart',
+      'col-span-1 sm:col-span-1 lg:col-span-1 xl:col-span-1 row-span-2': widget.widget === 'numberchart',
       'col-span-2 sm:col-span-4': array!.length < 3,
       'col-span-2 sm:col-span-4 lg:col-span-6 xl:col-span-2 row-span-3': widget.widget === 'multinumberchart',
       'col-span-2 sm:col-span-3 lg:col-span-3 xl:col-span-1 row-span-2': widget.widget === 'gauge' || widget.widget === 'level',
