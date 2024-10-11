@@ -115,6 +115,7 @@ export interface WidgetElement {
   isLoadingTunnel?: boolean
   isUnloadingTunnel?: boolean
   criticalPoint?: number
+  tag?: string;
 }
 
 export interface SelectedDevice {

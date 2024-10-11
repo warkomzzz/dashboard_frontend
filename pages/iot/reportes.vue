@@ -10,12 +10,12 @@ definePageMeta({
   middleware: ['auth'],
 })
 
-const { deviceSelected } = useDevice()
-const pending = ref(false)
-const dateRangeReport = ref<{ start: Date, end: Date }>()
-const variable = ref<string>()
-const toast = useToast()
-const date = ref(new Date())
+const { deviceSelected } = useDevice();
+const pending = ref(false);
+const dateRangeReport = ref<{ start: Date, end: Date }>();
+const variable = ref<string>();
+const toast = useToast();
+const date = ref(new Date());
 
 const label = computed(() =>
   date.value.toLocaleDateString('es-CL', {
@@ -24,38 +24,63 @@ const label = computed(() =>
     month: 'short',
     day: 'numeric',
   }),
-)
-const cloneTemplateDevice = ref<WidgetElement[]>()
+);
+const cloneTemplateDevice = ref<WidgetElement[]>();
 
 watch(
-  () => deviceSelected.value,
+  () => deviceSelected.value?.template.screens,
   () => {
-    const screens = deviceSelected.value?.template.screens.map((screen) => {
-      return {
-        name: screen.name,
-        type: screen.type,
-        widgets: screen.widgets,
-      }
-    })
+    const screens = deviceSelected.value?.template.screens.map((screen) => ({
+      name: screen.name,
+      type: screen.type,
+      widgets: screen.widgets,
+    }));
 
-    cloneTemplateDevice.value = screens?.flatMap((screen: Screen) => {
-      return screen.widgets.filter(
+    // Filtrar widgets para eliminar indicadores y variables de tipo output
+    const filteredWidgets = screens?.flatMap((screen: Screen) =>
+      screen.widgets.filter(
         (w: WidgetElement) =>
           w.widget !== 'indicator' && w.variableType !== 'output',
       )
-    })
-    cloneTemplateDevice.value = Array.from(
-      new Set(cloneTemplateDevice.value?.map(a => a.variable)),
-    ).map((variable) => {
-      return cloneTemplateDevice.value?.find(a => a.variable === variable)
-    })
+    );
+
+    // Usar Map para eliminar duplicados de manera eficiente
+    const uniqueWidgets = new Map<string, WidgetElement>();
+    filteredWidgets?.forEach((widget) => {
+      if (widget.variable && !uniqueWidgets.has(widget.variable)) {
+        uniqueWidgets.set(widget.variable, widget);
+      }
+    });
+    cloneTemplateDevice.value = Array.from(uniqueWidgets.values());
   },
   { immediate: true },
-)
+);
+
+const filteredVariables = computed(() => {
+  if (!deviceSelected.value || !cloneTemplateDevice.value) {
+    return [];
+  }
+
+  if (deviceSelected.value.dId === 'FRIGORIFICO_AQUACHILE') {
+    const excludedVariables = [
+      '5mSgrdBU6RCZoL2Zh8gUUq--',
+      'iNvahw5nrNHCkTVRhfedp6--',
+      'r5CLmP4irWKLXr4KCzzDNQ--',
+      'iNMZe55EKia8FUhRZeV--',
+      'CPZYfRs3dUE69QhNEAj--'
+    ];
+
+    return cloneTemplateDevice.value.filter(widget => {
+      return widget.variable && !excludedVariables.includes(widget.variable.trim());
+    });
+  }
+
+  return cloneTemplateDevice.value;
+});
 
 const { fetchHistory, data, downloadFilePDF, downloadFileExcel } = useData()
 
-// Lógica para deshabilitar o habilitar el botón
+// Lógica para habilitar o deshabilitar el botón de descargar PDF
 const canDownloadPDF = computed(() => {
   return deviceSelected.value?.dId === 'FRIGORIFICO_AQUACHILE';
 })
@@ -241,6 +266,7 @@ watchEffect(async () => {
   )
     await fetchHistoryData()
 })
+
 </script>
 
 <template>
@@ -250,7 +276,7 @@ watchEffect(async () => {
     </div>
     <div v-else>
       <div class="flex flex-wrap justify-between items-center gap-2">
-        <USelect v-model="variable" :options="cloneTemplateDevice ?? []" value-attribute="variable"
+        <USelect v-model="variable" :options="filteredVariables" value-attribute="variable"
           option-attribute="variableFullName" placeholder="Variable" class="w-full md:w-60" />
         <div class="flex flex-col w-full md:w-auto md:flex-row gap-2">
           <UPopover :popper="{ placement: 'bottom' }">
