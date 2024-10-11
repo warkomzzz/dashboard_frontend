@@ -36,7 +36,7 @@ watch(
       widgets: screen.widgets,
     }));
 
-    // Filtrar widgets para eliminar indicadores y variables de tipo output
+    // Filter widgets to remove indicators and output variables
     const filteredWidgets = screens?.flatMap((screen: Screen) =>
       screen.widgets.filter(
         (w: WidgetElement) =>
@@ -44,7 +44,7 @@ watch(
       )
     );
 
-    // Usar Map para eliminar duplicados de manera eficiente
+    // Use Map to remove duplicates efficiently
     const uniqueWidgets = new Map<string, WidgetElement>();
     filteredWidgets?.forEach((widget) => {
       if (widget.variable && !uniqueWidgets.has(widget.variable)) {
@@ -80,7 +80,7 @@ const filteredVariables = computed(() => {
 
 const { fetchHistory, data, downloadFilePDF, downloadFileExcel } = useData()
 
-// Lógica para habilitar o deshabilitar el botón de descargar PDF
+// Logic to enable or disable the PDF download button
 const canDownloadPDF = computed(() => {
   return deviceSelected.value?.dId === 'FRIGORIFICO_AQUACHILE';
 })
@@ -203,6 +203,7 @@ async function handleDownloadPDF() {
     return;
   }
 
+  // Make sure downloadFile PDF returns a Bool or an ArrayBuffer
   const res = await downloadFilePDF(
     new Date(dateRangeReport.value?.start),
     new Date(dateRangeReport.value?.end),
@@ -210,7 +211,8 @@ async function handleDownloadPDF() {
     variable.value,
   );
 
-  const blob = new Blob([res], {
+  // Make sure the type of beef is compatible
+  const blob = new Blob([res as BlobPart], {
     type: 'application/pdf',
   });
 
@@ -228,7 +230,7 @@ async function handleDownloadPDF() {
   link.click();
 }
 
-//LOGIC TO DOWNLOAD EXCEL
+// LOGIC TO DOWNLOAD EXCEL
 async function handleDownloadExcel() {
   if (
     !variable.value
@@ -240,18 +242,22 @@ async function handleDownloadExcel() {
       description: 'Debe seleccionar una variable y un rango de fechas',
       color: 'red',
       icon: 'i-heroicons-information-circle-20-solid',
-    })
-    return
+    });
+    return;
   }
+
   const res = await downloadFileExcel(
     new Date(dateRangeReport.value?.start),
     new Date(dateRangeReport.value?.end),
     deviceSelected.value!.dId,
     variable.value,
-  )
-  const blob = new Blob([res], {
+  );
+
+  // Make sure network is an ArrayBuffer or similar
+  const blob = new Blob([res as ArrayBuffer], {
     type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-  })
+  });
+
   const link = document.createElement('a');
   link.href = window.URL.createObjectURL(blob);
   link.download = `HISTORICO_${configChart.value?.variableFullName}.xlsx`;

@@ -38,9 +38,15 @@ async function fetchHistory(startTime: Date, endTime: Date, dId: string, variabl
   }
 }
 
-async function downloadFilePDF(startTime: Date, endTime: Date, dId: string, variable: string) {
+async function downloadFilePDF(
+  startTime: Date,
+  endTime: Date,
+  dId: string,
+  variable: string
+): Promise<Blob | null> {
   try {
-    const res = await $fetch(`${config.BASE_URL_API}/datas/users/report-pdf`, {
+    // Specify the response type as 'Blob'
+    const res = await $fetch<Blob>(`${config.BASE_URL_API}/datas/users/report-pdf`, {
       headers: {
         Authorization: token.value!,
       },
@@ -50,20 +56,22 @@ async function downloadFilePDF(startTime: Date, endTime: Date, dId: string, vari
         dId,
         variable,
       },
-      responseType: 'blob',
-    })
-    return res
-  }
-  catch (error: any) {
+      responseType: 'blob', 
+    });
+    
+    return res;
+  } catch (error: any) {
     toast.add({
       title: 'Error',
       description: 'No se pudo descargar el archivo',
       icon: 'i-heroicons-solid-exclamation',
       color: 'red',
       timeout: 5000,
-    })
+    });
+    return null; // Return null on error
   }
 }
+
 
 async function downloadFileExcel(startTime: Date, endTime: Date, dId: string, variable: string) {
   try {
@@ -169,7 +177,7 @@ export function useData() {
       queryClient.setQueryData(['data'], data)
     },
     onSettled: () => {
-      // Cuando termina con error o successs
+      // When it ends with error or success
     },
   })
 
