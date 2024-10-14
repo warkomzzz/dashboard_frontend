@@ -61,7 +61,7 @@ const filteredVariables = computed(() => {
     return [];
   }
 
-  if (deviceSelected.value.dId === 'FRIGORIFICO_AQUACHILE') {
+  if (deviceSelected.value.dId === 'FRIGORIFICO_AQUACHILE_FREDDIE_TEST') {
     const excludedVariables = [
       '5mSgrdBU6RCZoL2Zh8gUUq--',
       'iNvahw5nrNHCkTVRhfedp6--',
@@ -82,7 +82,7 @@ const { fetchHistory, data, downloadFilePDF, downloadFileExcel } = useData()
 
 // Logic to enable or disable the PDF download button
 const canDownloadPDF = computed(() => {
-  return deviceSelected.value?.dId === 'FRIGORIFICO_AQUACHILE';
+  return deviceSelected.value?.dId === 'FRIGORIFICO_AQUACHILE' || 'FRIGORIFICO_AQUACHILE_FREDDIE_TEST';
 })
 
 async function fetchHistoryData() {

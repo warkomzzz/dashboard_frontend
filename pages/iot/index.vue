@@ -20,7 +20,6 @@ definePageMeta({
   layout: 'iot',
   middleware: ['auth', 'has-iot'],
 })
-
 useHead({
   title: 'IoT',
 })
@@ -39,15 +38,6 @@ watchEffect(() => {
   )
 })
 
-// Define the excluded tunnel variables
-const excludedTunnels = [
-  '5mSgrdBU6RCZoL2Zh8gUUq--',
-  'ST-CA1-T2',
-  'ST-CA1-T3',
-  'ST-CA1-T4',
-  'ST-CA1-T5'
-]
-
 const devices = computed(() => {
   return Array.from(
     new Set(array.value?.map((item: WidgetElement) => item.device)),
@@ -55,46 +45,32 @@ const devices = computed(() => {
 })
 
 function deviceFilter(index: number) {
-  
-  if (deviceSelected.value && deviceSelected.value.dId === 'FRIGORIFICO_AQUACHILE') {
-    let device = array.value?.filter(
-      (item: WidgetElement) => item.device === devices.value[index],
-    );
+  let device = array.value?.filter(
+    (item: WidgetElement) => item.device === devices.value[index],
+  )
 
-    // Filter out excluded tunnel variables
-    device = device?.filter((item: WidgetElement) => {
-      return !excludedTunnels.some(tunnel => item.variable.includes(tunnel));
-    });
-
-    const indicatorTypes = Array.from(
-      new Set(
-        indicatorFilter(index)?.map((arr: WidgetElement[] | undefined) =>
-          arr?.map((item: WidgetElement) => item.type),
-        ),
+  const indicatorTypes = Array.from(
+    new Set(
+      indicatorFilter(index)?.map((arr: WidgetElement[] | undefined) =>
+        arr?.map((item: WidgetElement) => item.type),
       ),
-    );
-
-    indicatorTypes.forEach((type) => {
-      const indicators = indicatorFilter(index)?.filter(
-        (item: any) => item.type === type,
-      );
-
-      indicators.forEach((arr: WidgetElement[] | undefined) => {
-        arr?.forEach((indicator: WidgetElement, idx: number) => {
-          if (idx > 0) {
-            device = device?.filter(
-              (item: WidgetElement) => item.variable !== indicator.variable,
-            );
-          }
-        });
-      });
-    });
-
-    return device;
-  } else {
-    // If deviceSelected.value is undefined or does not match, return an empty array
-    return []; // or return array.value if you want to return the original array
-  }
+    ),
+  )
+  indicatorTypes.forEach((type) => {
+    const indicators = indicatorFilter(index)?.filter(
+      (item: any) => item.type === type,
+    )
+    indicators.forEach((arr: WidgetElement[] | undefined) => {
+      arr?.forEach((indicator: WidgetElement, index: number) => {
+        if (index > 0) {
+          device = device?.filter(
+            (item: WidgetElement) => item.variable !== indicator.variable,
+          )
+        }
+      })
+    })
+  })
+  return device
 }
 
 function indicatorFilter(index: number) {
