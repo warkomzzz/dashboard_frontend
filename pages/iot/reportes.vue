@@ -10,12 +10,12 @@ definePageMeta({
   middleware: ['auth'],
 })
 
-const { deviceSelected } = useDevice()
-const pending = ref(false)
-const dateRangeReport = ref<{ start: Date, end: Date }>()
-const variable = ref<string>()
-const toast = useToast()
-const date = ref(new Date())
+const { deviceSelected } = useDevice();
+const pending = ref(false);
+const dateRangeReport = ref<{ start: Date, end: Date }>();
+const variable = ref<string>();
+const toast = useToast();
+const date = ref(new Date());
 
 const label = computed(() =>
   date.value.toLocaleDateString('es-CL', {
@@ -24,40 +24,65 @@ const label = computed(() =>
     month: 'short',
     day: 'numeric',
   }),
-)
-const cloneTemplateDevice = ref<WidgetElement[]>()
+);
+const cloneTemplateDevice = ref<WidgetElement[]>();
 
 watch(
-  () => deviceSelected.value,
+  () => deviceSelected.value?.template.screens,
   () => {
-    const screens = deviceSelected.value?.template.screens.map((screen) => {
-      return {
-        name: screen.name,
-        type: screen.type,
-        widgets: screen.widgets,
-      }
-    })
+    const screens = deviceSelected.value?.template.screens.map((screen) => ({
+      name: screen.name,
+      type: screen.type,
+      widgets: screen.widgets,
+    }));
 
-    cloneTemplateDevice.value = screens?.flatMap((screen: Screen) => {
-      return screen.widgets.filter(
+    // Filter widgets to remove indicators and output variables
+    const filteredWidgets = screens?.flatMap((screen: Screen) =>
+      screen.widgets.filter(
         (w: WidgetElement) =>
           w.widget !== 'indicator' && w.variableType !== 'output',
       )
-    })
-    cloneTemplateDevice.value = Array.from(
-      new Set(cloneTemplateDevice.value?.map(a => a.variable)),
-    ).map((variable) => {
-      return cloneTemplateDevice.value?.find(a => a.variable === variable)
-    })
+    );
+
+    // Use Map to remove duplicates efficiently
+    const uniqueWidgets = new Map<string, WidgetElement>();
+    filteredWidgets?.forEach((widget) => {
+      if (widget.variable && !uniqueWidgets.has(widget.variable)) {
+        uniqueWidgets.set(widget.variable, widget);
+      }
+    });
+    cloneTemplateDevice.value = Array.from(uniqueWidgets.values());
   },
   { immediate: true },
-)
+);
+
+const filteredVariables = computed(() => {
+  if (!deviceSelected.value || !cloneTemplateDevice.value) {
+    return [];
+  }
+
+  if (deviceSelected.value.dId === 'FRIGORIFICO_AQUACHILE_FREDDIE_TEST') {
+    const excludedVariables = [
+      '5mSgrdBU6RCZoL2Zh8gUUq--',
+      'iNvahw5nrNHCkTVRhfedp6--',
+      'r5CLmP4irWKLXr4KCzzDNQ--',
+      'iNMZe55EKia8FUhRZeV--',
+      'CPZYfRs3dUE69QhNEAj--'
+    ];
+
+    return cloneTemplateDevice.value.filter(widget => {
+      return widget.variable && !excludedVariables.includes(widget.variable.trim());
+    });
+  }
+
+  return cloneTemplateDevice.value;
+});
 
 const { fetchHistory, data, downloadFilePDF, downloadFileExcel } = useData()
 
-// Lógica para deshabilitar o habilitar el botón
+// Logic to enable or disable the PDF download button
 const canDownloadPDF = computed(() => {
-  return deviceSelected.value?.dId === 'FRIGORIFICO_AQUACHILE';
+  return deviceSelected.value?.dId === 'FRIGORIFICO_AQUACHILE' || 'FRIGORIFICO_AQUACHILE_FREDDIE_TEST';
 })
 
 async function fetchHistoryData() {
@@ -178,6 +203,7 @@ async function handleDownloadPDF() {
     return;
   }
 
+  // Make sure downloadFile PDF returns a Bool or an ArrayBuffer
   const res = await downloadFilePDF(
     new Date(dateRangeReport.value?.start),
     new Date(dateRangeReport.value?.end),
@@ -185,7 +211,8 @@ async function handleDownloadPDF() {
     variable.value,
   );
 
-  const blob = new Blob([res], {
+  // Make sure the type of beef is compatible
+  const blob = new Blob([res as BlobPart], {
     type: 'application/pdf',
   });
 
@@ -203,7 +230,7 @@ async function handleDownloadPDF() {
   link.click();
 }
 
-//LOGIC TO DOWNLOAD EXCEL
+// LOGIC TO DOWNLOAD EXCEL
 async function handleDownloadExcel() {
   if (
     !variable.value
@@ -215,18 +242,22 @@ async function handleDownloadExcel() {
       description: 'Debe seleccionar una variable y un rango de fechas',
       color: 'red',
       icon: 'i-heroicons-information-circle-20-solid',
-    })
-    return
+    });
+    return;
   }
+
   const res = await downloadFileExcel(
     new Date(dateRangeReport.value?.start),
     new Date(dateRangeReport.value?.end),
     deviceSelected.value!.dId,
     variable.value,
-  )
-  const blob = new Blob([res], {
+  );
+
+  // Make sure network is an ArrayBuffer or similar
+  const blob = new Blob([res as ArrayBuffer], {
     type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-  })
+  });
+
   const link = document.createElement('a');
   link.href = window.URL.createObjectURL(blob);
   link.download = `HISTORICO_${configChart.value?.variableFullName}.xlsx`;
@@ -241,6 +272,7 @@ watchEffect(async () => {
   )
     await fetchHistoryData()
 })
+
 </script>
 
 <template>
@@ -250,7 +282,7 @@ watchEffect(async () => {
     </div>
     <div v-else>
       <div class="flex flex-wrap justify-between items-center gap-2">
-        <USelect v-model="variable" :options="cloneTemplateDevice ?? []" value-attribute="variable"
+        <USelect v-model="variable" :options="filteredVariables" value-attribute="variable"
           option-attribute="variableFullName" placeholder="Variable" class="w-full md:w-60" />
         <div class="flex flex-col w-full md:w-auto md:flex-row gap-2">
           <UPopover :popper="{ placement: 'bottom' }">
