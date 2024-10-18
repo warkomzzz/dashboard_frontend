@@ -67,7 +67,7 @@ async function getUserData(dId: string, variable: string) {
     const indicator = props.config.find(ind => ind.variable === variable)
     if (!indicator) return
 
-    const temperatureValue = data?.value ? +data.value.toFixed(2) : null
+    const temperatureValue = data?.value ? +data.value.toFixed(2) : 0
     
     if (temperatureValue !== null) {
       lastTemperature[variable] = temperatureValue; // Update last temperature
