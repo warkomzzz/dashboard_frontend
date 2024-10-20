@@ -82,7 +82,7 @@ const { fetchHistory, data, downloadFilePDF, downloadFileExcel } = useData()
 
 // Logic to enable or disable the PDF download button
 const canDownloadPDF = computed(() => {
-  return deviceSelected.value?.dId === 'FRIGORIFICO_AQUACHILE' || 'FRIGORIFICO_AQUACHILE_FREDDIE_TEST';
+  return deviceSelected.value?.dId === 'FRIGORIFICO_AQUACHILE';
 })
 
 async function fetchHistoryData() {
