@@ -26,15 +26,32 @@ watch(
     topic.value = `${props.config.selectedDevice?.plantId}/${props.config.selectedDevice?.dId}/${props.config.variable}/sdata`
   },
 )
+
 const datas = ref<DataChart[]>([])
 const Totalizator = ref()
 const DATA_LENGTH = ref<number>(120)
+
+const isWarning = ref(false);
+const warningThreshold = 30000;
+
+// Function to check warning status
+function checkWarningStatus() {
+  if (Date.now() - time.value > warningThreshold) {
+    isWarning.value = true;
+  } else {
+    isWarning.value = false;
+  }
+}
 
 onMounted(async () => {
   eventBus.on(topic.value, procesAdminReceivedData)
   await getUserData()
   getNow()
+
+  // Start an interval to check the warning status periodically
+  setInterval(checkWarningStatus, warningThreshold / 2);
 })
+
 onUnmounted(() => {
   eventBus.off(topic.value)
 })
@@ -68,32 +85,31 @@ async function getUserData() {
 
       datas.value.push(...aux)
     })
+  } catch (error) {
+    console.error(error);
   }
-  catch (error) {}
 }
 
 function procesAdminReceivedData(data: any) {
-  time.value = Date.now()
-  setTimeout(() => {
-    if (data) {
-      const aux = []
-      aux.push({
-        x: new Intl.DateTimeFormat('es-CL', {
-          timeStyle: 'short',
-          dateStyle: 'short',
-        }).format(new Date(data.time)),
-        y: +data.value.toFixed(2),
-      })
-      datas.value.push(...aux)
-      if (datas.value.length > DATA_LENGTH.value)
-        datas.value.shift()
+  time.value = Date.now() // Updates the time with each data received
+  if (data) {
+    const aux = []
+    aux.push({
+      x: new Intl.DateTimeFormat('es-CL', {
+        timeStyle: 'short',
+        dateStyle: 'short',
+      }).format(new Date(data.time)),
+      y: +data.value.toFixed(2),
+    })
+    datas.value.push(...aux)
+    if (datas.value.length > DATA_LENGTH.value)
+      datas.value.shift()
 
-      value.value = +data.value.toFixed(2)
+    value.value = +data.value.toFixed(2)
 
-      if (props.config.variableFullName.includes('CAUDAL'))
-        Totalizator.value = data.totalizator
-    }
-  }, 1000)
+    if (props.config.variableFullName.includes('CAUDAL'))
+      Totalizator.value = data.totalizator
+  }
 }
 
 function getNow() {
@@ -105,23 +121,13 @@ function getNow() {
 </script>
 
 <template>
-  <CardContainer
-    class="items-center text-sm bg-white dark:bg-darkCard"
-    :title="`${props.config.variableFullName}`"
-  >
+  <CardContainer class="items-center text-sm bg-white dark:bg-darkCard"
+    :title="`${props.config.variableFullName}${isWarning ? ' ⚠️' : ''}`">
     <template #main>
       <div class="flex w-full justify-between py-2 items-center">
         <div class="flex items-center">
-          <UIcon
-            :name="props.config.icon ?? ''"
-            class="w-7 h-7"
-            :color="props.config.fontColor ?? ''"
-            dynamic
-          />
-          <span
-            class="text-grayColor dark:text-slate-300 text-sm"
-            :class="props.config.font"
-          >
+          <UIcon :name="props.config.icon ?? ''" class="w-7 h-7" :color="props.config.fontColor ?? ''" dynamic />
+          <span class="text-grayColor dark:text-slate-300 text-sm" :class="props.config.font">
             {{
               props.config.variableFullName.slice(-8) === 'INACTIVO'
                 ? '---'
@@ -134,13 +140,10 @@ function getNow() {
           Hace {{ getTimeAgo((nowTime - time) / 1000) }}
         </span>
       </div>
-      <LineChart :config="props.config" :datas="datas" :class="props.config.variableFullName.includes('CAUDAL') ? '' : 'h-[325px]'" />
-      <div
-        class="justify-between items-center w-full text-grayColor dark:text-slate-300 px-4 py-2"
-        :class="
-          props.config.variableFullName.includes('CAUDAL') ? 'flex' : 'hidden'
-        "
-      >
+      <LineChart :config="props.config" :datas="datas"
+        :class="props.config.variableFullName.includes('CAUDAL') ? '' : 'h-[325px]'" />
+      <div class="justify-between items-center w-full text-grayColor dark:text-slate-300 px-4 py-2" :class="props.config.variableFullName.includes('CAUDAL') ? 'flex' : 'hidden'
+        ">
         <span>Totalizador</span>
         <span class="text-grayColor dark:text-slate-300">{{ Totalizator?.toFixed(2) ?? '---' }} m<sup>3</sup></span>
       </div>
