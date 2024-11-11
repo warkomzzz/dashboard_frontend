@@ -32,7 +32,7 @@ const Totalizator = ref()
 const DATA_LENGTH = ref<number>(120)
 
 const isWarning = ref(false);
-const warningThreshold = 30000;
+const warningThreshold = 180000;
 
 // Function to check warning status
 function checkWarningStatus() {
