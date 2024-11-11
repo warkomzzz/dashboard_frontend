@@ -32,15 +32,11 @@ const Totalizator = ref()
 const DATA_LENGTH = ref<number>(120)
 
 const isWarning = ref(false);
-const warningThreshold = 30000;
+const warningThreshold = 10000;
 
 // Function to check warning status
 function checkWarningStatus() {
-  if (Date.now() - time.value > warningThreshold) {
-    isWarning.value = true;
-  } else {
-    isWarning.value = false;
-  }
+  isWarning.value = Date.now() - time.value > warningThreshold;
 }
 
 onMounted(async () => {
@@ -122,7 +118,7 @@ function getNow() {
 
 <template>
   <CardContainer class="items-center text-sm bg-white dark:bg-darkCard"
-    :title="`${props.config.variableFullName}${isWarning ? ' ⚠️' : ''}`">
+    :title="`${props.config.variableFullName} ${isWarning ? '⚠️' : ''}`">
     <template #main>
       <div class="flex w-full justify-between py-2 items-center">
         <div class="flex items-center">
