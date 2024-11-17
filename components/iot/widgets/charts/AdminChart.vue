@@ -8,10 +8,12 @@ import { useHoursStore } from '@/stores/hours'
 import type { WidgetElement } from '@/interfaces/device'
 import type { DataChart } from '~/interfaces/data'
 
+// Properties interface
 interface Props {
   config: WidgetElement
 }
 
+// Definition of properties
 const props = defineProps<Props>()
 const value = ref(0)
 const hour = ref<number>()
@@ -20,6 +22,8 @@ const time = ref(Date.now())
 const topic = ref(
   `${props.config.selectedDevice?.plantId}/${props.config.selectedDevice?.dId}/${props.config.variable}/sdata`,
 )
+
+// Observer to update the topic
 watch(
   () => props.config,
   () => {
@@ -31,37 +35,26 @@ const datas = ref<DataChart[]>([])
 const Totalizator = ref()
 const DATA_LENGTH = ref<number>(120)
 
-const isWarning = ref(false);
-const warningThreshold = 180000;
-
-// Function to check warning status
-function checkWarningStatus() {
-  if (Date.now() - time.value > warningThreshold) {
-    isWarning.value = true;
-  } else {
-    isWarning.value = false;
-  }
-}
-
+// When mounting the component
 onMounted(async () => {
   eventBus.on(topic.value, procesAdminReceivedData)
   await getUserData()
   getNow()
-
-  // Start an interval to check the warning status periodically
-  setInterval(checkWarningStatus, warningThreshold / 2);
 })
 
+// When disassembling the component
 onUnmounted(() => {
   eventBus.off(topic.value)
 })
 
+// Reactive observer to get user data
 watchEffect(async () => {
   hour.value = useHoursStore().hours
   DATA_LENGTH.value = hour.value * 2
   await getUserData()
 })
 
+// Function to get user data
 async function getUserData() {
   const params = {
     dId: props.config.selectedDevice?.dId ?? '',
@@ -85,31 +78,31 @@ async function getUserData() {
 
       datas.value.push(...aux)
     })
-  } catch (error) {
-    console.error(error);
   }
+  catch (error) { }
 }
-
 function procesAdminReceivedData(data: any) {
-  time.value = Date.now() // Updates the time with each data received
-  if (data) {
-    const aux = []
-    aux.push({
-      x: new Intl.DateTimeFormat('es-CL', {
-        timeStyle: 'short',
-        dateStyle: 'short',
-      }).format(new Date(data.time)),
-      y: +data.value.toFixed(2),
-    })
-    datas.value.push(...aux)
-    if (datas.value.length > DATA_LENGTH.value)
-      datas.value.shift()
+  time.value = Date.now()
+  setTimeout(() => {
+    if (data) {
+      const aux = []
+      aux.push({
+        x: new Intl.DateTimeFormat('es-CL', {
+          timeStyle: 'short',
+          dateStyle: 'short',
+        }).format(new Date(data.time)),
+        y: +data.value.toFixed(2),
+      })
+      datas.value.push(...aux)
+      if (datas.value.length > DATA_LENGTH.value)
+        datas.value.shift()
 
-    value.value = +data.value.toFixed(2)
+      value.value = +data.value.toFixed(2)
 
-    if (props.config.variableFullName.includes('CAUDAL'))
-      Totalizator.value = data.totalizator
-  }
+      if (props.config.variableFullName.includes('CAUDAL'))
+        Totalizator.value = data.totalizator
+    }
+  }, 1000)
 }
 
 function getNow() {
@@ -121,8 +114,7 @@ function getNow() {
 </script>
 
 <template>
-  <CardContainer class="items-center text-sm bg-white dark:bg-darkCard"
-    :title="`${props.config.variableFullName}${isWarning ? ' ⚠️' : ''}`">
+  <CardContainer class="items-center text-sm bg-white dark:bg-darkCard" :title="`${props.config.variableFullName}`">
     <template #main>
       <div class="flex w-full justify-between py-2 items-center">
         <div class="flex items-center">
