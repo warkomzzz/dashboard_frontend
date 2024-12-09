@@ -114,56 +114,37 @@ function handleStatus() {
 
 <template>
   <USlideover>
-    <UCard
-      class="flex flex-col flex-1"
-      :ui="{
-        body: { base: 'flex-1' },
-        ring: '',
-        divide: 'divide-y divide-gray-100 dark:divide-gray-800',
-      }"
-    >
+    <UCard class="flex flex-col flex-1" :ui="{
+      body: { base: 'flex-1' },
+      ring: '',
+      divide: 'divide-y divide-gray-100 dark:divide-gray-800',
+    }">
       <template #header>
-        <UButton
-          color="gray"
-          variant="ghost"
-          size="sm"
-          icon="i-heroicons-solid-x-mark"
-          class="flex absolute end-5 top-4 z-10"
-          square
-          padded
-          @click="() => emit('closeSlideOver', false)"
-        />
+        <UButton color="gray" variant="ghost" size="sm" icon="i-heroicons-solid-x-mark"
+          class="flex absolute end-5 top-4 z-10" square padded @click="() => emit('closeSlideOver', false)" />
         <h1>{{ panel.type }}</h1>
       </template>
 
       <section v-if="panel.type.includes('TUNEL')">
         <div class="flex justify-between items-center">
           <span>CICLO CARGA TÚNEL</span>
-          <UToggle
-            v-model="isLoadingTunnel"
-            @update:model-value="isFreezed = false; isWarm = false; isUnloadingTunnel = false; handleStatus()"
-          />
+          <UToggle v-model="isLoadingTunnel"
+            @update:model-value="isFreezed = false; isWarm = false; isUnloadingTunnel = false; handleStatus()" />
         </div>
         <div class="flex justify-between items-center">
           <span>CICLO OPERACIÓN</span>
-          <UToggle
-            v-model="isFreezed"
-            @update:model-value="isWarm = false; isLoadingTunnel = false; isUnloadingTunnel = false; handleStatus()"
-          />
+          <UToggle v-model="isFreezed"
+            @update:model-value="isWarm = false; isLoadingTunnel = false; isUnloadingTunnel = false; handleStatus()" />
         </div>
         <div class="flex justify-between items-center">
           <span>CICLO DESCARGA TÚNEL</span>
-          <UToggle
-            v-model="isUnloadingTunnel"
-            @update:model-value="isFreezed = false; isWarm = false; isLoadingTunnel = false; handleStatus()"
-          />
+          <UToggle v-model="isUnloadingTunnel"
+            @update:model-value="isFreezed = false; isWarm = false; isLoadingTunnel = false; handleStatus()" />
         </div>
         <div class="flex justify-between items-center">
           <span>CICLO DESHIELO</span>
-          <UToggle
-            v-model="isWarm"
-            @update:model-value="isFreezed = false; isLoadingTunnel = false; isUnloadingTunnel = false; handleStatus()"
-          />
+          <UToggle v-model="isWarm"
+            @update:model-value="isFreezed = false; isLoadingTunnel = false; isUnloadingTunnel = false; handleStatus()" />
         </div>
         <br>
         <div class="flex flex-col gap-2">
@@ -184,17 +165,8 @@ function handleStatus() {
             PRODUCTO
           </h4>
           <div>
-            <URadioGroup
-              v-if="isInactive()"
-              v-model="processForm.product"
-              :options="productOptions"
-              disabled
-            />
-            <URadioGroup
-              v-else
-              v-model="processForm.product"
-              :options="productOptions"
-            />
+            <URadioGroup v-if="isInactive()" v-model="processForm.product" :options="productOptions" disabled />
+            <URadioGroup v-else v-model="processForm.product" :options="productOptions" />
           </div>
         </div>
         <br>
@@ -203,21 +175,13 @@ function handleStatus() {
             CONSERVACIÓN
           </h4>
           <div>
-            <URadioGroup
-              v-if="isInactive()"
-              v-model="processForm.conservation"
-              :options="conservationOptions"
-              disabled
-            />
-            <URadioGroup
-              v-else
-              v-model="processForm.conservation"
-              :options="conservationOptions"
-            />
+            <URadioGroup v-if="isInactive()" v-model="processForm.conservation" :options="conservationOptions"
+              disabled />
+            <URadioGroup v-else v-model="processForm.conservation" :options="conservationOptions" />
           </div>
         </div>
       </section>
-      <section v-else-if="panel.type.includes('CAMARA FRIGORIFICO')">
+      <section v-else-if="['CAMARA FRIGORIFICO', 'ANTECÁMARA FRIGORIFICO'].some(type => panel.type.includes(type))">
         <div class="flex justify-between items-center">
           <span>PUNTO CRÍTICO</span>
           <UInput v-model="frigorificoForm.criticalPoint" type="number" />
