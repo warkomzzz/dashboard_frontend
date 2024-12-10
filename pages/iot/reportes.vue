@@ -223,7 +223,9 @@ async function handleDownloadPDF() {
   const variableFullName: string = configChart.value?.variableFullName || "defaultValue";
   const cameraId = variableFullName.includes('C.1') ? '1' :
     variableFullName.includes('C.2') ? '2' :
-      'ERROR';
+      variableFullName === 'SENSOR AMBIENTE ENTRE ANDENES' ? '3' :
+        'ERROR';
+
 
   link.href = window.URL.createObjectURL(blob);
   link.download = `Reporte Frigorífico_Cámara ${cameraId}_Fecha ${formatDate}.pdf`;
