@@ -204,6 +204,8 @@ function fixListWidget(widgets: WidgetElement[]): WidgetElement[] {
         <ButtonWidgetComponent v-if="widget.widget === 'button'" class="h-full" :config="fixWidget(widget)" />
         <VideoWidget v-if="widget.widget === 'video'" :config="fixWidget(widget)" />
       </div>
+      <IotWidgetsKpiWidget v-if="screenSelected?.widgets?.[0].widget === 'kpi'" class="col-span-4 sm:col-span-12"
+      :config="fixListWidget(array as WidgetElement[]) ?? []" />
       <IotWidgetsScadaComponent v-if="screenSelected?.widgets?.[0].widget === 'scada'" class="col-span-4 sm:col-span-12"
         :config="fixListWidget(array as WidgetElement[]) ?? []" />
     </div>

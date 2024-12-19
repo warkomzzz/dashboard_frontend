@@ -11,6 +11,7 @@ import ControlPanel from './switch/ControlPanel.vue'
 import ValueWidget from './value/ValueWidget.vue'
 import valueIndicators from './value/valueIndicators.vue'
 import VideoWidget from './video/VideoWidget.vue'
+import KpiWidget from './kpi/KpiWidget.vue'
 
 export {
   ButtonWidgetComponent,
@@ -26,4 +27,5 @@ export {
   ValueWidget,
   valueIndicators,
   VideoWidget,
+  KpiWidget,
 }
