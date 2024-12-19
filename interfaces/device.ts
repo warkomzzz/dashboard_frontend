@@ -48,7 +48,7 @@ export enum Unit {
 
 export type VariableType = 'input' | 'output'
 
-export type WidgetEnum = 'button' | 'gauge' | 'indicator' | 'level' | 'multinumberchart' | 'numberchart' | 'switch' | 'value' | 'video' | 'singleButton' | 'slider' | 'valueIndicator' | 'ControlPanel' | 'scada' | 'heatmap'
+export type WidgetEnum = 'button' | 'gauge' | 'indicator' | 'level' | 'multinumberchart' | 'numberchart' | 'switch' | 'value' | 'video' | 'singleButton' | 'slider' | 'valueIndicator' | 'ControlPanel' | 'scada' | 'heatmap'| 'kpi'
 
 export type ScreenType = 'column' | 'default'
 
@@ -158,4 +158,27 @@ export interface PanelProcess {
   product: string
   conservation: string
   criticalPoint: number
+}
+
+export interface TableData {
+  tipo: string
+  kilos: number[]
+  carros: number
+}
+
+export interface Gauge {
+  title: string
+  value: number
+  min: number
+  max: number
+  label: string
+  color: string
+}
+
+export interface Tunnel {
+  type: string
+  start: number
+  end: number
+  kilos: number
+  carros: number
 }
