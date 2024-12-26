@@ -135,13 +135,13 @@ function procesAdminReceivedData(data: any) {
       ) {
         return
       }
-      else if (
-        props.config.selectedDevice?.dId.includes('SALMONESAYSEN_LOS_RAULIES') &&
-        props.config.variableFullName.includes('CAUDAL | EFLUENTE') && props.config.variableFullName.includes('CAUDAL | AFLUENTE') &&
-        (data.value < 60 || data.value > 1500)
-      ) {
-        return
-      }
+      // else if (
+      //   props.config.selectedDevice?.dId.includes('SALMONESAYSEN_LOS_RAULIES') &&
+      //   props.config.variableFullName.includes('CAUDAL | EFLUENTE') && props.config.variableFullName.includes('CAUDAL | AFLUENTE') &&
+      //   (data.value < 60 || data.value > 1500)
+      // ) {
+      //   return
+      // }
       // else if (
       //   props.config.selectedDevice?.dId.includes('SALMONESAYSEN_ROLLIZO') &&
       //   props.config.variableFullName.includes('CAUDAL') &&
