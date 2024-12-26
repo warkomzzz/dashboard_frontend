@@ -76,13 +76,13 @@ async function getUserData() {
       ) {
         return false
       }
-      else if (
-        props.config.selectedDevice?.dId.includes('SALMONESAYSEN_LOS_RAULIES') &&
-        props.config.variableFullName.includes('CAUDAL') &&
-        (element.value < 60 || element.value > 1500)
-      ) {
-        return false
-      }
+      // else if (
+      //   props.config.selectedDevice?.dId.includes('SALMONESAYSEN_LOS_RAULIES') &&
+      //   props.config.variableFullName.includes('CAUDAL') &&
+      //   (element.value < 60 || element.value > 1500)
+      // ) {
+      //   return false
+      // }
       // else if (
       //   props.config.selectedDevice?.dId.includes('SALMONESAYSEN_ROLLIZO') &&
       //   props.config.variableFullName.includes('CAUDAL') &&
