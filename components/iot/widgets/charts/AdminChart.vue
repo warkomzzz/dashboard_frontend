@@ -78,7 +78,7 @@ async function getUserData() {
       }
       else if (
         props.config.selectedDevice?.dId.includes('SALMONESAYSEN_LOS_RAULIES') &&
-        props.config.variableFullName.includes('CAUDAL | EFLUENTE') && props.config.variableFullName.includes('CAUDAL | AFLUENTE') &&
+        props.config.variableFullName.includes('EFLUENTE') && props.config.variableFullName.includes('AFLUENTE') &&
         (element.value < 60 || element.value > 1500)
       ) {
         return false
@@ -137,7 +137,7 @@ function procesAdminReceivedData(data: any) {
       }
       else if (
         props.config.selectedDevice?.dId.includes('SALMONESAYSEN_LOS_RAULIES') &&
-        props.config.variableFullName.includes('CAUDAL | EFLUENTE') && props.config.variableFullName.includes('CAUDAL | AFLUENTE') &&
+        props.config.variableFullName.includes('EFLUENTE') && props.config.variableFullName.includes('AFLUENTE') &&
         (data.value < 60 || data.value > 1500)
       ) {
         return
