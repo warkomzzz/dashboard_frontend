@@ -76,27 +76,13 @@ async function getUserData() {
       ) {
         return false
       }
-      // else if (
-      //   props.config.selectedDevice?.dId.includes('SALMONESAYSEN_LOS_RAULIES') &&
-      //   props.config.variableFullName.includes('EFLUENTE') && props.config.variableFullName.includes('AFLUENTE') &&
-      //   (element.value < 60 || element.value > 1500)
-      // ) {
-      //   return false
-      // }
-      // else if (
-      //   props.config.selectedDevice?.dId.includes('SALMONESAYSEN_ROLLIZO') &&
-      //   props.config.variableFullName.includes('CAUDAL') &&
-      //   (element.value < 60 || element.value > 1500)
-      // ) {
-      //   return false
-      // }
-      // else if (
-      //   props.config.selectedDevice?.dId.includes('SALMONESAYSEN_LOS_CANELOS') &&
-      //   props.config.variableFullName.includes('CAUDAL') &&
-      //   (element.value < 60 || element.value > 1500)
-      // ) {
-      //   return false
-      // }
+      else if (
+        props.config.selectedDevice?.dId.includes('SALMONESAYSEN_LOS_RAULIES') &&
+        props.config.variableFullName.includes('CAUDAL | EFLUENTE') &&
+        (element.value < 100 || element.value > 1500)
+      ) {
+        return false
+      }
 
       return true
     })
@@ -135,27 +121,13 @@ function procesAdminReceivedData(data: any) {
       ) {
         return
       }
-      // else if (
-      //   props.config.selectedDevice?.dId.includes('SALMONESAYSEN_LOS_RAULIES') &&
-      //   props.config.variableFullName.includes('EFLUENTE') && props.config.variableFullName.includes('AFLUENTE') &&
-      //   (data.value < 60 || data.value > 1500)
-      // ) {
-      //   return
-      // }
-      // else if (
-      //   props.config.selectedDevice?.dId.includes('SALMONESAYSEN_ROLLIZO') &&
-      //   props.config.variableFullName.includes('CAUDAL') &&
-      //   (data.value < 60 || data.value > 1500)
-      // ) {
-      //   return
-      // }
-      // else if (
-      //   props.config.selectedDevice?.dId.includes('SALMONESAYSEN_LOS_CANELOS') &&
-      //   props.config.variableFullName.includes('CAUDAL') &&
-      //   (data.value < 60 || data.value > 1500)
-      // ) {
-      //   return
-      // }
+      else if (
+        props.config.selectedDevice?.dId.includes('SALMONESAYSEN_LOS_RAULIES') &&
+        props.config.variableFullName.includes('CAUDAL | EFLUENTE') &&
+        (data.value < 100 || data.value > 1500)
+      ) {
+        return
+      }
 
       // Si es "NIVEL" y el valor es 0, descartarlo
       if (props.config.selectedDevice?.dId.includes('SALMONESAYSEN_NILAHUE') &&
