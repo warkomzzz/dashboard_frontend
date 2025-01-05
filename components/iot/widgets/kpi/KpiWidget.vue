@@ -16,7 +16,7 @@ const carts = props.config.map((item) => item.carts ?? 0);
 
 function formatDate(date: Date): string {
     const day = String(date.getDate()).padStart(2, '0');
-    const month = String(date.getMonth() + 1).padStart(2, '0'); 
+    const month = String(date.getMonth() + 1).padStart(2, '0');
     const year = date.getFullYear();
     const hours = String(date.getHours()).padStart(2, '0');
     const minutes = String(date.getMinutes()).padStart(2, '0');
@@ -87,6 +87,16 @@ const filterResults = props.config.reduce(
 );
 
 console.log("RESULTS WITH ASSIGNED TIMES", filterResults);
+const { token } = useAuth()
+const { data, execute } = useAsyncData('averages', () => $fetch(`${config.BASE_URL_API}/process-averages`, {
+  headers: {
+    Authorization: token.value!,
+  },
+  query: {
+    dId: 'FRIGORIFICO_AQUACHILE_FREDDIE_TEST',
+  }
+}), {
+})
 
 const averageCartsFilete = ref(0);
 const averageCartsEntero = ref(0);
@@ -148,6 +158,50 @@ const gauges = ref<Gauge[]>([
     { title: 'Promedio horas de Operación. Filete', value: 0.00, min: 0, max: 5, label: '', color: '#2ecc71' },
     { title: 'Promedio horas de Operación. Entero', value: 0.00, min: 0, max: 5, label: '', color: '#e74c3c' }
 ])
+
+const topic = computed(() => `${props.config[0].selectedDevice?.plantId}/${props.config[0].selectedDevice?.dId}/process`)
+
+
+watch(data, (newData) => {
+  promedioCarga.value = newData.find(item => item.state === 'cargando')?.averageTime ?? 0
+  promedioDescarga.value = newData.find(item => item.state === 'descargando')?.averageTime ?? 0
+  promedioCongelado.value = newData.find(item => item.state === 'congelando')?.averageTime ?? 0
+  promedioEnfriado.value = newData.find(item => item.state === 'descongelando')?.averageTime ?? 0
+  gauges.value[0].value = +newData[0].efficiency ?? 0
+  gauges.value[1].value = +newData[0].operations.find(item => item.product === 'FILETE')?.average ?? 0
+  gauges.value[2].value = +newData[0].operations.find(item => item.product === 'ENTERO')?.average ?? 0
+})
+
+onMounted(async() => {
+  await execute()
+
+  eventBus.on(topic.value, handleEvent)
+})
+
+onUnmounted(() => {
+  eventBus.off(topic.value)
+})
+
+function handleEvent(data: any) {
+  gauges.value[0].value = data?.efficiency ?? 0
+  if (data?.state === 'cargando') {
+    promedioCarga.value = data?.averageTime ?? 0
+  }
+  else if (data?.state === 'descargando') {
+    promedioDescarga.value = data?.averageTime ?? 0
+  }
+  else if (data?.state === 'congelando') {
+    promedioCongelado.value = data?.averageTime ?? 0
+  }
+  else if (data?.state === 'descongelando') {
+    promedioEnfriado.value = data?.averageTime ?? 0
+    gauges.value[1].value = +data?.operations.find(item => item.product === 'FILETE')?.average ?? 0
+    gauges.value[2].value = +data?.operations.find(item => item.product === 'ENTERO')?.average ?? 0
+  }
+
+}
+
+
 
 const startDate = ref<Date>(new Date())
 const start = startDate.value.getHours() + startDate.value.getMinutes() / 60
