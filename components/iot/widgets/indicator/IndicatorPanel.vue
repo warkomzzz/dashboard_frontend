@@ -43,7 +43,8 @@ async function handleProcessPanel(panel: PanelProcess) {
       client: user.value?.client.id,
       plantId: user.value?.plantId,
       dId: props.indicators[0].selectedDevice?.dId,
-      state: indicatorEdited[0].isFreezed ? 'cargando' : indicatorEdited[0].isWarmed ? 'descargando' : 'descongelando',
+      tunnel: indicatorEdited[0].type,
+      state: indicatorEdited[0].isLoadingTunnel ? 'carga' : indicatorEdited[0].isUnloadingTunnel ? 'descarga' : indicatorEdited[0].isFreezed ? 'operacion' : indicatorEdited[0].isWarmed ? 'deshielo' : 'inactivo',
       data: {
         weight: indicatorEdited[0].weight,
         cart: indicatorEdited[0].carts,

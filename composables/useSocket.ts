@@ -40,7 +40,7 @@ export function useSocket() {
   })
 
   socket.on(`${user?.value?.plantId}/process`, (data: any) => {
-    eventBus.emit(`${user?.value?.plantId}/${data.dId}/process`, data)
+    eventBus.emit(`${user?.value?.plantId}/${data?.dId}/process`, data)
   })
 
   socket.on(`${user.value?.plantId}/stream`, (data: string) => {
