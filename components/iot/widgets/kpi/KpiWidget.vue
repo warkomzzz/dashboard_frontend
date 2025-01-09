@@ -116,7 +116,7 @@ const { data, execute } = useAsyncData('averages', () => $fetch(`${config.BASE_U
     Authorization: token.value!,
   },
   query: {
-    dId: 'FRIGORIFICO_AQUACHILE_FREDDIE_TEST',
+    dId: props.config[0].selectedDevice?.dId,
   }
 }), {
 })
@@ -126,7 +126,7 @@ const { data: averageTunnels, execute: averageTunnelsExecute } = await useAsyncD
         Authorization: token.value!,
     },
     query: {
-        dId: 'FRIGORIFICO_AQUACHILE_FREDDIE_TEST',
+        dId: props.config[0].selectedDevice?.dId,
     }
 }))
 
