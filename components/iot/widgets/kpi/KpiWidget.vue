@@ -194,8 +194,9 @@ watch(processLogs, (newData: ProcessLogs[][]) => {
 
       tunnels.value[rowIndex] = row.map((tunnel, colIndex) => {
         const startTime = new Date(tunnel.startTime);
-        const start = startTime.getHours() + startTime.getMinutes() / 60;
-        const end = start + tunnel.data.time / 60;
+        const start = startTime.getHours() + (startTime.getMinutes() / 60) - 1;
+        const end = start + (tunnel.data.time / 60);
+
 
         return {
           type: tunnel.data.product,
