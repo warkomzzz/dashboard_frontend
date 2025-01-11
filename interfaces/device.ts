@@ -162,7 +162,7 @@ export interface PanelProcess {
 
 export interface TableData {
   tipo: string
-  kilos: number[]
+  kilos: { tunnel: string, kilos: number }[]
   carros: number
 }
 

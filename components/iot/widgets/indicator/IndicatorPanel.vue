@@ -10,8 +10,11 @@ interface Props {
 const props = defineProps<Props>()
 const isSlideOverOpen = ref(false)
 
+const { token, data: user } = useAuth()
+
 const { updateScreen } = useTemplate()
 async function handleProcessPanel(panel: PanelProcess) {
+
   const indicatorEdited = props.indicators.map((indicator) => {
     if (indicator.type === panel.type) {
       return {
@@ -30,6 +33,29 @@ async function handleProcessPanel(panel: PanelProcess) {
     return indicator
   })
   await updateScreen(indicatorEdited)
+
+  await $fetch(`${config.BASE_URL_API}/process-logs`, {
+    headers: {
+      Authorization: token.value!,
+    },
+    method: 'POST',
+    body: {
+      client: user.value?.client.id,
+      plantId: user.value?.plantId,
+      dId: props.indicators[0].selectedDevice?.dId,
+      tunnel: indicatorEdited[0].type,
+      state: indicatorEdited[0].isLoadingTunnel ? 'carga' : indicatorEdited[0].isUnloadingTunnel ? 'descarga' : indicatorEdited[0].isFreezed ? 'operacion' : indicatorEdited[0].isWarmed ? 'deshielo' : 'inactivo',
+      data: {
+        weight: indicatorEdited[0].weight,
+        cart: indicatorEdited[0].carts,
+        product: indicatorEdited[0].product,
+        conservation: indicatorEdited[0].conservation,
+        time: 1,
+        timeNominal: 875,
+      },
+      startTime: new Date().toISOString(),
+    },
+  })
 }
 
 function getBadgeInfo(indicator: WidgetElement) {
@@ -90,6 +116,7 @@ function getBadgeInfo(indicator: WidgetElement) {
       </div>
     </template>
   </CardContainer>
+
   <SlideOverComponent
     v-model="isSlideOverOpen"
     :panel="{
