@@ -72,7 +72,7 @@ async function getUserData() {
       if (
         props.config.selectedDevice?.dId.includes('SALMONESAYSEN_NILAHUE') &&
         props.config.variableFullName.includes('CAUDAL') &&
-        (element.value < 100 || element.value > 3000)
+        (element.value < 100 || element.value > 2000)
       ) {
         return false
       }
@@ -131,7 +131,7 @@ function procesAdminReceivedData(data: any) {
       if (
         props.config.selectedDevice?.dId.includes('SALMONESAYSEN_NILAHUE') &&
         props.config.variableFullName.includes('CAUDAL') &&
-        (data.value < 100 || data.value > 3000)
+        (data.value < 100 || data.value > 2000)
       ) {
         return
       }
