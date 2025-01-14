@@ -195,13 +195,14 @@ watch(processLogs, (newData: ProcessLogs[][]) => {
       tunnels.value[rowIndex] = row.map((tunnel, colIndex) => {
         const startTime = new Date(tunnel.startTime);
         const start = startTime.getHours() + (startTime.getMinutes() / 60) - 1;
+        const startValidate = start <= 0 ? 0 : start;
 
-        const end = (start <= 0 ? 0 : start) + (tunnel.data.time / 60);
+        const end = startValidate + (tunnel.data.time / 60);
 
 
         return {
           type: tunnel.state,
-          start: start <= 0 ? 0 : start,
+          start: startValidate,
           end,
           kilos: tunnel.data.weight,
           carros: tunnel.data.cart,
@@ -355,7 +356,7 @@ function generateHours(): string[] {
                         <!-- Texto central -->
                         <text x="50" y="50" text-anchor="middle"
                             class="text-2xl font-bold fill-gray-800 dark:fill-white" dy="-2">
-                            {{ (gauge.value ?? 0).toFixed(2) }}
+                            {{ isNaN(gauge.value) ? 0 : gauge.value.toFixed(2) }}
                         </text>
                         <!-- Unidad -->
                         <text x="50" y="50" text-anchor="middle" class="text-xs fill-gray-800 dark:fill-white" dy="12">
