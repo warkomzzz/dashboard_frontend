@@ -195,12 +195,13 @@ watch(processLogs, (newData: ProcessLogs[][]) => {
       tunnels.value[rowIndex] = row.map((tunnel, colIndex) => {
         const startTime = new Date(tunnel.startTime);
         const start = startTime.getHours() + (startTime.getMinutes() / 60) - 1;
-        const end = start + (tunnel.data.time / 60);
+
+        const end = (start <= 0 ? 0 : start) + (tunnel.data.time / 60);
 
 
         return {
-          type: tunnel.data.product,
-          start,
+          type: tunnel.state,
+          start: start <= 0 ? 0 : start,
           end,
           kilos: tunnel.data.weight,
           carros: tunnel.data.cart,
@@ -286,10 +287,11 @@ const start = startDate.value.getHours() + startDate.value.getMinutes() / 60
 
 const getOperationColor = (type: string): string => {
     switch (type) {
-        case 'Filete': return '#3498db'
-        case 'Entero': return '#2ecc71'
-        case 'Deshielo': return '#e74c3c'
-        default: return '#95a5a6'
+        case 'operacion': return '#3498db'
+        case 'carga': return '#2ecc71'
+        case 'descarga': return '#ffe000'
+        case 'deshielo' : return '#e74c3c'
+        default: return '#3498db'
     }
 }
 
@@ -353,7 +355,7 @@ function generateHours(): string[] {
                         <!-- Texto central -->
                         <text x="50" y="50" text-anchor="middle"
                             class="text-2xl font-bold fill-gray-800 dark:fill-white" dy="-2">
-                            {{ gauge.value.toFixed(2) }}
+                            {{ (gauge.value ?? 0).toFixed(2) }}
                         </text>
                         <!-- Unidad -->
                         <text x="50" y="50" text-anchor="middle" class="text-xs fill-gray-800 dark:fill-white" dy="12">
@@ -405,10 +407,19 @@ function generateHours(): string[] {
                     </tr>
                 </tbody>
             </table>
+            <!-- Nota -->
+            <span class="text-xs text-gray-500 font-extralight">
+              *Los valores de la tabla muestran el promedio de productos para cada turno (día, tarde o noche). Si en un turno no existe ningún registro, se mostrará el valor 0 por defecto.
+            </span>
         </div>
         <!-- Gráfico Gantt -->
         <div class="mb-8">
-            <h3 class="text-lg font-semibold mb-2 text-gray-800 dark:text-white">Programación de Túneles</h3>
+          <div class="flex flex-wrap justify-between items-center">
+            <h3 class="text-lg font-semibold text-gray-800 dark:text-white">Programación de Túneles</h3>
+            <div class="flex items-center gap-1">
+              <UBadge :color="row.color" :label="row.type" v-for="(row, index) in [{type: 'Operación', color: 'blue'}, {type: 'Carga', color: 'green'}, {type: 'Descarga', color: 'yellow'}, {type: 'Deshielo', color: 'red'}]" :key="index"/>
+            </div>
+          </div>
             <div class="relative bg-white dark:bg-gray-700 shadow-md rounded-lg overflow-hidden">
                 <div class="flex">
                     <!-- Etiquetas de túneles -->
@@ -427,7 +438,7 @@ function generateHours(): string[] {
                                     width: `${(operation.end - operation.start) * 100 / 24}%`,
                                     backgroundColor: getOperationColor(operation.type)
                                 }">
-                                <span class="text-xs text-white p-1">{{ operation.type }} - {{ operation.kilos }} Kilos
+                                <span v-if="operation.type === 'operacion'" class="text-xs text-white p-1">{{ operation.type }} - {{ operation.kilos }} Kilos
                                     - {{ operation.carros }} Carros</span>
                             </div>
                         </div>
