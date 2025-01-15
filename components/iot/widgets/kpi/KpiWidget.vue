@@ -431,11 +431,13 @@ function generateHours(): string[] {
                                     width: `${(operation.end - operation.start) * 100 / 24}%`,
                                     backgroundColor: getOperationColor(operation.type)
                                 }">
-                                <UTooltip class="w-full h-full cursor-pointer" :ui="{
-                                    base: 'h-min'
-                                }" :popper="{ arrow: true }">
+                                <UTooltip
+                                    class="w-full h-full cursor-pointer border-[1px] dark:border-gray-300 border-gray-700"
+                                    :ui="{
+                                        base: 'h-min'
+                                    }" :popper="{ arrow: true }">
                                     <!-- Heredar el tamaño de la barra -->
-                                    <div class="hover:opacity-40">
+                                    <div class="">
                                     </div>
                                     <template #text>
                                         <article class="flex flex-col items-center h-min">
