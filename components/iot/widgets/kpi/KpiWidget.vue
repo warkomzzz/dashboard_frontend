@@ -432,7 +432,7 @@ function generateHours(): string[] {
                                     backgroundColor: getOperationColor(operation.type)
                                 }">
                                 <UTooltip
-                                    class="w-full h-full cursor-pointer border-[1px] dark:border-gray-300 border-gray-700"
+                                    class="w-full h-full cursor-pointer border-[0.5px] dark:border-gray-300 border-gray-700"
                                     :ui="{
                                         base: 'h-min'
                                     }" :popper="{ arrow: true }">
