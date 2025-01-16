@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import type { WidgetElement, TableData, Gauge, Tunnel } from '@/interfaces/device';
-import type { AverageTunnels, ProcessLogs } from '../../../../interfaces/process';
+import type { AverageTunnels, ProcessLogs, ProcessAverage } from '@/interfaces/process';
 interface Props {
     config: WidgetElement[];
 }
@@ -85,7 +85,7 @@ const filterResults = props.config.reduce(
 
 console.log("RESULTS WITH ASSIGNED TIMES", filterResults);
 const { token } = useAuth()
-const { data, execute } = useAsyncData('averages', () => $fetch(`${config.BASE_URL_API}/process-averages`, {
+const { data, execute } = useAsyncData<ProcessAverage[]>('averages', () => $fetch(`${config.BASE_URL_API}/process-averages`, {
     headers: {
         Authorization: token.value!,
     },
@@ -95,7 +95,7 @@ const { data, execute } = useAsyncData('averages', () => $fetch(`${config.BASE_U
 }), {
 })
 
-const { data: averageTunnels, execute: averageTunnelsExecute } = await useAsyncData('averages-tunnels', () => $fetch(`${config.BASE_URL_API}/process-logs/average`, {
+const { data: averageTunnels, execute: averageTunnelsExecute } = await useAsyncData<AverageTunnels>('averages-tunnels', () => $fetch(`${config.BASE_URL_API}/process-logs/average`, {
     headers: {
         Authorization: token.value!,
     },
@@ -149,7 +149,7 @@ const tunnels = ref<Tunnel[][]>([
     ]
 ])
 
-watch(averageTunnels, (newData: AverageTunnels) => {
+watch(averageTunnels as Ref<AverageTunnels>, (newData: AverageTunnels) => {
     const averageWeightFilete = newData.resultAverageWeight.filter(item => item.product === 'Filete')
     const averageWeightEntero = newData.resultAverageWeight.filter(item => item.product === 'Entero')
 
@@ -176,7 +176,7 @@ watch(averageTunnels, (newData: AverageTunnels) => {
     averageCartsEnteroRef.value = averageCartsEntero?.totalCarts ?? 0
 }, { immediate: true })
 
-watch(processLogs, (newData: ProcessLogs[][]) => {
+watch(processLogs as Ref<ProcessLogs[][]>, (newData: ProcessLogs[][]) => {
     newData.forEach((row, rowIndex) => {
         if (!tunnels.value[rowIndex]) {
             tunnels.value[rowIndex] = [];
@@ -216,28 +216,31 @@ const tableData = ref<TableData[]>([
     },
 ]);
 
-const promedioCarga = ref<number>(0.00)
-const promedioDescarga = ref<number>(0.00)
-const promedioCongelado = ref<number>(0.00)
-const promedioEnfriado = ref<number>(0.00)
+const promedioCarga = ref<number>(0)
+const promedioDescarga = ref<number>(0)
+const promedioCongelado = ref<number>(0)
+const promedioEnfriado = ref<number>(0)
 
 const gauges = ref<Gauge[]>([
-    { title: 'Porcentaje de Eficiencia. %', value: 0.00, min: 0, max: 950, label: '', color: '#3498db' },
-    { title: 'Promedio horas de Operación. Filete', value: 0.00, min: 0, max: 5, label: '', color: '#2ecc71' },
-    { title: 'Promedio horas de Operación. Entero', value: 0.00, min: 0, max: 5, label: '', color: '#e74c3c' }
+    { title: 'Porcentaje de Eficiencia. %', value: 0, min: 0, max: 950, label: '', color: '#3498db' },
+    { title: 'Promedio horas de Operación. Filete', value: 0, min: 0, max: 5, label: '', color: '#2ecc71' },
+    { title: 'Promedio horas de Operación. Entero', value: 0, min: 0, max: 5, label: '', color: '#e74c3c' }
 ])
 
 const topic = computed(() => `${props.config[0].selectedDevice?.plantId}/${props.config[0].selectedDevice?.dId}/process`)
 
 
 watch(data, (newData) => {
-    promedioCarga.value = newData?.find(item => item.state === 'carga')?.averageTime ?? 0
-    promedioDescarga.value = newData?.find(item => item.state === 'descarga')?.averageTime ?? 0
-    promedioCongelado.value = newData?.find(item => item.state === 'operacion')?.averageTimeFreezed ?? 0
-    promedioEnfriado.value = newData?.find(item => item.state === 'operacion')?.averageTimeFresh ?? 0
-    gauges.value[0].value = isNaN(newData?.[0]?.efficiency) ? Number(0).toFixed(2) : newData?.[0]?.efficiency.toFixed(2)
-    gauges.value[1].value = isNaN(newData?.[0]?.operations.find(item => item.product.toLowerCase() === 'filete')?.average) ? Number(0).toFixed(2) : newData?.[0]?.operations.find(item => item.product.toLowerCase() === 'filete')?.average.toFixed(2)
-    gauges.value[2].value = isNaN(newData?.[0]?.operations.find(item => item.product.toLowerCase() === 'entero')?.average) ? Number(0).toFixed(2) : newData?.[0]?.operations.find(item => item.product.toLowerCase() === 'entero')?.average.toFixed(2)
+    if (newData) {
+
+        promedioCarga.value = newData.find(item => item.state === 'carga')?.averageTime ?? 0
+        promedioDescarga.value = newData.find(item => item.state === 'descarga')?.averageTime ?? 0
+        promedioCongelado.value = newData.find(item => item.state === 'operacion')?.averageTimeFreezed ?? 0
+        promedioEnfriado.value = newData.find(item => item.state === 'operacion')?.averageTimeFresh ?? 0
+        gauges.value[0].value = isNaN(newData[0]?.efficiency) ? +Number(0).toFixed(2) : +newData[0]?.efficiency.toFixed(2)
+        gauges.value[1].value = isNaN(Number(newData[0]?.operations.find(item => item.product.toLowerCase() === 'filete')?.average)) ? Number(0) : Number(newData[0]?.operations.find(item => item.product.toLowerCase() === 'filete')?.average)
+        gauges.value[2].value = isNaN(Number(newData[0]?.operations.find(item => item.product.toLowerCase() === 'entero')?.average)) ? Number(0) : Number(newData[0]?.operations.find(item => item.product.toLowerCase() === 'entero')?.average)
+    }
 }, { immediate: true })
 
 onMounted(async () => {
@@ -253,7 +256,7 @@ onUnmounted(() => {
     eventBus.off(topic.value)
 })
 
-function handleEvent(data: any) {
+function handleEvent(data: ProcessAverage) {
     gauges.value[0].value = data?.efficiency ?? 0
     if (data?.state === 'carga') {
         promedioCarga.value = data?.averageTime ?? 0
@@ -264,17 +267,11 @@ function handleEvent(data: any) {
     else if (data?.state === 'operacion') {
         promedioCongelado.value = data?.averageTimeFreezed ?? 0
         promedioEnfriado.value = data?.averageTimeFresh ?? 0
-        gauges.value[1].value = +data?.operations.find(item => item.product.toLowerCase() === 'filete')?.average ?? 0
-        gauges.value[2].value = +data?.operations.find(item => item.product.toLowerCase() === 'entero')?.average ?? 0
+        gauges.value[1].value = Number(data?.operations.find(item => item.product.toLowerCase() === 'filete')?.average) || 0
+        gauges.value[2].value = Number(data?.operations.find(item => item.product.toLowerCase() === 'entero')?.average) || 0
     }
 
 }
-
-
-
-const startDate = ref<Date>(new Date())
-const start = startDate.value.getHours() + startDate.value.getMinutes() / 60
-
 
 const getOperationColor = (type: string): string => {
     switch (type) {
@@ -345,7 +342,7 @@ function generateHours(): string[] {
                         <!-- Texto central -->
                         <text x="50" y="50" text-anchor="middle" class="text-2xl font-bold fill-gray-800 dark:fill-white"
                             dy="-2">
-                            {{ gauge.value }}
+                            {{ gauge.value.toFixed(2) }}
                         </text>
                         <!-- Unidad -->
                         <text x="50" y="50" text-anchor="middle" class="text-xs fill-gray-800 dark:fill-white" dy="12">

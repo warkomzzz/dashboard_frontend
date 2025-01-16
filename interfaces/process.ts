@@ -22,6 +22,39 @@ export interface Data {
   time:         number;
   timeNominal:  number;
 }
+export interface ProcessAverage {
+  _id:                ID;
+  state:              string;
+  plantId:            string;
+  turn:               string;
+  client:             string;
+  dId:                string;
+  day:                string;
+  __v:                number;
+  averageTime:        number;
+  averageTimeFreezed?: number;
+  averageTimeFresh?:   number;
+  createdAt:          AtedAt;
+  efficiency:         number;
+  operations:         Operation[];
+  totalLogs:          number;
+  updatedAt:          AtedAt;
+}
+
+export interface ID {
+  $oid: string;
+}
+
+export interface AtedAt {
+  $date: string;
+}
+
+export interface Operation {
+  product:      string;
+  conservation: null;
+  average:      string;
+}
+
 
 export enum Conservation {
   Congelado = "Congelado",
