@@ -224,9 +224,9 @@ const promedioDeshielo = ref<number>(0)
 
 const gauges = ref<Gauge[]>([
   { title: 'Porcentaje de Eficiencia. %', value: 0, min: 0, max: 950, label: '', color: '#ffe000' },
+  { title: 'Tasa de Congelación. Real vs Nominal', value: 0, min: 0, max: 100, label: '', color: '#3498db' },
   { title: 'Promedio horas de Operación. Filete', value: 0, min: 0, max: 5, label: '', color: '#2ecc71' },
   { title: 'Promedio horas de Operación. Entero', value: 0, min: 0, max: 5, label: '', color: '#e74c3c' },
-  { title: 'Tasa de Congelación. Real vs Nominal', value: 0, min: 0, max: 100, label: '', color: '#3498db' },
 ])
 
 const topic = computed(() => `${props.config[0].selectedDevice?.plantId}/${props.config[0].selectedDevice?.dId}/process`)
@@ -241,9 +241,9 @@ watch(data, (newData) => {
     promedioEnfriado.value = newData.find(item => item.state === 'operacion')?.averageTimeFresh ?? 0
     promedioDeshielo.value = newData.find(item => item.state === 'deshielo')?.averageTime ?? 0
     gauges.value[0].value = isNaN(newData[0]?.efficiency) ? +Number(0).toFixed(2) : +newData[0]?.efficiency.toFixed(2)
-    gauges.value[1].value = isNaN(Number(newData[0]?.operations.find(item => item.product.toLowerCase() === 'filete')?.average)) ? Number(0) : Number(newData[0]?.operations.find(item => item.product.toLowerCase() === 'filete')?.average)
-    gauges.value[2].value = isNaN(Number(newData[0]?.operations.find(item => item.product.toLowerCase() === 'entero')?.average)) ? Number(0) : Number(newData[0]?.operations.find(item => item.product.toLowerCase() === 'entero')?.average)
-    gauges.value[3].value = isNaN(newData[0]?.freezedRate) ? +Number(0).toFixed(2) : +newData[0]?.freezedRate.toFixed(2)
+    gauges.value[1].value = isNaN(newData[0]?.freezedRate) ? +Number(0).toFixed(2) : +newData[0]?.freezedRate.toFixed(2)
+    gauges.value[2].value = isNaN(Number(newData[0]?.operations.find(item => item.product.toLowerCase() === 'filete')?.average)) ? Number(0) : Number(newData[0]?.operations.find(item => item.product.toLowerCase() === 'filete')?.average)
+    gauges.value[3].value = isNaN(Number(newData[0]?.operations.find(item => item.product.toLowerCase() === 'entero')?.average)) ? Number(0) : Number(newData[0]?.operations.find(item => item.product.toLowerCase() === 'entero')?.average)
   }
 }, { immediate: true })
 
