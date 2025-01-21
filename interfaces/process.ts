@@ -36,6 +36,7 @@ export interface ProcessAverage {
   averageTimeFresh?:   number;
   createdAt:          AtedAt;
   efficiency:         number;
+  freezedRate:        number;
   operations:         Operation[];
   totalLogs:          number;
   updatedAt:          AtedAt;
