@@ -298,16 +298,18 @@ const getOperationColor = (type: string): string => {
 }
 
 const getSemiCircumference = (radius: number): number => {
-    return Math.PI * radius
-}
+    return Math.PI * radius;
+};
 
 const getStrokeDashoffset = (value: number, min: number, max: number, radius: number): number => {
-    const range = max - min
-    const adjustedValue = value - min
-    const percentage = 1 - (adjustedValue / range)
-    const semiCircumference = getSemiCircumference(radius)
-    return semiCircumference * percentage
-}
+    const clampedValue = Math.min(Math.max(value, min), max); // Limitar el valor entre min y max
+    const range = max - min;
+    const adjustedValue = clampedValue - min; // Usar el valor ajustado
+    const percentage = 1 - (adjustedValue / range);
+    const semiCircumference = getSemiCircumference(radius);
+    return semiCircumference * percentage;
+};
+
 
 function generateHours(): string[] {
     const hours = [];
@@ -365,7 +367,7 @@ function generateHours(): string[] {
                                     ? '100%'
                                     : gauge.title.includes('Tasa de Congelación')
                                         ? '875kg/h.'
-                            : ((gauge.max - gauge.min) * 0.75 + gauge.min).toFixed(1)
+                                        : ((gauge.max - gauge.min) * 0.75 + gauge.min).toFixed(1)
                             }}
                         </text>
 
@@ -426,6 +428,14 @@ function generateHours(): string[] {
                     </text>
                 </p>
             </div>
+            <div class="text-center">
+                <p class="text-lg font-semibold">Nro cargas entre deshielo</p>
+                <p class="text-3xl font-bold">0
+                    <text x="50" y="50" text-anchor="middle" class="text-lg fill-gray-800 dark:fill-white" dy="12">
+                        cargas
+                    </text>
+                </p>
+            </div>
         </div>
         <!-- Tabla de datos -->
         <div class="mb-8 overflow-x-auto">
@@ -436,7 +446,7 @@ function generateHours(): string[] {
                         <th v-for="i in 5" :key="`th-t${i}`"
                             class="py-2 px-4 text-right text-gray-700 dark:text-gray-300">
                             Kilos Prom. T{{ i }}</th>
-                        <th class="py-2 px-4 text-right text-gray-700 dark:text-gray-300">N° Carros Prom.</th>
+                        <th class="py-2 px-4 text-right text-gray-700 dark:text-gray-300">N° Carros Promedio</th>
                     </tr>
                 </thead>
                 <tbody>
