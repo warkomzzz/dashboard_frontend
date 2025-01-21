@@ -223,9 +223,9 @@ const promedioDeshielo = ref<number>(0)
 
 const gauges = ref<Gauge[]>([
     { title: 'Porcentaje de Eficiencia. \n%', value: 0, min: 0, max: 950, label: '', color: '#ffe000' },
-    { title: 'Tasa de Congelación. Real vs Nominal', value: 0, min: 0, max: 100, label: '', color: '#3498db' },
-    { title: 'Promedio horas de Operación. Filete', value: 0, min: 0, max: 5, label: '', color: '#2ecc71' },
-    { title: 'Promedio horas de Operación. Entero', value: 0, min: 0, max: 5, label: '', color: '#e74c3c' },
+    { title: 'Tasa de Congelación. \nReal vs Nominal', value: 0, min: 0, max: 100, label: '', color: '#3498db' },
+    { title: 'Promedio de horas. \nOperación Filete', value: 0, min: 0, max: 5, label: '', color: '#2ecc71' },
+    { title: 'Promedio de horas. \nOperación Entero', value: 0, min: 0, max: 5, label: '', color: '#e74c3c' },
 ])
 
 const topic = computed(() => `${props.config[0].selectedDevice?.plantId}/${props.config[0].selectedDevice?.dId}/process`)
@@ -247,12 +247,19 @@ watch(data, (newData) => {
 }, { immediate: true })
 
 onMounted(async () => {
+
     await execute()
     await averageTunnelsExecute()
-
     await processLogsExecute()
 
-    eventBus.on(topic.value, handleEvent)
+    if (topic.value) {
+        eventBus.on(topic.value, (data) => {
+            const processAverageData = data as ProcessAverage;
+            handleEvent(processAverageData);
+        });
+    } else {
+        console.warn("Topic.value es 'Undefined'.");
+    }
 })
 
 onUnmounted(() => {
@@ -322,39 +329,56 @@ function generateHours(): string[] {
         <!-- Gráficos semicirculares -->
         <div class="flex justify-between mb-8">
             <div v-for="(gauge, index) in gauges" :key="index" class="w-1/3 px-2">
-                <h3 class="text-center mb-2 text-xl font-semibold text-gray-800 dark:text-white" v-html="gauge.title.replace(/\n/g, '<br>')"></h3>
+                <h3 class="text-center mb-2 text-xl font-semibold text-gray-800 dark:text-white"
+                    v-html="gauge.title.replace(/\n/g, '<br>')"></h3>
                 <div class="relative">
                     <svg class="w-full" viewBox="0 0 100 60">
+
                         <!-- Fondo del semicírculo -->
                         <path d="M5 50 A45 45 0 0 1 95 50" fill="none" stroke="#e0e0e0" stroke-width="10" />
+
                         <!-- Arco de progreso -->
                         <path d="M5 50 A45 45 0 0 1 95 50" fill="none" :stroke="gauge.color" stroke-width="10"
                             :stroke-dasharray="`${getSemiCircumference(45)} ${getSemiCircumference(45)}`"
                             :stroke-dashoffset="getStrokeDashoffset(gauge.value, gauge.min, gauge.max, 45)" />
+
                         <!-- Valor inicial -->
                         <text x="5" y="58" text-anchor="start"
-                            class="text-[8px] fill-gray-800 dark:fill-white">0,00</text>
+                            class="text-[8px] fill-gray-800 dark:fill-white">0.00</text>
+
                         <!-- Valor final -->
                         <text x="95" y="58" text-anchor="end" class="text-[8px] fill-gray-800 dark:fill-white">
                             {{ gauge.max.toFixed(2) }}
                         </text>
+
                         <!-- Línea intermedia -->
                         <line :x1="50 - 45 * Math.cos(Math.PI * 0.75)" :y1="50 - 45 * Math.sin(Math.PI * 0.75)"
                             :x2="50 - 35 * Math.cos(Math.PI * 0.75)" :y2="50 - 35 * Math.sin(Math.PI * 0.75)"
                             stroke="black" stroke-width="2" />
+
                         <!-- Valor intermedio -->
                         <text :x="50 - 52 * Math.cos(Math.PI * 0.75)" :y="50 - 52 * Math.sin(Math.PI * 0.75)"
-                            text-anchor="middle" class="text-[10px] fill-gray-800 dark:fill-white">
-                            {{ ((gauge.max - gauge.min) * 0.75 + gauge.min).toFixed(1) }}
+                            text-anchor="middle" :font-size="gauge.title.includes('Tasa de Congelación') ? 8 : 10"
+                            class="fill-gray-800 dark:fill-white">
+                            {{
+                                gauge.title.includes('Porcentaje de Eficiencia')
+                                    ? '100%'
+                                    : gauge.title.includes('Tasa de Congelación')
+                                        ? '875kg/h.'
+                            : ((gauge.max - gauge.min) * 0.75 + gauge.min).toFixed(1)
+                            }}
                         </text>
+
                         <!-- Texto central -->
                         <text x="50" y="50" text-anchor="middle"
                             class="text-2xl font-bold fill-gray-800 dark:fill-white" dy="-2">
                             {{ gauge.value.toFixed(2) }}
                         </text>
+
                         <!-- Unidad -->
                         <text x="50" y="50" text-anchor="middle" class="text-xs fill-gray-800 dark:fill-white" dy="12">
                             {{ gauge.label }}
+
                         </text>
                     </svg>
                 </div>
@@ -412,7 +436,7 @@ function generateHours(): string[] {
                         <th v-for="i in 5" :key="`th-t${i}`"
                             class="py-2 px-4 text-right text-gray-700 dark:text-gray-300">
                             Kilos Prom. T{{ i }}</th>
-                        <th class="py-2 px-4 text-right text-gray-700 dark:text-gray-300">N° Carros Promedio</th>
+                        <th class="py-2 px-4 text-right text-gray-700 dark:text-gray-300">N° Carros Prom.</th>
                     </tr>
                 </thead>
                 <tbody>
