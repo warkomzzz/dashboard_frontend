@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue';
 import type { WidgetElement, TableData, Gauge, Tunnel } from '@/interfaces/device';
 import type { AverageTunnels, ProcessLogs, ProcessAverage } from '@/interfaces/process';
+
 interface Props {
     config: WidgetElement[];
 }
@@ -10,78 +11,6 @@ const props = defineProps<Props>();
 const products = props.config.map((item) => item.product ?? "Error");
 const weight = props.config.map((item) => item.weight ?? 0);
 const carts = props.config.map((item) => item.carts ?? 0);
-
-function formatDate(date: Date): string {
-    const day = String(date.getDate()).padStart(2, '0');
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const year = date.getFullYear();
-    const hours = String(date.getHours()).padStart(2, '0');
-    const minutes = String(date.getMinutes()).padStart(2, '0');
-    const seconds = String(date.getSeconds()).padStart(2, '0');
-
-    return `${day}-${month}-${year} ${hours}:${minutes}:${seconds}`;
-}
-
-const currentTime = () => formatDate(new Date());
-
-const stateHistory = new Map<
-    string,
-    {
-        isFreezed: boolean;
-        isWarmed: boolean;
-        isLoadingTunnel: boolean;
-        isUnloadingTunnel: boolean;
-        assignedTime: string | null;
-    }
->();
-
-const filterResults = props.config.reduce(
-    (acc, item) => {
-        if (item.tag?.includes("ST-AM")) {
-            const itemKey = item.variable;
-
-            // Si no existe un registro para este itemKey, inicializamos sus valores
-            if (!stateHistory.has(itemKey)) {
-                stateHistory.set(itemKey, {
-                    isFreezed: false,
-                    isWarmed: false,
-                    isLoadingTunnel: false,
-                    isUnloadingTunnel: false,
-                    assignedTime: null,
-                });
-            }
-
-            const currentState = stateHistory.get(itemKey)!;
-
-            // Comprobar si hubo algún cambio en los valores relevantes
-            const hasChanged =
-                item.isFreezed !== currentState.isFreezed ||
-                item.isWarmed !== currentState.isWarmed ||
-                item.isLoadingTunnel !== currentState.isLoadingTunnel ||
-                item.isUnloadingTunnel !== currentState.isUnloadingTunnel;
-
-            // Actualizar estados y tiempos solo si hubo cambios
-            if (hasChanged) {
-                currentState.isFreezed = item.isFreezed ?? false;
-                currentState.isWarmed = item.isWarmed ?? false;
-                currentState.isLoadingTunnel = item.isLoadingTunnel ?? false;
-                currentState.isUnloadingTunnel = item.isUnloadingTunnel ?? false;
-                currentState.assignedTime = currentTime();
-            }
-
-            // Agregar al resultado filtrado con tiempos asignados
-            acc.push({
-                ...item,
-                isFreezedAssignedTime: currentState.isFreezed ? currentState.assignedTime : null,
-                isWarmedAssignedTime: currentState.isWarmed ? currentState.assignedTime : null,
-                isLoadingTunnelAssignedTime: currentState.isLoadingTunnel ? currentState.assignedTime : null,
-                isUnloadingTunnelAssignedTime: currentState.isUnloadingTunnel ? currentState.assignedTime : null,
-            });
-        }
-        return acc;
-    },
-    [] as any[]
-);
 
 const { token } = useAuth()
 const { data, execute } = useAsyncData<ProcessAverage[]>('averages', () => $fetch(`${config.BASE_URL_API}/process-averages`, {
@@ -201,7 +130,6 @@ watch(processLogs as Ref<ProcessLogs[][]>, (newData: ProcessLogs[][]) => {
 
 }, { immediate: true })
 
-// Ahora usamos los valores computados en tableData
 const tableData = ref<TableData[]>([
     {
         tipo: 'FILETE',
@@ -229,7 +157,6 @@ const gauges = ref<Gauge[]>([
 ])
 
 const topic = computed(() => `${props.config[0].selectedDevice?.plantId}/${props.config[0].selectedDevice?.dId}/process`)
-
 
 watch(data, (newData) => {
     if (newData) {
@@ -310,7 +237,6 @@ const getStrokeDashoffset = (value: number, min: number, max: number, radius: nu
     return semiCircumference * percentage;
 };
 
-
 function generateHours(): string[] {
     const hours = [];
     for (let i = 0; i < 24; i++) {
@@ -320,7 +246,6 @@ function generateHours(): string[] {
     hours.push('23:59');
     return hours;
 }
-
 </script>
 
 <template>
