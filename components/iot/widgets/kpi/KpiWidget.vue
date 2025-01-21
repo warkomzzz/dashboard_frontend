@@ -276,7 +276,7 @@ function handleEvent(data: ProcessAverage) {
     promedioEnfriado.value = data?.averageTimeFresh ?? 0
     gauges.value[1].value = Number(data?.operations.find(item => item.product.toLowerCase() === 'filete')?.average) || 0
     gauges.value[2].value = Number(data?.operations.find(item => item.product.toLowerCase() === 'entero')?.average) || 0
-    // gauges.value[2].value = Number(data?.operations.find(item => item.product.toLowerCase() === 'entero')?.average) || 0
+    gauges.value[3].value = data?.freezedRate ?? 0
   }
 
 }
@@ -379,7 +379,7 @@ function generateHours(): string[] {
       </div>
       <div class="text-center">
         <p class="text-lg font-semibold">Tiempo promedio de deshielo</p>
-        <p class="text-3xl font-bold">{{ promedioEnfriado.toFixed(2) }}</p>
+        <p class="text-3xl font-bold">{{ promedioDeshielo.toFixed(2) }}</p>
       </div>
     </div>
     <!-- Tabla de datos -->
