@@ -83,7 +83,6 @@ const filterResults = props.config.reduce(
     [] as any[]
 );
 
-console.log("RESULTS WITH ASSIGNED TIMES", filterResults);
 const { token } = useAuth()
 const { data, execute } = useAsyncData<ProcessAverage[]>('averages', () => $fetch(`${config.BASE_URL_API}/process-averages`, {
     headers: {
@@ -223,7 +222,7 @@ const promedioEnfriado = ref<number>(0)
 const promedioDeshielo = ref<number>(0)
 
 const gauges = ref<Gauge[]>([
-    { title: 'Porcentaje de Eficiencia. %', value: 0, min: 0, max: 950, label: '', color: '#ffe000' },
+    { title: 'Porcentaje de Eficiencia. \n%', value: 0, min: 0, max: 950, label: '', color: '#ffe000' },
     { title: 'Tasa de Congelación. Real vs Nominal', value: 0, min: 0, max: 100, label: '', color: '#3498db' },
     { title: 'Promedio horas de Operación. Filete', value: 0, min: 0, max: 5, label: '', color: '#2ecc71' },
     { title: 'Promedio horas de Operación. Entero', value: 0, min: 0, max: 5, label: '', color: '#e74c3c' },
@@ -323,7 +322,7 @@ function generateHours(): string[] {
         <!-- Gráficos semicirculares -->
         <div class="flex justify-between mb-8">
             <div v-for="(gauge, index) in gauges" :key="index" class="w-1/3 px-2">
-                <h3 class="text-center mb-2 text-sm font-semibold text-gray-800 dark:text-white">{{ gauge.title }}</h3>
+                <h3 class="text-center mb-2 text-xl font-semibold text-gray-800 dark:text-white" v-html="gauge.title.replace(/\n/g, '<br>')"></h3>
                 <div class="relative">
                     <svg class="w-full" viewBox="0 0 100 60">
                         <!-- Fondo del semicírculo -->
