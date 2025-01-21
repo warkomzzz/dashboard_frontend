@@ -344,7 +344,7 @@ function generateHours(): string[] {
 
                         <!-- Valor inicial -->
                         <text x="5" y="58" text-anchor="start"
-                            class="text-[8px] fill-gray-800 dark:fill-white">0,00</text>
+                            class="text-[8px] fill-gray-800 dark:fill-white">0.00</text>
 
                         <!-- Valor final -->
                         <text x="95" y="58" text-anchor="end" class="text-[8px] fill-gray-800 dark:fill-white">
