@@ -275,7 +275,7 @@ function generateHours(): string[] {
 
             <!-- Valor final -->
             <text x="95" y="58" text-anchor="end" class="text-[8px] fill-gray-800 dark:fill-white">
-              {{ gauge.max.toFixed(2) }}
+              {{ gauge.max.toFixed(1) }}
             </text>
 
             <!-- Línea intermedia -->
@@ -288,16 +288,16 @@ function generateHours(): string[] {
               :font-size="gauge.title.includes('Tasa de Congelación') ? 8 : 10" class="fill-gray-800 dark:fill-white">
               {{
                 gauge.title.includes('Porcentaje de Eficiencia')
-                ? '100%'
-                : gauge.title.includes('Tasa de Congelación')
-                  ? '875kg/h.'
-                  : ((gauge.max - gauge.min) * 0.75 + gauge.min).toFixed(1)
+                  ? '100%'
+                  : gauge.title.includes('Tasa de Congelación')
+                    ? '875kg/h.'
+                    : ((gauge.max - gauge.min) * 0.75 + gauge.min).toFixed(1)
               }}
             </text>
 
             <!-- Texto central -->
             <text x="50" y="50" text-anchor="middle" class="text-2xl font-bold fill-gray-800 dark:fill-white" dy="-2">
-              {{ gauge.value.toFixed(2) }}
+              {{ gauge.value.toFixed(1) }}
             </text>
 
             <!-- Unidad -->
@@ -351,14 +351,6 @@ function generateHours(): string[] {
           </text>
         </p>
       </div>
-      <div class="text-center">
-        <p class="text-lg font-semibold">Nro cargas entre deshielo</p>
-        <p class="text-3xl font-bold">0
-          <text x="50" y="50" text-anchor="middle" class="text-lg fill-gray-800 dark:fill-white" dy="12">
-            cargas
-          </text>
-        </p>
-      </div>
     </div>
     <!-- Tabla de datos -->
     <div class="mb-8 overflow-x-auto">
@@ -386,8 +378,36 @@ function generateHours(): string[] {
       <!-- Nota -->
       <span class="text-xs text-gray-500 font-extralight">
         *Los valores de la tabla muestran el promedio de productos para cada turno (día, tarde o noche). Si en
-        un
-        turno no existe ningún registro, se mostrará el valor 0 por defecto.
+        un turno no existe ningún registro, se mostrará el valor 0 por defecto.
+      </span>
+    </div>
+    <!-- Tabla de datos nro cargas-->
+    <div class="mb-8 overflow-x-auto">
+      <table class="min-w-full bg-white dark:bg-gray-700 shadow-md rounded-lg overflow-hidden">
+        <thead class="bg-gray-200 dark:bg-gray-600">
+          <tr>
+            <th v-for="i in 5" :key="`th-t${i}`" class="py-2 px-4 text-right text-gray-700 dark:text-gray-300">
+              Cargas prom. T{{ i }}</th>
+            <th class="py-2 px-4 text-right text-gray-700 dark:text-gray-300">Promedio Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Solo mostrar las primeras 2 filas -->
+          <tr v-for="(row, index) in tableData.slice(0, 1)" :key="index">
+            <td v-for="(value, i) in row.kilos" :key="`td-${index}-${i}`"
+              class="py-2 px-4 text-right text-gray-800 dark:text-gray-200">
+              0<!-- {{ value.kilos?.toFixed(2) }} -->
+            </td>
+            <td class="py-2 px-4 text-right text-gray-800 dark:text-gray-200">
+              0<!-- {{ row.carros.toFixed(2) }} -->
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <!-- Nota -->
+      <span class="text-xs text-gray-500 font-extralight">
+        *Los valores de la tabla representan el número promedio de cargas entre deshielos para cada túnel.
+        El "Promedio Total" muestra el promedio general de todos los túneles.
       </span>
     </div>
     <!-- Gráfico Gantt -->
@@ -412,11 +432,12 @@ function generateHours(): string[] {
           <!-- Barras de operaciones -->
           <div class="flex-grow relative">
             <div v-for="(tunnel, index) in tunnels" :key="index" class="h-12 relative">
-              <div v-for="(operation, opIndex) in tunnel" :key="`op-${index}-${opIndex}`" class="absolute h-full" :style="{
-                left: `${operation.start * 100 / 24}%`,
-                width: `${(operation.end - operation.start) * 100 / 24}%`,
-                backgroundColor: getOperationColor(operation.type)
-              }">
+              <div v-for="(operation, opIndex) in tunnel" :key="`op-${index}-${opIndex}`" class="absolute h-full"
+                :style="{
+                  left: `${operation.start * 100 / 24}%`,
+                  width: `${(operation.end - operation.start) * 100 / 24}%`,
+                  backgroundColor: getOperationColor(operation.type)
+                }">
                 <UTooltip class="w-full h-full cursor-pointer border-[0.5px] dark:border-gray-300 border-gray-700" :ui="{
                   base: 'h-min'
                 }" :popper="{ arrow: true }">
