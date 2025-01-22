@@ -150,7 +150,7 @@ const promedioEnfriado = ref<number>(0)
 const promedioDeshielo = ref<number>(0)
 
 const gauges = ref<Gauge[]>([
-  { title: 'Porcentaje de Eficiencia. \n%', value: 0, min: 0, max: 150, label: '', color: '#ffe000' },
+  { title: 'Porcentaje de Eficiencia. \n%', value: 0, min: 0, max: 130, label: '', color: '#ffe000' },
   { title: 'Tasa de Congelación. \nReal vs Nominal', value: 0, min: 0, max: 1200, label: '', color: '#3498db' },
   { title: 'Promedio de horas. \nOperación Filete', value: 0, min: 0, max: 5, label: '', color: '#2ecc71' },
   { title: 'Promedio de horas. \nOperación Entero', value: 0, min: 0, max: 5, label: '', color: '#e74c3c' },
@@ -271,7 +271,7 @@ function generateHours(): string[] {
               :stroke-dashoffset="getStrokeDashoffset(gauge.value, gauge.min, gauge.max, 45)" />
 
             <!-- Valor inicial -->
-            <text x="5" y="58" text-anchor="start" class="text-[8px] fill-gray-800 dark:fill-white">0.00</text>
+            <text x="5" y="58" text-anchor="start" class="text-[8px] fill-gray-800 dark:fill-white">0.0</text>
 
             <!-- Valor final -->
             <text x="95" y="58" text-anchor="end" class="text-[8px] fill-gray-800 dark:fill-white">
