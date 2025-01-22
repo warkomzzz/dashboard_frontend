@@ -150,8 +150,8 @@ const promedioEnfriado = ref<number>(0)
 const promedioDeshielo = ref<number>(0)
 
 const gauges = ref<Gauge[]>([
-  { title: 'Porcentaje de Eficiencia. \n%', value: 0, min: 0, max: 950, label: '', color: '#ffe000' },
-  { title: 'Tasa de Congelación. \nReal vs Nominal', value: 0, min: 0, max: 100, label: '', color: '#3498db' },
+  { title: 'Porcentaje de Eficiencia. \n%', value: 0, min: 0, max: 150, label: '', color: '#ffe000' },
+  { title: 'Tasa de Congelación. \nReal vs Nominal', value: 0, min: 0, max: 1200, label: '', color: '#3498db' },
   { title: 'Promedio de horas. \nOperación Filete', value: 0, min: 0, max: 5, label: '', color: '#2ecc71' },
   { title: 'Promedio de horas. \nOperación Entero', value: 0, min: 0, max: 5, label: '', color: '#e74c3c' },
 ])
