@@ -123,35 +123,26 @@ watch(() => useTurnsStore().turns, async (newTurn) => {
 watch(currentTurnLogs as Ref<ProcessLogs[][]>, (newData: ProcessLogs[][]) => {
   console.log('Datos recibidos para el turno seleccionado:', newData); // Depuración
 
+  // Procesar cada fila de datos
   tunnels.value = newData.map((row, rowIndex) => {
+
     return row.map((tunnel, colIndex) => {
       const startTime = new Date(tunnel.startTime);
 
-      // Convertir la hora inicial a un rango continuo
-      let start = startTime.getHours() + startTime.getMinutes() / 60; // Hora inicial en formato decimal
-      let end = start + tunnel.data.time / 60; // Calcular hora final en formato decimal
-
-      // Ajustar para turnos noche: Normalizar horas que cruzan la medianoche
-      if (start >= 22 || start < 6) {
-        start += start < 6 ? 24 : 0; // Si es menor a 6, sumamos 24 horas
-        end += end < 6 ? 24 : 0; // Si el final también cruza medianoche
-      }
-
-      // Normalizar de vuelta al rango 0-24
-      const normalizedStart = start % 24;
-      const normalizedEnd = end % 24;
+      const start = startTime.getHours() + (startTime.getMinutes() / 60) - 1;
+      const startValidate = start <= 0 ? 0 : start;
+      const end = startValidate + (tunnel.data.time / 60);
 
       return {
         type: tunnel.state,
-        start: normalizedStart,
-        end: normalizedEnd,
+        start: startValidate,
+        end,
         kilos: tunnel.data.weight,
         carros: tunnel.data.cart,
       };
     });
   });
 }, { immediate: true });
-
 
 
 const tableData = ref<TableData[]>([
