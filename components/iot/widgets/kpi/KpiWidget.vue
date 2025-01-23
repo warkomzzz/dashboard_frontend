@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue';
 import type { WidgetElement, TableData, Gauge, Tunnel } from '@/interfaces/device';
 import type { AverageTunnels, ProcessLogs, ProcessAverage } from '@/interfaces/process';
+import { useTurnsStore } from '@/stores/turns'
 
 interface Props {
   config: WidgetElement[];
@@ -11,14 +12,18 @@ const props = defineProps<Props>();
 const products = props.config.map((item) => item.product ?? "Error");
 const weight = props.config.map((item) => item.weight ?? 0);
 const carts = props.config.map((item) => item.carts ?? 0);
+const turn = ref<string>('')
+const DATA_LENGTH = ref<string>('todos')
 
 const { token } = useAuth()
+
 const { data, execute } = useAsyncData<ProcessAverage[]>('averages', () => $fetch(`${config.BASE_URL_API}/process-averages`, {
   headers: {
     Authorization: token.value!,
   },
   query: {
     dId: props.config[0].selectedDevice?.dId,
+    turn: useTurnsStore().turns,
   }
 }), {
 })
@@ -29,17 +34,24 @@ const { data: averageTunnels, execute: averageTunnelsExecute } = await useAsyncD
   },
   query: {
     dId: props.config[0].selectedDevice?.dId,
+    turn: useTurnsStore().turns,
   }
 }))
 
-const { data: processLogs, execute: processLogsExecute } = await useAsyncData<ProcessLogs[][]>('process-logs', () => $fetch(`${config.BASE_URL_API}/process-logs/currentTurn`, {
-  headers: {
-    Authorization: token.value!,
-  },
-  query: {
-    dId: props.config[0].selectedDevice?.dId,
-  }
-}))
+const { data: currentTurnLogs, execute: currentTurnLogsExecute } = await useAsyncData<ProcessLogs[][]>(
+  'current-turn-logs',
+  () =>
+    $fetch(`${config.BASE_URL_API}/process-logs/currentTurn`, {
+      headers: {
+        Authorization: token.value!,
+      },
+      query: {
+        dId: props.config[0].selectedDevice?.dId,
+        turn: useTurnsStore().turns, // Incluye el turno seleccionado
+      },
+    })
+);
+
 
 const kilosFilete = ref<{ tunnel: string, kilos: number }[]>([
   { tunnel: 'TUNEL 1', kilos: 0 },
@@ -104,31 +116,43 @@ watch(averageTunnels as Ref<AverageTunnels>, (newData: AverageTunnels) => {
   averageCartsEnteroRef.value = averageCartsEntero?.average ?? 0
 }, { immediate: true })
 
-watch(processLogs as Ref<ProcessLogs[][]>, (newData: ProcessLogs[][]) => {
-  newData.forEach((row, rowIndex) => {
-    if (!tunnels.value[rowIndex]) {
-      tunnels.value[rowIndex] = [];
-    }
+watch(() => useTurnsStore().turns, async (newTurn) => {
+  await currentTurnLogsExecute(); // Reejecuta la consulta con el nuevo turno
+});
 
-    tunnels.value[rowIndex] = row.map((tunnel, colIndex) => {
+watch(currentTurnLogs as Ref<ProcessLogs[][]>, (newData: ProcessLogs[][]) => {
+  console.log('Datos recibidos para el turno seleccionado:', newData); // Depuración
+
+  tunnels.value = newData.map((row, rowIndex) => {
+    return row.map((tunnel, colIndex) => {
       const startTime = new Date(tunnel.startTime);
-      const start = startTime.getHours() + (startTime.getMinutes() / 60) - 1;
-      const startValidate = start <= 0 ? 0 : start;
 
-      const end = startValidate + (tunnel.data.time / 60);
+      // Convertir la hora inicial a un rango continuo
+      let start = startTime.getHours() + startTime.getMinutes() / 60; // Hora inicial en formato decimal
+      let end = start + tunnel.data.time / 60; // Calcular hora final en formato decimal
 
+      // Ajustar para turnos noche: Normalizar horas que cruzan la medianoche
+      if (start >= 22 || start < 6) {
+        start += start < 6 ? 24 : 0; // Si es menor a 6, sumamos 24 horas
+        end += end < 6 ? 24 : 0; // Si el final también cruza medianoche
+      }
+
+      // Normalizar de vuelta al rango 0-24
+      const normalizedStart = start % 24;
+      const normalizedEnd = end % 24;
 
       return {
         type: tunnel.state,
-        start: startValidate,
-        end,
+        start: normalizedStart,
+        end: normalizedEnd,
         kilos: tunnel.data.weight,
         carros: tunnel.data.cart,
       };
-    })
-  })
+    });
+  });
+}, { immediate: true });
 
-}, { immediate: true })
+
 
 const tableData = ref<TableData[]>([
   {
@@ -177,7 +201,7 @@ onMounted(async () => {
 
   await execute()
   await averageTunnelsExecute()
-  await processLogsExecute()
+  await currentTurnLogsExecute();
 
   if (topic.value) {
     eventBus.on(topic.value, (data) => {
@@ -247,6 +271,7 @@ function generateHours(): string[] {
   hours.push('23:59');
   return hours;
 }
+
 </script>
 
 <template>
