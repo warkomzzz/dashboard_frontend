@@ -304,7 +304,7 @@ function generateHours(): string[] {
     const formattedHour = `${i.toString().padStart(2, '0')}:00`; // Formato HH:00
     hours.push(formattedHour);
   }
-  hours.push('23:59');
+  //hours.push('23:59');
   return hours;
 }
 
@@ -495,8 +495,8 @@ function generateHours(): string[] {
             <div v-for="(tunnel, index) in tunnels" :key="index" class="h-12 relative">
               <div v-for="(operation, opIndex) in tunnel" :key="`op-${index}-${opIndex}`" class="absolute h-full"
                 :style="{
-                  left: `${operation.start * 100 / 24}%`,
-                  width: `${(operation.end - operation.start) * 100 / 24}%`,
+                  left: `${operation.start * 100 / 23}%`,
+                  width: `${(operation.end - operation.start) * 100 / 23}%`,
                   backgroundColor: getOperationColor(operation.type)
                 }">
                 <UTooltip class="w-full h-full cursor-pointer border-[0.5px] dark:border-gray-300 border-gray-700" :ui="{
