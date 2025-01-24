@@ -12,8 +12,7 @@ const props = defineProps<Props>();
 const products = props.config.map((item) => item.product ?? "Error");
 const weight = props.config.map((item) => item.weight ?? 0);
 const carts = props.config.map((item) => item.carts ?? 0);
-const turn = ref<string>('')
-const DATA_LENGTH = ref<string>('todos')
+const filteredTunnels = ref<Tunnel[][]>([]);
 
 const { token } = useAuth()
 
@@ -55,20 +54,27 @@ const { data: averageTunnels, execute: averageTunnelsExecute } = await useAsyncD
   }
 }))
 
-const { data: currentTurnLogs, execute: currentTurnLogsExecute } = await useAsyncData<ProcessLogs[][]>(
-  'current-turn-logs',
+const { data: processLogs, execute: processLogsExecute } = await useAsyncData<ProcessLogs[][]>('process-logs', () => $fetch(`${config.BASE_URL_API}/process-logs/currentTurn`, {
+  headers: {
+    Authorization: token.value!,
+  },
+  query: {
+    dId: props.config[0].selectedDevice?.dId,
+  }
+}))
+
+const { data: filteredLogs, execute: executeFilteredLogs } = await useAsyncData<ProcessLogs[][]>(
+  'filtered-logs',
   () =>
-    $fetch(`${config.BASE_URL_API}/process-logs/currentTurn`, {
-      headers: {
-        Authorization: token.value!,
-      },
+    $fetch(`${config.BASE_URL_API}/process-logs/filterByTurn`, {
+      headers: { Authorization: token.value! },
       query: {
         dId: props.config[0].selectedDevice?.dId,
-        turn: useTurnsStore().turns, // Incluye el turno seleccionado
+        turn: useTurnsStore().turns, // Turno seleccionado (día, tarde, noche)
+        date: new Date().toISOString(), // Fecha actual o seleccionada
       },
     })
 );
-
 
 const kilosFilete = ref<{ tunnel: string, kilos: number }[]>([
   { tunnel: 'TUNEL 1', kilos: 0 },
@@ -133,23 +139,17 @@ watch(averageTunnels as Ref<AverageTunnels>, (newData: AverageTunnels) => {
   averageCartsEnteroRef.value = averageCartsEntero?.average ?? 0
 }, { immediate: true })
 
-watch(() => useTurnsStore().turns, async (newTurn) => {
-  await currentTurnLogsExecute(); // Reejecuta la consulta con el nuevo turno
-});
-
-watch(currentTurnLogs as Ref<ProcessLogs[][]>, (newData: ProcessLogs[][]) => {
-  console.log('Datos recibidos para el turno seleccionado:', newData); // Depuración
-
-  // Procesar cada fila de datos
-  tunnels.value = newData.map((row, rowIndex) => {
-    // Usar map para transformar los datos directamente
-    return row.map((tunnel) => {
+watch(processLogs as Ref<ProcessLogs[][]>, (newData: ProcessLogs[][]) => {
+  newData.forEach((row, rowIndex) => {
+    if (!tunnels.value[rowIndex]) {
+      tunnels.value[rowIndex] = [];
+    }
+    tunnels.value[rowIndex] = row.map((tunnel, colIndex) => {
       const startTime = new Date(tunnel.startTime);
       const start = startTime.getHours() + (startTime.getMinutes() / 60) - 1;
       const startValidate = start <= 0 ? 0 : start;
 
       const end = startValidate + (tunnel.data.time / 60);
-
       return {
         type: tunnel.state,
         start: startValidate,
@@ -157,9 +157,9 @@ watch(currentTurnLogs as Ref<ProcessLogs[][]>, (newData: ProcessLogs[][]) => {
         kilos: tunnel.data.weight,
         carros: tunnel.data.cart,
       };
-    });
-  });
-}, { immediate: true });
+    })
+  })
+}, { immediate: true })
 
 const promedioCarga = ref<number>(0)
 const promedioDescarga = ref<number>(0)
@@ -192,12 +192,16 @@ watch(data, (newData) => {
 }, { immediate: true })
 
 watch(() => useTurnsStore().turns, async (newTurn) => {
-  await executeFilteredAverages(); // Reejecuta la consulta al cambiar el turno
+  console.log('Turno cambiado:', newTurn);
+  await executeFilteredLogs(); // Reejecuta el fetch para obtener los logs filtrados
 });
-watch(filteredAverages as Ref<ProcessAverage[]>, (newData: ProcessAverage[]) => {
-  console.log('Datos filtrados recibidos:', newData);
 
+
+
+
+watch(filteredAverages as Ref<ProcessAverage[]>, (newData: ProcessAverage[]) => {
   if (Array.isArray(newData) && newData.length > 0) {
+    console.log('Procesando datos de filteredAverages:', newData);
     promedioCarga.value = newData.find(item => item.state === 'carga')?.averageTime ?? 0;
     promedioDescarga.value = newData.find(item => item.state === 'descarga')?.averageTime ?? 0;
     promedioCongelado.value = newData.find(item => item.state === 'operacion')?.averageTimeFreezed ?? 0;
@@ -215,9 +219,45 @@ watch(filteredAverages as Ref<ProcessAverage[]>, (newData: ProcessAverage[]) => 
       ? 0
       : Number(newData[0]?.operations.find(item => item.product.toLowerCase() === 'entero')?.average);
   } else {
-    console.warn('No se recibieron datos válidos.');
+    console.warn('Turno seleccionado no tiene datos aún.');
+    promedioCarga.value = 0;
+    promedioDescarga.value = 0;
+    promedioCongelado.value = 0;
+    promedioEnfriado.value = 0;
+    promedioDeshielo.value = 0;
+
+    gauges.value.forEach(gauge => (gauge.value = 0)); // Resetea los valores
   }
-}, { immediate: true });
+});
+
+watch(filteredLogs as Ref<ProcessLogs[][]>, (newData: ProcessLogs[][]) => {
+  if (Array.isArray(newData) && newData.length > 0) {
+    console.log('Datos filtrados recibidos para programación de túneles:', newData);
+
+    // Procesar los datos filtrados para generar los túneles
+    filteredTunnels.value = newData.map((row) =>
+      row.map((log) => {
+        const startTime = new Date(log.startTime);
+        const start = startTime.getHours() + startTime.getMinutes() / 60 - 1;
+        const startValidated = Math.max(0, start);
+
+        const end = startValidated + log.data.time / 60;
+
+        return {
+          type: log.state,
+          start: startValidated,
+          end,
+          kilos: log.data.weight,
+          carros: log.data.cart,
+        };
+      })
+    );
+  } else {
+    console.warn('No se encontraron datos filtrados para la programación de túneles.');
+    filteredTunnels.value = [];
+  }
+});
+
 
 
 const tableData = ref<TableData[]>([
@@ -233,11 +273,13 @@ const tableData = ref<TableData[]>([
   },
 ]);
 
+
 onMounted(async () => {
 
+  await executeFilteredLogs();
   await execute()
   await averageTunnelsExecute()
-  await currentTurnLogsExecute();
+  await processLogsExecute()
 
   if (topic.value) {
     eventBus.on(topic.value, (data) => {
@@ -304,7 +346,7 @@ function generateHours(): string[] {
     const formattedHour = `${i.toString().padStart(2, '0')}:00`; // Formato HH:00
     hours.push(formattedHour);
   }
-  hours.push('23:59');
+  //hours.push('23:59');
   return hours;
 }
 
@@ -367,6 +409,10 @@ function generateHours(): string[] {
 
             </text>
           </svg>
+        </div>
+        <div v-if="!filteredAverages || filteredAverages.length === 0"
+          class="text-center text-gray-600 dark:text-gray-300">
+          <p>No hay datos disponibles para el turno seleccionado.</p>
         </div>
       </div>
     </div>
@@ -492,31 +538,28 @@ function generateHours(): string[] {
           </div>
           <!-- Barras de operaciones -->
           <div class="flex-grow relative">
-            <div v-for="(tunnel, index) in tunnels" :key="index" class="h-12 relative">
+            <div v-for="(tunnel, index) in filteredTunnels" :key="index" class="h-12 relative">
               <div v-for="(operation, opIndex) in tunnel" :key="`op-${index}-${opIndex}`" class="absolute h-full"
                 :style="{
-                  left: `${operation.start * 100 / 24}%`,
-                  width: `${(operation.end - operation.start) * 100 / 24}%`,
+                  left: `${operation.start * 100 / 23}%`,
+                  width: `${(operation.end - operation.start) * 100 / 23}%`,
                   backgroundColor: getOperationColor(operation.type)
                 }">
-                <UTooltip class="w-full h-full cursor-pointer border-[0.5px] dark:border-gray-300 border-gray-700" :ui="{
-                  base: 'h-min'
-                }" :popper="{ arrow: true }">
-                  <!-- Heredar el tamaño de la barra -->
-                  <div class="">
-                  </div>
-                  <template #text>
-                    <article class="flex flex-col items-center h-min">
-                      <h4 class="text-xs text-gray-800 dark:text-white p-1 font-semibold">{{
-                        operation.type.toLocaleUpperCase() }}</h4>
+                <UTooltip class="w-full h-full cursor-pointer border-[0.5px] dark:border-gray-300 border-gray-700"
+                  :ui="{ base: 'h-min' }" :popper="{ arrow: true }">
+                  <template>
+                    <!-- Muestra datos solo si existen -->
+                    <article class="flex flex-col items-center h-min" v-if="operation.kilos && operation.carros">
+                      <h4 class="text-xs text-gray-800 dark:text-white p-1 font-semibold">
+                        {{ operation.type.toLocaleUpperCase() }}
+                      </h4>
                       <span class="text-xs text-gray-800 dark:text-white p-1 font-semibold">
-                        {{
-                          operation.kilos }} Kilos
-                        - {{ operation.carros }} Carros</span>
+                        {{ operation.kilos }} Kilos - {{ operation.carros }} Carros
+                      </span>
                     </article>
-
                   </template>
                 </UTooltip>
+
               </div>
             </div>
             <!-- Escala de tiempo -->
