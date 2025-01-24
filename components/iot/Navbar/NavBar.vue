@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { useDevice } from '@/composables/useDevice'
 import { useHoursStore } from '@/stores/hours'
+import { useTurnsStore } from '@/stores/turns'
 import NotificationList from '@/components/shared/notification/NotificationList.vue'
-import { HOURS } from '@/utils/constant'
+import { HOURS, TURNS } from '@/utils/constant'
 import MenuIcon from '@/components/assets/icons/MenuIcon.vue'
 
 const { deviceSelected, screens, getSelectedScreen, screenName } = useDevice()
@@ -11,6 +12,7 @@ const { signOut } = useAuth()
 const menu = ref(false)
 const { width } = useWindowSize()
 const colorMode = useColorMode()
+const route = useRoute();
 
 const isDark = computed({
   get() {
@@ -53,6 +55,7 @@ watch(menu, (value) => {
 })
 
 const hourValue = ref<number>(60)
+const turnValue = ref<string>('todos')
 const isLogout = ref<boolean>(false)
 const toggle = inject<any>('toggle')
 </script>
@@ -122,7 +125,7 @@ const toggle = inject<any>('toggle')
           {{ deviceSelected?.name.toUpperCase() }}
         </h1>
         <USelect
-          v-if=" screens && screens.length > 1 && $route.fullPath === '/iot'"
+          v-if=" screens && screens.length > 1 && route.fullPath === '/iot'"
           v-model="screenName"
           :options="screens ?? []"
           option-attribute="name"
@@ -132,13 +135,22 @@ const toggle = inject<any>('toggle')
           @update:model-value="getSelectedScreen(screenName!)"
         />
         <USelect
-          v-if="$route.fullPath === '/iot'"
+          v-if="route.fullPath === '/iot' && screenName !== '⚠️REPORTE DE TUNELES⚠️- En revisión'"
           v-model="hourValue"
           option-attribute="label"
           :options="HOURS"
           placeholder="Seleccione Horas"
           class="w-[150px]"
           @update:model-value="useHoursStore().setHour(hourValue)"
+        />
+        <USelect
+          v-if="route.fullPath === '/iot' && screenName === '⚠️REPORTE DE TUNELES⚠️- En revisión'"
+          v-model="turnValue"
+          option-attribute="label"
+          :options="TURNS"
+          placeholder="Seleccione Turno"
+          class="w-[150px]"
+          @update:model-value="useTurnsStore().setTurn(turnValue)"
         />
         <UButton color="gray" :leading-icon="isDark ? 'i-heroicons-solid-sun' : 'i-heroicons-solid-moon'" class="block lg:hidden flex" @click="isDark = !isDark">
           {{ `Modo ${isDark ? 'claro' : 'oscuro'}` }}
