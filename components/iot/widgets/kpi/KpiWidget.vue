@@ -8,14 +8,74 @@ interface Props {
   config: WidgetElement[];
 }
 const props = defineProps<Props>();
+const { token } = useAuth()
 
 const products = props.config.map((item) => item.product ?? "Error");
 const weight = props.config.map((item) => item.weight ?? 0);
 const carts = props.config.map((item) => item.carts ?? 0);
-const turn = ref<string>('')
-const DATA_LENGTH = ref<string>('todos')
+const turn = computed(() => useTurnsStore().turns);
 
-const { token } = useAuth()
+async function fetchLogsByTurn() {
+  try {
+    const query = {
+      dId: props.config[0]?.selectedDevice?.dId,
+      turn: turn.value, // Verifica que este sea el valor correcto
+      date: new Date().toISOString(),
+    };
+
+    console.log('Ejecutando consulta con turno:', query.turn); // Debug
+
+    const response = await $fetch<ProcessLogs[][]>(
+      `${config.BASE_URL_API}/process-logs/filterByTurn`,
+      {
+        headers: {
+          Authorization: token.value!,
+        },
+        query,
+      }
+    );
+
+    updateTunnels(response);
+  } catch (error) {
+    console.error('Error fetching logs by turn:', error);
+  }
+}
+
+
+function updateTunnels(data: ProcessLogs[][]) {
+  tunnels.value = data.map((row) =>
+    row.map((log) => ({
+      type: log.state,
+      start: new Date(log.startTime).getHours(),
+      end: new Date(log.startTime).getHours() + log.data.time / 60,
+      kilos: log.data.weight,
+      carros: log.data.cart,
+    }))
+  );
+
+  // Actualizar kilos por túnel
+  data.forEach((logs, index) => {
+    kilosFilete.value[index].kilos = logs
+      .filter((log) => log.state === 'Filete')
+      .reduce((acc, log) => acc + log.data.weight, 0);
+
+    kilosEntero.value[index].kilos = logs
+      .filter((log) => log.state === 'Entero')
+      .reduce((acc, log) => acc + log.data.weight, 0);
+  });
+}
+
+// Observar cambios en el turno y ejecutar consulta
+watch(turn, async (newTurn) => {
+  console.log('Turno actualizado:', newTurn); // Debug
+  await fetchLogsByTurn(); // Reejecutar la consulta
+});
+
+
+// Ejecutar llamada inicial al montarse
+onMounted(async () => {
+  await fetchLogsByTurn();
+});
 
 const { data, execute } = useAsyncData<ProcessAverage[]>('averages', () =>
   $fetch(`${config.BASE_URL_API}/process-averages`, {
@@ -43,7 +103,6 @@ const { data: filteredAverages, execute: executeFilteredAverages } = await useAs
       },
     }),
 );
-
 
 const { data: averageTunnels, execute: averageTunnelsExecute } = await useAsyncData<AverageTunnels>('averages-tunnels', () => $fetch(`${config.BASE_URL_API}/process-logs/average`, {
   headers: {
@@ -133,33 +192,33 @@ watch(averageTunnels as Ref<AverageTunnels>, (newData: AverageTunnels) => {
   averageCartsEnteroRef.value = averageCartsEntero?.average ?? 0
 }, { immediate: true })
 
-watch(() => useTurnsStore().turns, async (newTurn) => {
-  await currentTurnLogsExecute(); // Reejecuta la consulta con el nuevo turno
-});
+// watch(() => useTurnsStore().turns, async (newTurn) => {
+//   await currentTurnLogsExecute(); // Reejecuta la consulta con el nuevo turno
+// });
 
-watch(currentTurnLogs as Ref<ProcessLogs[][]>, (newData: ProcessLogs[][]) => {
-  console.log('Datos recibidos para el turno seleccionado:', newData); // Depuración
+// watch(currentTurnLogs as Ref<ProcessLogs[][]>, (newData: ProcessLogs[][]) => {
+//   console.log('Datos recibidos para el turno seleccionado:', newData); // Depuración
 
-  // Procesar cada fila de datos
-  tunnels.value = newData.map((row, rowIndex) => {
-    // Usar map para transformar los datos directamente
-    return row.map((tunnel) => {
-      const startTime = new Date(tunnel.startTime);
-      const start = startTime.getHours() + (startTime.getMinutes() / 60) - 1;
-      const startValidate = start <= 0 ? 0 : start;
+//   // Procesar cada fila de datos
+//   tunnels.value = newData.map((row, rowIndex) => {
+//     // Usar map para transformar los datos directamente
+//     return row.map((tunnel) => {
+//       const startTime = new Date(tunnel.startTime);
+//       const start = startTime.getHours() + (startTime.getMinutes() / 60) - 1;
+//       const startValidate = start <= 0 ? 0 : start;
 
-      const end = startValidate + (tunnel.data.time / 60);
+//       const end = startValidate + (tunnel.data.time / 60);
 
-      return {
-        type: tunnel.state,
-        start: startValidate,
-        end,
-        kilos: tunnel.data.weight,
-        carros: tunnel.data.cart,
-      };
-    });
-  });
-}, { immediate: true });
+//       return {
+//         type: tunnel.state,
+//         start: startValidate,
+//         end,
+//         kilos: tunnel.data.weight,
+//         carros: tunnel.data.cart,
+//       };
+//     });
+//   });
+// }, { immediate: true });
 
 const promedioCarga = ref<number>(0)
 const promedioDescarga = ref<number>(0)
@@ -178,7 +237,6 @@ const topic = computed(() => `${props.config[0].selectedDevice?.plantId}/${props
 
 watch(data, (newData) => {
   if (newData) {
-
     promedioCarga.value = newData.find(item => item.state === 'carga')?.averageTime ?? 0
     promedioDescarga.value = newData.find(item => item.state === 'descarga')?.averageTime ?? 0
     promedioCongelado.value = newData.find(item => item.state === 'operacion')?.averageTimeFreezed ?? 0
@@ -304,7 +362,7 @@ function generateHours(): string[] {
     const formattedHour = `${i.toString().padStart(2, '0')}:00`; // Formato HH:00
     hours.push(formattedHour);
   }
-  hours.push('23:59');
+  //hours.push('23:59');
   return hours;
 }
 
@@ -495,8 +553,8 @@ function generateHours(): string[] {
             <div v-for="(tunnel, index) in tunnels" :key="index" class="h-12 relative">
               <div v-for="(operation, opIndex) in tunnel" :key="`op-${index}-${opIndex}`" class="absolute h-full"
                 :style="{
-                  left: `${operation.start * 100 / 24}%`,
-                  width: `${(operation.end - operation.start) * 100 / 24}%`,
+                  left: `${operation.start * 100 / 23}%`,
+                  width: `${(operation.end - operation.start) * 100 / 23}%`,
                   backgroundColor: getOperationColor(operation.type)
                 }">
                 <UTooltip class="w-full h-full cursor-pointer border-[0.5px] dark:border-gray-300 border-gray-700" :ui="{
