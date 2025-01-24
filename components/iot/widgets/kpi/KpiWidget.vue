@@ -17,16 +17,33 @@ const DATA_LENGTH = ref<string>('todos')
 
 const { token } = useAuth()
 
-const { data, execute } = useAsyncData<ProcessAverage[]>('averages', () => $fetch(`${config.BASE_URL_API}/process-averages`, {
-  headers: {
-    Authorization: token.value!,
-  },
-  query: {
-    dId: props.config[0].selectedDevice?.dId,
-    turn: useTurnsStore().turns,
-  }
-}), {
-})
+const { data, execute } = useAsyncData<ProcessAverage[]>('averages', () =>
+  $fetch(`${config.BASE_URL_API}/process-averages`, {
+    headers: {
+      Authorization: token.value!,
+    },
+    query: {
+      dId: props.config[0].selectedDevice?.dId,
+      turn: useTurnsStore().turns, // Turno seleccionado
+    },
+  })
+);
+
+const { data: filteredAverages, execute: executeFilteredAverages } = await useAsyncData<ProcessAverage[]>(
+  'filtered-averages',
+  () =>
+    $fetch(`${config.BASE_URL_API}/process-averages/filterByTurn`, {
+      headers: {
+        Authorization: token.value!,
+      },
+      query: {
+        dId: props.config[0].selectedDevice?.dId,
+        turn: useTurnsStore().turns,
+        date: new Date().toISOString(),
+      },
+    }),
+);
+
 
 const { data: averageTunnels, execute: averageTunnelsExecute } = await useAsyncData<AverageTunnels>('averages-tunnels', () => $fetch(`${config.BASE_URL_API}/process-logs/average`, {
   headers: {
@@ -125,12 +142,12 @@ watch(currentTurnLogs as Ref<ProcessLogs[][]>, (newData: ProcessLogs[][]) => {
 
   // Procesar cada fila de datos
   tunnels.value = newData.map((row, rowIndex) => {
-
-    return row.map((tunnel, colIndex) => {
+    // Usar map para transformar los datos directamente
+    return row.map((tunnel) => {
       const startTime = new Date(tunnel.startTime);
-
       const start = startTime.getHours() + (startTime.getMinutes() / 60) - 1;
       const startValidate = start <= 0 ? 0 : start;
+
       const end = startValidate + (tunnel.data.time / 60);
 
       return {
@@ -143,20 +160,6 @@ watch(currentTurnLogs as Ref<ProcessLogs[][]>, (newData: ProcessLogs[][]) => {
     });
   });
 }, { immediate: true });
-
-
-const tableData = ref<TableData[]>([
-  {
-    tipo: 'FILETE',
-    kilos: kilosFilete.value.map(item => ({ tunnel: item.tunnel, kilos: item.kilos })),
-    carros: averageCartsFileteRef.value,
-  },
-  {
-    tipo: 'ENTERO',
-    kilos: kilosEntero.value,
-    carros: averageCartsEnteroRef.value
-  },
-]);
 
 const promedioCarga = ref<number>(0)
 const promedioDescarga = ref<number>(0)
@@ -187,6 +190,48 @@ watch(data, (newData) => {
     gauges.value[3].value = isNaN(Number(newData[0]?.operations.find(item => item.product.toLowerCase() === 'entero')?.average)) ? Number(0) : Number(newData[0]?.operations.find(item => item.product.toLowerCase() === 'entero')?.average)
   }
 }, { immediate: true })
+
+watch(() => useTurnsStore().turns, async (newTurn) => {
+  await executeFilteredAverages(); // Reejecuta la consulta al cambiar el turno
+});
+watch(filteredAverages as Ref<ProcessAverage[]>, (newData: ProcessAverage[]) => {
+  console.log('Datos filtrados recibidos:', newData);
+
+  if (Array.isArray(newData) && newData.length > 0) {
+    promedioCarga.value = newData.find(item => item.state === 'carga')?.averageTime ?? 0;
+    promedioDescarga.value = newData.find(item => item.state === 'descarga')?.averageTime ?? 0;
+    promedioCongelado.value = newData.find(item => item.state === 'operacion')?.averageTimeFreezed ?? 0;
+    promedioEnfriado.value = newData.find(item => item.state === 'operacion')?.averageTimeFresh ?? 0;
+    promedioDeshielo.value = newData.find(item => item.state === 'deshielo')?.averageTime ?? 0;
+
+    gauges.value[0].value = newData[0]?.efficiency ?? 0;
+    gauges.value[1].value = newData[0]?.freezedRate ?? 0;
+
+    gauges.value[2].value = isNaN(Number(newData[0]?.operations.find(item => item.product.toLowerCase() === 'filete')?.average))
+      ? 0
+      : Number(newData[0]?.operations.find(item => item.product.toLowerCase() === 'filete')?.average);
+
+    gauges.value[3].value = isNaN(Number(newData[0]?.operations.find(item => item.product.toLowerCase() === 'entero')?.average))
+      ? 0
+      : Number(newData[0]?.operations.find(item => item.product.toLowerCase() === 'entero')?.average);
+  } else {
+    console.warn('No se recibieron datos válidos.');
+  }
+}, { immediate: true });
+
+
+const tableData = ref<TableData[]>([
+  {
+    tipo: 'FILETE',
+    kilos: kilosFilete.value.map(item => ({ tunnel: item.tunnel, kilos: item.kilos })),
+    carros: averageCartsFileteRef.value,
+  },
+  {
+    tipo: 'ENTERO',
+    kilos: kilosEntero.value,
+    carros: averageCartsEnteroRef.value
+  },
+]);
 
 onMounted(async () => {
 
