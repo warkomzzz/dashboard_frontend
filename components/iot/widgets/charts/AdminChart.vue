@@ -76,13 +76,13 @@ async function getUserData() {
       ) {
         return false
       }
-      else if (
-        props.config.selectedDevice?.dId.includes('SALMONESAYSEN_LOS_RAULIES') &&
-        props.config.variableFullName.includes('CAUDAL | EFLUENTE') &&
-        (element.value < 100 || element.value > 1500)
-      ) {
-        return false
-      }
+      // else if (
+      //   props.config.selectedDevice?.dId.includes('SALMONESAYSEN_LOS_RAULIES') &&
+      //   props.config.variableFullName.includes('CAUDAL | EFLUENTE') &&
+      //   (element.value < 100 || element.value > 1500)
+      // ) {
+      //   return false
+      // }
 
       return true
     })
@@ -121,13 +121,13 @@ function procesAdminReceivedData(data: any) {
       ) {
         return
       }
-      else if (
-        props.config.selectedDevice?.dId.includes('SALMONESAYSEN_LOS_RAULIES') &&
-        props.config.variableFullName.includes('CAUDAL | EFLUENTE') &&
-        (data.value < 100 || data.value > 1500)
-      ) {
-        return
-      }
+      // else if (
+      //   props.config.selectedDevice?.dId.includes('SALMONESAYSEN_LOS_RAULIES') &&
+      //   props.config.variableFullName.includes('CAUDAL | EFLUENTE') &&
+      //   (data.value < 100 || data.value > 1500)
+      // ) {
+      //   return
+      // }
 
       // Si es "NIVEL" y el valor es 0, descartarlo
       if (props.config.selectedDevice?.dId.includes('SALMONESAYSEN_NILAHUE') &&
