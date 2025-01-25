@@ -2,107 +2,26 @@
 import { computed, ref } from 'vue';
 import type { WidgetElement, TableData, Gauge, Tunnel } from '@/interfaces/device';
 import type { AverageTunnels, ProcessLogs, ProcessAverage } from '@/interfaces/process';
-import { useTurnsStore } from '@/stores/turns'
 
 interface Props {
   config: WidgetElement[];
 }
 const props = defineProps<Props>();
-const { token } = useAuth()
 
 const products = props.config.map((item) => item.product ?? "Error");
 const weight = props.config.map((item) => item.weight ?? 0);
 const carts = props.config.map((item) => item.carts ?? 0);
-const turn = computed(() => useTurnsStore().turns);
 
-async function fetchLogsByTurn() {
-  try {
-    const query = {
-      dId: props.config[0]?.selectedDevice?.dId,
-      turn: turn.value, // Verifica que este sea el valor correcto
-      date: new Date().toISOString(),
-    };
-
-    console.log('Ejecutando consulta con turno:', query.turn); // Debug
-
-    const response = await $fetch<ProcessLogs[][]>(
-      `${config.BASE_URL_API}/process-logs/filterByTurn`,
-      {
-        headers: {
-          Authorization: token.value!,
-        },
-        query,
-      }
-    );
-
-    updateTunnels(response);
-  } catch (error) {
-    console.error('Error fetching logs by turn:', error);
+const { token } = useAuth()
+const { data, execute } = useAsyncData<ProcessAverage[]>('averages', () => $fetch(`${config.BASE_URL_API}/process-averages`, {
+  headers: {
+    Authorization: token.value!,
+  },
+  query: {
+    dId: props.config[0].selectedDevice?.dId,
   }
-}
-
-
-function updateTunnels(data: ProcessLogs[][]) {
-  tunnels.value = data.map((row) =>
-    row.map((log) => ({
-      type: log.state,
-      start: new Date(log.startTime).getHours(),
-      end: new Date(log.startTime).getHours() + log.data.time / 60,
-      kilos: log.data.weight,
-      carros: log.data.cart,
-    }))
-  );
-
-  // Actualizar kilos por túnel
-  data.forEach((logs, index) => {
-    kilosFilete.value[index].kilos = logs
-      .filter((log) => log.state === 'Filete')
-      .reduce((acc, log) => acc + log.data.weight, 0);
-
-    kilosEntero.value[index].kilos = logs
-      .filter((log) => log.state === 'Entero')
-      .reduce((acc, log) => acc + log.data.weight, 0);
-  });
-}
-
-// Observar cambios en el turno y ejecutar consulta
-watch(turn, async (newTurn) => {
-  console.log('Turno actualizado:', newTurn); // Debug
-  await fetchLogsByTurn(); // Reejecutar la consulta
-});
-
-
-// Ejecutar llamada inicial al montarse
-onMounted(async () => {
-  await fetchLogsByTurn();
-});
-
-const { data, execute } = useAsyncData<ProcessAverage[]>('averages', () =>
-  $fetch(`${config.BASE_URL_API}/process-averages`, {
-    headers: {
-      Authorization: token.value!,
-    },
-    query: {
-      dId: props.config[0].selectedDevice?.dId,
-      turn: useTurnsStore().turns, // Turno seleccionado
-    },
-  })
-);
-
-const { data: filteredAverages, execute: executeFilteredAverages } = await useAsyncData<ProcessAverage[]>(
-  'filtered-averages',
-  () =>
-    $fetch(`${config.BASE_URL_API}/process-averages/filterByTurn`, {
-      headers: {
-        Authorization: token.value!,
-      },
-      query: {
-        dId: props.config[0].selectedDevice?.dId,
-        turn: useTurnsStore().turns,
-        date: new Date().toISOString(),
-      },
-    }),
-);
+}), {
+})
 
 const { data: averageTunnels, execute: averageTunnelsExecute } = await useAsyncData<AverageTunnels>('averages-tunnels', () => $fetch(`${config.BASE_URL_API}/process-logs/average`, {
   headers: {
@@ -110,24 +29,17 @@ const { data: averageTunnels, execute: averageTunnelsExecute } = await useAsyncD
   },
   query: {
     dId: props.config[0].selectedDevice?.dId,
-    turn: useTurnsStore().turns,
   }
 }))
 
-const { data: currentTurnLogs, execute: currentTurnLogsExecute } = await useAsyncData<ProcessLogs[][]>(
-  'current-turn-logs',
-  () =>
-    $fetch(`${config.BASE_URL_API}/process-logs/currentTurn`, {
-      headers: {
-        Authorization: token.value!,
-      },
-      query: {
-        dId: props.config[0].selectedDevice?.dId,
-        turn: useTurnsStore().turns, // Incluye el turno seleccionado
-      },
-    })
-);
-
+const { data: processLogs, execute: processLogsExecute } = await useAsyncData<ProcessLogs[][]>('process-logs', () => $fetch(`${config.BASE_URL_API}/process-logs/currentTurn`, {
+  headers: {
+    Authorization: token.value!,
+  },
+  query: {
+    dId: props.config[0].selectedDevice?.dId,
+  }
+}))
 
 const kilosFilete = ref<{ tunnel: string, kilos: number }[]>([
   { tunnel: 'TUNEL 1', kilos: 0 },
@@ -192,33 +104,44 @@ watch(averageTunnels as Ref<AverageTunnels>, (newData: AverageTunnels) => {
   averageCartsEnteroRef.value = averageCartsEntero?.average ?? 0
 }, { immediate: true })
 
-// watch(() => useTurnsStore().turns, async (newTurn) => {
-//   await currentTurnLogsExecute(); // Reejecuta la consulta con el nuevo turno
-// });
+watch(processLogs as Ref<ProcessLogs[][]>, (newData: ProcessLogs[][]) => {
+  newData.forEach((row, rowIndex) => {
+    if (!tunnels.value[rowIndex]) {
+      tunnels.value[rowIndex] = [];
+    }
 
-// watch(currentTurnLogs as Ref<ProcessLogs[][]>, (newData: ProcessLogs[][]) => {
-//   console.log('Datos recibidos para el turno seleccionado:', newData); // Depuración
+    tunnels.value[rowIndex] = row.map((tunnel, colIndex) => {
+      const startTime = new Date(tunnel.startTime);
+      const start = startTime.getHours() + (startTime.getMinutes() / 60) - 1;
+      const startValidate = start <= 0 ? 0 : start;
 
-//   // Procesar cada fila de datos
-//   tunnels.value = newData.map((row, rowIndex) => {
-//     // Usar map para transformar los datos directamente
-//     return row.map((tunnel) => {
-//       const startTime = new Date(tunnel.startTime);
-//       const start = startTime.getHours() + (startTime.getMinutes() / 60) - 1;
-//       const startValidate = start <= 0 ? 0 : start;
+      const end = startValidate + (tunnel.data.time / 60);
 
-//       const end = startValidate + (tunnel.data.time / 60);
 
-//       return {
-//         type: tunnel.state,
-//         start: startValidate,
-//         end,
-//         kilos: tunnel.data.weight,
-//         carros: tunnel.data.cart,
-//       };
-//     });
-//   });
-// }, { immediate: true });
+      return {
+        type: tunnel.state,
+        start: startValidate,
+        end,
+        kilos: tunnel.data.weight,
+        carros: tunnel.data.cart,
+      };
+    })
+  })
+
+}, { immediate: true })
+
+const tableData = ref<TableData[]>([
+  {
+    tipo: 'FILETE',
+    kilos: kilosFilete.value.map(item => ({ tunnel: item.tunnel, kilos: item.kilos })),
+    carros: averageCartsFileteRef.value,
+  },
+  {
+    tipo: 'ENTERO',
+    kilos: kilosEntero.value,
+    carros: averageCartsEnteroRef.value
+  },
+]);
 
 const promedioCarga = ref<number>(0)
 const promedioDescarga = ref<number>(0)
@@ -249,53 +172,11 @@ watch(data, (newData) => {
   }
 }, { immediate: true })
 
-watch(() => useTurnsStore().turns, async (newTurn) => {
-  await executeFilteredAverages(); // Reejecuta la consulta al cambiar el turno
-});
-watch(filteredAverages as Ref<ProcessAverage[]>, (newData: ProcessAverage[]) => {
-  console.log('Datos filtrados recibidos:', newData);
-
-  if (Array.isArray(newData) && newData.length > 0) {
-    promedioCarga.value = newData.find(item => item.state === 'carga')?.averageTime ?? 0;
-    promedioDescarga.value = newData.find(item => item.state === 'descarga')?.averageTime ?? 0;
-    promedioCongelado.value = newData.find(item => item.state === 'operacion')?.averageTimeFreezed ?? 0;
-    promedioEnfriado.value = newData.find(item => item.state === 'operacion')?.averageTimeFresh ?? 0;
-    promedioDeshielo.value = newData.find(item => item.state === 'deshielo')?.averageTime ?? 0;
-
-    gauges.value[0].value = newData[0]?.efficiency ?? 0;
-    gauges.value[1].value = newData[0]?.freezedRate ?? 0;
-
-    gauges.value[2].value = isNaN(Number(newData[0]?.operations.find(item => item.product.toLowerCase() === 'filete')?.average))
-      ? 0
-      : Number(newData[0]?.operations.find(item => item.product.toLowerCase() === 'filete')?.average);
-
-    gauges.value[3].value = isNaN(Number(newData[0]?.operations.find(item => item.product.toLowerCase() === 'entero')?.average))
-      ? 0
-      : Number(newData[0]?.operations.find(item => item.product.toLowerCase() === 'entero')?.average);
-  } else {
-    console.warn('No se recibieron datos válidos.');
-  }
-}, { immediate: true });
-
-
-const tableData = ref<TableData[]>([
-  {
-    tipo: 'FILETE',
-    kilos: kilosFilete.value.map(item => ({ tunnel: item.tunnel, kilos: item.kilos })),
-    carros: averageCartsFileteRef.value,
-  },
-  {
-    tipo: 'ENTERO',
-    kilos: kilosEntero.value,
-    carros: averageCartsEnteroRef.value
-  },
-]);
-
 onMounted(async () => {
 
   await execute()
   await averageTunnelsExecute()
-  await currentTurnLogsExecute();
+  await processLogsExecute()
 
   if (topic.value) {
     eventBus.on(topic.value, (data) => {
@@ -362,10 +243,9 @@ function generateHours(): string[] {
     const formattedHour = `${i.toString().padStart(2, '0')}:00`; // Formato HH:00
     hours.push(formattedHour);
   }
-  //hours.push('23:59');
+  hours.push('23:59');
   return hours;
 }
-
 </script>
 
 <template>
@@ -394,7 +274,7 @@ function generateHours(): string[] {
 
             <!-- Valor final -->
             <text x="95" y="58" text-anchor="end" class="text-[8px] fill-gray-800 dark:fill-white">
-              {{ gauge.max.toFixed(1) }}
+              {{ gauge.max.toFixed(2) }}
             </text>
 
             <!-- Línea intermedia -->
@@ -407,16 +287,16 @@ function generateHours(): string[] {
               :font-size="gauge.title.includes('Tasa de Congelación') ? 8 : 10" class="fill-gray-800 dark:fill-white">
               {{
                 gauge.title.includes('Porcentaje de Eficiencia')
-                  ? '100%'
-                  : gauge.title.includes('Tasa de Congelación')
-                    ? '875kg/h.'
-                    : ((gauge.max - gauge.min) * 0.75 + gauge.min).toFixed(1)
+                ? '100%'
+                : gauge.title.includes('Tasa de Congelación')
+                  ? '875kg/h.'
+                  : ((gauge.max - gauge.min) * 0.75 + gauge.min).toFixed(1)
               }}
             </text>
 
             <!-- Texto central -->
             <text x="50" y="50" text-anchor="middle" class="text-2xl font-bold fill-gray-800 dark:fill-white" dy="-2">
-              {{ gauge.value.toFixed(1) }}
+              {{ gauge.value.toFixed(2) }}
             </text>
 
             <!-- Unidad -->
@@ -470,6 +350,14 @@ function generateHours(): string[] {
           </text>
         </p>
       </div>
+      <div class="text-center">
+        <p class="text-lg font-semibold">Nro cargas entre deshielo</p>
+        <p class="text-3xl font-bold">0
+          <text x="50" y="50" text-anchor="middle" class="text-lg fill-gray-800 dark:fill-white" dy="12">
+            cargas
+          </text>
+        </p>
+      </div>
     </div>
     <!-- Tabla de datos -->
     <div class="mb-8 overflow-x-auto">
@@ -497,36 +385,8 @@ function generateHours(): string[] {
       <!-- Nota -->
       <span class="text-xs text-gray-500 font-extralight">
         *Los valores de la tabla muestran el promedio de productos para cada turno (día, tarde o noche). Si en
-        un turno no existe ningún registro, se mostrará el valor 0 por defecto.
-      </span>
-    </div>
-    <!-- Tabla de datos nro cargas-->
-    <div class="mb-8 overflow-x-auto">
-      <table class="min-w-full bg-white dark:bg-gray-700 shadow-md rounded-lg overflow-hidden">
-        <thead class="bg-gray-200 dark:bg-gray-600">
-          <tr>
-            <th v-for="i in 5" :key="`th-t${i}`" class="py-2 px-4 text-right text-gray-700 dark:text-gray-300">
-              Cargas prom. T{{ i }}</th>
-            <th class="py-2 px-4 text-right text-gray-700 dark:text-gray-300">Promedio Total</th>
-          </tr>
-        </thead>
-        <tbody>
-          <!-- Solo mostrar las primeras 2 filas -->
-          <tr v-for="(row, index) in tableData.slice(0, 1)" :key="index">
-            <td v-for="(value, i) in row.kilos" :key="`td-${index}-${i}`"
-              class="py-2 px-4 text-right text-gray-800 dark:text-gray-200">
-              0<!-- {{ value.kilos?.toFixed(2) }} -->
-            </td>
-            <td class="py-2 px-4 text-right text-gray-800 dark:text-gray-200">
-              0<!-- {{ row.carros.toFixed(2) }} -->
-            </td>
-          </tr>
-        </tbody>
-      </table>
-      <!-- Nota -->
-      <span class="text-xs text-gray-500 font-extralight">
-        *Los valores de la tabla representan el número promedio de cargas entre deshielos para cada túnel.
-        El "Promedio Total" muestra el promedio general de todos los túneles.
+        un
+        turno no existe ningún registro, se mostrará el valor 0 por defecto.
       </span>
     </div>
     <!-- Gráfico Gantt -->
@@ -551,12 +411,11 @@ function generateHours(): string[] {
           <!-- Barras de operaciones -->
           <div class="flex-grow relative">
             <div v-for="(tunnel, index) in tunnels" :key="index" class="h-12 relative">
-              <div v-for="(operation, opIndex) in tunnel" :key="`op-${index}-${opIndex}`" class="absolute h-full"
-                :style="{
-                  left: `${operation.start * 100 / 23}%`,
-                  width: `${(operation.end - operation.start) * 100 / 23}%`,
-                  backgroundColor: getOperationColor(operation.type)
-                }">
+              <div v-for="(operation, opIndex) in tunnel" :key="`op-${index}-${opIndex}`" class="absolute h-full" :style="{
+                left: `${operation.start * 100 / 24}%`,
+                width: `${(operation.end - operation.start) * 100 / 24}%`,
+                backgroundColor: getOperationColor(operation.type)
+              }">
                 <UTooltip class="w-full h-full cursor-pointer border-[0.5px] dark:border-gray-300 border-gray-700" :ui="{
                   base: 'h-min'
                 }" :popper="{ arrow: true }">
