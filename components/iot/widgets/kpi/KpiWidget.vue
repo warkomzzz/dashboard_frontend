@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue';
 import type { WidgetElement, TableData, Gauge, Tunnel } from '@/interfaces/device';
 import type { AverageTunnels, ProcessLogs, ProcessAverage } from '@/interfaces/process';
+import { useTurnsStore } from '@/stores/turns'
 
 interface Props {
   config: WidgetElement[];
@@ -13,6 +14,7 @@ const weight = props.config.map((item) => item.weight ?? 0);
 const carts = props.config.map((item) => item.carts ?? 0);
 
 const { token } = useAuth()
+
 const { data, execute } = useAsyncData<ProcessAverage[]>('averages', () => $fetch(`${config.BASE_URL_API}/process-averages`, {
   headers: {
     Authorization: token.value!,
@@ -166,8 +168,8 @@ watch(data, (newData) => {
     promedioCongelado.value = newData.find(item => item.state === 'operacion')?.averageTimeFreezed ?? 0
     promedioEnfriado.value = newData.find(item => item.state === 'operacion')?.averageTimeFresh ?? 0
     promedioDeshielo.value = newData.find(item => item.state === 'deshielo')?.averageTime ?? 0
-    gauges.value[0].value = isNaN(newData[0]?.efficiency) ? +Number(0).toFixed(2) : +newData[0]?.efficiency.toFixed(2)
-    gauges.value[1].value = isNaN(newData[0]?.freezedRate) ? +Number(0).toFixed(2) : +newData[0]?.freezedRate.toFixed(2)
+    gauges.value[0].value = isNaN(newData[0]?.efficiency) ? +Number(0).toFixed(1) : +newData[0]?.efficiency.toFixed(1)
+    gauges.value[1].value = isNaN(newData[0]?.freezedRate) ? +Number(0).toFixed(1) : +newData[0]?.freezedRate.toFixed(1)
     gauges.value[2].value = isNaN(Number(newData[0]?.operations.find(item => item.product.toLowerCase() === 'filete')?.average)) ? Number(0) : Number(newData[0]?.operations.find(item => item.product.toLowerCase() === 'filete')?.average)
     gauges.value[3].value = isNaN(Number(newData[0]?.operations.find(item => item.product.toLowerCase() === 'entero')?.average)) ? Number(0) : Number(newData[0]?.operations.find(item => item.product.toLowerCase() === 'entero')?.average)
   }
@@ -186,7 +188,7 @@ onMounted(async () => {
       handleEvent(processAverageData);
     });
   } else {
-    console.warn("Topic.value es 'Undefined'.");
+    console.warn("Topic value is undefined.");
   }
 })
 
@@ -275,7 +277,7 @@ function generateHours(): string[] {
 
             <!-- Valor final -->
             <text x="95" y="58" text-anchor="end" class="text-[8px] fill-gray-800 dark:fill-white">
-              {{ gauge.max.toFixed(2) }}
+              {{ gauge.max.toFixed(1) }}
             </text>
 
             <!-- Línea intermedia -->
@@ -297,7 +299,7 @@ function generateHours(): string[] {
 
             <!-- Texto central -->
             <text x="50" y="50" text-anchor="middle" class="text-2xl font-bold fill-gray-800 dark:fill-white" dy="-2">
-              {{ gauge.value.toFixed(2) }}
+              {{ gauge.value.toFixed(1) }}
             </text>
 
             <!-- Unidad -->
@@ -351,14 +353,6 @@ function generateHours(): string[] {
           </text>
         </p>
       </div>
-      <div class="text-center">
-        <p class="text-lg font-semibold">Nro cargas entre deshielo</p>
-        <p class="text-3xl font-bold">0
-          <text x="50" y="50" text-anchor="middle" class="text-lg fill-gray-800 dark:fill-white" dy="12">
-            cargas
-          </text>
-        </p>
-      </div>
     </div>
     <!-- Tabla de datos -->
     <div class="mb-8 overflow-x-auto">
@@ -376,9 +370,9 @@ function generateHours(): string[] {
             <td class="py-2 px-4 font-semibold text-gray-800 dark:text-gray-200">{{ row.tipo }}</td>
             <td v-for="(value, i) in row.kilos" :key="`td-${index}-${i}`"
               class="py-2 px-4 text-right text-gray-800 dark:text-gray-200">
-              {{ value.kilos?.toFixed(2) }}
+              {{ value.kilos?.toFixed(1) }}
             </td>
-            <td class="py-2 px-4 text-right text-gray-800 dark:text-gray-200">{{ row.carros.toFixed(2) }}
+            <td class="py-2 px-4 text-right text-gray-800 dark:text-gray-200">{{ row.carros.toFixed(1) }}
             </td>
           </tr>
         </tbody>
