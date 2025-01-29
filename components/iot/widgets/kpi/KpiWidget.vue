@@ -2,7 +2,8 @@
 import { computed, ref } from 'vue';
 import type { WidgetElement, TableData, Gauge, Tunnel } from '@/interfaces/device';
 import type { AverageTunnels, ProcessLogs, ProcessAverage } from '@/interfaces/process';
-import { useTurnsStore } from '@/stores/turns'
+import { storeToRefs } from 'pinia';
+import { useTurnsStore } from '@/stores/turns';
 
 interface Props {
   config: WidgetElement[];
@@ -15,15 +16,24 @@ const carts = props.config.map((item) => item.carts ?? 0);
 
 const { token } = useAuth()
 
-const { data, execute } = useAsyncData<ProcessAverage[]>('averages', () => $fetch(`${config.BASE_URL_API}/process-averages`, {
-  headers: {
-    Authorization: token.value!,
-  },
-  query: {
-    dId: props.config[0].selectedDevice?.dId,
-  }
-}), {
-})
+// Obtener el estado reactivo del turno seleccionado
+const turnsStore = useTurnsStore();
+const { turns } = storeToRefs(turnsStore); // Esto hace que sea reactivo
+
+
+const { data, execute } = useAsyncData<ProcessAverage[]>('averages', () =>
+  $fetch(`${config.BASE_URL_API}/process-averages/filterByTurn`, {
+    headers: {
+      Authorization: token.value!,
+    },
+    query: {
+      dId: props.config[0].selectedDevice?.dId,
+      turn: turns.value, // Ahora utiliza el turno seleccionado en el navbar
+      date: new Date().toISOString(), // Fecha actual
+    },
+  })
+);
+
 
 const { data: averageTunnels, execute: averageTunnelsExecute } = await useAsyncData<AverageTunnels>('averages-tunnels', () => $fetch(`${config.BASE_URL_API}/process-logs/average`, {
   headers: {
@@ -174,6 +184,10 @@ watch(data, (newData) => {
     gauges.value[3].value = isNaN(Number(newData[0]?.operations.find(item => item.product.toLowerCase() === 'entero')?.average)) ? Number(0) : Number(newData[0]?.operations.find(item => item.product.toLowerCase() === 'entero')?.average)
   }
 }, { immediate: true })
+
+watch(turns, async () => {
+  await execute(); // Ejecutar la consulta de nuevo con el nuevo turno
+});
 
 onMounted(async () => {
 
