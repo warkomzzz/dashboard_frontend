@@ -34,7 +34,6 @@ const { data, execute } = useAsyncData<ProcessAverage[]>('averages', () =>
   })
 );
 
-
 const { data: averageTunnels, execute: averageTunnelsExecute } = await useAsyncData<AverageTunnels>('averages-tunnels', () => $fetch(`${config.BASE_URL_API}/process-logs/average`, {
   headers: {
     Authorization: token.value!,
@@ -44,14 +43,29 @@ const { data: averageTunnels, execute: averageTunnelsExecute } = await useAsyncD
   }
 }))
 
-const { data: processLogs, execute: processLogsExecute } = await useAsyncData<ProcessLogs[][]>('process-logs', () => $fetch(`${config.BASE_URL_API}/process-logs/currentTurn`, {
-  headers: {
-    Authorization: token.value!,
-  },
-  query: {
-    dId: props.config[0].selectedDevice?.dId,
+const { data: processLogs, execute: processLogsExecute } = useAsyncData<ProcessLogs[][]>('process-logs', async () => {
+  try {
+    const response = await $fetch<ProcessLogs[][]>(`${config.BASE_URL_API}/process-logs/filterByTurn`, {
+      headers: {
+        Authorization: token.value!,
+      },
+      query: {
+        dId: props.config[0].selectedDevice?.dId,
+        turn: turns.value,
+        date: new Date().toISOString(),
+      },
+    });
+
+    console.log("📥 Datos recibidos en processLogs:", response);
+
+    return response ?? [[]]; // Evita `null`
+  } catch (error) {
+    console.error("❌ Error al obtener processLogs:", error);
+    return [[]]; // Evita `null`
   }
-}))
+});
+
+
 
 const kilosFilete = ref<{ tunnel: string, kilos: number }[]>([
   { tunnel: 'TUNEL 1', kilos: 0 },
@@ -116,19 +130,29 @@ watch(averageTunnels as Ref<AverageTunnels>, (newData: AverageTunnels) => {
   averageCartsEnteroRef.value = averageCartsEntero?.average ?? 0
 }, { immediate: true })
 
-watch(processLogs as Ref<ProcessLogs[][]>, (newData: ProcessLogs[][]) => {
+watch(processLogs, (newData) => {
+  if (newData === null) {
+    console.warn("⚠️ processLogs aún es null, esperando datos...");
+    return;
+  }
+
+  if (!Array.isArray(newData) || newData.length === 0 || newData.every(arr => arr.length === 0)) {
+    console.warn("⚠️ No hay datos disponibles en processLogs.");
+    return;
+  }
+
+  console.log("✅ Actualizando gráficos con processLogs:", newData);
+
   newData.forEach((row, rowIndex) => {
     if (!tunnels.value[rowIndex]) {
       tunnels.value[rowIndex] = [];
     }
 
-    tunnels.value[rowIndex] = row.map((tunnel, colIndex) => {
+    tunnels.value[rowIndex] = row.map((tunnel: ProcessLogs) => {
       const startTime = new Date(tunnel.startTime);
-      const start = startTime.getHours() + (startTime.getMinutes() / 60) - 1;
+      const start = startTime.getHours() + startTime.getMinutes() / 60 - 1;
       const startValidate = start <= 0 ? 0 : start;
-
-      const end = startValidate + (tunnel.data.time / 60);
-
+      const end = startValidate + tunnel.data.time / 60;
 
       return {
         type: tunnel.state,
@@ -137,10 +161,10 @@ watch(processLogs as Ref<ProcessLogs[][]>, (newData: ProcessLogs[][]) => {
         kilos: tunnel.data.weight,
         carros: tunnel.data.cart,
       };
-    })
-  })
+    });
+  });
+}, { immediate: true });
 
-}, { immediate: true })
 
 const tableData = ref<TableData[]>([
   {
@@ -187,6 +211,7 @@ watch(data, (newData) => {
 
 watch(turns, async () => {
   await execute(); // Ejecutar la consulta de nuevo con el nuevo turno
+  await processLogsExecute(); // Recargar los logs con el nuevo turno
 });
 
 onMounted(async () => {
