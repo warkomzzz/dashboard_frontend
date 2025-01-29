@@ -63,19 +63,19 @@ const averageCartsEnteroRef = ref(0);
 
 const tunnels = ref<Tunnel[][]>([
   [
-    { type: products[2], start: 1, end: 5, kilos: weight[2], carros: carts[2] },
+    { type: products[0], start: 0, end: 0, kilos: weight[0], carros: carts[0] },
   ],
   [
-    { type: products[5], start: 1, end: 3.5, kilos: weight[5], carros: carts[5] },
+    { type: products[0], start: 0, end: 0, kilos: weight[0], carros: carts[0] },
   ],
   [
-    { type: products[8], start: 1, end: 3.5, kilos: weight[8], carros: carts[8] },
+    { type: products[0], start: 0, end: 0, kilos: weight[0], carros: carts[0] },
   ],
   [
-    { type: products[11], start: 1, end: 3.5, kilos: weight[11], carros: carts[11] },
+    { type: products[0], start: 0, end: 0, kilos: weight[0], carros: carts[0] },
   ],
   [
-    { type: products[14], start: 1, end: 3.5, kilos: weight[14], carros: carts[14] },
+    { type: products[0], start: 0, end: 0, kilos: weight[0], carros: carts[0] },
   ]
 ])
 
@@ -290,10 +290,10 @@ function generateHours(): string[] {
               :font-size="gauge.title.includes('Tasa de Congelación') ? 8 : 10" class="fill-gray-800 dark:fill-white">
               {{
                 gauge.title.includes('Porcentaje de Eficiencia')
-                ? '100%'
-                : gauge.title.includes('Tasa de Congelación')
-                  ? '875kg/h.'
-                  : ((gauge.max - gauge.min) * 0.75 + gauge.min).toFixed(1)
+                  ? '100%'
+                  : gauge.title.includes('Tasa de Congelación')
+                    ? '875kg/h.'
+                    : ((gauge.max - gauge.min) * 0.75 + gauge.min).toFixed(1)
               }}
             </text>
 
@@ -370,9 +370,9 @@ function generateHours(): string[] {
             <td class="py-2 px-4 font-semibold text-gray-800 dark:text-gray-200">{{ row.tipo }}</td>
             <td v-for="(value, i) in row.kilos" :key="`td-${index}-${i}`"
               class="py-2 px-4 text-right text-gray-800 dark:text-gray-200">
-              {{ value.kilos?.toFixed(1) }}
+              {{ value.kilos?.toFixed(2) }}
             </td>
-            <td class="py-2 px-4 text-right text-gray-800 dark:text-gray-200">{{ row.carros.toFixed(1) }}
+            <td class="py-2 px-4 text-right text-gray-800 dark:text-gray-200">{{ row.carros.toFixed(2) }}
             </td>
           </tr>
         </tbody>
@@ -406,11 +406,12 @@ function generateHours(): string[] {
           <!-- Barras de operaciones -->
           <div class="flex-grow relative">
             <div v-for="(tunnel, index) in tunnels" :key="index" class="h-12 relative">
-              <div v-for="(operation, opIndex) in tunnel" :key="`op-${index}-${opIndex}`" class="absolute h-full" :style="{
-                left: `${operation.start * 100 / 23}%`,
-                width: `${(operation.end - operation.start) * 100 / 23}%`,
-                backgroundColor: getOperationColor(operation.type)
-              }">
+              <div v-for="(operation, opIndex) in tunnel" :key="`op-${index}-${opIndex}`" class="absolute h-full"
+                :style="{
+                  left: `${operation.start * 100 / 23}%`,
+                  width: `${(operation.end - operation.start) * 100 / 23}%`,
+                  backgroundColor: getOperationColor(operation.type)
+                }">
                 <UTooltip class="w-full h-full cursor-pointer border-[0.5px] dark:border-gray-300 border-gray-700" :ui="{
                   base: 'h-min'
                 }" :popper="{ arrow: true }">
@@ -424,7 +425,10 @@ function generateHours(): string[] {
                       <span class="text-xs text-gray-800 dark:text-white p-1 font-semibold">
                         {{
                           operation.kilos }} Kilos
-                        - {{ operation.carros }} Carros</span>
+                        - {{ operation.carros }} Carros
+                        <!-- <br>Inicio: {{ operation.start }}<br>
+                        Fin: {{ operation.end }} -->
+                      </span>
                     </article>
 
                   </template>
