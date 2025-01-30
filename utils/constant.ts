@@ -132,7 +132,7 @@ export const HOURS: Hours[] = [
 ]
 
 export const TURNS: Turns[] = [
-  { value: 'todos', label: 'Todos los Turnos' },
+  { value: 'todos', label: 'Turnos general' },
   { value: 'dia', label: 'Turno Dia' },
   { value: 'tarde', label: 'Turno Tarde' },
   { value: 'noche', label: 'Turno Noche' },

@@ -43,9 +43,9 @@ const { data: averageTunnels, execute: averageTunnelsExecute } = await useAsyncD
   }
 }))
 
-const { data: processLogs, execute: processLogsExecute } = useAsyncData<ProcessLogs[][]>('process-logs', async () => {
+const { data: processLogs, execute: processLogsExecute } = useAsyncData<{ tunnel: string; logs: ProcessLogs[]; averageWeightFilete: number; averageWeightEntero: number; averageCartsFilete: number; averageCartsEntero: number; }[]>('process-logs', async () => {
   try {
-    const response = await $fetch<ProcessLogs[][]>(`${config.BASE_URL_API}/process-logs/filterByTurn`, {
+    const response = await $fetch<{ tunnel: string; logs: ProcessLogs[]; averageWeightFilete: number; averageWeightEntero: number; averageCartsFilete: number; averageCartsEntero: number; }[]>(`${config.BASE_URL_API}/process-logs/filterByTurn`, {
       headers: {
         Authorization: token.value!,
       },
@@ -58,14 +58,12 @@ const { data: processLogs, execute: processLogsExecute } = useAsyncData<ProcessL
 
     console.log("📥 Datos recibidos en processLogs:", response);
 
-    return response ?? [[]]; // Evita `null`
+    return response ?? []; // Evita `null`, usa `[]` en vez de `[[]]`
   } catch (error) {
     console.error("❌ Error al obtener processLogs:", error);
-    return [[]]; // Evita `null`
+    return []; // Evita `null`, usa `[]` en vez de `[[]]`
   }
 });
-
-
 
 const kilosFilete = ref<{ tunnel: string, kilos: number }[]>([
   { tunnel: 'TUNEL 1', kilos: 0 },
@@ -131,53 +129,82 @@ watch(averageTunnels as Ref<AverageTunnels>, (newData: AverageTunnels) => {
 }, { immediate: true })
 
 watch(processLogs, (newData) => {
-  if (newData === null) {
-    console.warn("⚠️ processLogs aún es null, esperando datos...");
-    return;
-  }
-
-  if (!Array.isArray(newData) || newData.length === 0 || newData.every(arr => arr.length === 0)) {
+  if (!newData || !Array.isArray(newData) || newData.length === 0) {
     console.warn("⚠️ No hay datos disponibles en processLogs.");
     return;
   }
 
-  console.log("✅ Actualizando gráficos con processLogs:", newData);
+  console.log("✅ Actualizando gráficos y tabla con processLogs:", newData);
 
-  newData.forEach((row, rowIndex) => {
-    if (!tunnels.value[rowIndex]) {
-      tunnels.value[rowIndex] = [];
+  newData.forEach((tunnelData, index) => {
+    if (!tunnelData || !tunnelData.logs) {
+      console.warn(`⚠️ No hay logs para el túnel ${tunnelData?.tunnel || 'desconocido'}`);
+      return;
     }
 
-    tunnels.value[rowIndex] = row.map((tunnel: ProcessLogs) => {
-      const startTime = new Date(tunnel.startTime);
+    // ✅ Usar valores diferenciados desde el backend
+    kilosFilete.value[index].kilos = tunnelData.averageWeightFilete ?? 0;
+    kilosEntero.value[index].kilos = tunnelData.averageWeightEntero ?? 0;
+
+    if (!tunnels.value[index]) {
+      tunnels.value[index] = [];
+    }
+
+    tunnels.value[index] = tunnelData.logs.map((log: ProcessLogs) => {
+      const startTime = new Date(log.startTime);
       const start = startTime.getHours() + startTime.getMinutes() / 60 - 1;
       const startValidate = start <= 0 ? 0 : start;
-      const end = startValidate + tunnel.data.time / 60;
+      const end = startValidate + log.data.time / 60;
 
       return {
-        type: tunnel.state,
+        type: log.state,
         start: startValidate,
         end,
-        kilos: tunnel.data.weight,
-        carros: tunnel.data.cart,
+        kilos: log.data.weight,
+        carros: log.data.cart,
       };
     });
+  });
+
+  // ✅ Calcular promedios totales
+  averageCartsFileteRef.value = newData.reduce(
+    (sum, tunnel) => sum + (tunnel.averageCartsFilete ?? 0),
+    0
+  ) / newData.length || 0;
+
+  averageCartsEnteroRef.value = newData.reduce(
+    (sum, tunnel) => sum + (tunnel.averageCartsEntero ?? 0),
+    0
+  ) / newData.length || 0;
+
+  console.log("📊 Tabla de datos actualizada:", {
+    kilosFilete: kilosFilete.value,
+    kilosEntero: kilosEntero.value,
+    averageCartsFilete: averageCartsFileteRef.value,
+    averageCartsEntero: averageCartsEnteroRef.value,
   });
 }, { immediate: true });
 
 
-const tableData = ref<TableData[]>([
+const tableData = computed(() => [
   {
     tipo: 'FILETE',
-    kilos: kilosFilete.value.map(item => ({ tunnel: item.tunnel, kilos: item.kilos })),
-    carros: averageCartsFileteRef.value,
+    kilos: kilosFilete.value.map(item => ({
+      tunnel: item.tunnel,
+      kilos: item.kilos, // Promedio de kilos para FILETE
+    })),
+    carros: averageCartsFileteRef.value, // Promedio de carros para FILETE
   },
   {
     tipo: 'ENTERO',
-    kilos: kilosEntero.value,
-    carros: averageCartsEnteroRef.value
+    kilos: kilosEntero.value.map(item => ({
+      tunnel: item.tunnel,
+      kilos: item.kilos, // Promedio de kilos para ENTERO
+    })),
+    carros: averageCartsEnteroRef.value, // Promedio de carros para ENTERO
   },
 ]);
+
 
 const promedioCarga = ref<number>(0)
 const promedioDescarga = ref<number>(0)
@@ -213,6 +240,10 @@ watch(turns, async () => {
   await execute(); // Ejecutar la consulta de nuevo con el nuevo turno
   await processLogsExecute(); // Recargar los logs con el nuevo turno
 });
+
+watch(tableData, (newData) => {
+  console.log("📊 Tabla generada:", newData);
+}, { immediate: true });
 
 onMounted(async () => {
 

@@ -182,3 +182,11 @@ export interface Tunnel {
   kilos: number
   carros: number
 }
+
+// export interface TableData {
+//   tipo: string;
+//   kilos: { tunnel: string; kilos: number }[];
+//   carros: number;
+//   averageWeight: number; // Promedio de kilos
+//   averageCart: number; // Promedio de carros
+// }

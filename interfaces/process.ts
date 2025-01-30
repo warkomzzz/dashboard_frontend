@@ -21,6 +21,8 @@ export interface Data {
   conservation: Conservation;
   time:         number;
   timeNominal:  number;
+  averageWeight?: number; // promedio kilos
+  averageCart?: number;   // promedio carros
 }
 export interface ProcessAverage {
   _id:                ID;

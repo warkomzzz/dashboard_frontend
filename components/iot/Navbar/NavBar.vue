@@ -6,6 +6,24 @@ import NotificationList from '@/components/shared/notification/NotificationList.
 import { HOURS, TURNS } from '@/utils/constant'
 import MenuIcon from '@/components/assets/icons/MenuIcon.vue'
 
+const dateRangeReport = ref<{ start: Date, end: Date }>();
+const date = ref(new Date());
+
+const label = computed(() =>
+  date.value.toLocaleDateString('es-CL', {
+    weekday: 'long',
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  }),
+);
+
+// Aquí puedes emitir o manejar la lógica para filtrar con base en el rango de fechas seleccionado
+function handleDateChange(newRange: { start: Date; end: Date }) {
+  dateRangeReport.value = newRange;
+  console.log('Rango de fechas seleccionado:', newRange);
+}
+
 const { deviceSelected, screens, getSelectedScreen, screenName } = useDevice()
 const { signOut } = useAuth()
 
@@ -152,6 +170,22 @@ const toggle = inject<any>('toggle')
           class="w-[150px]"
           @update:model-value="useTurnsStore().setTurn(turnValue)"
         />
+        <!-- Botón de calendario -->
+        <!-- <div class="relative">
+          <UPopover :popper="{ placement: 'bottom' }">
+            <UButton icon="i-heroicons-calendar-days-20-solid" color="white" :label="label" />
+
+            <template #panel>
+              <VDatePicker
+                v-model.range="dateRangeReport"
+                trim-weeks
+                :first-day-of-week="2"
+                :range="true"
+                @update:model-value="handleDateChange"
+              />
+            </template>
+          </UPopover>
+        </div> -->
         <UButton color="gray" :leading-icon="isDark ? 'i-heroicons-solid-sun' : 'i-heroicons-solid-moon'" class="block lg:hidden flex" @click="isDark = !isDark">
           {{ `Modo ${isDark ? 'claro' : 'oscuro'}` }}
         </UButton>
