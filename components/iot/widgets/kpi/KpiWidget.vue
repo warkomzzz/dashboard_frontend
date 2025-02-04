@@ -128,27 +128,21 @@ watch(averageTunnels as Ref<AverageTunnels>, (newData: AverageTunnels) => {
   averageCartsEnteroRef.value = averageCartsEntero?.average ?? 0
 }, { immediate: true })
 
-watch(processLogs, (newData) => {
+watch(processLogs, (newData, oldData) => {
   if (!newData || !Array.isArray(newData) || newData.length === 0) {
-    console.warn("⚠️ No hay datos disponibles en processLogs.");
     return;
   }
 
-  console.log("✅ Actualizando gráficos y tabla con processLogs:", newData);
+  // 🔄 Evita actualizar si los datos no cambiaron realmente
+  if (JSON.stringify(newData) === JSON.stringify(oldData)) {
+    return;
+  }
+
+  console.log("📥 Datos recibidos en processLogs:", newData);
 
   newData.forEach((tunnelData, index) => {
-    if (!tunnelData || !tunnelData.logs) {
-      console.warn(`⚠️ No hay logs para el túnel ${tunnelData?.tunnel || 'desconocido'}`);
-      return;
-    }
-
-    // ✅ Usar valores diferenciados desde el backend
     kilosFilete.value[index].kilos = tunnelData.averageWeightFilete ?? 0;
     kilosEntero.value[index].kilos = tunnelData.averageWeightEntero ?? 0;
-
-    if (!tunnels.value[index]) {
-      tunnels.value[index] = [];
-    }
 
     tunnels.value[index] = tunnelData.logs.map((log: ProcessLogs) => {
       const startTime = new Date(log.startTime);
@@ -166,24 +160,20 @@ watch(processLogs, (newData) => {
     });
   });
 
-  // ✅ Calcular promedios totales
-  averageCartsFileteRef.value = newData.reduce(
+  // Cálculo de promedios de carros
+  const validTunnelsFilete = newData.filter(tunnel => tunnel.averageCartsFilete > 0);
+  const validTunnelsEntero = newData.filter(tunnel => tunnel.averageCartsEntero > 0);
+
+  averageCartsFileteRef.value = validTunnelsFilete.reduce(
     (sum, tunnel) => sum + (tunnel.averageCartsFilete ?? 0),
     0
-  ) / newData.length || 0;
+  ) / (validTunnelsFilete.length || 1);
 
-  averageCartsEnteroRef.value = newData.reduce(
+  averageCartsEnteroRef.value = validTunnelsEntero.reduce(
     (sum, tunnel) => sum + (tunnel.averageCartsEntero ?? 0),
     0
-  ) / newData.length || 0;
-
-  console.log("📊 Tabla de datos actualizada:", {
-    kilosFilete: kilosFilete.value,
-    kilosEntero: kilosEntero.value,
-    averageCartsFilete: averageCartsFileteRef.value,
-    averageCartsEntero: averageCartsEnteroRef.value,
-  });
-}, { immediate: true });
+  ) / (validTunnelsEntero.length || 1);
+}, { immediate: true, deep: true }); // ✅ Evita parpadeo al inicializar
 
 
 const tableData = computed(() => [
