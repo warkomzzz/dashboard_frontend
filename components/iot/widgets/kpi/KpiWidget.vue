@@ -454,6 +454,35 @@ function generateHours(): string[] {
         turno no existe ningún registro, se mostrará el valor 0 por defecto.
       </span>
     </div>
+    <!-- Tabla de datos nro cargas-->
+    <div class="mb-8 overflow-x-auto">
+      <table class="min-w-full bg-white dark:bg-gray-700 shadow-md rounded-lg overflow-hidden">
+        <thead class="bg-gray-200 dark:bg-gray-600">
+          <tr>
+            <th v-for="i in 5" :key="`th-t${i}`" class="py-2 px-4 text-right text-gray-700 dark:text-gray-300">
+              Cargas prom. T{{ i }}</th>
+            <th class="py-2 px-4 text-right text-gray-700 dark:text-gray-300">Promedio Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Solo mostrar las primeras 2 filas -->
+          <tr v-for="(row, index) in tableData.slice(0, 1)" :key="index">
+            <td v-for="(value, i) in row.kilos" :key="`td-${index}-${i}`"
+              class="py-2 px-4 text-right text-gray-800 dark:text-gray-200">
+              0<!-- {{ value.kilos?.toFixed(2) }} -->
+            </td>
+            <td class="py-2 px-4 text-right text-gray-800 dark:text-gray-200">
+              0<!-- {{ row.carros.toFixed(2) }} -->
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <!-- Nota -->
+      <span class="text-xs text-gray-500 font-extralight">
+        *Los valores de la tabla representan el número promedio de cargas entre deshielos para cada túnel.
+        El "Promedio Total" muestra el promedio general de todos los túneles.
+      </span>
+    </div>
     <!-- Gráfico Gantt -->
     <div class="mb-8">
       <div class="flex flex-wrap justify-between items-center">
