@@ -195,6 +195,9 @@ const tableData = computed(() => [
   },
 ]);
 
+const promedioCargaBetweenDeshielo = ref([])
+const totalCargasDeshielo = ref(0)
+
 
 const promedioCarga = ref<number>(0)
 const promedioDescarga = ref<number>(0)
@@ -221,8 +224,41 @@ watch(data, (newData) => {
     promedioDeshielo.value = newData.find(item => item.state === 'deshielo')?.averageTime ?? 0
     gauges.value[0].value = isNaN(newData[0]?.efficiency) ? +Number(0).toFixed(1) : +newData[0]?.efficiency.toFixed(1)
     gauges.value[1].value = isNaN(newData[0]?.freezedRate) ? +Number(0).toFixed(1) : +newData[0]?.freezedRate.toFixed(1)
-    gauges.value[2].value = isNaN(Number(newData[0]?.operations.find(item => item.product.toLowerCase() === 'filete')?.average)) ? Number(0) : Number(newData[0]?.operations.find(item => item.product.toLowerCase() === 'filete')?.average)
-    gauges.value[3].value = isNaN(Number(newData[0]?.operations.find(item => item.product.toLowerCase() === 'entero')?.average)) ? Number(0) : Number(newData[0]?.operations.find(item => item.product.toLowerCase() === 'entero')?.average)
+    gauges.value[2].value = isNaN(Number(newData[0]?.operations.generalByProduct.find(item => item.product.toLowerCase() === 'filete')?.promedio)) ? Number(0) : Number(newData[0]?.operations.generalByProduct.find(item => item.product.toLowerCase() === 'filete')?.promedio)
+    gauges.value[3].value = isNaN(Number(newData[0]?.operations.generalByProduct.find(item => item.product.toLowerCase() === 'entero')?.promedio)) ? Number(0) : Number(newData[0]?.operations.generalByProduct.find(item => item.product.toLowerCase() === 'entero')?.promedio)
+    totalCargasDeshielo.value = newData.find((average) => average.state === 'operacion')?.operations.generalAllTunnelsTotals.promedio
+    newData.find((average) => average.state === 'operacion')?.operations.tunnels.forEach(tunnel => {
+      if (tunnel.tunnel === 'TUNEL 1') {
+        promedioCargaBetweenDeshielo.value[0] = {
+          tunnel: tunnel.tunnel,
+          kilos: tunnel.general.promedio,
+        }
+      }
+      else if (tunnel.tunnel === 'TUNEL 2') {
+        promedioCargaBetweenDeshielo.value[1] = {
+          tunnel: tunnel.tunnel,
+          kilos: tunnel.general.promedio,
+        }
+      }
+      else if (tunnel.tunnel === 'TUNEL 3') {
+        promedioCargaBetweenDeshielo.value[2] = {
+          tunnel: tunnel.tunnel,
+          kilos: tunnel.general.promedio,
+        }
+      }
+      else if (tunnel.tunnel === 'TUNEL 4') {
+        promedioCargaBetweenDeshielo.value[3] = {
+          tunnel: tunnel.tunnel,
+          kilos: tunnel.general.promedio,
+        }
+      }
+      else if (tunnel.tunnel === 'TUNEL 5') {
+        promedioCargaBetweenDeshielo.value[4] = {
+          tunnel: tunnel.tunnel,
+          kilos: tunnel.general.promedio,
+        }
+      }
+    })
   }
 }, { immediate: true })
 
@@ -271,8 +307,8 @@ function handleEvent(data: ProcessAverage) {
     promedioCongelado.value = data?.averageTimeFreezed ?? 0
     promedioEnfriado.value = data?.averageTimeFresh ?? 0
     gauges.value[1].value = data?.freezedRate ?? 0
-    gauges.value[2].value = Number(data?.operations.find(item => item.product.toLowerCase() === 'filete')?.average) || 0
-    gauges.value[3].value = Number(data?.operations.find(item => item.product.toLowerCase() === 'entero')?.average) || 0
+    gauges.value[2].value = Number(data?.operations.generalByProduct.find(item => item.product.toLowerCase() === 'filete')?.promedio) || 0
+    gauges.value[3].value = Number(data?.operations.generalByProduct.find(item => item.product.toLowerCase() === 'entero')?.promedio) || 0
   }
 
 }
@@ -350,10 +386,10 @@ function generateHours(): string[] {
               :font-size="gauge.title.includes('Tasa de Congelación') ? 8 : 10" class="fill-gray-800 dark:fill-white">
               {{
                 gauge.title.includes('Porcentaje de Eficiencia')
-                  ? '100%'
-                  : gauge.title.includes('Tasa de Congelación')
-                    ? '875kg/h.'
-                    : ((gauge.max - gauge.min) * 0.75 + gauge.min).toFixed(1)
+                ? '100%'
+                : gauge.title.includes('Tasa de Congelación')
+                  ? '875kg/h.'
+                  : ((gauge.max - gauge.min) * 0.75 + gauge.min).toFixed(1)
               }}
             </text>
 
@@ -456,13 +492,14 @@ function generateHours(): string[] {
         </thead>
         <tbody>
           <!-- Solo mostrar las primeras 2 filas -->
-          <tr v-for="(row, index) in tableData.slice(0, 1)" :key="index">
-            <td v-for="(value, i) in row.kilos" :key="`td-${index}-${i}`"
+          <!-- {{ promedioCargaBetweenDeshielo }} -->
+          <tr v-for="(row, index) in [1]" :key="index">
+            <td v-for="(value, i) in promedioCargaBetweenDeshielo" :key="`td-${index}-${i}`"
               class="py-2 px-4 text-right text-gray-800 dark:text-gray-200">
-              0<!-- {{ value.kilos?.toFixed(2) }} -->
+              {{ value.kilos }}
             </td>
             <td class="py-2 px-4 text-right text-gray-800 dark:text-gray-200">
-              0<!-- {{ row.carros.toFixed(2) }} -->
+              {{ totalCargasDeshielo }}
             </td>
           </tr>
         </tbody>
@@ -495,12 +532,11 @@ function generateHours(): string[] {
           <!-- Barras de operaciones -->
           <div class="flex-grow relative">
             <div v-for="(tunnel, index) in tunnels" :key="index" class="h-12 relative">
-              <div v-for="(operation, opIndex) in tunnel" :key="`op-${index}-${opIndex}`" class="absolute h-full"
-                :style="{
-                  left: `${operation.start * 100 / 23}%`,
-                  width: `${(operation.end - operation.start) * 100 / 23}%`,
-                  backgroundColor: getOperationColor(operation.type)
-                }">
+              <div v-for="(operation, opIndex) in tunnel" :key="`op-${index}-${opIndex}`" class="absolute h-full" :style="{
+                left: `${operation.start * 100 / 23}%`,
+                width: `${(operation.end - operation.start) * 100 / 23}%`,
+                backgroundColor: getOperationColor(operation.type)
+              }">
                 <UTooltip class="w-full h-full cursor-pointer border-[0.5px] dark:border-gray-300 border-gray-700" :ui="{
                   base: 'h-min'
                 }" :popper="{ arrow: true }">
