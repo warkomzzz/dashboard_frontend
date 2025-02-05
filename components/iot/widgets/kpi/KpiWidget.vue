@@ -109,19 +109,19 @@ watch(averageTunnels as Ref<AverageTunnels>, (newData: AverageTunnels) => {
   const averageCartsEntero = newData.resultAverageCart.find(item => item.product === 'Entero')
 
   averageWeightFilete.forEach(item => {
-    if (item.tunnel === 'TUNEL 1') kilosFilete.value[0].kilos = item.average
-    else if (item.tunnel === 'TUNEL 2') kilosFilete.value[1].kilos = item.average
-    else if (item.tunnel === 'TUNEL 3') kilosFilete.value[2].kilos = item.average
-    else if (item.tunnel === 'TUNEL 4') kilosFilete.value[3].kilos = item.average
-    else if (item.tunnel === 'TUNEL 5') kilosFilete.value[4].kilos = item.average
+    if (item.tunnel === 'TUNEL 1') kilosFilete.value[0].kilos = item.average ?? 0
+    else if (item.tunnel === 'TUNEL 2') kilosFilete.value[1].kilos = item.average ?? 0
+    else if (item.tunnel === 'TUNEL 3') kilosFilete.value[2].kilos = item.average ?? 0
+    else if (item.tunnel === 'TUNEL 4') kilosFilete.value[3].kilos = item.average ?? 0
+    else if (item.tunnel === 'TUNEL 5') kilosFilete.value[4].kilos = item.average ?? 0
   })
 
   averageWeightEntero.forEach(item => {
-    if (item.tunnel === 'TUNEL 1') kilosEntero.value[0].kilos = item.average
-    else if (item.tunnel === 'TUNEL 2') kilosEntero.value[1].kilos = item.average
-    else if (item.tunnel === 'TUNEL 3') kilosEntero.value[2].kilos = item.average
-    else if (item.tunnel === 'TUNEL 4') kilosEntero.value[3].kilos = item.average
-    else if (item.tunnel === 'TUNEL 5') kilosEntero.value[4].kilos = item.average
+    if (item.tunnel === 'TUNEL 1') kilosEntero.value[0].kilos = item.average ?? 0
+    else if (item.tunnel === 'TUNEL 2') kilosEntero.value[1].kilos = item.average ?? 0
+    else if (item.tunnel === 'TUNEL 3') kilosEntero.value[2].kilos = item.average ?? 0
+    else if (item.tunnel === 'TUNEL 4') kilosEntero.value[3].kilos = item.average ?? 0
+    else if (item.tunnel === 'TUNEL 5') kilosEntero.value[4].kilos = item.average ?? 0
   })
 
   averageCartsFileteRef.value = averageCartsFilete?.average ?? 0
@@ -146,13 +146,12 @@ watch(processLogs, (newData, oldData) => {
 
     tunnels.value[index] = tunnelData.logs.map((log: ProcessLogs) => {
       const startTime = new Date(log.startTime);
-      const start = startTime.getHours() + startTime.getMinutes() / 60 - 1;
-      const startValidate = start <= 0 ? 0 : start;
-      const end = startValidate + log.data.time / 60;
+      const start = startTime.getHours() + startTime.getMinutes() / 60;
+      const end = start + log.data.time / 60;
 
       return {
         type: log.state,
-        start: startValidate,
+        start,
         end,
         kilos: log.data.weight,
         carros: log.data.cart,
@@ -226,7 +225,7 @@ watch(data, (newData) => {
     gauges.value[1].value = isNaN(newData[0]?.freezedRate) ? +Number(0).toFixed(1) : +newData[0]?.freezedRate.toFixed(1)
     gauges.value[2].value = isNaN(Number(newData[0]?.operations.generalByProduct.find(item => item.product.toLowerCase() === 'filete')?.promedio)) ? Number(0) : Number(newData[0]?.operations.generalByProduct.find(item => item.product.toLowerCase() === 'filete')?.promedio)
     gauges.value[3].value = isNaN(Number(newData[0]?.operations.generalByProduct.find(item => item.product.toLowerCase() === 'entero')?.promedio)) ? Number(0) : Number(newData[0]?.operations.generalByProduct.find(item => item.product.toLowerCase() === 'entero')?.promedio)
-    totalCargasDeshielo.value = newData.find((average) => average.state === 'operacion')?.operations.generalAllTunnelsTotals.promedio
+    totalCargasDeshielo.value = newData.find((average) => average.state === 'operacion')?.operations.generalAllTunnelsTotals.promedio ?? 0
     newData.find((average) => average.state === 'operacion')?.operations.tunnels.forEach(tunnel => {
       if (tunnel.tunnel === 'TUNEL 1') {
         promedioCargaBetweenDeshielo.value[0] = {
@@ -259,6 +258,29 @@ watch(data, (newData) => {
         }
       }
     })
+
+    if (!newData.find((average) => average.state === 'operacion')) {
+      promedioCargaBetweenDeshielo.value[0] = {
+        tunnel: 'TUNEL 1',
+        kilos: 0,
+      }
+      promedioCargaBetweenDeshielo.value[1] = {
+        tunnel: 'TUNEL 2',
+        kilos: 0,
+      }
+      promedioCargaBetweenDeshielo.value[2] = {
+        tunnel: 'TUNEL 3',
+        kilos: 0,
+      }
+      promedioCargaBetweenDeshielo.value[3] = {
+        tunnel: 'TUNEL 4',
+        kilos: 0,
+      }
+      promedioCargaBetweenDeshielo.value[4] = {
+        tunnel: 'TUNEL 5',
+        kilos: 0,
+      }
+    }
   }
 }, { immediate: true })
 
@@ -533,8 +555,8 @@ function generateHours(): string[] {
           <div class="flex-grow relative">
             <div v-for="(tunnel, index) in tunnels" :key="index" class="h-12 relative">
               <div v-for="(operation, opIndex) in tunnel" :key="`op-${index}-${opIndex}`" class="absolute h-full" :style="{
-                left: `${operation.start * 100 / 23}%`,
-                width: `${(operation.end - operation.start) * 100 / 23}%`,
+                left: `${operation.start * 100 / 24}%`,
+                width: `${(operation.end - operation.start) * 100 / 24}%`,
                 backgroundColor: getOperationColor(operation.type)
               }">
                 <UTooltip class="w-full h-full cursor-pointer border-[0.5px] dark:border-gray-300 border-gray-700" :ui="{
