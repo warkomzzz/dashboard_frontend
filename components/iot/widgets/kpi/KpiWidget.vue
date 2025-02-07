@@ -92,47 +92,59 @@ const tunnels = ref<Tunnel[][]>([
 
 
 watch(processLogs, (newData, oldData) => {
-  if (!newData || !Array.isArray(newData) || newData.length === 0) {
-    return;
-  }
+  if (newData) {
+    console.log('newData', newData)
+    newData.forEach((tunnelData, index) => {
+      if (tunnelData.tunnel === 'TUNEL 1') {
+        kilosFilete.value[0].kilos = tunnelData.averageWeightFilete ?? 0;
+        kilosEntero.value[0].kilos = tunnelData.averageWeightEntero ?? 0;
+      }
+      else if (tunnelData.tunnel === 'TUNEL 2') {
+        kilosFilete.value[1].kilos = tunnelData.averageWeightFilete ?? 0;
+        kilosEntero.value[1].kilos = tunnelData.averageWeightEntero ?? 0;
+      }
+      else if (tunnelData.tunnel === 'TUNEL 3') {
+        kilosFilete.value[2].kilos = tunnelData.averageWeightFilete ?? 0;
+        kilosEntero.value[2].kilos = tunnelData.averageWeightEntero ?? 0;
+      }
+      else if (tunnelData.tunnel === 'TUNEL 4') {
+        kilosFilete.value[3].kilos = tunnelData.averageWeightFilete ?? 0;
+        kilosEntero.value[3].kilos = tunnelData.averageWeightEntero ?? 0;
+      }
+      else if (tunnelData.tunnel === 'TUNEL 5') {
+        kilosFilete.value[4].kilos = tunnelData.averageWeightFilete ?? 0;
+        kilosEntero.value[4].kilos = tunnelData.averageWeightEntero ?? 0;
+      }
 
-  // Evita actualizar si los datos no cambiaron realmente
-  if (JSON.stringify(newData) === JSON.stringify(oldData)) {
-    return;
-  }
+      tunnels.value[index] = tunnelData.logs.map((log: ProcessLogs) => {
+        const startTime = new Date(log.startTime);
+        const start = startTime.getHours() + startTime.getMinutes() / 60;
+        const end = start + log.data.time / 60;
 
-  newData.forEach((tunnelData, index) => {
-    kilosFilete.value[index].kilos = tunnelData.averageWeightFilete ?? 0;
-    kilosEntero.value[index].kilos = tunnelData.averageWeightEntero ?? 0;
-
-    tunnels.value[index] = tunnelData.logs.map((log: ProcessLogs) => {
-      const startTime = new Date(log.startTime);
-      const start = startTime.getHours() + startTime.getMinutes() / 60;
-      const end = start + log.data.time / 60;
-
-      return {
-        type: log.state,
-        start,
-        end,
-        kilos: log.data.weight,
-        carros: log.data.cart,
-      };
+        return {
+          type: log.state,
+          start,
+          end,
+          kilos: log.data.weight,
+          carros: log.data.cart,
+        };
+      });
     });
-  });
 
-  // Cálculo de promedios de carros
-  const validTunnelsFilete = newData.filter(tunnel => tunnel.averageCartsFilete > 0);
-  const validTunnelsEntero = newData.filter(tunnel => tunnel.averageCartsEntero > 0);
+    // Cálculo de promedios de carros
+    const validTunnelsFilete = newData.filter(tunnel => tunnel.averageCartsFilete > 0);
+    const validTunnelsEntero = newData.filter(tunnel => tunnel.averageCartsEntero > 0);
 
-  averageCartsFileteRef.value = validTunnelsFilete.reduce(
-    (sum, tunnel) => sum + (tunnel.averageCartsFilete ?? 0),
-    0
-  ) / (validTunnelsFilete.length || 1);
+    averageCartsFileteRef.value = validTunnelsFilete.reduce(
+      (sum, tunnel) => sum + (tunnel.averageCartsFilete ?? 0),
+      0
+    ) / (validTunnelsFilete.length || 1);
 
-  averageCartsEnteroRef.value = validTunnelsEntero.reduce(
-    (sum, tunnel) => sum + (tunnel.averageCartsEntero ?? 0),
-    0
-  ) / (validTunnelsEntero.length || 1);
+    averageCartsEnteroRef.value = validTunnelsEntero.reduce(
+      (sum, tunnel) => sum + (tunnel.averageCartsEntero ?? 0),
+      0
+    ) / (validTunnelsEntero.length || 1);
+  }
 }, { immediate: true, deep: true });
 
 
@@ -176,7 +188,7 @@ const topic = computed(() => `${props.config[0].selectedDevice?.plantId}/${props
 
 watch(data, (newData) => {
   if (newData) {
-
+    console.log('newData', newData)
     promedioCarga.value = newData.find(item => item.state === 'carga')?.averageTime ?? 0
     promedioDescarga.value = newData.find(item => item.state === 'descarga')?.averageTime ?? 0
     promedioCongelado.value = newData.find(item => item.state === 'operacion')?.averageTimeFreezed ?? 0
