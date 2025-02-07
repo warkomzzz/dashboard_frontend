@@ -2,6 +2,8 @@
 import { computed, ref } from 'vue';
 import type { WidgetElement, TableData, Gauge, Tunnel } from '@/interfaces/device';
 import type { AverageTunnels, ProcessLogs, ProcessAverage } from '@/interfaces/process';
+import { storeToRefs } from 'pinia';
+import { useTurnsStore } from '@/stores/turns';
 
 interface Props {
   config: WidgetElement[];
@@ -13,15 +15,24 @@ const weight = props.config.map((item) => item.weight ?? 0);
 const carts = props.config.map((item) => item.carts ?? 0);
 
 const { token } = useAuth()
-const { data, execute } = useAsyncData<ProcessAverage[]>('averages', () => $fetch(`${config.BASE_URL_API}/process-averages`, {
-  headers: {
-    Authorization: token.value!,
-  },
-  query: {
-    dId: props.config[0].selectedDevice?.dId,
-  }
-}), {
-})
+
+// Obtener el estado reactivo del turno seleccionado
+const turnsStore = useTurnsStore();
+const { turns } = storeToRefs(turnsStore); // Esto hace que sea reactivo
+
+
+const { data, execute } = useAsyncData<ProcessAverage[]>('averages', () =>
+  $fetch(`${config.BASE_URL_API}/process-averages/filterByTurn`, {
+    headers: {
+      Authorization: token.value!,
+    },
+    query: {
+      dId: props.config[0].selectedDevice?.dId,
+      turn: turns.value, // Ahora utiliza el turno seleccionado en el navbar
+      date: new Date().toISOString(), // Fecha actual
+    },
+  })
+);
 
 const { data: averageTunnels, execute: averageTunnelsExecute } = await useAsyncData<AverageTunnels>('averages-tunnels', () => $fetch(`${config.BASE_URL_API}/process-logs/average`, {
   headers: {
@@ -32,14 +43,24 @@ const { data: averageTunnels, execute: averageTunnelsExecute } = await useAsyncD
   }
 }))
 
-const { data: processLogs, execute: processLogsExecute } = await useAsyncData<ProcessLogs[][]>('process-logs', () => $fetch(`${config.BASE_URL_API}/process-logs/currentTurn`, {
-  headers: {
-    Authorization: token.value!,
-  },
-  query: {
-    dId: props.config[0].selectedDevice?.dId,
+const { data: processLogs, execute: processLogsExecute } = useAsyncData<{ tunnel: string; logs: ProcessLogs[]; averageWeightFilete: number; averageWeightEntero: number; averageCartsFilete: number; averageCartsEntero: number; }[]>('process-logs', async () => {
+  try {
+    const response = await $fetch<{ tunnel: string; logs: ProcessLogs[]; averageWeightFilete: number; averageWeightEntero: number; averageCartsFilete: number; averageCartsEntero: number; }[]>(`${config.BASE_URL_API}/process-logs/filterByTurn`, {
+      headers: {
+        Authorization: token.value!,
+      },
+      query: {
+        dId: props.config[0].selectedDevice?.dId,
+        turn: turns.value,
+        date: new Date().toISOString(),
+      },
+    });
+
+    return response ?? []; // Evita `null`, usa `[]` en vez de `[[]]`
+  } catch {
+    return [];
   }
-}))
+});
 
 const kilosFilete = ref<{ tunnel: string, kilos: number }[]>([
   { tunnel: 'TUNEL 1', kilos: 0 },
@@ -61,19 +82,19 @@ const averageCartsEnteroRef = ref(0);
 
 const tunnels = ref<Tunnel[][]>([
   [
-    { type: products[2], start: 1, end: 5, kilos: weight[2], carros: carts[2] },
+    { type: products[0], start: 0, end: 0, kilos: weight[0], carros: carts[0] },
   ],
   [
-    { type: products[5], start: 1, end: 3.5, kilos: weight[5], carros: carts[5] },
+    { type: products[0], start: 0, end: 0, kilos: weight[0], carros: carts[0] },
   ],
   [
-    { type: products[8], start: 1, end: 3.5, kilos: weight[8], carros: carts[8] },
+    { type: products[0], start: 0, end: 0, kilos: weight[0], carros: carts[0] },
   ],
   [
-    { type: products[11], start: 1, end: 3.5, kilos: weight[11], carros: carts[11] },
+    { type: products[0], start: 0, end: 0, kilos: weight[0], carros: carts[0] },
   ],
   [
-    { type: products[14], start: 1, end: 3.5, kilos: weight[14], carros: carts[14] },
+    { type: products[0], start: 0, end: 0, kilos: weight[0], carros: carts[0] },
   ]
 ])
 
@@ -85,63 +106,92 @@ watch(averageTunnels as Ref<AverageTunnels>, (newData: AverageTunnels) => {
   const averageCartsEntero = newData.resultAverageCart.find(item => item.product === 'Entero')
 
   averageWeightFilete.forEach(item => {
-    if (item.tunnel === 'TUNEL 1') kilosFilete.value[0].kilos = item.average
-    else if (item.tunnel === 'TUNEL 2') kilosFilete.value[1].kilos = item.average
-    else if (item.tunnel === 'TUNEL 3') kilosFilete.value[2].kilos = item.average
-    else if (item.tunnel === 'TUNEL 4') kilosFilete.value[3].kilos = item.average
-    else if (item.tunnel === 'TUNEL 5') kilosFilete.value[4].kilos = item.average
+    if (item.tunnel === 'TUNEL 1') kilosFilete.value[0].kilos = item.average ?? 0
+    else if (item.tunnel === 'TUNEL 2') kilosFilete.value[1].kilos = item.average ?? 0
+    else if (item.tunnel === 'TUNEL 3') kilosFilete.value[2].kilos = item.average ?? 0
+    else if (item.tunnel === 'TUNEL 4') kilosFilete.value[3].kilos = item.average ?? 0
+    else if (item.tunnel === 'TUNEL 5') kilosFilete.value[4].kilos = item.average ?? 0
   })
 
   averageWeightEntero.forEach(item => {
-    if (item.tunnel === 'TUNEL 1') kilosEntero.value[0].kilos = item.average
-    else if (item.tunnel === 'TUNEL 2') kilosEntero.value[1].kilos = item.average
-    else if (item.tunnel === 'TUNEL 3') kilosEntero.value[2].kilos = item.average
-    else if (item.tunnel === 'TUNEL 4') kilosEntero.value[3].kilos = item.average
-    else if (item.tunnel === 'TUNEL 5') kilosEntero.value[4].kilos = item.average
+    if (item.tunnel === 'TUNEL 1') kilosEntero.value[0].kilos = item.average ?? 0
+    else if (item.tunnel === 'TUNEL 2') kilosEntero.value[1].kilos = item.average ?? 0
+    else if (item.tunnel === 'TUNEL 3') kilosEntero.value[2].kilos = item.average ?? 0
+    else if (item.tunnel === 'TUNEL 4') kilosEntero.value[3].kilos = item.average ?? 0
+    else if (item.tunnel === 'TUNEL 5') kilosEntero.value[4].kilos = item.average ?? 0
   })
 
   averageCartsFileteRef.value = averageCartsFilete?.average ?? 0
   averageCartsEnteroRef.value = averageCartsEntero?.average ?? 0
 }, { immediate: true })
 
-watch(processLogs as Ref<ProcessLogs[][]>, (newData: ProcessLogs[][]) => {
-  newData.forEach((row, rowIndex) => {
-    if (!tunnels.value[rowIndex]) {
-      tunnels.value[rowIndex] = [];
-    }
+watch(processLogs, (newData, oldData) => {
+  if (!newData || !Array.isArray(newData) || newData.length === 0) {
+    return;
+  }
 
-    tunnels.value[rowIndex] = row.map((tunnel, colIndex) => {
-      const startTime = new Date(tunnel.startTime);
-      const start = startTime.getHours() + (startTime.getMinutes() / 60) - 1;
-      const startValidate = start <= 0 ? 0 : start;
+  // Evita actualizar si los datos no cambiaron realmente
+  if (JSON.stringify(newData) === JSON.stringify(oldData)) {
+    return;
+  }
 
-      const end = startValidate + (tunnel.data.time / 60);
+  newData.forEach((tunnelData, index) => {
+    kilosFilete.value[index].kilos = tunnelData.averageWeightFilete ?? 0;
+    kilosEntero.value[index].kilos = tunnelData.averageWeightEntero ?? 0;
 
+    tunnels.value[index] = tunnelData.logs.map((log: ProcessLogs) => {
+      const startTime = new Date(log.startTime);
+      const start = startTime.getHours() + startTime.getMinutes() / 60;
+      const end = start + log.data.time / 60;
 
       return {
-        type: tunnel.state,
-        start: startValidate,
+        type: log.state,
+        start,
         end,
-        kilos: tunnel.data.weight,
-        carros: tunnel.data.cart,
+        kilos: log.data.weight,
+        carros: log.data.cart,
       };
-    })
-  })
+    });
+  });
 
-}, { immediate: true })
+  // Cálculo de promedios de carros
+  const validTunnelsFilete = newData.filter(tunnel => tunnel.averageCartsFilete > 0);
+  const validTunnelsEntero = newData.filter(tunnel => tunnel.averageCartsEntero > 0);
 
-const tableData = ref<TableData[]>([
+  averageCartsFileteRef.value = validTunnelsFilete.reduce(
+    (sum, tunnel) => sum + (tunnel.averageCartsFilete ?? 0),
+    0
+  ) / (validTunnelsFilete.length || 1);
+
+  averageCartsEnteroRef.value = validTunnelsEntero.reduce(
+    (sum, tunnel) => sum + (tunnel.averageCartsEntero ?? 0),
+    0
+  ) / (validTunnelsEntero.length || 1);
+}, { immediate: true, deep: true });
+
+
+const tableData = computed(() => [
   {
     tipo: 'FILETE',
-    kilos: kilosFilete.value.map(item => ({ tunnel: item.tunnel, kilos: item.kilos })),
-    carros: averageCartsFileteRef.value,
+    kilos: kilosFilete.value.map(item => ({
+      tunnel: item.tunnel,
+      kilos: item.kilos, // Promedio de kilos para FILETE
+    })),
+    carros: averageCartsFileteRef.value, // Promedio de carros para FILETE
   },
   {
     tipo: 'ENTERO',
-    kilos: kilosEntero.value,
-    carros: averageCartsEnteroRef.value
+    kilos: kilosEntero.value.map(item => ({
+      tunnel: item.tunnel,
+      kilos: item.kilos,
+    })),
+    carros: averageCartsEnteroRef.value,
   },
 ]);
+
+const promedioCargaBetweenDeshielo = ref([])
+const totalCargasDeshielo = ref(0)
+
 
 const promedioCarga = ref<number>(0)
 const promedioDescarga = ref<number>(0)
@@ -166,12 +216,73 @@ watch(data, (newData) => {
     promedioCongelado.value = newData.find(item => item.state === 'operacion')?.averageTimeFreezed ?? 0
     promedioEnfriado.value = newData.find(item => item.state === 'operacion')?.averageTimeFresh ?? 0
     promedioDeshielo.value = newData.find(item => item.state === 'deshielo')?.averageTime ?? 0
-    gauges.value[0].value = isNaN(newData[0]?.efficiency) ? +Number(0).toFixed(2) : +newData[0]?.efficiency.toFixed(2)
-    gauges.value[1].value = isNaN(newData[0]?.freezedRate) ? +Number(0).toFixed(2) : +newData[0]?.freezedRate.toFixed(2)
-    gauges.value[2].value = isNaN(Number(newData[0]?.operations.find(item => item.product.toLowerCase() === 'filete')?.average)) ? Number(0) : Number(newData[0]?.operations.find(item => item.product.toLowerCase() === 'filete')?.average)
-    gauges.value[3].value = isNaN(Number(newData[0]?.operations.find(item => item.product.toLowerCase() === 'entero')?.average)) ? Number(0) : Number(newData[0]?.operations.find(item => item.product.toLowerCase() === 'entero')?.average)
+    gauges.value[0].value = isNaN(newData[0]?.efficiency) ? +Number(0).toFixed(1) : +newData[0]?.efficiency.toFixed(1)
+    gauges.value[1].value = isNaN(newData[0]?.freezedRate) ? +Number(0).toFixed(1) : +newData[0]?.freezedRate.toFixed(1)
+    gauges.value[2].value = isNaN(Number(newData[0]?.operations.generalByProduct.find(item => item.product.toLowerCase() === 'filete')?.promedio)) ? Number(0) : Number(newData[0]?.operations.generalByProduct.find(item => item.product.toLowerCase() === 'filete')?.promedio)
+    gauges.value[3].value = isNaN(Number(newData[0]?.operations.generalByProduct.find(item => item.product.toLowerCase() === 'entero')?.promedio)) ? Number(0) : Number(newData[0]?.operations.generalByProduct.find(item => item.product.toLowerCase() === 'entero')?.promedio)
+    totalCargasDeshielo.value = newData.find((average) => average.state === 'operacion')?.operations.generalAllTunnelsTotals.promedio ?? 0
+    newData.find((average) => average.state === 'operacion')?.operations.tunnels.forEach(tunnel => {
+      if (tunnel.tunnel === 'TUNEL 1') {
+        promedioCargaBetweenDeshielo.value[0] = {
+          tunnel: tunnel.tunnel,
+          kilos: tunnel.general.promedio,
+        }
+      }
+      else if (tunnel.tunnel === 'TUNEL 2') {
+        promedioCargaBetweenDeshielo.value[1] = {
+          tunnel: tunnel.tunnel,
+          kilos: tunnel.general.promedio,
+        }
+      }
+      else if (tunnel.tunnel === 'TUNEL 3') {
+        promedioCargaBetweenDeshielo.value[2] = {
+          tunnel: tunnel.tunnel,
+          kilos: tunnel.general.promedio,
+        }
+      }
+      else if (tunnel.tunnel === 'TUNEL 4') {
+        promedioCargaBetweenDeshielo.value[3] = {
+          tunnel: tunnel.tunnel,
+          kilos: tunnel.general.promedio,
+        }
+      }
+      else if (tunnel.tunnel === 'TUNEL 5') {
+        promedioCargaBetweenDeshielo.value[4] = {
+          tunnel: tunnel.tunnel,
+          kilos: tunnel.general.promedio,
+        }
+      }
+    })
+
+    if (!newData.find((average) => average.state === 'operacion')) {
+      promedioCargaBetweenDeshielo.value[0] = {
+        tunnel: 'TUNEL 1',
+        kilos: 0,
+      }
+      promedioCargaBetweenDeshielo.value[1] = {
+        tunnel: 'TUNEL 2',
+        kilos: 0,
+      }
+      promedioCargaBetweenDeshielo.value[2] = {
+        tunnel: 'TUNEL 3',
+        kilos: 0,
+      }
+      promedioCargaBetweenDeshielo.value[3] = {
+        tunnel: 'TUNEL 4',
+        kilos: 0,
+      }
+      promedioCargaBetweenDeshielo.value[4] = {
+        tunnel: 'TUNEL 5',
+        kilos: 0,
+      }
+    }
   }
 }, { immediate: true })
+
+watch(turns, async () => {
+  await execute(); // Ejecutar la consulta de nuevo con el nuevo turno
+  await processLogsExecute(); // Recargar los logs con el nuevo turno
+});
 
 onMounted(async () => {
 
@@ -181,12 +292,11 @@ onMounted(async () => {
 
   if (topic.value) {
     eventBus.on(topic.value, (data) => {
-      console.log(data)
       const processAverageData = data as ProcessAverage;
       handleEvent(processAverageData);
     });
   } else {
-    console.warn("Topic.value es 'Undefined'.");
+    //console.warn("Topic value is undefined.");
   }
 })
 
@@ -209,8 +319,8 @@ function handleEvent(data: ProcessAverage) {
     promedioCongelado.value = data?.averageTimeFreezed ?? 0
     promedioEnfriado.value = data?.averageTimeFresh ?? 0
     gauges.value[1].value = data?.freezedRate ?? 0
-    gauges.value[2].value = Number(data?.operations.find(item => item.product.toLowerCase() === 'filete')?.average) || 0
-    gauges.value[3].value = Number(data?.operations.find(item => item.product.toLowerCase() === 'entero')?.average) || 0
+    gauges.value[2].value = Number(data?.operations.generalByProduct.find(item => item.product.toLowerCase() === 'filete')?.promedio) || 0
+    gauges.value[3].value = Number(data?.operations.generalByProduct.find(item => item.product.toLowerCase() === 'entero')?.promedio) || 0
   }
 
 }
@@ -244,7 +354,6 @@ function generateHours(): string[] {
     const formattedHour = `${i.toString().padStart(2, '0')}:00`; // Formato HH:00
     hours.push(formattedHour);
   }
-  //hours.push('23:59');
   return hours;
 }
 </script>
@@ -275,7 +384,7 @@ function generateHours(): string[] {
 
             <!-- Valor final -->
             <text x="95" y="58" text-anchor="end" class="text-[8px] fill-gray-800 dark:fill-white">
-              {{ gauge.max.toFixed(2) }}
+              {{ gauge.max.toFixed(1) }}
             </text>
 
             <!-- Línea intermedia -->
@@ -297,7 +406,7 @@ function generateHours(): string[] {
 
             <!-- Texto central -->
             <text x="50" y="50" text-anchor="middle" class="text-2xl font-bold fill-gray-800 dark:fill-white" dy="-2">
-              {{ gauge.value.toFixed(2) }}
+              {{ gauge.value.toFixed(1) }}
             </text>
 
             <!-- Unidad -->
@@ -351,14 +460,6 @@ function generateHours(): string[] {
           </text>
         </p>
       </div>
-      <div class="text-center">
-        <p class="text-lg font-semibold">Nro cargas entre deshielo</p>
-        <p class="text-3xl font-bold">0
-          <text x="50" y="50" text-anchor="middle" class="text-lg fill-gray-800 dark:fill-white" dy="12">
-            cargas
-          </text>
-        </p>
-      </div>
     </div>
     <!-- Tabla de datos -->
     <div class="mb-8 overflow-x-auto">
@@ -390,6 +491,36 @@ function generateHours(): string[] {
         turno no existe ningún registro, se mostrará el valor 0 por defecto.
       </span>
     </div>
+    <!-- Tabla de datos nro cargas-->
+    <div class="mb-8 overflow-x-auto">
+      <table class="min-w-full bg-white dark:bg-gray-700 shadow-md rounded-lg overflow-hidden">
+        <thead class="bg-gray-200 dark:bg-gray-600">
+          <tr>
+            <th v-for="i in 5" :key="`th-t${i}`" class="py-2 px-4 text-right text-gray-700 dark:text-gray-300">
+              Cargas prom. T{{ i }}</th>
+            <th class="py-2 px-4 text-right text-gray-700 dark:text-gray-300">Promedio Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Solo mostrar las primeras 2 filas -->
+          <!-- {{ promedioCargaBetweenDeshielo }} -->
+          <tr v-for="(row, index) in [1]" :key="index">
+            <td v-for="(value, i) in promedioCargaBetweenDeshielo" :key="`td-${index}-${i}`"
+              class="py-2 px-4 text-right text-gray-800 dark:text-gray-200">
+              {{ value.kilos.toFixed(2) }}
+            </td>
+            <td class="py-2 px-4 text-right text-gray-800 dark:text-gray-200">
+              {{ totalCargasDeshielo.toFixed(2) }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <!-- Nota -->
+      <span class="text-xs text-gray-500 font-extralight">
+        *Los valores de la tabla representan el número promedio de cargas entre deshielos para cada túnel.
+        El "Promedio Total" muestra el promedio general de todos los túneles.
+      </span>
+    </div>
     <!-- Gráfico Gantt -->
     <div class="mb-8">
       <div class="flex flex-wrap justify-between items-center">
@@ -413,8 +544,8 @@ function generateHours(): string[] {
           <div class="flex-grow relative">
             <div v-for="(tunnel, index) in tunnels" :key="index" class="h-12 relative">
               <div v-for="(operation, opIndex) in tunnel" :key="`op-${index}-${opIndex}`" class="absolute h-full" :style="{
-                left: `${operation.start * 100 / 23}%`,
-                width: `${(operation.end - operation.start) * 100 / 23}%`,
+                left: `${operation.start * 100 / 24}%`,
+                width: `${(operation.end - operation.start) * 100 / 24}%`,
                 backgroundColor: getOperationColor(operation.type)
               }">
                 <UTooltip class="w-full h-full cursor-pointer border-[0.5px] dark:border-gray-300 border-gray-700" :ui="{
@@ -430,7 +561,10 @@ function generateHours(): string[] {
                       <span class="text-xs text-gray-800 dark:text-white p-1 font-semibold">
                         {{
                           operation.kilos }} Kilos
-                        - {{ operation.carros }} Carros</span>
+                        - {{ operation.carros }} Carros
+                        <!-- <br>Inicio: {{ operation.start }}<br>
+                        Fin: {{ operation.end }} -->
+                      </span>
                     </article>
 
                   </template>

@@ -21,6 +21,8 @@ export interface Data {
   conservation: Conservation;
   time:         number;
   timeNominal:  number;
+  averageWeight?: number; // promedio kilos
+  averageCart?: number;   // promedio carros
 }
 export interface ProcessAverage {
   _id:                ID;
@@ -37,7 +39,7 @@ export interface ProcessAverage {
   createdAt:          AtedAt;
   efficiency:         number;
   freezedRate:        number;
-  operations:         Operation[];
+  operations:         Operation;
   totalLogs:          number;
   updatedAt:          AtedAt;
 }
@@ -51,11 +53,32 @@ export interface AtedAt {
 }
 
 export interface Operation {
-  product:      string;
-  conservation: null;
-  average:      string;
+  tunnels: {
+    byProduct: {
+      product:   string;
+      totalDeshielos: number;
+      totalCargas: number;
+      promedio:   string | number;
+    }[]
+    tunnel:      string;
+    general:     {
+      totalDeshielos: number;
+      totalCargas: number;
+      promedio: number | string;
+    }
+  }[];
+  generalByProduct: {
+    totalDeshielos:  number;
+    totalCargas:     number;
+    promedio:        string | number;
+    product:         string;
+  }[];
+  generalAllTunnelsTotals:  {
+    totalDeshielos:  number;
+    totalCargas:     number;
+    promedio:        string | number;
+  }
 }
-
 
 export enum Conservation {
   Congelado = "Congelado",

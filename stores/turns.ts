@@ -8,8 +8,8 @@ export const useTurnsStore = defineStore('turns', () => {
 
     // Acción para actualizar el turno
     setTurn(turn: string) {
-      console.log('Turno actualizado:', turn); // Depuración
-      turns.value = turn;
+      //console.log('Turno actualizado:', turn); // Depuración
+      turns.value = turn
     },
   };
 });
