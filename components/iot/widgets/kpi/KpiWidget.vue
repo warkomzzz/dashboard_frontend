@@ -507,10 +507,10 @@ function generateHours(): string[] {
           <tr v-for="(row, index) in [1]" :key="index">
             <td v-for="(value, i) in promedioCargaBetweenDeshielo" :key="`td-${index}-${i}`"
               class="py-2 px-4 text-right text-gray-800 dark:text-gray-200">
-              {{ value?.kilos?.toFixed(2) }}
+              {{ value?.kilos ?? 0 }}
             </td>
             <td class="py-2 px-4 text-right text-gray-800 dark:text-gray-200">
-              {{ totalCargasDeshielo.toFixed(2) }}
+              {{ totalCargasDeshielo }}
             </td>
           </tr>
         </tbody>
