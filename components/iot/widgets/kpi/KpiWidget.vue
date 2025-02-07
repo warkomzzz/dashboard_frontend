@@ -56,12 +56,9 @@ const { data: processLogs, execute: processLogsExecute } = useAsyncData<{ tunnel
       },
     });
 
-    console.log("📥 Datos recibidos en processLogs:", response);
-
     return response ?? []; // Evita `null`, usa `[]` en vez de `[[]]`
-  } catch (error) {
-    console.error("❌ Error al obtener processLogs:", error);
-    return []; // Evita `null`, usa `[]` en vez de `[[]]`
+  } catch {
+    return [];
   }
 });
 
@@ -133,12 +130,10 @@ watch(processLogs, (newData, oldData) => {
     return;
   }
 
-  // 🔄 Evita actualizar si los datos no cambiaron realmente
+  // Evita actualizar si los datos no cambiaron realmente
   if (JSON.stringify(newData) === JSON.stringify(oldData)) {
     return;
   }
-
-  console.log("📥 Datos recibidos en processLogs:", newData);
 
   newData.forEach((tunnelData, index) => {
     kilosFilete.value[index].kilos = tunnelData.averageWeightFilete ?? 0;
@@ -172,7 +167,7 @@ watch(processLogs, (newData, oldData) => {
     (sum, tunnel) => sum + (tunnel.averageCartsEntero ?? 0),
     0
   ) / (validTunnelsEntero.length || 1);
-}, { immediate: true, deep: true }); // ✅ Evita parpadeo al inicializar
+}, { immediate: true, deep: true });
 
 
 const tableData = computed(() => [
@@ -188,9 +183,9 @@ const tableData = computed(() => [
     tipo: 'ENTERO',
     kilos: kilosEntero.value.map(item => ({
       tunnel: item.tunnel,
-      kilos: item.kilos, // Promedio de kilos para ENTERO
+      kilos: item.kilos,
     })),
-    carros: averageCartsEnteroRef.value, // Promedio de carros para ENTERO
+    carros: averageCartsEnteroRef.value,
   },
 ]);
 
@@ -289,10 +284,6 @@ watch(turns, async () => {
   await processLogsExecute(); // Recargar los logs con el nuevo turno
 });
 
-watch(tableData, (newData) => {
-  console.log("📊 Tabla generada:", newData);
-}, { immediate: true });
-
 onMounted(async () => {
 
   await execute()
@@ -301,12 +292,11 @@ onMounted(async () => {
 
   if (topic.value) {
     eventBus.on(topic.value, (data) => {
-      console.log(data)
       const processAverageData = data as ProcessAverage;
       handleEvent(processAverageData);
     });
   } else {
-    console.warn("Topic value is undefined.");
+    //console.warn("Topic value is undefined.");
   }
 })
 
@@ -364,7 +354,6 @@ function generateHours(): string[] {
     const formattedHour = `${i.toString().padStart(2, '0')}:00`; // Formato HH:00
     hours.push(formattedHour);
   }
-  //hours.push('23:59');
   return hours;
 }
 </script>
@@ -518,10 +507,10 @@ function generateHours(): string[] {
           <tr v-for="(row, index) in [1]" :key="index">
             <td v-for="(value, i) in promedioCargaBetweenDeshielo" :key="`td-${index}-${i}`"
               class="py-2 px-4 text-right text-gray-800 dark:text-gray-200">
-              {{ value.kilos }}
+              {{ value.kilos.toFixed(2) }}
             </td>
             <td class="py-2 px-4 text-right text-gray-800 dark:text-gray-200">
-              {{ totalCargasDeshielo }}
+              {{ totalCargasDeshielo.toFixed(2) }}
             </td>
           </tr>
         </tbody>
