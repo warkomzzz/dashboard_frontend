@@ -34,14 +34,6 @@ const { data, execute } = useAsyncData<ProcessAverage[]>('averages', () =>
   })
 );
 
-const { data: averageTunnels, execute: averageTunnelsExecute } = await useAsyncData<AverageTunnels>('averages-tunnels', () => $fetch(`${config.BASE_URL_API}/process-logs/average`, {
-  headers: {
-    Authorization: token.value!,
-  },
-  query: {
-    dId: props.config[0].selectedDevice?.dId,
-  }
-}))
 
 const { data: processLogs, execute: processLogsExecute } = useAsyncData<{ tunnel: string; logs: ProcessLogs[]; averageWeightFilete: number; averageWeightEntero: number; averageCartsFilete: number; averageCartsEntero: number; }[]>('process-logs', async () => {
   try {
@@ -98,32 +90,6 @@ const tunnels = ref<Tunnel[][]>([
   ]
 ])
 
-watch(averageTunnels as Ref<AverageTunnels>, (newData: AverageTunnels) => {
-  const averageWeightFilete = newData.resultAverageWeight.filter(item => item.product === 'Filete')
-  const averageWeightEntero = newData.resultAverageWeight.filter(item => item.product === 'Entero')
-
-  const averageCartsFilete = newData.resultAverageCart.find(item => item.product === 'Filete')
-  const averageCartsEntero = newData.resultAverageCart.find(item => item.product === 'Entero')
-
-  averageWeightFilete.forEach(item => {
-    if (item.tunnel === 'TUNEL 1') kilosFilete.value[0].kilos = item.average ?? 0
-    else if (item.tunnel === 'TUNEL 2') kilosFilete.value[1].kilos = item.average ?? 0
-    else if (item.tunnel === 'TUNEL 3') kilosFilete.value[2].kilos = item.average ?? 0
-    else if (item.tunnel === 'TUNEL 4') kilosFilete.value[3].kilos = item.average ?? 0
-    else if (item.tunnel === 'TUNEL 5') kilosFilete.value[4].kilos = item.average ?? 0
-  })
-
-  averageWeightEntero.forEach(item => {
-    if (item.tunnel === 'TUNEL 1') kilosEntero.value[0].kilos = item.average ?? 0
-    else if (item.tunnel === 'TUNEL 2') kilosEntero.value[1].kilos = item.average ?? 0
-    else if (item.tunnel === 'TUNEL 3') kilosEntero.value[2].kilos = item.average ?? 0
-    else if (item.tunnel === 'TUNEL 4') kilosEntero.value[3].kilos = item.average ?? 0
-    else if (item.tunnel === 'TUNEL 5') kilosEntero.value[4].kilos = item.average ?? 0
-  })
-
-  averageCartsFileteRef.value = averageCartsFilete?.average ?? 0
-  averageCartsEnteroRef.value = averageCartsEntero?.average ?? 0
-}, { immediate: true })
 
 watch(processLogs, (newData, oldData) => {
   if (!newData || !Array.isArray(newData) || newData.length === 0) {

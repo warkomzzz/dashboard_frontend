@@ -100,8 +100,12 @@ export enum Turn {
 
 
 export interface AverageTunnels {
-  resultAverageWeight: ResultAverage[];
-  resultAverageCart:   ResultAverage[];
+  tunnel: string,
+  logs: ProcessLogs[],
+  averageWeightFilete: number,
+  averageWeightEntero: number,
+  averageCartsFilete: number,
+  averageCartsEntero: number,
 }
 
 export interface ResultAverage {
