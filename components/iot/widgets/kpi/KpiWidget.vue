@@ -253,7 +253,6 @@ watch(turns, async () => {
 onMounted(async () => {
 
   await execute()
-  await averageTunnelsExecute()
   await processLogsExecute()
 
   if (topic.value) {
