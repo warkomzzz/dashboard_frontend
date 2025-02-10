@@ -196,8 +196,8 @@ watch(data, (newData) => {
     promedioDeshielo.value = newData.find(item => item.state === 'deshielo')?.averageTime ?? 0
     gauges.value[0].value = isNaN(newData[0]?.efficiency) ? +Number(0).toFixed(1) : +newData[0]?.efficiency.toFixed(1)
     gauges.value[1].value = isNaN(newData[0]?.freezedRate) ? +Number(0).toFixed(1) : +newData[0]?.freezedRate.toFixed(1)
-    gauges.value[2].value = isNaN(Number(newData[0]?.operations.generalByProduct.find(item => item.product.toLowerCase() === 'filete')?.promedio)) ? Number(0) : Number(newData[0]?.operations.generalByProduct.find(item => item.product.toLowerCase() === 'filete')?.promedio)
-    gauges.value[3].value = isNaN(Number(newData[0]?.operations.generalByProduct.find(item => item.product.toLowerCase() === 'entero')?.promedio)) ? Number(0) : Number(newData[0]?.operations.generalByProduct.find(item => item.product.toLowerCase() === 'entero')?.promedio)
+    gauges.value[2].value = isNaN(Number(newData[0]?.operations.generalByProduct.find(item => item.product.toLowerCase() === 'filete')?.promedio)) ? Number(0) : Number(newData[0]?.operations.generalByProduct.find(item => item.product.toLowerCase() === 'filete')?.promedio) / 60
+    gauges.value[3].value = isNaN(Number(newData[0]?.operations.generalByProduct.find(item => item.product.toLowerCase() === 'entero')?.promedio)) ? Number(0) : Number(newData[0]?.operations.generalByProduct.find(item => item.product.toLowerCase() === 'entero')?.promedio) / 60
     totalCargasDeshielo.value = newData.find((average) => average.state === 'operacion')?.operations.generalAllTunnelsTotals.promedio ?? 0
     newData.find((average) => average.state === 'operacion')?.operations.tunnels.forEach(tunnel => {
       if (tunnel.tunnel === 'TUNEL 1') {
@@ -296,8 +296,8 @@ function handleEvent(data: ProcessAverage) {
     promedioCongelado.value = data?.averageTimeFreezed ?? 0
     promedioEnfriado.value = data?.averageTimeFresh ?? 0
     gauges.value[1].value = data?.freezedRate ?? 0
-    gauges.value[2].value = Number(data?.operations.generalByProduct.find(item => item.product.toLowerCase() === 'filete')?.promedio) || 0
-    gauges.value[3].value = Number(data?.operations.generalByProduct.find(item => item.product.toLowerCase() === 'entero')?.promedio) || 0
+    gauges.value[2].value = Number(data?.operations.generalByProduct.find(item => item.product.toLowerCase() === 'filete')?.promedio) / 60 || 0
+    gauges.value[3].value = Number(data?.operations.generalByProduct.find(item => item.product.toLowerCase() === 'entero')?.promedio) / 60 || 0
   }
 
 }
