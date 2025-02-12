@@ -93,7 +93,6 @@ const tunnels = ref<Tunnel[][]>([
 
 watch(processLogs, (newData, oldData) => {
   if (newData) {
-    console.log('newData', newData)
     newData.forEach((tunnelData, index) => {
       if (tunnelData.tunnel === 'TUNEL 1') {
         kilosFilete.value[0].kilos = tunnelData.averageWeightFilete ?? 0;
@@ -115,7 +114,6 @@ watch(processLogs, (newData, oldData) => {
         kilosFilete.value[4].kilos = tunnelData.averageWeightFilete ?? 0;
         kilosEntero.value[4].kilos = tunnelData.averageWeightEntero ?? 0;
       }
-
       tunnels.value[index] = tunnelData.logs.map((log: ProcessLogs) => {
         const startTime = new Date(log.startTime);
         const start = startTime.getHours() + startTime.getMinutes() / 60;
@@ -188,7 +186,6 @@ const topic = computed(() => `${props.config[0].selectedDevice?.plantId}/${props
 
 watch(data, (newData) => {
   if (newData) {
-    console.log('newData', newData)
     promedioCarga.value = newData.find(item => item.state === 'carga')?.averageTime ?? 0
     promedioDescarga.value = newData.find(item => item.state === 'descarga')?.averageTime ?? 0
     promedioCongelado.value = newData.find(item => item.state === 'operacion')?.averageTimeFreezed ?? 0
@@ -198,36 +195,36 @@ watch(data, (newData) => {
     gauges.value[1].value = isNaN(newData[0]?.freezedRate) ? +Number(0).toFixed(1) : +newData[0]?.freezedRate.toFixed(1)
     gauges.value[2].value = isNaN(Number(newData[0]?.operations.generalByProduct.find(item => item.product.toLowerCase() === 'filete')?.promedio)) ? Number(0) : Number(newData[0]?.operations.generalByProduct.find(item => item.product.toLowerCase() === 'filete')?.promedio) / 60
     gauges.value[3].value = isNaN(Number(newData[0]?.operations.generalByProduct.find(item => item.product.toLowerCase() === 'entero')?.promedio)) ? Number(0) : Number(newData[0]?.operations.generalByProduct.find(item => item.product.toLowerCase() === 'entero')?.promedio) / 60
-    totalCargasDeshielo.value = newData.find((average) => average.state === 'operacion')?.operations.generalAllTunnelsTotals.promedio ?? 0
+    totalCargasDeshielo.value = newData.find((average) => average.state === 'operacion')?.operations.generalAllTunnelsTotals.avgOperationsBetween ?? 0
     newData.find((average) => average.state === 'operacion')?.operations.tunnels.forEach(tunnel => {
       if (tunnel.tunnel === 'TUNEL 1') {
         promedioCargaBetweenDeshielo.value[0] = {
           tunnel: tunnel.tunnel,
-          kilos: tunnel.general.promedio,
+          kilos: tunnel.operationsBetween,
         }
       }
       else if (tunnel.tunnel === 'TUNEL 2') {
         promedioCargaBetweenDeshielo.value[1] = {
           tunnel: tunnel.tunnel,
-          kilos: tunnel.general.promedio,
+          kilos: tunnel.operationsBetween,
         }
       }
       else if (tunnel.tunnel === 'TUNEL 3') {
         promedioCargaBetweenDeshielo.value[2] = {
           tunnel: tunnel.tunnel,
-          kilos: tunnel.general.promedio,
+          kilos: tunnel.operationsBetween,
         }
       }
       else if (tunnel.tunnel === 'TUNEL 4') {
         promedioCargaBetweenDeshielo.value[3] = {
           tunnel: tunnel.tunnel,
-          kilos: tunnel.general.promedio,
+          kilos: tunnel.operationsBetween,
         }
       }
       else if (tunnel.tunnel === 'TUNEL 5') {
         promedioCargaBetweenDeshielo.value[4] = {
           tunnel: tunnel.tunnel,
-          kilos: tunnel.general.promedio,
+          kilos: tunnel.operationsBetween,
         }
       }
     })
@@ -328,8 +325,13 @@ const getStrokeDashoffset = (value: number, min: number, max: number, radius: nu
 function generateHours(): string[] {
   const hours = [];
   for (let i = 0; i < 24; i++) {
-    const formattedHour = `${i.toString().padStart(2, '0')}:00`; // Formato HH:00
-    hours.push(formattedHour);
+    if (i >= 18) {
+      const formattedHour = `${(i - 18).toString().padStart(2, '0')}:00`; // Formato HH:00
+      hours.push(formattedHour);
+    } else {
+      const formattedHour = `${(6 + i).toString().padStart(2, '0')}:00`; // Formato HH:00
+      hours.push(formattedHour);
+    }
   }
   return hours;
 }
@@ -521,7 +523,7 @@ function generateHours(): string[] {
           <div class="flex-grow relative">
             <div v-for="(tunnel, index) in tunnels" :key="index" class="h-12 relative">
               <div v-for="(operation, opIndex) in tunnel" :key="`op-${index}-${opIndex}`" class="absolute h-full" :style="{
-                left: `${operation.start * 100 / 24}%`,
+                left: `${operation.start >= 6 ? (operation.start - 6) * 100 / 24 : (18 + operation.start) * 100 / 24}%`,
                 width: `${(operation.end - operation.start) * 100 / 24}%`,
                 backgroundColor: getOperationColor(operation.type)
               }">
