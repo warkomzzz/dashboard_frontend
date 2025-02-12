@@ -325,11 +325,11 @@ const getStrokeDashoffset = (value: number, min: number, max: number, radius: nu
 function generateHours(): string[] {
   const hours = [];
   for (let i = 0; i < 24; i++) {
-    if (i >= 18) {
-      const formattedHour = `${(i - 18).toString().padStart(2, '0')}:00`; // Formato HH:00
+    if (i >= 2) {
+      const formattedHour = `${(i - 2).toString().padStart(2, '0')}:00`; // Formato HH:00
       hours.push(formattedHour);
     } else {
-      const formattedHour = `${(6 + i).toString().padStart(2, '0')}:00`; // Formato HH:00
+      const formattedHour = `${(22 + i).toString().padStart(2, '0')}:00`; // Formato HH:00
       hours.push(formattedHour);
     }
   }
@@ -523,7 +523,7 @@ function generateHours(): string[] {
           <div class="flex-grow relative">
             <div v-for="(tunnel, index) in tunnels" :key="index" class="h-12 relative">
               <div v-for="(operation, opIndex) in tunnel" :key="`op-${index}-${opIndex}`" class="absolute h-full" :style="{
-                left: `${operation.start >= 6 ? (operation.start - 6) * 100 / 24 : (18 + operation.start) * 100 / 24}%`,
+                left: `${operation.start >= 22 ? (operation.start - 22) * 100 / 24 : (2 + operation.start) * 100 / 24}%`,
                 width: `${(operation.end - operation.start) * 100 / 24}%`,
                 backgroundColor: getOperationColor(operation.type)
               }">
