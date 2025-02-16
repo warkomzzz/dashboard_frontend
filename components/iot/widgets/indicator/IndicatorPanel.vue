@@ -66,12 +66,13 @@ async function handleProcessPanel(panel: PanelProcess) {
       icon: 'i-heroicons-solid-check-circle',
     })
   } catch (error: any) {
-    toast.add({
-      title: 'Error al guardar proceso',
-      description: 'Error al guardar proceso, intenta de nuevo más tarde',
-      color: 'red',
-      icon: 'i-heroicons-solid-exclamation-circle',
-    })
+    console.log(error)
+    // toast.add({
+    //   title: 'Error al guardar proceso',
+    //   description: 'Error al guardar proceso, intenta de nuevo más tarde',
+    //   color: 'red',
+    //   icon: 'i-heroicons-solid-exclamation-circle',
+    // })
   }
 }
 
