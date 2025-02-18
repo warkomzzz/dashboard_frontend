@@ -195,62 +195,62 @@ watch(data, (newData) => {
     gauges.value[1].value = isNaN(newData[0]?.freezedRate) ? +Number(0).toFixed(1) : +newData[0]?.freezedRate.toFixed(1)
     gauges.value[2].value = isNaN(Number(newData[0]?.operations.generalByProduct.find(item => item.product.toLowerCase() === 'filete')?.promedio)) ? Number(0) : Number(newData[0]?.operations.generalByProduct.find(item => item.product.toLowerCase() === 'filete')?.promedio) / 60
     gauges.value[3].value = isNaN(Number(newData[0]?.operations.generalByProduct.find(item => item.product.toLowerCase() === 'entero')?.promedio)) ? Number(0) : Number(newData[0]?.operations.generalByProduct.find(item => item.product.toLowerCase() === 'entero')?.promedio) / 60
-    totalCargasDeshielo.value = newData.find((average) => average.state === 'operacion')?.operations.generalAllTunnelsTotals.avgOperationsBetween ?? 0
-    newData.find((average) => average.state === 'operacion')?.operations.tunnels.forEach(tunnel => {
-      if (tunnel.tunnel === 'TUNEL 1') {
-        promedioCargaBetweenDeshielo.value[0] = {
-          tunnel: tunnel.tunnel,
-          kilos: tunnel.operationsBetween,
-        }
-      }
-      else if (tunnel.tunnel === 'TUNEL 2') {
-        promedioCargaBetweenDeshielo.value[1] = {
-          tunnel: tunnel.tunnel,
-          kilos: tunnel.operationsBetween,
-        }
-      }
-      else if (tunnel.tunnel === 'TUNEL 3') {
-        promedioCargaBetweenDeshielo.value[2] = {
-          tunnel: tunnel.tunnel,
-          kilos: tunnel.operationsBetween,
-        }
-      }
-      else if (tunnel.tunnel === 'TUNEL 4') {
-        promedioCargaBetweenDeshielo.value[3] = {
-          tunnel: tunnel.tunnel,
-          kilos: tunnel.operationsBetween,
-        }
-      }
-      else if (tunnel.tunnel === 'TUNEL 5') {
-        promedioCargaBetweenDeshielo.value[4] = {
-          tunnel: tunnel.tunnel,
-          kilos: tunnel.operationsBetween,
-        }
-      }
-    })
+    // totalCargasDeshielo.value = newData.find((average) => average.state === 'operacion')?.operations.generalAllTunnelsTotals.avgOperationsBetween ?? 0
+    // newData.find((average) => average.state === 'operacion')?.operations.tunnels.forEach(tunnel => {
+    //   if (tunnel.tunnel === 'TUNEL 1') {
+    //     promedioCargaBetweenDeshielo.value[0] = {
+    //       tunnel: tunnel.tunnel,
+    //       kilos: tunnel.operationsBetween,
+    //     }
+    //   }
+    //   else if (tunnel.tunnel === 'TUNEL 2') {
+    //     promedioCargaBetweenDeshielo.value[1] = {
+    //       tunnel: tunnel.tunnel,
+    //       kilos: tunnel.operationsBetween,
+    //     }
+    //   }
+    //   else if (tunnel.tunnel === 'TUNEL 3') {
+    //     promedioCargaBetweenDeshielo.value[2] = {
+    //       tunnel: tunnel.tunnel,
+    //       kilos: tunnel.operationsBetween,
+    //     }
+    //   }
+    //   else if (tunnel.tunnel === 'TUNEL 4') {
+    //     promedioCargaBetweenDeshielo.value[3] = {
+    //       tunnel: tunnel.tunnel,
+    //       kilos: tunnel.operationsBetween,
+    //     }
+    //   }
+    //   else if (tunnel.tunnel === 'TUNEL 5') {
+    //     promedioCargaBetweenDeshielo.value[4] = {
+    //       tunnel: tunnel.tunnel,
+    //       kilos: tunnel.operationsBetween,
+    //     }
+    //   }
+    // })
 
-    if (!newData.find((average) => average.state === 'operacion')) {
-      promedioCargaBetweenDeshielo.value[0] = {
-        tunnel: 'TUNEL 1',
-        kilos: 0,
-      }
-      promedioCargaBetweenDeshielo.value[1] = {
-        tunnel: 'TUNEL 2',
-        kilos: 0,
-      }
-      promedioCargaBetweenDeshielo.value[2] = {
-        tunnel: 'TUNEL 3',
-        kilos: 0,
-      }
-      promedioCargaBetweenDeshielo.value[3] = {
-        tunnel: 'TUNEL 4',
-        kilos: 0,
-      }
-      promedioCargaBetweenDeshielo.value[4] = {
-        tunnel: 'TUNEL 5',
-        kilos: 0,
-      }
-    }
+    // if (!newData.find((average) => average.state === 'operacion')) {
+    //   promedioCargaBetweenDeshielo.value[0] = {
+    //     tunnel: 'TUNEL 1',
+    //     kilos: 0,
+    //   }
+    //   promedioCargaBetweenDeshielo.value[1] = {
+    //     tunnel: 'TUNEL 2',
+    //     kilos: 0,
+    //   }
+    //   promedioCargaBetweenDeshielo.value[2] = {
+    //     tunnel: 'TUNEL 3',
+    //     kilos: 0,
+    //   }
+    //   promedioCargaBetweenDeshielo.value[3] = {
+    //     tunnel: 'TUNEL 4',
+    //     kilos: 0,
+    //   }
+    //   promedioCargaBetweenDeshielo.value[4] = {
+    //     tunnel: 'TUNEL 5',
+    //     kilos: 0,
+    //   }
+    // }
   }
 }, { immediate: true })
 
@@ -260,11 +260,10 @@ watch(turns, async () => {
 });
 
 onMounted(async () => {
-
   await execute()
   await processLogsExecute()
 
-  if (topic.value) {
+  if (topic.value && turns.value === 'todos') {
     eventBus.on(topic.value, (data) => {
       const processAverageData = data as ProcessAverage;
       handleEvent(processAverageData);
@@ -279,6 +278,7 @@ onUnmounted(() => {
 })
 
 function handleEvent(data: ProcessAverage) {
+
   gauges.value[0].value = data?.efficiency ?? 0
   if (data?.state === 'carga') {
     promedioCarga.value = data?.averageTime ?? 0
@@ -481,9 +481,9 @@ function generateHours(): string[] {
           </tr>
         </thead>
         <tbody> -->
-          <!-- Solo mostrar las primeras 2 filas -->
-          <!-- {{ promedioCargaBetweenDeshielo }} -->
-          <!-- <tr v-for="(row, index) in [1]" :key="index">
+    <!-- Solo mostrar las primeras 2 filas -->
+    <!-- {{ promedioCargaBetweenDeshielo }} -->
+    <!-- <tr v-for="(row, index) in [1]" :key="index">
             <td v-for="(value, i) in promedioCargaBetweenDeshielo" :key="`td-${index}-${i}`"
               class="py-2 px-4 text-right text-gray-800 dark:text-gray-200">
               {{ value?.kilos ?? 0 }}
@@ -494,8 +494,8 @@ function generateHours(): string[] {
           </tr>
         </tbody>
       </table> -->
-      <!-- Nota -->
-      <!-- <span class="text-xs text-gray-500 font-extralight">
+    <!-- Nota -->
+    <!-- <span class="text-xs text-gray-500 font-extralight">
         *Los valores de la tabla representan el número promedio de cargas entre deshielos para cada túnel.
         El "Promedio Total" muestra el promedio general de todos los túneles.
       </span>
